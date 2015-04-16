@@ -1,0 +1,43 @@
+## Při odeslání požadavku na native API se vrací http status 400, bad request
+
+Pravděpodobně se jedná o špatný podpis požadavku. Nejčastější chyby a opomenutí jsou následující:
+
+- řetězec pro výpočet podpisu je chybný nebo je použit špatný algoritmus pro podpis požadavku, více viz [specifikace v rámci native API](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ#sestaven%C3%AD-podpisu-vol%C3%A1n%C3%AD)
+- používá se špatný privátní klíč obchodníka pro podpis požadavku (jedná se např. o záměnu privátního klíče pro integrační a produkční prostředí)
+
+## Kolik může košík obsahovat položek?
+
+Ve verzi v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
+
+## Jak načíst veřejný klíč ve formátu PEM?
+
+Veřejný klíč platební brány potřebný na straně obchodníka k ověření podpisu odpovědi je distribuován v textovém PEM formátu. Níže jsou uvedeny příklady jeho inicializace před vlastním použitím v programovacích jazycích Java a PHP.
+
+### JAVA
+
+```
+String publicKeyFileName = "test.pub";
+String content = FileUtils.readFileToString(new File(publicKeyFileName));
+content = StringUtils.remove(content, "-----BEGIN PUBLIC KEY-----");
+content = StringUtils.remove(content, "-----END PUBLIC KEY-----");
+X509EncodedKeySpec keySpec = new X509EncodedKeySpec(Base64.decodeBase64(content));
+KeyFactory keyFactory = KeyFactory.getInstance("RSA");
+PublicKey publicKey = keyFactory.generatePublic(keySpec);
+```
+
+### PHP
+
+```
+$publicKeyFileName = "test.pub";
+$fp = fopen ($publicKeyFileName, "r" );
+if (! $fp) {
+    throw new Exception ( "Public key " . $publicKeyFileName . " not found" );
+}
+$content = fread ($fp, filesize ( $publicKeyFileName ) );
+fclose ( $fp );
+$publicKey = openssl_get_publickey ( $content );
+```
+
+## Při odeslání payment/process se vrací http status 404, not found
+
+Operace [`payment/process`](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ#get--httpsapiplatebnibranacsobczapiv1paymentprocess-) se volá pomocí http metody `GET`. Zkontrolujte prosím, zda je poslední část url - parametr `signature` - "URL encoded". Vzhledem k tomu, že podpis požadavku je přenášen v kódování Base64, obsahuje pravděpodobně i znak `/`. Platební brána takto nesprávně formátovaný požadavek nepřijme (nemůže načíst správně parametr `signature`).
