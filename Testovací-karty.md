@@ -1,0 +1,49 @@
+**POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru).**
+
+Hledáte-li jak provést testovací transakce vyžadované bankou po uzavření smlouvy pro aktivaci plateb ve vašem e-shopu, použijte, prosím, [tento postup testovacího scénáře](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčního-prostředí) a pro něj vyhrazené karty.  
+
+***
+
+V rámci integračního prostředí provádí platební brána u testovacích karet ověření oproti simulátoru VISA/Mastercard directory serveru - detekuje, zda je zadaná testovací karta 3DS. Pro 3DS karty se provádí následná simulace autentizace oproti serveru vydavatelské banky (simulace zadání SMS kódu nebo zadání hesla). Pokud se použije karta, která není 3DS anebo 3DS servery neběží, provádí se pouze autorizace platby. 
+
+Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 3DS autentizace proběhne úspěšně, je následná autorizace platby závislá pouze na zadaném CVC/CVV kódu.
+
+## Seznam testovacích VISA karet
+
+| Číslo karty | Popis
+|:-:|---
+|**4125010001000208**|3DS VISA karta, Simulace **úspěšné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
+|4140920001000209|3DS VISA karta. Simulace **neúspěšné** autentizace uživatele, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
+|4154610001000225|3DS VISA karta. Simulace **neúplné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
+|4154610001000217|3DS VISA karta. Simulace chyby na straně 3DS serveru vydavatelské banky, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
+|**4154610001000209**|VISA karta **bez 3DS oveření**. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
+|4154610001000308|VISA karta. Simulace nefunkčnosti VISA Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+|4154610001000407|VISA karta. Simulace chybné odpovědi VISA Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+
+## Seznam testovacích Mastercard karet
+
+| Číslo karty | Popis
+|:-:|---
+|**5101290001000201**|3DS MC karta, Simulace **úspěšné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
+|5402980001000211|3DS MC karta. Simulace **neúspěšné** autentizace uživatele, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
+|5542860001000232|3DS MC karta. Simulace **neúplné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
+|5542860001000216|3DS MC karta. Simulace chyby na straně 3DS serveru vydavatelské banky, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
+|**5542860001000224**|MC karta **bez 3DS oveření**. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
+|5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+|5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+
+## Pravidla pro autorizace transakcí 
+
+### Hodnota CVC/CVV
+
+| CVC/CVV | Popis
+|:-:|---
+| 200|Obecné zamítnutí
+| 300|Nedostatek prostředků
+| 400|Blokovaná karta
+| 500|Simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sec)
+| xxx|Jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě, že částka je 3,14 Kč
+
+### Hodnota expirace karty
+
+Lze zadat jakoukoli platnou, neexpirovanou kombinaci MM/RR. Hodnota nemá vliv na autorizaci.
