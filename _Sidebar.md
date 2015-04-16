@@ -1,0 +1,27 @@
+##Česky
+
+### 1. Integrace platební brány a e-shopu
+   * [Dokumentace eAPI.V1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ)
+   * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty) 
+   * [Loga asociací a 3D-Secure](https://github.com/csob/paymentgateway/wiki/Loga-asociac%C3%AD-a-3D-Secure)
+   * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD) 
+   * [Přechod z brány GP Webpay](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay)
+
+### 2. Časté dotazy (FAQ) 
+   * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy) 
+   * [Technické dotazy](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)
+   * [Stavy platební brány a komunikace s klientem](https://github.com/csob/paymentgateway/wiki/Stavy-platebn%C3%AD-brány-a-komunikace-s-klientem-(plátcem))
+
+
+##English :gb:
+
+### 1. Gateway Integration
+   * [eAPI.V1 Documentation](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version))
+   * [Credit Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
+   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Association-&-3D-Secure-Acceptance-Marks)
+   * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment) 
+
+### 2. Frequently asked Questions
+   * [Features and Commercial Issues](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues)
+   * [Technical questions](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)
+   * [Gateway - Customer Interactions](https://github.com/csob/paymentgateway/wiki/Interactions-between-the-Customer-and-the-Gateway-in-the-most-typical-Situations)
