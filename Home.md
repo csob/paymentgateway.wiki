@@ -3,7 +3,7 @@
 _Obsah a jednotlivé články ve wiki najdete v navigačním sloupci po pravé straně_ >>>
 
 
-### Máme pro Vás tip :+1: 
+### Máme pro Vás tip :yum: 
 
 Pro integraci a otestování napojení eshopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese https://iapi.iplatebnibrana.csob.cz. **iBrána není nic jiného než pískoviště otevřené na hraní - bez smlouvy a komplikací.** Dokumentaci i nástroj pro generování šifrovacích klíčů najdete tady na Gitu a můžete si naši platební bránu vyzkoušet ihned. 
 
