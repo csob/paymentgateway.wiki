@@ -1,0 +1,1 @@
+The English version is under construction. For more information about the payment gateway, please call 800 150 150 (for free from the Czech republic). 
