@@ -8,7 +8,7 @@ Na platební bráně můžete momentálně přijímat platby v Korunách (CZK), 
 
 ### Jak jsou online platby zabezpečeny?
 
-Komunikace platební brány s klienty je zabezpečena protokolem https. Komunikace s obchodníky je podepisována pomocí elektronických certifikátů, které zabezpečují důvěryhodnost komunikace. Platební brána si tak je jista, že komunikuje s obchodníkem a současně obchodník dostává potvrzení transakcí podepsané bankou. Samotné transakce kartou online jsou zabezpečeny technologií 3D-Secure. 
+Komunikace platební brány s klienty je zabezpečena protokolem https. Komunikace s obchodníky je podepisována pomocí elektronických klíčů, které zabezpečují důvěryhodnost komunikace. Platební brána si tak je jista, že komunikuje s obchodníkem a současně obchodník dostává potvrzení transakcí podepsané bankou. Samotné transakce kartou online jsou zabezpečeny technologií 3D-Secure. 
 
 ### Co je 3D-Secure?
 
