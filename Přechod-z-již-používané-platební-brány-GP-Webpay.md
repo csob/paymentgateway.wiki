@@ -15,7 +15,7 @@ Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístup
 
 Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde z Gitu](https://github.com/csob/paymentgateway/master/eshop-integration/keys). Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/keygen/](https://platebnibrana.csob.cz/keygen/). Privátní klíč se uloží do souboru na vašem počítači, veřejný klíč se odešle zabezpečeným kanálem na platební bránu. Privátní klíč zaveďte do svého systému, nový veřejný klíč potvrďte v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístupy zjistíte ve vaší smlouvě s bankou).
 
-### 3. Změňte nastavení volání platební brány (endopoint)
+### 3. Změňte nastavení volání platební brány (endpoint)
 
 Platební bránu, prosím, volejte na https://platebnibrana.csob.cz/pay/entry/merchant. Pokud je toto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
 
