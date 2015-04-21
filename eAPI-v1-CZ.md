@@ -222,9 +222,9 @@ Volání rozhraní eAPI
 ---
 Pro vývoj a integraci řešení je testovací platební brána pro obchodníky dostupná na adrese https://iapi.iplatebnibrana.csob.cz/. Migraci na produkční prostředí pak, po odsouhlasení řešení ze strany banky, lze provést výměnou testovacích klíčů za produkční a přesměrováním api na https://api.platebnibrana.csob.cz/.
 
-> **Omezení výše plateb v integračním prostředí**
+> **Omezení autorizace v integračním prostředí**
 > 
-> Aby nedošlo k nechtěné záměně integračního a produkčního prostředí, je v integračním prostředí omezena úspěšná autorizace plateb pouze na platby s částkou 3,14 Kč. V integračním prostředí je autorizace plateb prováděna oproti simulátoru, nelze použít opravdové "živé" platební karty. [Simulace zamítnutí platby v autorizaci](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty) podle CVC kódu zůstává nezměněna.
+> Aby nedošlo k nechtěné záměně integračního a produkčního prostředí, je v integračním prostředí omezena úspěšná autorizace plateb pouze na [testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty). V integračním prostředí je autorizace plateb prováděna oproti simulátoru, nelze použít opravdové "živé" platební karty. Simulace zamítnutí platby v autorizaci podle CVC kódu zůstává nezměněna.
 > 
 > Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém eshopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
 
