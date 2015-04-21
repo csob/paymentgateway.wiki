@@ -223,9 +223,9 @@ eAPI calls
 ---
 To develop and integrate the solution, the testing payment gateway is available for merchants at https://iapi.iplatebnibrana.csob.cz/. Migration to the production environment, after the solution has been approved by the bank, may be carried out by exchanging the test keys for production ones and redirecting api to https://api.platebnibrana.csob.cz/.
 
-> **Amount authorization constraint in integration environment**
+> **Authorization constraint in integration environment**
 > 
-> To minimize problems of switching between integration and production environment, integration environment allows only successful authorization for scrict amount of CZK 3.14. Payment authorization in integration environment is processed against simulator, there is no real "live" authorization of payment cards. [Simulation of rejected payment authorization](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing) by CVC code remains unchanged.
+> To minimize problems of switching between integration and production environment, integration environment allows only successful authorization for [test cards](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing) only. Payment authorization in integration environment is processed against simulator, there is no real "live" authorization of payment cards. Simulation of rejected payment authorization by CVC code remains unchanged.
 > 
 > This constraint prevents damage in case, where "live eshop" is switched unintentionally from production environment back to integration. 
 
