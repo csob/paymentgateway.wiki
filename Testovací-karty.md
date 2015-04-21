@@ -1,4 +1,4 @@
-**POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru).**
+**POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru). V případě, že se použije jiné číslo karty mimo seznam testovacích karet uvedený níže, je autorizace zamítnuta.**
 
 Hledáte-li jak provést testovací transakce vyžadované bankou po uzavření smlouvy pro aktivaci plateb ve vašem e-shopu, použijte, prosím, [tento postup testovacího scénáře](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčního-prostředí) a pro něj vyhrazené karty.  
 
@@ -42,7 +42,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 | 300|Nedostatek prostředků
 | 400|Blokovaná karta
 | 500|Simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sec)
-| xxx|Jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě, že částka je 3,14 Kč
+| xxx|Jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě použití testovacích karet uvedených výše
 
 ### Hodnota expirace karty
 
