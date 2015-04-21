@@ -1,4 +1,4 @@
-**POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru). V případě, že se použije jiné číslo karty mimo seznam testovacích karet uvedený níže, je autorizace zamítnuta.**
+**POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru). V případě, že se použije číslo karty, které není v seznamu testovacích karet, je autorizace zamítnuta.**
 
 Hledáte-li jak provést testovací transakce vyžadované bankou po uzavření smlouvy pro aktivaci plateb ve vašem e-shopu, použijte, prosím, [tento postup testovacího scénáře](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčního-prostředí) a pro něj vyhrazené karty.  
 
