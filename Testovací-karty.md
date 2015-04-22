@@ -24,7 +24,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | Číslo karty | Popis
 |:-:|---
-|**5101290001000201**|3DS MC karta, Simulace **úspěšné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
+|**5168440001000202**|3DS MC karta, Simulace **úspěšné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
 |5402980001000211|3DS MC karta. Simulace **neúspěšné** autentizace uživatele, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |5542860001000232|3DS MC karta. Simulace **neúplné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
 |5542860001000216|3DS MC karta. Simulace chyby na straně 3DS serveru vydavatelské banky, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
