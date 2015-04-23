@@ -12,6 +12,8 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 **Barva #5** = Barva pozadí tlačítka zrušení transakce
 
+Nastavení barev proveďte v administrační sekci systému [ČSOB POS Merchant](https://posman.csob.cz/).
+
 ### Dejte si, prosím, pozor na tyto souvislosti:
 
 1. Barevné schéma vždy testujte jak na počítači, tak na smartphonu. Řešení responsivity přebarvuje prvky v obou rozhraních jinak (viz např. následující bod 2)
