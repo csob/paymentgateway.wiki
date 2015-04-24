@@ -1,6 +1,6 @@
 Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje údaje o vás jako o obchodníkovi (zejména logo a kontakty), košík a celkovou částku. Pro změnu barevnosti budete potřebovat nadefinovat celkem pět barev a dávat pozor na jejich vzájemné souvislosti. 
 
-[obrázek]
+[[img/Barevna_schemata_brany.png | height=428px]]
 
 **Barva #1** = Barva textu kontaktních údajů
 
