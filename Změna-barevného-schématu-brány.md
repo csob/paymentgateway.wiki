@@ -10,7 +10,9 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 **Barva #4** = Barva pozadí celkové částky
 
-**Barva #5** = Barva pozadí tlačítka zrušení transakce
+**Barva #5** = Barva šipky rozbalující košík v mobilní verzi
+
+**Barva #6** = Barva pozadí tlačítka zrušení transakce
 
 Nastavení barev proveďte v administrační sekci systému [ČSOB POS Merchant](https://posman.csob.cz/).
 
@@ -26,7 +28,7 @@ Nastavení barev proveďte v administrační sekci systému [ČSOB POS Merchant]
 
 5. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu.
 
-6. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#5) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
+6. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#6) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
 
 ### Schválení barevného schématu
 
