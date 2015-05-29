@@ -5,6 +5,7 @@
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty) 
    * [Loga asociací a 3D-Secure](https://github.com/csob/paymentgateway/wiki/Loga-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
+   * [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka)
    * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD) 
    * [Přechod z brány GP Webpay](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay)
 
