@@ -4,12 +4,7 @@ Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři
 
 Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístupy zjistíte ve vaší smlouvě s bankou) nahrajte logo, které se bude na nové platební bráně zobrazovat klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi"
 
-**Logo musí splňovat následující požadavky:**
-
-* _**Formát:**_ PNG
-* _**Podporované rozměry:**_ šířka 240px, výška 100px nebo šířka 480px, výška 200px
-* _**Doporučená barva pozadí:**_ průhledná nebo bílá
-* _**Maximální velikost:**_ 500kB
+Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka).
 
 ### 2. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
 
