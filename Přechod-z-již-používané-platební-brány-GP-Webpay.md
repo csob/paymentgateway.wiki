@@ -14,4 +14,4 @@ Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde
 
 Platební bránu, prosím, volejte na https://platebnibrana.csob.cz/pay/entry/merchant. Pokud je toto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
 
-A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební bránu. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy).
+A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy).
