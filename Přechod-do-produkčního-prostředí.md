@@ -51,3 +51,7 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
 1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (5)
+
+## Ukončení práce v integračním prostředí
+
+Po dokončení všech testovacích scénářů je nutné potvrdit dokončení těchto testů v aplikaci POS Merchant (Validací, https://iposman.iplatebnibrana.csob.cz/posmerchant)
