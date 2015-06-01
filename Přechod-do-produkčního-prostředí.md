@@ -54,4 +54,4 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 
 ## Ukončení práce v integračním prostředí
 
-Po dokončení všech testovacích scénářů je nutné potvrdit dokončení těchto testů v aplikaci [POS Merchant](https://iposman.iplatebnibrana.csob.cz/posmerchant).
+Po dokončení všech testovacích scénářů je nutné potvrdit dokončení těchto testů v systému [ČSOB POS Merchant](https://iposman.iplatebnibrana.csob.cz/posmerchant).
