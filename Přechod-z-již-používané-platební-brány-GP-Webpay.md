@@ -1,17 +1,19 @@
 Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři kroky:
 
-### 1. Nahrajte do nové platební brány logo vašeho e-shopu nebo aplikace 
+### 1. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
 
-Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístupy zjistíte ve vaší smlouvě s bankou) nahrajte logo, které se bude na nové platební bráně zobrazovat klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi"
+Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde z Gitu](https://github.com/csob/paymentgateway/master/eshop-integration/keys). 
 
-Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka).
+Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/keygen/](https://platebnibrana.csob.cz/keygen/). Privátní klíč se uloží do souboru na vašem počítači, veřejný klíč se odešle zabezpečeným kanálem na platební bránu. Privátní klíč zaveďte do svého systému, nový veřejný klíč potvrďte v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) pomocí jednorázového kódu, který vám přijde na kontaktní e-mail.
 
-### 2. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
+### 2. Změňte nastavení volání platební brány (endpoint)
 
-Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde z Gitu](https://github.com/csob/paymentgateway/master/eshop-integration/keys). Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/keygen/](https://platebnibrana.csob.cz/keygen/). Privátní klíč se uloží do souboru na vašem počítači, veřejný klíč se odešle zabezpečeným kanálem na platební bránu. Privátní klíč zaveďte do svého systému, nový veřejný klíč potvrďte v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) (přístupy zjistíte ve vaší smlouvě s bankou).
+Platební bránu nově volejte na https://platebnibrana.csob.cz/pay/entry/merchant. Pokud je toto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
 
-### 3. Změňte nastavení volání platební brány (endpoint)
+### 3. Nahrajte do nové platební brány logo vašeho e-shopu nebo aplikace 
 
-Platební bránu, prosím, volejte na https://platebnibrana.csob.cz/pay/entry/merchant. Pokud je toto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
+Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) nahrajte logo, které se bude na nové platební bráně zobrazovat klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi"
+
+Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka). Logo podléhá schválení bankou.
 
 A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy).
