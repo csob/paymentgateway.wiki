@@ -16,4 +16,4 @@ Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) nahrajte l
 
 Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka). Logo podléhá schválení bankou.
 
-A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy).
+_A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)._
