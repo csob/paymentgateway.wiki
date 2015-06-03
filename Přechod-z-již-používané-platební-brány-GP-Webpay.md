@@ -8,7 +8,7 @@ Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/
 
 ### 2. Změňte nastavení volání platební brány (endpoint) a ID obchodníka
 
-Platební bránu nově volejte na `https://platebnibrana.csob.cz/pay/entry/merchant`. 
+Platební bránu nově volejte na `https://platebnibrana.csob.cz/pay/entry/merchant`
 
 ID obchodníka (Merchant ID) nahraďte za ID, které jste používali již při generování klíčů (začíná vždy M1E3CB a následují 4 číslice). Pozor! Se starým číslem obchodníka nebudou platby fungovat!
 
