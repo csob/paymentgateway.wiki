@@ -15,7 +15,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 **Barva #6** = Barva pozadí tlačítka zrušení transakce
 
-## Dejte si, prosím, pozor na tyto souvislosti:
+### Dejte si, prosím, pozor na tyto souvislosti:
 
 1. Barevné schéma vždy testujte jak na počítači, tak na smartphonu. Řešení responsivity přebarvuje prvky v obou rozhraních jinak (viz např. následující bod 2)
 
@@ -29,7 +29,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 6. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#6) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
 
-# Postup nahrání a aktivace barevného schématu v testovacím prostředí
+## Postup nahrání a aktivace barevného schématu v testovacím prostředí
 
 Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na https://iapi.iplatebnibrana.csob.cz) a odladit si jeho vzhled před nasazením do produkčního systému. Schémata na testovacím prostředí nepodléhají schválení bankou, můžete si proto rychle otestovat různé varianty a odladit kombinaci. Znovu připomínáme nutnost otestovat schéma jak na desktopu.
 
@@ -39,7 +39,7 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 4. Aktivujte zobrazení schématu 
 5. Logo se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 4
 
-#Postup nahrání a aktivace barevného schématu v produkčním prostředí
+## Postup nahrání a aktivace barevného schématu v produkčním prostředí
 
 1. Přihlaste se do systému [ČSOB POS Merchant](https://posman.csob.cz) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata"
 2. Nastavte všech šest barev schématu a uložte schéma. Doporučujeme kopírovat kódy barev z nastavením testovacím prostředí. Systém automaticky schémata pojmenovává verzemi. 
@@ -48,10 +48,10 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 5. Aktivujte zobrazení schématu 
 6. Logo se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 5
 
-## Schválení barevného schématu
+### Schválení barevného schématu
 
 Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta schémata, které nezajišťují dostatečnou čitelnost textů celkové částky, tlačítka zrušení transakce a kontaktních údajů obchodníka.
 
-# Dočasná (např. sezónní nebo výroční) výměna schématu
+## Dočasná (např. sezónní nebo výroční) výměna schématu
 
 Chcete-li na platební bráně zobrazit jiné barevné schéma než vaše standardní (např. na Vánoce), nemažte původní schéma. V systému může být zavedeno a schváleno více než jedno schéma a v systému POS Merchant lze pomocí aktivace a deaktivace schématu vybírat konkrétní schéma k zobrazení na bráně. Následně se můžete kdykoli vráti k původnímu schématu - jedním klikem v systému POS Merchant, bez schvalování.
