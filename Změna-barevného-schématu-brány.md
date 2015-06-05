@@ -31,7 +31,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 ## Postup nahrání a aktivace barevného schématu v testovacím prostředí
 
-Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na https://iapi.iplatebnibrana.csob.cz) a odladit si jeho vzhled před nasazením do produkčního systému. Schémata na testovacím prostředí nepodléhají schválení bankou, můžete si proto rychle otestovat různé varianty a odladit kombinaci. Znovu připomínáme nutnost otestovat schéma jak na desktopu.
+Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na https://iapi.iplatebnibrana.csob.cz) a odladit si jeho vzhled před nasazením do produkčního systému. Schémata na testovacím prostředí nepodléhají schválení bankou, můžete si proto rychle otestovat různé varianty a odladit kombinaci. Znovu připomínáme nutnost otestovat schéma jak na desktopu, tak na smartphonu.
 
 1. Přihlaste se do systému [ČSOB POS Merchant - Testovací prostředí](https://iposman.iplatebnibrana.csob.cz/posmerchant) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata"
 2. Nastavte všech šest barev schématu a uložte schéma. Systém automaticky schémata pojmenovává verzemi. 
@@ -54,4 +54,4 @@ Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta sché
 
 ## Dočasná (např. sezónní nebo výroční) výměna schématu
 
-Chcete-li na platební bráně zobrazit jiné barevné schéma než vaše standardní (např. na Vánoce), nemažte původní schéma. V systému může být zavedeno a schváleno více než jedno schéma a v systému POS Merchant lze pomocí aktivace a deaktivace schématu vybírat konkrétní schéma k zobrazení na bráně. Následně se můžete kdykoli vráti k původnímu schématu - jedním klikem v systému POS Merchant, bez schvalování.
+Chcete-li na platební bráně zobrazit jiné barevné schéma než vaše standardní (např. na Vánoce), nemažte původní schéma. V systému může být zavedeno a schváleno více než jedno schéma a v systému POS Merchant lze pomocí aktivace a deaktivace schématu vybírat konkrétní schéma k zobrazení na bráně. Následně se můžete kdykoli vrátit k původnímu schématu - jedním klikem v systému POS Merchant, bez schvalování.
