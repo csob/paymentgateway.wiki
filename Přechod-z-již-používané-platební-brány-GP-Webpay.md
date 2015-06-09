@@ -1,3 +1,7 @@
+Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat ze dvou způsobů přechodu na novou bránu. Zde popsaný migrační scénář je jednodušší - pro většinu obchodníků neznamená žádný vývoj, ale jen parametrizaci existující integrace platební brány v e-shopu. Mějte však, prosím, na paměti, že nové funkce již nebudou na tomto rozhraní platební brány podporovány. Pokud by ve Vašem e-shopu i zde popsaný scénář znamenal větší vývoj, doporučujeme přejít rovnou na nové eAPI platební brány, které je plně [zdokumentováno ve wiki](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ). Toto nové eAPI bude postupně od září 2015 přinášet nové služby a platební metody, počínaje možností akceptovat [peněženku Visa v.me](https://eu.v.me) bez přesměrování klienta na platební bránu. 
+
+Oba migrační přístupy můžete samozřejmě kombinovat. Přejít na novou platební bránu změnou parametrů můžete ihned dle tohoto návodu. Následně můžete vyvinout integraci [nového eAPI](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ) a po otestování přejít na nové rozhraní, které i pro Vás bude základem pro nové, pohodlnější, způsoby placení pro Vaše klienty.
+
 Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři kroky:
 
 ### 1. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
