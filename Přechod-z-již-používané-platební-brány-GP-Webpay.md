@@ -10,6 +10,12 @@ Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/
 
 Platební bránu nově volejte na `https://platebnibrana.csob.cz/pay/entry/merchant`
 
+*Poznámka: platební brána podporuje zpracování požadavků jak pomocí metody GET, tak pomocí POST. V případě, že je použita metoda GET, do výsledné URL se doplní parametry, např.* 
+
+https://platebnibrana.csob.cz/pay/entry/merchant?AMOUNT=12300&MERCHANTNUMBER=...
+
+*V případě, že je použita metoda POST, posílají se parametry v těle požadavku jako "form-url-encoded" hodnoty. Zvolená metoda závisí na zvoleném řešení/pluginu použitém pro napojení e-shopu na GP Webpay.*
+
 ID obchodníka (Merchant ID) nahraďte za ID, které jste používali již při generování klíčů (začíná vždy M1E3CB a následují 4 číslice). Pozor! Se starým číslem obchodníka nebudou platby fungovat!
 
 Pokud jsou tyto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
