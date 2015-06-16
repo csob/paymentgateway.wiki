@@ -41,3 +41,6 @@ $publicKey = openssl_get_publickey ( $content );
 ## Při odeslání payment/process se vrací http status 404, not found
 
 Operace [`payment/process`](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ#get--httpsapiplatebnibranacsobczapiv1paymentprocess-) se volá pomocí http metody `GET`. Zkontrolujte prosím, zda je poslední část url - parametr `signature` - "URL encoded". Vzhledem k tomu, že podpis požadavku je přenášen v kódování Base64, obsahuje pravděpodobně i znak `/`. Platební brána takto nesprávně formátovaný požadavek nepřijme (nemůže načíst správně parametr `signature`).
+
+## Legacy API (migrace z GP Webpay) a ověření stavu platby
+Legacy API neumožňuje ověření stavu platby. Operace [`payment/status`] je podporovaná v [eAPI](https://github.com/csob/paymentgateway/wiki/eApi-v1-CZ#payment-status-operation)
