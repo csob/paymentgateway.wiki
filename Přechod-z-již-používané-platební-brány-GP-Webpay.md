@@ -2,6 +2,8 @@ Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat 
 
 Oba migrační přístupy můžete samozřejmě kombinovat. Přejít na novou platební bránu změnou parametrů můžete ihned dle tohoto návodu. Následně můžete vyvinout integraci [nového eAPI](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ) a po otestování přejít na nové rozhraní, které i pro Vás bude základem pro nové, pohodlnější, způsoby placení pro Vaše klienty.
 
+Pokud ve Vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte, prosím, rovnou nové eAPI, protože Legacy API tuto funkci nemá.
+
 Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři kroky:
 
 ### 1. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
