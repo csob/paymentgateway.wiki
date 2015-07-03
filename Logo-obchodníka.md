@@ -1,4 +1,4 @@
-Platební bránu lze personalozovat logem obchodníka, které se na platební bráně zobrazuje klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi". Logo je třeba nahrát do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/).
+Platební bránu lze personalizovat logem obchodníka, které se na platební bráně zobrazuje klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi". Logo je třeba nahrát do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/).
 
 ## Požadavky na logo
 
