@@ -14,7 +14,7 @@ Generate your own pair of keys on [https://platebnibrana.csob.cz/keygen/](https:
 
 Change your settings and call the gateway on `https://platebnibrana.csob.cz/pay/entry/merchant`
 
-**Note:** the payment gateway supports `GET` requests as well as `POST` requests. When using the `POST` method, the resulting URL will be extended by additional parameters e.g. 
+**Note:** the payment gateway supports `GET` requests as well as `POST` requests. When using the `GET` method, the resulting URL will be extended by additional parameters e.g. 
 
 `https://platebnibrana.csob.cz/pay/entry/merchant?AMOUNT=12300&MERCHANTNUMBER=...`
 
