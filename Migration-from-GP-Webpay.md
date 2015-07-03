@@ -14,13 +14,13 @@ Generate your own pair of keys on [https://platebnibrana.csob.cz/keygen/](https:
 
 Change your settings and call the gateway on `https://platebnibrana.csob.cz/pay/entry/merchant`
 
-*Note: the payment gateway supports GET requests as well as POST requests. When using the POST method, the resulting URL will be extended by additional parameters e.g.* 
+**Note:** the payment gateway supports `GET` requests as well as `POST` requests. When using the `POST` method, the resulting URL will be extended by additional parameters e.g. 
 
-https://platebnibrana.csob.cz/pay/entry/merchant?AMOUNT=12300&MERCHANTNUMBER=...
+`https://platebnibrana.csob.cz/pay/entry/merchant?AMOUNT=12300&MERCHANTNUMBER=...`
 
-*When using the POST method, the parameters need to be "form-url-encoded". The chosen method depends on the actual chosen solution within your integration / plugin for GP Webpay.*
+When using the `POST` method, the parameters need to be "form-url-encoded". The chosen method depends on the actual chosen solution within your integration / plugin for GP Webpay.
 
-Now change the Merchant ID and replace it with the ID you used to generate the keys.  nahraďte za ID, které jste používali již při generování klíčů (when you migrate from GP Webpay, it always starts with M1E3CB, followed by 4 digits). You will not be able to pay using the old ID. 
+**Now change the Merchant ID** and replace it with the ID you used to generate the keys.  nahraďte za ID, které jste používali již při generování klíčů (when you migrate from GP Webpay, it always starts with M1E3CB, followed by 4 digits). You will not be able to pay using the old ID. 
 
 If all these parameters are available in the administrator UI of your shop solution, you are unlikely to need any development.
 
