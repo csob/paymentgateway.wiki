@@ -26,12 +26,8 @@ If all these parameters are available in the administrator UI of your shop solut
 
 ### 3. Upload your logo
 
-Do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) nahrajte logo, které se bude na nové platební bráně zobrazovat klientům. Celá platba tak pro ně bude důvěryhodnější a budou si jisti, že po přesměrování na platební bránu "jsou stále s vámi".
-
-Pokud vlastní logo nenahrajete, bude brána při transakcích zobrazovat výchozí logo stylizující nákupní košík.
-
-Please check the [[Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization) chapter for more details and guide. The logo is subject to approval, please upload it in advance. 
+Log into the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system and upload your logo. Please check the [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization) chapter for more details and guide. The logo is subject to approval, please upload it in advance. Should you not upload any logo file, a default image of shopping cart will be shown. 
 
 _And that's it. Please check that everything works and you are all set to use the new gateway. You might also want to check out the custom color scheme option [custom colour scheme option](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme). If you encounter problems, please check the [Technical questions](https://github.com/csob/paymentgateway/wiki/Technical-FAQ) or raise an issue here on GitHub._
 
-_Please consider also implementation of our new [eAPI.V1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version)), which will allow your to easily use new features that we plan to release in the upcoming months. _
+**Please consider also implementation of our new [eAPI.V1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version)), which will allow your to easily use new features that we plan to release in the upcoming months.**
