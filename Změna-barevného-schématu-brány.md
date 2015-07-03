@@ -37,7 +37,7 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 2. Nastavte všech šest barev schématu a uložte schéma. Systém automaticky schémata pojmenovává verzemi. 
 3. V seznamu schémat se zobrazí nově nadefinované schéma, včetně náhledu barev
 4. Aktivujte zobrazení schématu 
-5. Logo se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 4
+5. Schéma se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 4
 
 ## Postup nahrání a aktivace barevného schématu v produkčním prostředí
 
@@ -46,7 +46,7 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 3. V seznamu schémat se zobrazí nově nadefinované schéma, včetně náhledu barev
 4. Vyčkejte na schválení barevného schématu bankou
 5. Aktivujte zobrazení schématu 
-6. Logo se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 5
+6. Schéma se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 5
 
 ### Schválení barevného schématu
 
