@@ -17,9 +17,9 @@ The gateway allows you further personalization by setting a colour scheme, which
 
 ### Please note the following dependencies:
 
-1. Please always test your schemes on a desktop as well as smartphone. The responsiveness solution uses colors differently (see e.g. the next point)
+1. Please always test your schemes on a desktop as well as smartphone. The responsiveness solution uses colours differently (see e.g. the next point)
 
-2. Colors #4 and #5 can not the identical or similar to ensure visibility of the arrow button that opens/closes the cart on mobile. We recommend using the same colour for #5 and #6. 
+2. Colours #4 and #5 can not the identical or similar to ensure visibility of the arrow button that opens/closes the cart on mobile. We recommend using the same colour for #5 and #6. 
 
 3. The total amount text is always white. Use a contrasting colour #4 for the ribbon. The total amount is visually the most important information you want to show the customer. 
 
