@@ -14,7 +14,7 @@ Should your logo be round or square, please place it horizontally and vertically
 
 ## Guide for logo file upload and activation in the integration environment
 
-We strongly recommend that you test the logo in the integration environment (called on https://iapi.iplatebnibrana.csob.cz) and fine-tune e.g. the size and position of the logo. You can try multiple 
+We strongly recommend that you test the logo in the integration environment (called on https://iapi.iplatebnibrana.csob.cz) and fine-tune e.g. the size and position of the logo. You can try multiple strategies and select the best option for you. Logos are not subject to approval in the integration environment - therefore you can iterate fast.
 
 1. Upload the logo file to [ČSOB POS Merchant - Integration environment](https://iposman.iplatebnibrana.csob.cz/posmerchant), provide a name (“version”) when uploading
 2. You will see the newly uploaded logo in the list
