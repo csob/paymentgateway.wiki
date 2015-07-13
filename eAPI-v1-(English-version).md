@@ -388,7 +388,7 @@ Redirecting to the payment gateway after the previous payment initiation. Unlike
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
-|**payId**		|*String*|Unique payment’s ID assigned by the merchant
+|**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -440,7 +440,7 @@ https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dt
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
-|**payId**		|*String*|Unique payment’s ID assigned by the merchant
+|**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -480,7 +480,7 @@ The operation reverses (i.e. cancels before the transaction is sent to the end-o
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
-|**payId**		|*String*|Unique payment’s ID assigned by the merchant
+|**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -524,7 +524,7 @@ The operation will add the transaction to settlement.
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
-|**payId**		|*String*|Unique payment’s ID assigned by the merchant
+|**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -570,7 +570,7 @@ By calling the operation, a request for refund to the payer is made. This is app
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
-|**payId**		|*String*|Unique payment’s ID assigned by the merchant
+|**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
