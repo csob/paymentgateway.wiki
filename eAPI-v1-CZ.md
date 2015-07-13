@@ -387,7 +387,7 @@ Přesměrování na platební bránu po předchozí inicializaci platby. Na rozd
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby přidělené obchodníkem
+|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -440,7 +440,7 @@ https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dt
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby přidělené obchodníkem
+|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -480,7 +480,7 @@ Operace reversuje (zruší před odesláním do uzávěrky) již autorizovanou t
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby přidělené obchodníkem
+|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -524,7 +524,7 @@ Operace zařadí transakci do zúčtování.
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby přidělené obchodníkem
+|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -570,7 +570,7 @@ Voláním operace je zažádáno o návrat prostředků nazpět plátci. Aplikuj
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby přidělené obchodníkem
+|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
