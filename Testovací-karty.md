@@ -32,6 +32,13 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
 |5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
 
+## Seznam testovacích ČSOB karet
+
+| Číslo karty | Popis
+|:-:|---
+|**4407520211155310**|Určeno pro test restrikce na ČSOB karty.
+
+
 ## Pravidla pro autorizace transakcí 
 
 ### Hodnota CVC/CVV
