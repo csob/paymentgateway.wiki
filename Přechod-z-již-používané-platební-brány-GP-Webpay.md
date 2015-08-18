@@ -35,3 +35,10 @@ Pokud vlastní logo nenahrajete, bude brána při transakcích zobrazovat výcho
 Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka). Logo podléhá schválení bankou, které zpravidla proběhne do následujícího pracovního dne. Doporučujeme proto logo vložit do systému co nejdříve. 
 
 _A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)._
+
+### 4. Testovací prostředí - vyzkoušejte si vše nanečisto
+Generátor klíčů [https://iplatebnibrana.csob.cz/keygen/](https://iplatebnibrana.csob.cz/keygen/).
+
+[ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) - vygenerovaný veřejný klíč je po odeslání do banky automaticky schválen. Nemusíte tedy nic potvrzovat.
+
+Adresa platební brány `https://iplatebnibrana.csob.cz/pay/entry/merchant`
