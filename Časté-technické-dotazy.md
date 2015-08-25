@@ -4,6 +4,7 @@ Pravděpodobně se jedná o špatný podpis požadavku. Nejčastější chyby a 
 
 - řetězec pro výpočet podpisu je chybný nebo je použit špatný algoritmus pro podpis požadavku, více viz [specifikace v rámci native API](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ#sestaven%C3%AD-podpisu-vol%C3%A1n%C3%AD)
 - používá se špatný privátní klíč obchodníka pro podpis požadavku (jedná se např. o záměnu privátního klíče pro integrační a produkční prostředí)
+- v případě parametru closePayment u operace `payment/init` se do řetězce pro podpis nevkládá povolená hodnota `true` nebo `false` ale (v případě použití php) hodnota 1 nebo 0
 
 ## Kolik může košík obsahovat položek?
 
