@@ -10,9 +10,9 @@ Glossary
 ---
 **3D Secure** - a standard developed and adopted by Visa and MasterCard, offered to customers under the names MasterCard SecureCode and Verified by Visa. It improves security of online payments by cards
 
-**3D Secure on the card issuer side ** - – verification of the payment by the card issuer; it is done after redirecting from the payment gateway to the card issuer page. The verification itself is typically in the Czech Republic done by typing an SMS code sent to the cardholder’s contact telephone number. Nonetheless, there may be other methods of verification. Not all cards support 3D Secure on the card issuer’s side – differences are handled by the payment gateway and the payment processing is identical from the merchant’s point of view
+**3D Secure on the card issuer side** – verification of the payment by the card issuer; it is done after redirecting from the payment gateway to the card issuer page. The verification itself is typically in the Czech Republic done by typing an SMS code sent to the cardholder’s contact telephone number. Nonetheless, there may be other methods of verification. Not all cards support 3D Secure on the card issuer’s side – differences are handled by the payment gateway and the payment processing is identical from the merchant’s point of view
 
-**3D Secure on the payment gateway side ** - security of payments when the cardholder’s sensitive data are not provided to the merchant but they are entered on the merchant’s bank’s website. 3D Secure standard thus prevents unauthorized use of sensitive payment data by the merchant
+**3D Secure on the payment gateway side** - security of payments when the cardholder’s sensitive data are not provided to the merchant but they are entered on the merchant’s bank’s website. 3D Secure standard thus prevents unauthorized use of sensitive payment data by the merchant
 
 **API** - an interface between the payment gateway and a e-shop, the specifications of which are contained in this document
 
