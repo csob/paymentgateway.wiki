@@ -38,7 +38,7 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 1. nezadávat údaje pro autorizaci, po 30 minutách se provede přesměrování zpět do e-shopu obchodníka (pokud se okno prohlížeče zavře, transakce na serveru platební brány expiruje, stav transakce lze zjistit pomocí volání `payment/status`)
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
-1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (6)
+1. ve vráceném JSON response zkontrolovat `resultCode` (130), dále `paymentStatus` (6)
 
 ## Reverzovaná platba
 
