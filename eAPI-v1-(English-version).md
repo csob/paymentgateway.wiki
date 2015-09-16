@@ -115,7 +115,7 @@ Payment Process Steps
 **Payment initiation** *[payment/init](eAPI-v1-(English-version)#payment-init-operation)*
 As soon as the final phase of a purchase is initiated in the e-shop, the payer proceeds to payment and chooses to pay by a card, the e-shop initiates a payment on the payment gateway. Besides standard information, such as merchant identification, amount and *order reference number*, the e-shop can forward purchase details, incl. cart items, to the payment gateway to make the payment process clearer and more transparent and to increase the customer confidence in the correct process of operations in the e-shop and payment gateway.  
 
-*Order reference number* is assigned by the merchant’s e-shop. Finally, the order reference number will appear on the bank statement of transactions. The number is thus used in the merchant’s system (accounting) for matching e-shop payments with the bank account, and they must fulfill the variable symbol condition – a numeric value with 10 digits max.
+*Order reference number* is assigned by the merchant’s e-shop. Finally, the order reference number will appear on the bank statement of transactions. The number is thus used in the merchant’s system (accounting) for matching e-shop payments with the bank account, and they must fulfill the variable symbol condition – a numeric value with 10 digits max. Order reference number is displayed as *Variable symbol* in POSMerchant application.
 
 After payment initiation, the payment gateway assigns payID, a *unique payment ID*, to each transaction. This identifier returns in the response to payment/init and it accompanies the payment transaction in all its statuses.
 
