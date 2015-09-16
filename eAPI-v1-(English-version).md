@@ -343,7 +343,7 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 |**resultCode**|*Number*|Operation result, [see the List](eAPI-v1-(English-version)#operation-return-code)
 |**resultMessage**|*String*|Text description of operation result
 |paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-v1-(English-version)#transaction-life-cycle) 
-|authCode|*String*|Payment authorization code. It returns only if the payment’s status is *Payment confirmed* (4) or *Waiting for settlement* (7)
+|authCode|*String*|Payment authorization code. It returns only if the payment’s status is *Payment confirmed* (4) or *Waiting for settlement* (7) or *payment settled* (8)
 |**signature**|*String*|Response signature, BASE64 encoded
 
 
