@@ -342,7 +342,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](eApi-v1-CZ#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eApi-v1-CZ#trx-life-cycle) 
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7)
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
 
