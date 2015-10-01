@@ -25,9 +25,11 @@ The gateway allows you further personalization by setting a colour scheme, which
 
 4. Colour #6 is the cancel button background, please use a light colour to ensure readability of the text. 
 
-5. Combine the text colour (#1) and background colour (#2) in a contracting way to make the text stand out.
+5. Combine the text colour (#1) and background colour (#2) in a contrasting way to make the text stand out. Please note that the colour #1 sets also the text colour in the basket, which has always a white background on desktop, but has background colour #2 on mobile. 
 
-6. Combine the background colour (#2) and the cancel button colour (#6) to make sure the cancel button is visible.
+6. Please choose the text colour #1 in a way that is visible on the white background of the cart on the desktop, as well as on the #2 background that the mobile cart is using. 
+
+7. Combine the background colour (#2) and the cancel button colour (#6) to make sure the cancel button is visible.
 
 ## Guide for upload and activation of colour scheme in the production environment
 
@@ -50,8 +52,4 @@ We strongly recommend that you test the logo in the integration environment (cal
 
 ### Colour scheme approval
 
-All colour schemes for production system are subject to approval by the bank. We will reject mainly those schemes that do not ensure sufficient contract of the text on the background, mainly on the cancel button and merchant information. 
-
-## Temporary (e.g. seasonal) change of colours
-
-If you want to temporarily use a different colours, do not delete the colour scheme file you are currently using. Multiple schemes can be defined and approved in the payment gateway system. Just deactivate the current scheme and activate the new (temporary) one (after it has been approved by the bank). You can switch back to the current scheme anytime, without the need to approve it again. 
+All colour schemes for production system are subject to approval by the bank. We will reject mainly those schemes that do not ensure sufficient contract of the text on the background, mainly on the cancel button and merchant information.
