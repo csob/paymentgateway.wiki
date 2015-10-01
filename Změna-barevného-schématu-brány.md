@@ -3,7 +3,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 <a href="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png"><img src="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png" height="428"/></a>
 <a href="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png"><img src="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png" height="428"></a>
 
-**Barva #1** = Barva textu kontaktních údajů
+**Barva #1** = Barva textu kontaktních údajů a košíku
 
 **Barva #2** = Barva pozadí sloupce / Barva košíku a kontaktních údajů obchodníka na mobilu
 
@@ -25,9 +25,11 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 4. Barva #6 vyplňuje tlačítko zrušení transakce, jehož text je vždy černý. Volbou barvy zajistěte čitelnost textu.
 
-5. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu.
+5. Barva textu #1 ovlivňuje i barvu písma v košíku, jehož pozadí je na desktopu vždy bílé. Současně na mobilu odpovídá barva pozadí košíku barvě #2. 
 
-6. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#6) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
+6. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu. Současně nevolte barvu textu #1 příliš světlou a barvu pozadí #2 příliš tmavou tak, aby byl text v košíku čitelný jako na neměnném bílém pozadí na desktopu, tak na barevném pozadí (#2) na mobilu. 
+
+7. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#6) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
 
 ## Postup nahrání a aktivace barevného schématu v testovacím prostředí
 
@@ -51,7 +53,3 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 ### Schválení barevného schématu
 
 Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta schémata, které nezajišťují dostatečnou čitelnost textů celkové částky, tlačítka zrušení transakce a kontaktních údajů obchodníka.
-
-## Dočasná (např. sezónní nebo výroční) výměna schématu
-
-Chcete-li na platební bráně zobrazit jiné barevné schéma než vaše standardní (např. na Vánoce), nemažte původní schéma. V systému může být zavedeno a schváleno více než jedno schéma a v systému POS Merchant lze pomocí aktivace a deaktivace schématu vybírat konkrétní schéma k zobrazení na bráně. Následně se můžete kdykoli vrátit k původnímu schématu - jedním klikem v systému POS Merchant, bez schvalování.
