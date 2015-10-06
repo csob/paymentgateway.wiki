@@ -1,7 +1,8 @@
 ##Česky
 
 ### 1. Integrace platební brány a e-shopu
-   * [Dokumentace eAPI.V1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ)
+   * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ)
+   * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5)
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty) 
    * [Loga asociací a 3D-Secure](https://github.com/csob/paymentgateway/wiki/Loga-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
