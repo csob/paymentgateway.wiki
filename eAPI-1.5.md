@@ -156,7 +156,7 @@ Metoda odvolá úspěšně autorizovanou transakci a vyřadí ji ze systému, tr
 Tuto operaci voláme pouze v případě, že v založení platby máme vypnuto její automatické zařazení do zúčtování. Volání této funkce zařadí transakci do zúčtování a může být v e-shopu například spojena s okamžikem odeslání zboží.
 
 **Žádost o vrácení transakce** *[payment/refund](eApi-v1.5#payment-refund-operation)*
-Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plátci. Příkladem je třeba reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. <newV1.5>Nově od eAPI v1.5 lze provést tzv. částečný refund, vrácená částka je menší než původní autorizované částce.</newV1.5>
+Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plátci. Příkladem je třeba reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. <newV1.5>Nově od eAPI v1.5 lze provést tzv. částečný refund, vrácená částka je menší než původní autorizovaná částka.</newV1.5>
 
 
 ----------
