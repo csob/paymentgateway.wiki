@@ -1,4 +1,4 @@
-### Jak probíhá opakovaná platba 
+### Jak probíhá opakovaná platba a na co je vlastně dobrá
 
 Opakovaná platba umožňuje stálým zákazníkům platit výrazně pohodlněji a rychleji. Při první transakci dává klient svolení s prováděním opakovaných transakcí a provádí platbu standardním způsobem (přesměrování na bránu, zadání čísla karty, platnosti, CVC, 3D-Secure proces). Při každé následující transakci již klient jen řekne, že chce použít kartu z předchozího nákupu. Komunikace s platební bránou se provede na pozadí a přímo v e-shopu se klient dozvídá, zda bylo zaplaceno, či ne. 
 
@@ -15,11 +15,11 @@ Druhým významným rozdílem je, že zatímco ukládání karty na bráně je a
 
 3. **Používejte opakovanou platbu aktivně na mobilních webech a v mobilních aplikacích.** Hodnota opakované platby na mobilním kanálu je ještě vyšší, než na desktopu. "One click" platba je na mobilu nejpohodlnější platební metodou a odstraňuje jednu z největších bariér m-commerce, vnímanou zákazníky - nepohodlnou platbu. 
 
-4. **Pokud opakovaná platba neprojde, vysvětlete klientovi co se děje a naveďte ho k alternativě.** Podle návratového kódu řekněte klientovi, zda byla jeho transakce odmítnuta (a důvod), nebo informujte klienta, že dříve uložená karta již není dostupná ([důvody viz níže](Opakovaná-platba/#kdy-opakovaná-platba-konč%C3%AD-nebo-je-zrušena)). Pokud není dostupná karta pro opakovanou platbu, nabídněte klientovi založení nové opakované platby a snažte je klienta udržet aktivního v rámci schématu opakované platby. 
+4. **Pokud opakovaná platba neprojde, vysvětlete klientovi co se děje a naveďte ho k alternativě.** Podle návratového kódu řekněte klientovi, zda byla jeho transakce odmítnuta (a důvod), nebo informujte klienta, že dříve uložená karta již není dostupná ([důvody viz níže](Opakovaná-platba/#kdy-opakovaná-platba-konč%C3%AD-nebo-je-zrušena)). Pokud není dostupná karta pro opakovanou platbu, nabídněte klientovi založení nové opakované platby a snažte se klienta udržet aktivního v rámci schématu opakované platby. 
 
 ### Povinnosti obchodníka při provádění opakovaných transakcí 
 
-Při zakládání opakované platby je bezpodmínečne nutné získat souhlas klienta s opakovanou platbou. Samozřejmostí je dostatečné zabezpečené e-shopu, zejména SSL na veškeré komunikaci mezi klientem a e-shopem (tj. nejen na stránkách pokladny). 
+Při zakládání opakované platby je bezpodmínečně nutné získat souhlas klienta s opakovanou platbou. Samozřejmostí je dostatečné zabezpečení e-shopu, zejména SSL na veškeré komunikaci mezi klientem a e-shopem (tj. nejen na stránkách pokladny). 
 
 ### Kdy opakovaná platba končí, nebo je zrušena 
 
