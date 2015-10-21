@@ -10,7 +10,7 @@ Popis změn od eAPI v1
 
 V nové verzi eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
 - doplněn [popis opakované platby](eApi-v1.5#payment-recurrent-desc) a popis nové operace *[payment/recurrent](eApi-v1.5#payment-recurrent-operation)*
-- doplněn popis a parametry u stávající operace *[payment/refund](eApi-v1.5#payment-refund-operation)* pro částečný refund 
+- doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
 </newV1.5>
 
 Slovníček nejdůležitějších pojmů
