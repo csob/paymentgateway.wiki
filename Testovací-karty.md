@@ -8,7 +8,7 @@ V rámci integračního prostředí provádí platební brána u testovacích ka
 
 Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 3DS autentizace proběhne úspěšně, je následná autorizace platby závislá pouze na zadaném CVC/CVV kódu.
 
-## Seznam testovacích VISA karet
+## Testovací VISA karty
 
 | Číslo karty | Popis
 |:-:|---
@@ -17,10 +17,10 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |4154610001000225|3DS VISA karta. Simulace **neúplné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
 |4154610001000217|3DS VISA karta. Simulace chyby na straně 3DS serveru vydavatelské banky, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |**4154610001000209**|VISA karta **bez 3DS oveření**. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
-|4154610001000308|VISA karta. Simulace nefunkčnosti VISA Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
-|4154610001000407|VISA karta. Simulace chybné odpovědi VISA Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+|4154610001000308|VISA karta. Simulace nefunkčnosti VISA Directory serveru. Pokračuje se do autorizace.
+|4154610001000407|VISA karta. Simulace chybné odpovědi VISA Directory serveru. Pokračuje se do autorizace.
 
-## Seznam testovacích Mastercard karet
+## Testovací MasterCard karty
 
 | Číslo karty | Popis
 |:-:|---
@@ -28,15 +28,15 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |5402980001000211|3DS MC karta. Simulace **neúspěšné** autentizace uživatele, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |5542860001000232|3DS MC karta. Simulace **neúplné** autentizace uživatele, pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
 |5542860001000216|3DS MC karta. Simulace chyby na straně 3DS serveru vydavatelské banky, uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
-|**5542860001000224**|MC karta **bez 3DS oveření**. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
-|5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
-|5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány)....
+|**5542860001000224**|MC karta **bez 3DS oveření**. Pokračuje se do autorizace.
+|5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace.
+|5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace.
 
-## Seznam testovacích ČSOB karet
+## Testovací karty ČSOB
 
 | Číslo karty | Popis
 |:-:|---
-|**4407520211155310**|Určeno pro test restrikce na ČSOB karty.
+|**4407520211155310**|Určeno pro test restrikce akceptace na ČSOB karty.
 
 
 ## Pravidla pro autorizace transakcí 
