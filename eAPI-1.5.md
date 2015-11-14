@@ -11,6 +11,7 @@ Popis změn od eAPI v1
 V nové verzi eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
 - doplněn [popis opakované platby](eAPI-1.5#opakovaná-platba-) a popis nové operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
+- update 14.11.2015: doplněn popis [zaúčtování na menší částku](eAPI-1.5#payment-close-desc), včetně doplnění nepovinného parametru `totalAmount` do operace [payment/close](eAPI-1.5#payment-close-operation); dále doplněna chybějící hodnota "Operation not allowed" (180) do [číselníku návratových kódů](eAPI-1.5#operation-return-code)
 </newV1.5>
 
 Slovníček nejdůležitějších pojmů
@@ -245,6 +246,12 @@ Opakovanou platbu provede obchodník následovně:
 > Upozornění: vzhledem k charakteru opakované platby se vlastní zpracování opakované platby provádí bez interakce s plátcem / držitelem karty, tzn. probíhá bez zadávání CVC kódu a bez 3DS ověření. 
 
 > Poznámka: platební brána rozlišuje mezi *platbou dříve uloženou kartou* a *opakovanou platbou*. Platba dříve uloženou kartou zjednodušuje plátci zadávání platebních údajů v rozhraní platební brány, přičemž je vyžadováno a zadávání CVC kódu a 3DS ověření, zatímco opakovaná platba umožňuje automatizovaný způsob provádění plateb pro obchodníka bez nutnosti interakce s držitelem karty.
+
+Zaúčtování na menší částku <a name="payment-close-desc">&nbsp;</a>
+---
+V rámci eAPI v1.5 byla přidána možnost uzavřít transakci na menší částku než na jakou byla původně autorizovaná.
+
+Z pohledu business procesu nově tedy eAPI umožňuje autorizovat a následně uzavřít na menší částku. Ať už z důvodu, že obchodník nemůže část zboží dodat, nebo že konečná cena nákupu vzniká až poté, co zákazník opustil e-shop. Obchodník nicméně tento okamžik umí předvídat - nezavře při inicializaci transakce automaticky pomocí `"closePayment": true`, je nicméně schopen uzavřít transakci později na jeden pokus.
 
 </newV1.5>
 
@@ -555,11 +562,14 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 
 Operace zařadí transakci do zúčtování.
 
+*Update 14.11.2015:* V operaci payment/close byl přidán nový nepovinný parametr totalAmount (uzavření transakce a zaúčtování na menší částku)
+
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|totalAmount		|*Number*|Celková koncová cena v setinách základní měny. Hodnota musí být kladná a zároveň menší nebo rovna původní částce (viz parametr `totalAmount` v operaci `payment/init`)
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 
@@ -573,6 +583,19 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
   "merchantId":"012345",
   "payId":"123456789",
   "dttm":"20140425131559",
+  "signature":"base64-encoded-request-signature"
+}'
+```
+
+***Příklad volání: (zaúčtování na menší částku)***
+```
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
+-H "Content-Type:application/json" \
+-d '{
+  "merchantId":"012345",
+  "payId":"123456789",
+  "dttm":"20140425131559",
+  "totalAmount":10000,
   "signature":"base64-encoded-request-signature"
 }'
 ```
@@ -976,6 +999,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |130	| **Session expired** (vypršela platnost požadavku)
 |140	| **Payment not found** (platba nenalezena)
 |150	| **Payment not in valid state** (nesprávný stav platby, operaci nelze provést)
+|180	| **Operation not allowed** (nepovolená operace)
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
 |810	|**Customer found, no saved card(s)**
 |820	|**Customer found, found saved card(s)**
