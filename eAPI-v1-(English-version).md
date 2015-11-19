@@ -312,7 +312,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1/payment/init \
   "returnMethod":"POST",
   "cart":[
     {
-      "name": "Nákup na vasobchod.cz",
+      "name": "Nákup: vasobchod.cz",
       "quantity": 1,
       "amount": 1789600,
       "description":"Lenovo ThinkPad Edge E540"
@@ -741,7 +741,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1/payment/init \
   "closePayment": true,
   "cart":[
     {
-      "name": "Nákup na vasobchod.cz",
+      "name": "Nákup: vasobchod.cz",
       "quantity": 1,
       "amount": 1789600,
       "description":"Lenovo ThinkPad Edge E540"
@@ -762,7 +762,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1/payment/init \
 }'
 ```
 ```
-MESSAGE_STRING = "012345|5547|20140425131559|payment|card|1789600|CZK|true|https://vasobchod.cz/gateway-return|POST|Nákup na vasobchod.cz|1|1789600|Lenovo ThinkPad Edge E540|Poštovné|1|0|Doprava PPL|Nákup na vasobchod.cz (Lenovo ThinkPad Edge E540, Doprava PPL)|some-base64-encoded-merchant-data|CZ"
+MESSAGE_STRING = "012345|5547|20140425131559|payment|card|1789600|CZK|true|https://vasobchod.cz/gateway-return|POST|Nákup: vasobchod.cz|1|1789600|Lenovo ThinkPad Edge E540|Poštovné|1|0|Doprava PPL|Nákup na vasobchod.cz (Lenovo ThinkPad Edge E540, Doprava PPL)|some-base64-encoded-merchant-data|CZ"
 
 signature = BASE64_ENCODE(RSA_SIGN(MESSAGE_STRING))
 ```
