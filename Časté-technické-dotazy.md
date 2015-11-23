@@ -6,6 +6,12 @@ Pravděpodobně se jedná o špatný podpis požadavku. Nejčastější chyby a 
 - používá se špatný privátní klíč obchodníka pro podpis požadavku (jedná se např. o záměnu privátního klíče pro integrační a produkční prostředí)
 - v případě parametru closePayment u operace `payment/init` se do řetězce pro podpis nevkládá povolená hodnota `true` nebo `false` ale (v případě použití php) hodnota 1 nebo 0
 
+## Jaký algoritmus nastavit při vytváření a ověřování podpisu?
+
+Pro podepisování je potřeba použít algoritmus založený na SHA-1. Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA1withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA1", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
+
+[Příklad podepisování v Javě](https://github.com/csob/paymentgateway/blob/master/eshop-integration/eAPI/v1.5/java/eAPI-v15-connector/src/main/java/cz/monetplus/mips/eapi/v15/service/CryptoServiceImpl.java)
+
 ## Kolik může košík obsahovat položek?
 
 Ve verzi v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
