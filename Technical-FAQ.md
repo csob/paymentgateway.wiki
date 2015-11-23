@@ -5,6 +5,12 @@ In most of the cases, the reason is the wrong signature. The most common mistake
 - the string for calculation of the signature is incorrect or the signature calculation algorithm is wrong. Please see more details in [eAPI specification](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version)#call-signature-construction)
 - incorrect private key is used for the signature (i.e. integration and production environment key mismatch) 
 
+## What algorithm do I need to create and verify signature?
+
+To create and verify signature use algorithm based on SHA-1. For example in Java use for getting instance of class java.security.Signature` algorithm "SHA1withRSA", in PHP use "OPENSSL_ALGO_SHA1", default algorithm for `openssl_sign()` a `openssl_verify()` functions.
+
+[Example of crypto operations in Java](https://github.com/csob/paymentgateway/blob/master/eshop-integration/eAPI/v1.5/java/eAPI-v15-connector/src/main/java/cz/monetplus/mips/eapi/v15/service/CryptoServiceImpl.java)
+
 ## Can the cart contain multiple items?
 
 The eAPI v1 requires at least one (e.g.”credit top-up) and maximum two cart (e.g. “mobile phone” and “shipping”) items. Future versions will introduce a new cart with broader options. 
