@@ -16,7 +16,7 @@ Pozor na správné zformátování položek košíku, platební brána očekáv�
 
 správně: 
 ```
-"cart":[ { "name":"Rezervace", "quantity":1, "amount":10000 } ],
+"cart":[ { "name":"Rezervace", "quantity":1, "amount":10000 } ]
 ```
 
 špatně: 
