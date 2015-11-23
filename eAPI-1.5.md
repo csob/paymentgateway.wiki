@@ -847,6 +847,10 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 
 V případě ověření podpisu na platební bráně u GET operací do podpisu vstupují hodnoty parametrů, které jsou „URL dekódovány“.
 
+<newV1.5>
+Pro podepisování je potřeba použít algoritmus založený na SHA-1. Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA1withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA1", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
+</newV1.5>
+
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST:***
 
 V operaci pro *založení platby* podepisujeme parametry následujícím způsobem ...
