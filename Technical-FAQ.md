@@ -9,6 +9,20 @@ In most of the cases, the reason is the wrong signature. The most common mistake
 
 The eAPI v1 requires at least one (e.g.”credit top-up) and maximum two cart (e.g. “mobile phone” and “shipping”) items. Future versions will introduce a new cart with broader options. 
 
+## I am getting response code 900 when calling payment/init operation
+
+Beware of correct format of cart parameter, payment gateway expects the list of fields for `cart` parameter, i.e. fields must be enclosed  in `[` and `]`, especially if cart contains only single item.
+
+correct cart with one item: 
+```
+"cart":[ { "name":"Reservation", "quantity":1, "amount":10000 } ]
+```
+
+incorrect: 
+```
+"cart": { "name":"Reservation", "quantity":1, "amount":10000 }
+```
+
 ## How to load the public key in PEM format?
 
 The public key of the payment gateway is distributed in the text PEM format. Please use the following examples for initialitaztion:
