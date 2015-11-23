@@ -7,7 +7,7 @@ In most of the cases, the reason is the wrong signature. The most common mistake
 
 ## What algorithm do I need to create and verify signature?
 
-To create and verify signature use algorithm based on SHA-1. For example in Java use for getting instance of class java.security.Signature` algorithm "SHA1withRSA", in PHP use "OPENSSL_ALGO_SHA1", default algorithm for `openssl_sign()` a `openssl_verify()` functions.
+To create and verify signature use algorithm based on SHA-1. For example in Java for getting instance of class `java.security.Signature` use algorithm "SHA1withRSA", in PHP use "OPENSSL_ALGO_SHA1", default algorithm for `openssl_sign()` a `openssl_verify()` functions.
 
 [Example of crypto operations in Java](https://github.com/csob/paymentgateway/blob/master/eshop-integration/eAPI/v1.5/java/eAPI-v15-connector/src/main/java/cz/monetplus/mips/eapi/v15/service/CryptoServiceImpl.java)
 
