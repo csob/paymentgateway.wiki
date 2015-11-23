@@ -10,6 +10,20 @@ Pravděpodobně se jedná o špatný podpis požadavku. Nejčastější chyby a 
 
 Ve verzi v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
 
+## Při odesílání payment/init se vrací chybový kód 900
+
+Pozor na správné zformátování položek košíku, platební brána očekává pro parametr `cart` seznam prvků, tzn. položky musí být uzavřeny v `[` a `]`, a to i v případě, že košík obsahuje jen jednu položku.
+
+správně: 
+```
+"cart":[ { "name":"Rezervace", "quantity":1, "amount":10000 } ],
+```
+
+špatně: 
+```
+"cart": { "name":"Rezervace", "quantity":1, "amount":10000 }
+```
+
 ## Jak načíst veřejný klíč ve formátu PEM?
 
 Veřejný klíč platební brány potřebný na straně obchodníka k ověření podpisu odpovědi je distribuován v textovém PEM formátu. Níže jsou uvedeny příklady jeho inicializace před vlastním použitím v programovacích jazycích Java a PHP.
