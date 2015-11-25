@@ -999,7 +999,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |0		|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
-|120	|**Merchant blocked** (obchodnik nemá povoleny platby)
+|120	|**Merchant blocked** (obchodník nemá povoleny platby)
 |130	| **Session expired** (vypršela platnost požadavku)
 |140	| **Payment not found** (platba nenalezena)
 |150	| **Payment not in valid state** (nesprávný stav platby, operaci nelze provést)
