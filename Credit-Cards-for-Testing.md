@@ -34,6 +34,17 @@ If you want to test as fast as possible, use the card without 3D-Secure (listed 
 |5542860001000216|3DS MC card. Simulation of 3D-Secure error in the issuer's system, customer has to use a different card.
 |5542860001000422|MC card. Simulation of a wrong reply from the MC 3D-Secure server. Continues to authorization without redirect to authentication.  
 
+## Recurring payment tests
+
+| Card number | Description
+|:-:|---
+|**5332290001000202**|Use this card to test declined recurring payment (e.g. due to insufficient funds) when using the `payment/recurrent` method. Register this card for recurring payment (this transaction will be authorised). Then try to pay using this card under the recurring payment scheme and make your e-shop processes the transaction decline properly.
+
+## Testing of ČSOB card limitations
+
+| Card number | Description
+|:-:|---
+|**4407520211155310**|If you intend to limit your card acceptance to ČSOB cards only, please use this card for testing. All other cards will not be usable - you will receive the in-line validation error "merchant accepts ČSOB cards only" when entering the card to the gateway. 
 
 ## Transaction authorization rules
 
