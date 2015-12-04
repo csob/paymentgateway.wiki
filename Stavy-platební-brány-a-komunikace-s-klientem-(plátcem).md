@@ -5,8 +5,8 @@ Základní stav platební brány, ve kterém se nachází po přesměrování kl
 
 ***
 
-### Uložené karty
-Přijde-li klient s identifikací od obchodníka a již dříve si uložil karty pro platby u tohoto obchodníka, nezobrazí se mu základní formulář pro zadání karty, ale dostane na výběr z uložených karet. Karty jsou seřazeny sestupně podle frekvence užívání u tohoto obchodníka. Karty, kterým vyprší platnost, se z brány automaticky nemažou, ale budou klientovi zobrazeny šedě s informací, že karta již není platná. Klient má možnost jakoukoli kartu (tj. i prošlou) nahradit nebo smazat (volby vlevo od karty). V případě náhrady si karta zachovává prioritu danou frekvencí používání. 
+### Zapamatované karty
+Přijde-li klient s identifikací od obchodníka a již dříve si na bráně nechal zapamatovat kartu(y) pro platby u tohoto obchodníka, nezobrazí se mu základní formulář pro zadání karty, ale dostane na výběr ze zapamatovaných karet. Karty jsou seřazeny sestupně podle frekvence užívání u tohoto obchodníka. Karty, kterým vyprší platnost, se z brány automaticky nemažou, ale budou klientovi zobrazeny šedě s informací, že karta již není platná. Klient má možnost jakoukoli kartu (tj. i prošlou) nahradit nebo smazat (volby vlevo od karty). V případě náhrady si karta zachovává prioritu danou frekvencí používání. 
 
 [[img/ulozene-karty.png]]
 
