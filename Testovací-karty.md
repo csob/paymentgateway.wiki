@@ -32,11 +32,17 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace.
 |5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace.
 
+## Testovací karty pro opakovanou platbu
+
+| Číslo karty | Popis
+|:-:|---
+|**5332290001000202**|Určeno pro test zamítnutí platby (z jakéhokoli důvodu, např. nedostatek prostředků) při volání `payment/recurrent`. Test proveďte tak, že nejprve kartu zaregistrujete pro příslušného klienta e-shopu do opakované platby (tato transakce bude autorizována). Následně použijte kartu pro opakovanou platbu a ověřte, že e-shop korektně zpracuje zamítavou odpověď z brány.
+
 ## Testovací karty ČSOB
 
 | Číslo karty | Popis
 |:-:|---
-|**4407520211155310**|Určeno pro test restrikce akceptace na ČSOB karty.
+|**4407520211155310**|Určeno pro test restrikce akceptace na ČSOB karty. Tuto kartu použijí při testování pouze obchodníci, kteří chtějí akceptovat pouze karty ČSOB. Většiny obchodníků se proto tento test netýká. 
 
 
 ## Pravidla pro autorizace transakcí 
