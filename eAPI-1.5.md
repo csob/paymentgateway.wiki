@@ -12,6 +12,7 @@ V nové verzi eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. 
 - doplněn [popis opakované platby](eAPI-1.5#opakovaná-platba-) a popis nové operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
 - update 14.11.2015: doplněn popis [zaúčtování na menší částku](eAPI-1.5#payment-close-desc), včetně doplnění nepovinného parametru `totalAmount` do operace [payment/close](eAPI-1.5#payment-close-operation); dále doplněna chybějící hodnota "Operation not allowed" (180) do [číselníku návratových kódů](eAPI-1.5#operation-return-code)
+- update 4.12.2015: doplněn popis nastavení `closePayment` a `merchantData` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* včetně doplnění příkladu zamítnutí
 </newV1.5>
 
 Slovníček nejdůležitějších pojmů
@@ -777,6 +778,7 @@ Operace provede opakovanou platbu. Podmínkou je, že existuje autorizovaná pla
 |description		|*String*|Stručný popis nákupu. Maximální délka 255 znaků. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
+Poznámka: z *šablony pro opakovanou platbu* se přebírá nastavení `closePayment` (příznak, zda se opakovaná platba zařadí do zúčtování) a dále parametr `merchantData`.
 
 ------
 
@@ -810,7 +812,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
  }
 ```
 
-***Příklad návratových hodnot pro payment/recurrent -- neautorizovaná transakce:***
+***Příklad návratových hodnot pro payment/recurrent -- neautorizovaná transakce (nevalidní vstupní parametry):***
 ```
 {
   "payId":"123456789",
@@ -821,6 +823,20 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
   "signature":"base64-encoded-response-signature"
  }
 ```
+
+***Příklad návratových hodnot pro payment/recurrent -- neautorizovaná transakce (zamítnutí v autorizaci):***
+```
+{
+  "payId":"123456789",
+  "dttm":"20140425131559",
+  "resultCode": 0,
+  "resultMessage":"OK",
+  "paymentStatus": 6,
+  "signature":"base64-encoded-response-signature"
+ }
+```
+
+Poznámka: ve výše uvedeném příkladu je pomocí parametru `paymentStatus` indikováno, že je transakce zamítnutá. Obchodník musí podle tohoto parametru řídit další zpracování na straně e-shopu. (Parametry resultCode a resultMessage obsahují výsledek volání dané operace, zde `0`, bez chyb)
 
 Výsledek operace
 ----
