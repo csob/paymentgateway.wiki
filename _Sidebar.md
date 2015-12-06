@@ -21,6 +21,7 @@
 
 ### 1. Gateway Integration
    * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version))
+   * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5-EN)
    * [Credit Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
    * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Association-&-3D-Secure-Acceptance-Marks)
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
