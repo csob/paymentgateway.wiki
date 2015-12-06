@@ -10,7 +10,7 @@ New functions in eAPI v1.5 (compared to eAPI v1)
 
 New eAPI version 1.5 adds new  **_recurrent payment_** function and API method. We have also added an option for a _**partial refund**_ to the existing `payment/refund` function.
 - added [description of the recurrent payment](eAPI-1.5-EN#recurrent-payment-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
-- added description and parameters to *[payment/refund](eAPI-1.5-EN#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* for the partial refund 
+- added description and parameters to *[payment/refund](eAPI-1.5-EN#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* for the partial refund function
 </newV1.5>
 
 Document changelog (small changes without feature impact)
@@ -163,7 +163,7 @@ This method will reverse the successfully completed transaction and will exclude
 This operation is called only if the transaction is not put in the queue for settlement automatically (this option is inactive during the payment initiation step). Calling this function will put the transaction in the queue for settlement; it can for instance be linked to the goods shipment in the e-shop.
 
 **Refund request** *[payment/refund](eAPI-1.5-EN#payment-refund-operation)*
-This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when making returning the money to the customer only for one item, while the customer keeps the rest of her/his purchase.</newV1.5>
+This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
 
 
 ----------
@@ -234,24 +234,26 @@ The merchant has access to the PosMerchant system where the newly generated key 
 <newV1.5>
 Recurrent payment <a name="payment-recurrent-desc">&nbsp;</a>
 ---
-Recurrent payments is a quick payment, without the need to redirect the customer to the payment gateway. It is available for customer who already purchased with you, registered a customer account in your shop and agreed to have their payment data stored for future purchases. All the data necessary for the payment execution are stored on the payment gateway (not by your shop). It is not possible to use recurrent payment for guest checkouts.
+Recurrent payments is a quick payment - without the need to redirect the customer to the payment gateway. It is available for customers who already purchased with you, registered a customer account in your shop and agreed to have their payment data stored for future purchases (all the three conditions must be met). All the data necessary for the payment execution is stored on the payment gateway (not by your shop). It is not possible to use recurrent payment for guest checkouts.
 
 **The recurrent payment function is not available for all merchants. Please contact ČSOB to get access to recurrent payments.** 
 
-The first transaction stores the card on the gateway during a payment:
+The first transaction stores the card on the gateway during a normal payment:
 
-- customer gives a consent with recurrent payments to the e-shop (usually using a checkbox such as “save card for my next purchases”
-- when starting a “normal” payment transaction using `payment/init`, you need to set `payOperation` to `recurrentPayment` (the payment gateway then calls this transaction *template for recurrent payments*)
+- customer gives a consent with recurrent payments to the e-shop (usually using a checkbox such as “save card for my next purchases”)
+- when starting a “normal” payment transaction using `payment/init`, you need to set `payOperation` to `recurrentPayment` (the payment gateway then calls this transaction *template for recurrent payments*),
 - the transaction as such is then processed as any other card payment, i.e. the customer is redirected to the gateway using `payment/process`, enters the card details, passes 3D-Secure authentication, the transaction is authorised and its result is returned to the shop. 
 
 Recurrent payment are then executed using a new method:
 
-- when the customer selects an option to pay with a card that has been saved for recurrent payments, you need to call `payment/recurrent`. The parameters of this call contain identification of the *template for recurrent payments*
-- the payment gateway will extract the payment data from the template, authorise and return the result of the payment in the response to the `payment/recurrent` call (detailed behaviour is described below)
- 
-> Please note that the processing of the recurrent payment is fully communicated between the e-shop and payment gateway. There is no interaction between the customer and the gateway. 
+- when the customer selects an option to pay with a card that has been saved for recurrent payments, you need to call `payment/recurrent`. The parameters of this call contain identification of the *template for recurrent payments*,
+- the payment gateway will extract the payment data from the template, authorise and return the result of the payment in the response to the `payment/recurrent` call (detailed behaviour is described below).
 
-> Note: the payment gateway distinguishes between *remembered cards* and *recurrent payments*. The remembered card simplifies payments for customers by showing them cards they used in previous purchases on the gateway. There is no need to enter the card number and expiration date again, but the CVC need to be entered and 3D-Secure authentication needs to be completed. On the other hand the recurrent payment is a completely automated payment that uses the stored payment credentials to execute the payment without redirecting the customer to the payment gateway. 
+Please read the [business and design focused article](https://github.com/csob/paymentgateway/wiki/Recurrent-payment) that describes the recurrent payment in the business context and compliance rules of the bank and card associations. We have also prepared a few best practices for recurrent payment implementation.
+ 
+> Please note that the processing of the recurrent payment is executed between the e-shop and payment gateway. There is no interaction between the customer and the gateway, even no involvement of the customer's web browser. 
+
+> Note: the payment gateway distinguishes between *remembered cards* and *recurrent payments*. The *remembered card* simplifies payments for customers by showing them cards they used in previous purchases on the gateway. There is no need to enter the card number and expiration date again, but the CVC needs to be entered and 3D-Secure authentication needs to be completed. On the other hand the *recurrent payment* is a completely automated payment that uses the stored payment credentials to execute the payment without redirecting the customer to the payment gateway. 
 
 Closing the payment only partially <a name="payment-close-desc">&nbsp;</a>
 ---
@@ -322,7 +324,7 @@ Parameters in **bold** are mandatory for calls.
 |**signature**	|*String*|Request signature, BASE64 encoded
 
 <newV1.5>
-> Please note: when `payOperation` is set to `recurrentPayment`, the `customerId` parameter is ignored. The customer will always need to enter the card details, it is not possible to convert a previously remembered card on the gateway to a *template for recurrent payments*. 
+> Please note: when `payOperation` is set to `recurrentPayment`, the `customerId` parameter is ignored. Your customer will always need to enter the card details, it is not possible to convert a previously remembered card on the gateway to a *template for recurrent payments*. 
 </newV1.5>
 -----
 >#### **item** - Cart item (object *cart*) <a name="cart-items">&nbsp;</a>
@@ -801,7 +803,7 @@ The return values are the same as described in [payment/init](eAPI-1.5-EN#paymen
  }
 ```
 
-***Example of return values for -- transaction not processed (invalid input parameters):***
+***Example of return values for payment/recurrent -- transaction not processed (invalid input parameters):***
 ```
 {
   "payId":"123456789",
@@ -825,16 +827,15 @@ The return values are the same as described in [payment/init](eAPI-1.5-EN#paymen
  }
 ```
 
-Note: the above example shows in `paymentStatus` the fact that the transaction had been declined. The merchant has to inform the customer about unsuccessful payment and offer other payment options, e.g. payment using another card. (Parameters resultCode and resultMessage contain result of the code for the call status, here `0`, no mistakes)
+Note: the last example shows payment decline the `paymentStatus` field (value "6"). The merchant has to inform the customer about unsuccessful payment and offer other payment options, e.g. payment using another card. (Parameters `resultCode` and `resultMessage` contain result of the call execution, here `0`, i.e. no mistakes)
 
 Transaction result
 ----
 
-The `payment/recurrent` call is synchronous and returns result in 15 seconds. In majority of the cases, this result will inform you whether the transaction is authorised or not. Should the authorisation take more than 15 seconds, the gateway returns transaction status *Payment in progress (2)* which is not a final status! You need to use `payment/status` to query the transaction status until it is authorised (status 4, 7) or not (status 6).
+The `payment/recurrent` call is synchronous and returns result in 15 seconds. In majority of the cases, this result will inform you whether the transaction is authorised or not. Should the authorisation take more than 15 seconds, the gateway returns transaction status *Payment in progress (2)* which is not a final status! You need to use `payment/status` to query the transaction status until it is authorised (status 4, 7) or declined (status 6).
 
 </newV1.5>
 --------
-
 
 Call signature construction
 ---
@@ -853,7 +854,7 @@ signature = BASE64_ENCODE(RSA_SIGN(MESSAGE_STRING))
 If the signature of GET operations is verified on the payment gateway, the signature includes the values of the parameters which are “URL decoded”.   
 
 <newV1.5>
-Use SHA-1 based algorithms for signing. For example in Java, yu need to initiate class `java.security.Signature` with "SHA1withRSA", for PHP use "OPENSSL_ALGO_SHA1", which is a default algorithm for functions `openssl_sign()` and `openssl_verify()`.
+Use SHA-1 based algorithms for signing. For example in Java, you need to initiate class `java.security.Signature` with "SHA1withRSA", for PHP use "OPENSSL_ALGO_SHA1", which is a default algorithm for functions `openssl_sign()` and `openssl_verify()`.
 </newV1.5>
 
 ***Example of signature construction for a request sent by the POST method:***
