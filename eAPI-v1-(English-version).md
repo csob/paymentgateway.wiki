@@ -160,7 +160,7 @@ Additional Interface Functions
 The method is used to verify the functionality of the gateway interface and to verify the correctness of signatures of both parties. The response includes the time of the gateway system.
 
 **Customer verification** *[customer/info](eAPI-v1-(English-version)#customer-info-operation)*
-If the payer has logged in to the e-shop and his/her identity is known, he/she can store card details for next visits of the e-shop. This method will enable the merchant to find out if the payer is known for the gateway and if the payer has any cards stored. For security reasons, the gateway does not provide any other details. The function can also be used to promote payments by the stored card.
+If the payer has logged in to the e-shop and his/her identity is known, he/she can store card details for next visits of the e-shop. This method will enable the merchant to find out if the payer is known for the gateway and if the payer has any cards remembered on the gateway. For security reasons, the gateway does not provide any other details. The function can also be used to promote payments by the remembered card.
 
 ------------
 
@@ -273,7 +273,7 @@ Parameters in **bold** are mandatory for calls.
 |**cart**			|*Object*	|A list of items to be displayed on the payment gateway. It contains *Item*, the description is [given below](eAPI-v1-(English-version)#cart-items)
 |**description**	|*String*|Brief description of the purchase for 3DS page: In case of customer verification on the issuing bank’s side, the detail of the cart cannot be displayed as it is possible on the payment gateway. Therefore, a brief description is sent to the bank. Maximum length is 255 characters
 |merchantData	|*String*|Any additional data which are returned in the redirect from the payment gateway to the merchant’s page. Such data may be used to keep continuity of the process in the e-shop, they must be BASE64 encoded. Maximum length for encoding is 255 characters
-|customerId		|*String*|Unique customer ID assigned by the e-shop. Maximum length is 50 characters. It is used if the customer’s card is stored and used again in the next visit of the e-shop
+|customerId		|*String*|Unique customer ID assigned by the e-shop. Maximum length is 50 characters. It is used when the customer’s card is remembered on the gateway and will be shown to the customer to simplify payment
 |language		|*String*|Preferred language mutation to be displayed on the payment gateway. Czech mutation is by default. Approved values: `CZ`, `EN`, `DE`, `SK`
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -662,7 +662,7 @@ Note: Parameter values must be “URL encoded“.
 --------
 ####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1/customer/info <a name="customer-info-operation">&nbsp;</a>
 
-The operation to find out information about a stored customer. The request contains items directly in the URL  :
+The operation to find out information about a customer with remembered cards. The request contains items directly in the URL  :
 https://api.platebnibrana.csob.cz/api/v1/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
 
 | Item | Type | Description
@@ -792,7 +792,7 @@ signature = BASE64_ENCODE(RSA_SIGN(MESSAGE_STRING))
 
 ***Example of signature construction for a request sent by the GET method:***
 
-In the operation for *finding information about stored customer* we sign the `merchantId`, `customerId` and `dttm` parameters as follows... 
+In the operation for *finding information about customers with remembered cards* we sign the `merchantId`, `customerId` and `dttm` parameters as follows... 
 
 Transmitted parameters must be “URL encoded“.
 
