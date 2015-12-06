@@ -5,14 +5,20 @@ Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má
 
 Tato dokumentace popisuje způsob integrace platební brány do prostředí e-shopu jak pro platby klientů, tak jejich následnou správu. Součástí integrace je implementace API do prostředí vašeho e-shopu a zprovoznění zabezpečené komunikace, tedy vygenerování certifikátů a jejich výměna s bankou. 
 <newV1.5>
-Popis změn od eAPI v1
+Funkční změny vůči eAPI v1
 ---
 
 V nové verzi eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
 - doplněn [popis opakované platby](eAPI-1.5#opakovaná-platba-) a popis nové operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
-- update 14.11.2015: doplněn popis [zaúčtování na menší částku](eAPI-1.5#payment-close-desc), včetně doplnění nepovinného parametru `totalAmount` do operace [payment/close](eAPI-1.5#payment-close-operation); dále doplněna chybějící hodnota "Operation not allowed" (180) do [číselníku návratových kódů](eAPI-1.5#operation-return-code)
-- update 4.12.2015: doplněn popis nastavení `closePayment` a `merchantData` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* včetně doplnění příkladu zamítnutí
+
+Změny dokumentu od vydání (bez funkčního dopadu)
+---
+
+- [14.11.2015] doplněn popis [zaúčtování na menší částku](eAPI-1.5#payment-close-desc), včetně doplnění nepovinného parametru `totalAmount` do operace [payment/close](eAPI-1.5#payment-close-operation); dále doplněna chybějící hodnota "Operation not allowed" (180) do [číselníku návratových kódů](eAPI-1.5#operation-return-code)
+- [4.12.2015] doplněn popis nastavení `closePayment` a `merchantData` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* včetně doplnění příkladu zamítnutí
+
+
 </newV1.5>
 
 Slovníček nejdůležitějších pojmů
