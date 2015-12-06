@@ -9,7 +9,7 @@ New functions in eAPI v1.5 (compared to eAPI v1)
 ---
 
 New eAPI version 1.5 adds new  **_recurrent payment_** function and API method. We have also added an option for a _**partial refund**_ to the existing `payment/refund` function.
-- added [description of the recurrent payment](eAPI-1.5-EN#opakovaná-platba-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
+- added [description of the recurrent payment](eAPI-1.5-EN#recurrent-payment-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - added description and parameters to *[payment/refund](eAPI-1.5-EN#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* for the partial refund 
 </newV1.5>
 
@@ -249,7 +249,7 @@ Recurrent payment are then executed using a new method:
 - when the customer selects an option to pay with a card that has been saved for recurrent payments, you need to call `payment/recurrent`. The parameters of this call contain identification of the *template for recurrent payments*
 - the payment gateway will extract the payment data from the template, authorise and return the result of the payment in the response to the `payment/recurrent` call (detailed behaviour is described below)
  
-> Please not that the processing of the recurrent payment is fully communicated between the e-shop and payment gateway. There is no interaction between the customer and the gateway. 
+> Please note that the processing of the recurrent payment is fully communicated between the e-shop and payment gateway. There is no interaction between the customer and the gateway. 
 
 > Note: the payment gateway distinguishes between *remembered cards* and *recurrent payments*. The remembered card simplifies payments for customers by showing them cards they used in previous purchases on the gateway. There is no need to enter the card number and expiration date again, but the CVC need to be entered and 3D-Secure authentication needs to be completed. On the other hand the recurrent payment is a completely automated payment that uses the stored payment credentials to execute the payment without redirecting the customer to the payment gateway. 
 
@@ -354,23 +354,23 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
   "totalAmount":1789600,
   "currency":"CZK",
   "closePayment": true,
-  "returnUrl":"https://vasobchod.cz/gateway-return",
+  "returnUrl":"https://yourshop.com/gateway-return",
   "returnMethod":"POST",
   "cart":[
     {
-      "name": "Nákup: vasobchod.cz",
+      "name": "Purchase on yourshop.com",
       "quantity": 1,
       "amount": 1789600,
       "description":"Lenovo ThinkPad Edge E540"
     },
     {
-      "name": "Poštovné",
+      "name": "Shipping",
       "quantity": 1,
       "amount": 0,
-      "description": "Doprava PPL"
+      "description": "DHL Express"
     }
   ],
-  "description":"Nákup na vasobchod.cz (Lenovo ThinkPad Edge E540, Doprava PPL)",
+  "description":"Purchase on yourshop.com (Lenovo ThinkPad Edge E540, DHL Express)",
   "merchantData":"some-base64-encoded-merchant-data",
   "language":"CZ",
   "signature":"base64-encoded-signature-of-payment-request"
@@ -462,7 +462,7 @@ Note: e-shop must support response processing of both `GET` and/or `POST` http m
 ***Example of return values when redirected from the payment gateway to the e-shop using the POST method:***
 ```
 Http-Method: POST
-Address: https://vasobchod.cz/gateway-return
+Address: https://yourshop.com/gateway-return
 Payload:
 payId=123456789&dttm=20140425131559&resultCode=0&resultMessage=OK&paymentStatus=4
 &authCode=F7A23E&merchantData=base64-encoded-merchant-data&signature=base64-encoded-response-signature
@@ -472,7 +472,7 @@ Note: parameters listed above are sent in FORM url encoded format in request bod
 ***Example of return values when redirected from the payment gateway to the e-shop using the GET method:***
 ```
 Http-Method: GET
-Address: https://vasobchod.cz/gateway-return?payId=123456789&dttm=20140425131559&resultCode=0&resultMessage=OK&paymentStatus=4
+Address: https://yourshop.com/gateway-return?payId=123456789&dttm=20140425131559&resultCode=0&resultMessage=OK&paymentStatus=4
 &authCode=F7A23E&merchantData=base64-encoded-merchant-data&signature=base64-encoded-response-signature
 ```
 Note: Parameter values are “URL encoded“.
@@ -874,28 +874,28 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
   "closePayment": true,
   "cart":[
     {
-      "name": "Nákup: vasobchod.cz",
+      "name": "Purchase on yourshop.com",
       "quantity": 1,
       "amount": 1789600,
       "description":"Lenovo ThinkPad Edge E540"
     },
     {
-      "name": "Poštovné",
+      "name": "Shipping",
       "quantity": 1,
       "amount": 0,
-      "description": "Doprava PPL"
+      "description": "DHL Express"
     }
   ],
-  "description":"Nákup na vasobchod.cz (Lenovo ThinkPad Edge E540, Doprava PPL)",
+  "description":"Purchase on yourshop.com (Lenovo ThinkPad Edge E540, DHL Express)",
   "merchantData":"some-base64-encoded-merchant-data",
   "language":"CZ",
-  "returnUrl":"https://vasobchod.cz/gateway-return",
+  "returnUrl":"https://yourshop.com/gateway-return",
   "returnMethod":"POST",
   "signature":"base64-encoded-signature-of-payment-request"
 }'
 ```
 ```
-MESSAGE_STRING = "012345|5547|20140425131559|payment|card|1789600|CZK|true|https://vasobchod.cz/gateway-return|POST|Nákup: vasobchod.cz|1|1789600|Lenovo ThinkPad Edge E540|Poštovné|1|0|Doprava PPL|Nákup na vasobchod.cz (Lenovo ThinkPad Edge E540, Doprava PPL)|some-base64-encoded-merchant-data|CZ"
+MESSAGE_STRING = "012345|5547|20140425131559|payment|card|1789600|CZK|true|https://yourshop.com/gateway-return|POST|Purchase on yourshop.com|1|1789600|Lenovo ThinkPad Edge E540|Shipping|1|0|DHL Express|Purchase on yourshop.com (Lenovo ThinkPad Edge E540, DHL Express)|some-base64-encoded-merchant-data|CZ"
 
 signature = BASE64_ENCODE(RSA_SIGN(MESSAGE_STRING))
 ```
