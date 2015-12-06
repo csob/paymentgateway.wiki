@@ -5,6 +5,8 @@ Payment Gateway eAPI
 
 The present document describes the method of payment gateway integration into the e-shop environment, both for client payments and payment management. The integration includes API implementation into your e-shop environment and secure communication, i.e. certificate generation and its exchange with the bank.
 
+### **This version 1 of eAPI is currently supported, but the up-to-date version of eAPI is v1.5. Please refer to the eAPI v1.5 specification to implement the gateway with all currently supported features. For overview of API versions, refer to the [wiki homepage](https://github.com/csob/paymentgateway/wiki#using-the-new-eapi), or [read the change log of the version 1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5-EN#new-functions-in-eapi-v15-compared-to-eapi-v1)**
+
 
 Glossary
 ---
