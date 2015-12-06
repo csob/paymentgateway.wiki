@@ -249,6 +249,8 @@ Opakovanou platbu provede obchodník následovně:
 - obchodník volá na eAPI operaci `payment/recurrent`. V parametrech odkazuje na dříve provedenou platbu, která byla označena jako *šablona pro opakované platby*, tato platba musí být úspěšně autorizována.
 - v rámci operace `payment/recurrent` se nejprve ověří vstupní parametry, načnou se potřebné údaje z dříve provedené platby včetně čísla karty a expirace a požadavek se posílá do autorizace.
 - výsledek autorizace je vrácen v odpovědi na `payment/recurrent` (detailní chování je popsáno dále)  
+
+Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymentgateway/wiki/Opakovaná-platba) zaměřený na opakovanou platbu, ve kterém se dočtete o pravidlech (banky a karetních asociací), které je třeba dodržet. Připravili jsme pro vás i několik doporučení jak opakovanou platbu nejlépe implementovat.
  
 > Upozornění: vzhledem k charakteru opakované platby se vlastní zpracování opakované platby provádí bez interakce s plátcem / držitelem karty, tzn. probíhá bez zadávání CVC kódu a bez 3DS ověření. 
 
