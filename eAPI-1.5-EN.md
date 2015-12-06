@@ -9,9 +9,10 @@ New functions in eAPI v1.5 (compared to eAPI v1)
 ---
 
 New eAPI version 1.5 adds new  **_recurrent payment_** function and API method. We have also added an option for a _**partial refund**_ to the existing `payment/refund` function.
-- doplněn [description of the recurrent payment](eAPI-1.5-EN#opakovaná-platba-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
+- added [description of the recurrent payment](eAPI-1.5-EN#opakovaná-platba-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - added description and parameters to *[payment/refund](eAPI-1.5-EN#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* for the partial refund 
 </newV1.5>
+
 Document changelog (small changes without feature impact)
 ---
 
@@ -252,7 +253,7 @@ Recurrent payment are then executed using a new method:
 
 > Note: the payment gateway distinguishes between *remembered cards* and *recurrent payments*. The remembered card simplifies payments for customers by showing them cards they used in previous purchases on the gateway. There is no need to enter the card number and expiration date again, but the CVC need to be entered and 3D-Secure authentication needs to be completed. On the other hand the recurrent payment is a completely automated payment that uses the stored payment credentials to execute the payment without redirecting the customer to the payment gateway. 
 
-Zaúčtování na menší částku <a name="payment-close-desc">&nbsp;</a>
+Closing the payment only partially <a name="payment-close-desc">&nbsp;</a>
 ---
 eAPI v1.5 also newly allows you to close payment with an amount that is smaller than the originally authorised amount.
 
@@ -1010,7 +1011,8 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 |130	| **Session expired** (request validity expired)
 |140	| **Payment not found**
 |150	| **Payment not in valid state** (bad payment state, operation cannot be performed)
+|180	| **Operation not allowed**
 |800	|**Customer not found** (customer identified by customerId not found)
-|810	|**Customer found, no saved card(s)**
-|820	|**Customer found, found saved card(s)**
+|810	|**Customer found, no remembered card(s)**
+|820	|**Customer found, found remebered card(s)**
 |900	|**Internal error** (internal error in request processing)
