@@ -8,7 +8,7 @@ Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři
 
 ### 1. Vygenerujte si nové klíče a zaveďte je do vašeho systému 
 
-Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde z Gitu](https://github.com/csob/paymentgateway/tree/master/eshop-integration/keys). 
+Nejdříve vyměňte veřejný klíč platební brány. Nový si [stáhněte zde z Gitu](https://github.com/csob/paymentgateway/tree/master/). 
 
 Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/keygen/](https://platebnibrana.csob.cz/keygen/). Jako e-mail zadejte technický kontakt, který jste uvedli při podpisu dodatku ke smlouvě. Jako Merchant ID uveďte ID, které vidíte v přehledu platebních bran systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) v prvním sloupci zleva (začíná vždy M1E3CB a následují 4 číslice). Privátní klíč se uloží do souboru na vašem počítači, veřejný klíč se odešle zabezpečeným kanálem na platební bránu. Privátní klíč zaveďte do svého systému, nový veřejný klíč potvrďte v systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) pomocí jednorázového kódu, který vám přijde na kontaktní e-mail.
 
