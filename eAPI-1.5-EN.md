@@ -18,7 +18,7 @@ Document changelog (small changes without feature impact)
 
 - [14.11.2015] added description for the option to [close payment with a smaller amount than initially authorised](eAPI-1.5-EN#payment-close-desc), including the optional parameter `totalAmount` to the operation [payment/close](eAPI-1.5-EN#payment-close-operation); fixed a description bug by adding the "Operation not allowed" (180) to the [list of return codes](eAPI-1.5-EN#operation-return-code)
 - [4.12.2015] added more detailed description to the `closePayment` and `merchantData` in operation *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* including an example of declined request
-
+- [10.1.2016] added detailed description of `totalAmount` and `currency` parameters in*[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* operation, fixed data type of `currency` parameter
 
 Glossary
 ---
