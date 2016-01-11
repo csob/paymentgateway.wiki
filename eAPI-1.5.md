@@ -781,8 +781,8 @@ Operace provede opakovanou platbu. Podmínkou je, že existuje autorizovaná pla
 |**origPayId**		|*String*|payID dříve vytvořené *šablony pro opakovanou platbu*
 |**orderNo**		|*String*|Referenční číslo objednávky využíné pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic. 
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.
-|currency		|*Number*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.
+|totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
+|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
 |description		|*String*|Stručný popis nákupu. Maximální délka 255 znaků. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
