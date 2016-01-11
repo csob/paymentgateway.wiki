@@ -764,8 +764,8 @@ Executes recurrent payment for a customer who previously gave her/his consent wi
 |**origPayId**		|*String*|payID of the previously created *templates for recurrent payments*
 |**orderNo**		|*String*|Reference number of the order used to match payments. The number will also be indicated on the bank statement. A numeric value, 10 digits max.
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
-|totalAmount		|*Number*|Total amount in hundredths of the basic currency. The value of the *template for recurrent payment* will be used when this parameter is blank.
-|currency		|*Number*|Currency code. Approved values:  `CZK`, `EUR`, `USD`, `GBP`. The value of the *template for recurrent payment* will be used when this parameter is blank.
+|totalAmount		|*Number*|Total amount in hundredths of the basic currency. The value of the *template for recurrent payment* will be used when this parameter is blank. If `totalAmount` is set, parameter `currency` must be set too.
+|currency		|*String*|Currency code. Approved values:  `CZK`, `EUR`, `USD`, `GBP`. The value of the *template for recurrent payment* will be used when this parameter is blank. If `currency` is set, parameter `totalAmount` must be set too.
 |description		|*String*|Brief description of the purchase. Maximum length is 255 characters. The value of the *template for recurrent payment* will be used when this parameter is blank.
 |**signature**	|*String*|Request signature, BASE64 encoded
 
