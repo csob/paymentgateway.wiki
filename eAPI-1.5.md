@@ -17,6 +17,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 - [14.11.2015] doplněn popis [zaúčtování na menší částku](eAPI-1.5#payment-close-desc), včetně doplnění nepovinného parametru `totalAmount` do operace [payment/close](eAPI-1.5#payment-close-operation); dále doplněna chybějící hodnota "Operation not allowed" (180) do [číselníku návratových kódů](eAPI-1.5#operation-return-code)
 - [4.12.2015] doplněn popis nastavení `closePayment` a `merchantData` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* včetně doplnění příkladu zamítnutí
+- [10.1.2016] doplněn popis parametrů `totalAmount` a `currency` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*, u parametru `currency` opraven datový typ
 
 
 </newV1.5>
