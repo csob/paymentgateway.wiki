@@ -18,7 +18,7 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 
 ## Úspěšně autorizovaná platba
 
-1. provést inicializaci platby (`payment/init`) a následný přesměrování na platební bránu (`payment/process`)
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
 1. na platební bráně zadat testovací kartu 4154610001000209, expiraci 11/16 a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
@@ -26,15 +26,15 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 
 ## Uživatelem zrušená platba
 
-1. provést inicializaci platby (`payment/init`) a následný přesměrování na platební bránu (`payment/process`)
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
 1. na platební bráně zrušit platbu kliknutím na odkaz "Zrušit platbu a návrat zpět do e-shopu"
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
 1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (3)
 
-## Expirovaná platba
+## Expirovaná (zrušená) platba
 
-1. provést inicializaci platby (`payment/init`) a následný přesměrování na platební bránu (`payment/process`)
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
 1. nezadávat údaje pro autorizaci, po 30 minutách se provede přesměrování zpět do e-shopu obchodníka (pokud se okno prohlížeče zavře, transakce na serveru platební brány expiruje, stav transakce lze zjistit pomocí volání `payment/status`)
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
@@ -42,7 +42,7 @@ Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prost
 
 ## Reverzovaná platba
 
-1. provést inicializaci platby (`payment/init`) a následný přesměrování na platební bránu (`payment/process`)
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
 1. na platební bráně zadat testovací kartu 5542860001000224, expiraci 06/17 a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
