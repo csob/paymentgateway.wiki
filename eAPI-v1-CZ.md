@@ -284,7 +284,7 @@ Popis parametrů jednotlivých metod
 | Položka | Typ | Popis
 |---|---|---
 |**name**|*String*|Název zboží, maximální délka 20 znaků
-|**quantity**|*Number*|Množství, musí být >=1
+|**quantity**|*Number*|Množství, musí být >=1, celé číslo
 |**amount**|*Number*|Celková cena za uvedené množství položek v setinách měny. Měna bude automaticky převzata z položky *currency* celého požadavku
 |description|*String*|Popis položky košíku, maximální délka 40 znaků
 
