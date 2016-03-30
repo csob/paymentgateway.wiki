@@ -287,7 +287,7 @@ Parameters in **bold** are mandatory for calls.
 | Item | Type | Description
 |---|---|---
 |**name**|*String*|Item’s name, maximum length 20 characters
-|**quantity**|*Number*|Quantity, must be >=1
+|**quantity**|*Number*|Quantity, must be >=1, integer only
 |**amount**|*Number*|Total price for the quantity of the items in hundredths of the currency. The item *currency* of all the requests will be automatically used as the price.
 |description|*String*|Cart item’s description, maximum length 40 characters
 
