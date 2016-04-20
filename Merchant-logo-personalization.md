@@ -33,3 +33,7 @@ The bank approved the logo files for use the production environment. Please uplo
 ## Temporary (e.g. seasonal) logo file switch
 
 If you want to temporarily use a different logo (e.g. for Christmas), do not delete the logo file you are currently using. Multiple files and be uploaded and approved in the payment gateway system. Just deactivate the current logo and activate the temporary logo (after it has been approved by the bank). You can switch back to the current logo anytime, without the need to approve it again.
+
+## Multibranding
+
+Shops selling under multiple brands (the seller being one entity) can use the multibrading feature of the gateway. Starting with eAPI 1.6, you can set your logo in the `payment/init` call (using the parameter `logoVersion`). Your colour scheme can be set in the same way (parameter `colorSchemeVersion`). Please note you always need to use approved versions.
