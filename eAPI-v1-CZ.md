@@ -1,6 +1,11 @@
 Dokumentace eAPI Platební brány ČSOB
 ===
 
+<newV1.6>
+⚠️ **Verzi eAPI 1.0 platební brána stále podporuje, nicméně doporučujeme používat [nejnovější verzi 1.6](https://github.com/csob/paymentgateway/wiki/eAPI-1.6). Verze 1.6 přináší [novinky i vylepšení](https://github.com/csob/paymentgateway/wiki#novinky-ve-verzi-platebn%C3%AD-brány-16-a-s-n%C3%AD-souvisej%C3%ADc%C3%ADm-eapi-16) existujících funkcí. Nové možnosti přináší i koncept [API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni), které nejsou na verzi 1.0 dostupné.**
+</newV1.6>
+
+
 Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má dvě klíčové funkce. Slouží k provedení platby klienta na vašem e-shopu (případně v mobilní aplikaci) a současně umožňuje i následně řídit životní cyklus platby, realizovat vratky v případě reklamace zboží apod. Komunikace mezi vaším e-shopem a platební bránou je zabezpečena pomocí elektronických podpisů všech požadavků i odpovědí.  
 
 Tato dokumentace popisuje způsob integrace platební brány do prostředí e-shopu jak pro platby klientů, tak jejich následnou správu. Součástí integrace je implementace API do prostředí vašeho e-shopu a zprovoznění zabezpečené komunikace, tedy vygenerování certifikátů a jejich výměna s bankou. 
