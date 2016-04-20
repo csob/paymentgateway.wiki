@@ -1,4 +1,4 @@
-### How to initiate One Click Payment and what it is actually good for
+### How to initiate One Click Payment and what is it actually good for
 
 Your returning customers can pay on "one click". When making the first payment, the customer agrees to have her/his card saved on the payment gateway (usually in a form of a checkbox that says "save my card for next purchases"). This transaction is a standard payment transaction (customer is redirected to the gateway, enters card details, completes the 3D-Secure authentication and the transaction is then authorised) and will be stored by the payment gateway as *template for one click payments*. The subsequent transactions are way easier to pay - the customer just selects the "saved card" as payment option and the shop system executes the transaction call to the payment gateway - on the background, using the *template for one click payment*, without redirecting the customer to the gateway. As soon as the transaction is authorised, the customer is informed about successful payment in the last step of the merchant's checkout. 
 
