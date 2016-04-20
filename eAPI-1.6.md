@@ -14,9 +14,9 @@ V nové verzi eAPI 1.6 byla doplněna platební metoda **_Platba na klik_**. Jed
 
 Od eAPI v1.6 byl doplněn koncept API rozšíření - přinášejí nové funkcionality bez vlivu na základní konstrukci API volání a lze je přidávat jednodušším způsobem, protože nemají vliv na výpočet podpisu volání.
 
-[Obecný popis rozšíření](eAPI-1.6-extension-concept)
+[Obecný popis rozšíření](eAPI-1.6-koncept-rozsireni)
 
-[eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce](eAPI-v1.6-trx-dates)
+[eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce](eAPI-v1.6-datum-transakce)
 
 </newV1.6>
 
