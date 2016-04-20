@@ -13,7 +13,13 @@ New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and 
 
 eAPI v1.6 also adds the ability to set (on a transaction level) a dynamic TTL for your transactions (eAPI v1 and v.5 used a default value of 30 minutes) and multibranding (ability to use various logos and colour schemes with one Merchant ID). Parameters for these new features are included in [_payment/init_](eAPI-1.6-EN#payment-init-operation) description.
 
-:warning: TODO odkaz na samostatnou stranku - koncept extensions, odkaz na jednotlive public extensions (pozor, maskClnRP je pro 1.6 jina nez pro 1.5)
+**API extension concept**
+
+API extensions bring new functionality without any impact on the core API methods. It is easier to add them, because the extension do not impact calculation of the cryptographic signature.
+
+[Extension concept description](eAPI-1.6-extension-concept)
+
+[eAPI 1.6 extension - trx dates](eAPI-1.6-trx-dates)
 
 </newV1.6>
 
