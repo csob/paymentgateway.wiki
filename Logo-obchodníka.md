@@ -35,3 +35,7 @@ V produkčním prostředí banka schvaluje loga obchodníků. Nahrávejte, pros�
 ## Dočasná (např. sezónní nebo výroční) výměna loga
 
 Chcete-li na platební bráně zobrazit jiné logo než vaše standardní (např. na vánoce, nebo u příležitostí výročí založení firmy), nemažte původní logo, které již máte schválené. V systému může být zavedeno a schváleno více než jedno logo a v systému POS Merchant lze pomocí aktivace a deaktivace loga vybírat konkrétní logo k zobrazení na bráně. Následně se můžete kdykoli vráti k původnímu logu - jedním klikem v systému POS Merchant, bez schvalování.
+
+### Multibranding - podpora více logotypů pro jednoho obchodníka 
+
+Prodáváte-li pod více značkami (např. jedna pro český a druhá pro evropský e-shop) a současně prodejcem je stále jedna firma (jedno IČO), můžete použít multibrandovou funkci brány. Od verze API 1.6 je možné ve volání `payment/init` specifikovat, jaké se má použít logo (parametr `logoVersion`). Stejně tak můžete řídit i zobrazované barevné schéma (parametr `colorSchemeVersion`). Používejte, prosím, vždy jen schválené verze.
