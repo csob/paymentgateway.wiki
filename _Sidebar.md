@@ -3,15 +3,20 @@
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ)
    * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5)
-   * [Platba Na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik) 
-   * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty) 
+   * [eAPI v1.6](https://github.com/csob/paymentgateway/wiki/eAPI-1.6)
+   * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
+   * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
    * [Loga asociací a 3D-Secure](https://github.com/csob/paymentgateway/wiki/Loga-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
    * [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka)
-   * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD) 
+   * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD)
    * [Přechod z brány GP Webpay](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay)
 
-### 2. Časté dotazy (FAQ) 
+### 2. API rozšíření
+   * [Koncept API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni)
+   * [Detailní datum/čas zpracování a vypořádání transakce](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-datum-transakce)
+
+### 3. Časté dotazy (FAQ) 
    * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy) 
    * [Technické dotazy](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)
    * [Stavy platební brány a komunikace s klientem](https://github.com/csob/paymentgateway/wiki/Stavy-platebn%C3%AD-brány-a-komunikace-s-klientem-(plátcem))
@@ -22,7 +27,8 @@
 ### 1. Gateway Integration
    * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version))
    * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5-EN)
-   * [Recurrent payment](https://github.com/csob/paymentgateway/wiki/Recurrent-payment)
+   * [eAPI v1.6](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-EN)
+   * [One click payment](https://github.com/csob/paymentgateway/wiki/One-Click-Payment)
    * [Credit Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
    * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Association-&-3D-Secure-Acceptance-Marks)
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
@@ -30,7 +36,11 @@
    * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
    * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay) 
 
-### 2. Frequently asked Questions
+### 2. API Extensions
+   * [API extension concept](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-extension-concept)
+   * [Detailed transaction processing and settlement date/time](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-trx-dates)
+
+### 3. Frequently asked Questions
    * [Features and Commercial Issues](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues)
    * [Technical questions](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)
    * [Gateway - Customer Interactions](https://github.com/csob/paymentgateway/wiki/Interactions-between-the-Customer-and-the-Gateway-in-the-most-typical-Situations)
