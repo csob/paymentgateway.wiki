@@ -9,13 +9,13 @@ This  document describes the method of payment gateway integration into the e-sh
 New functions in eAPI v1.6 (compared to eAPI v1.5)
 ---
 
-New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and renamed) payment available in version 1.5 using the `payment/recurrent` method. Therefore we added [oneclick payment description](eAPI-1.6#opakovaná-platba-) and descriptions of new methods *[payment/oneclick/init](eAPI-1.6#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6#payment-oneclick-start-operation)*
+New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and renamed) payment available in version 1.5 using the `payment/recurrent` method. Therefore we added [oneclick payment description](eAPI-1.6#opakovaná-platba-) and descriptions of new methods *[payment/oneclick/init](eAPI-1.6-EN#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6-EN#payment-oneclick-start-operation)*
 
-eAPI v1.6 also adds the ability to set (on a transaction level) a dynamic TTL for your transactions (eAPI v1 and v.5 used a default value of 30 minutes) and multibranding (ability to use various logos and colour schemes with one Merchant ID). Parameters for these new features are included in [_payment/init_](eAPI-1.6#payment-init-operation) description.
+eAPI v1.6 also adds the ability to set (on a transaction level) a dynamic TTL for your transactions (eAPI v1 and v.5 used a default value of 30 minutes) and multibranding (ability to use various logos and colour schemes with one Merchant ID). Parameters for these new features are included in [_payment/init_](eAPI-1.6-EN#payment-init-operation) description.
 
 Payment gateway supports "extensions" in versions 1.6 and higher. Extensions will help you retrieve additional parameters that might be interesting for your use-cases, but would rather bother other merchants. Please read the [general description of the concept](eAPI-1.6-extension-concept). Currently available extensions are:
 
-[Detailed transaction processing and settlement date/time](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-trx-dates)
+[Detailed transaction processing and settlement date/time](eAPI-v1.6-trx-dates)
 
 </newV1.6>
 
