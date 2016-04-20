@@ -16,7 +16,7 @@ Od eAPI v1.6 byl doplněn koncept API rozšíření - přinášejí nové funkci
 
 [Obecný popis rozšíření](eAPI-1.6-extension-concept)
 
-[eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce](eAPI-1.6-trx-dates)
+[eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce](eAPI-v1.6-trx-dates)
 
 </newV1.6>
 
