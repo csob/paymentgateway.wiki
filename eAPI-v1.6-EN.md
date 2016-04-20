@@ -75,7 +75,7 @@ Payment Process
 
 [[img/en/payment-process-detail.png | height=720px]]
 
-The diagram shows that the payer has made the payment; it is assumed that the purchase will be successful and the items will be shipped by the e-shop. In case of any complications, changes or cancellations by the payer or the merchant, there is an interface available in the next process which enables payment management and additional payment cancellation. This will be described in more detail in the section [Transaction Status Management](eAPI-1.5-EN#transaction-status-management).
+The diagram shows that the payer has made the payment; it is assumed that the purchase will be successful and the items will be shipped by the e-shop. In case of any complications, changes or cancellations by the payer or the merchant, there is an interface available in the next process which enables payment management and additional payment cancellation. This will be described in more detail in the section [Transaction Status Management](eAPI-1.6-EN#transaction-status-management).
 
 ----------
 Transaction Life Cycle
@@ -84,14 +84,14 @@ Transaction Life Cycle
 
 [[img/en/state-transitions.png | height=662px]]
 
-**1) Payment initiated** – this is the initial status after the [payment/init](eAPI-1.5-EN#payment-init-operation) method is called. If the initiation is successful, the payer is waiting until he/she is redirected from the e-shop to the payment gateway website. If the transaction may not be initiated, e.g. due to an error in entry data or because the merchant is not authorised to do such operation, the request falls into [6) Payment denied](eAPI-1.5-EN#payment-denied-state) status.
+**1) Payment initiated** – this is the initial status after the [payment/init](eAPI-1.6-EN#payment-init-operation) method is called. If the initiation is successful, the payer is waiting until he/she is redirected from the e-shop to the payment gateway website. If the transaction may not be initiated, e.g. due to an error in entry data or because the merchant is not authorised to do such operation, the request falls into [6) Payment denied](eAPI-1.6-EN#payment-denied-state) status.
 
 **2) Payment in progress** – After the payer is redirected to the payment gateway page, the transaction changes its status to the payment in progress status. In the background, many steps take place, ranging from the detection whether the card should be 3D secure verified, and the verification by the issuing bank to the card payment. Such steps are hidden for the merchant, the merchant is interested in the result. The result may be:
 
-- [3) Payment cancelled](eAPI-1.5-EN#payment-cancelled-state) – the payment was cancelled by the payer on the payment gateway;
-- [6) Payment denied](eAPI-1.5-EN#payment-denied-state) – denied by the bank due to the lack of funds, non-confirmation of 3D secure verification by the payer or for another reason, or the process was interrupted, e.g. the payer closed the browser; 
-- [4) Payment confirmed](eAPI-1.5-EN#payment-confirmed-state) – the payment was confirmed and it is waiting until the merchant adds it to settlement. Successful payments get into this status if the automatic inclusion in settlement is inactive.
-- [7) Waiting for settlement](eAPI-1.5-EN#waiting-for-settlement-state) – the payment was made and automatically put in the queue for settlement
+- [3) Payment cancelled](eAPI-1.6-EN#payment-cancelled-state) – the payment was cancelled by the payer on the payment gateway;
+- [6) Payment denied](eAPI-1.6-EN#payment-denied-state) – denied by the bank due to the lack of funds, non-confirmation of 3D secure verification by the payer or for another reason, or the process was interrupted, e.g. the payer closed the browser; 
+- [4) Payment confirmed](eAPI-1.6-EN#payment-confirmed-state) – the payment was confirmed and it is waiting until the merchant adds it to settlement. Successful payments get into this status if the automatic inclusion in settlement is inactive.
+- [7) Waiting for settlement](eAPI-1.6-EN#waiting-for-settlement-state) – the payment was made and automatically put in the queue for settlement
 
 **3) Payment cancelled** <a name="payment-cancelled-state">&nbsp;</a> – This status happens when the payer clicks on the Cancel button on the payment gateway page. The payer returns automatically to the e-shop (the payment gateway redirects him/her). In terms of the transaction life cycle, the status is final. If the payer wishes to pay by card for the identical order from the e-shop, the e-shop must generate a new payment request.
 
@@ -103,7 +103,7 @@ The payment cannot have such status for more than seven days. During this period
 
 You can count on the option of payment reversal until the transaction is sent for settlement, i.e. it's possible for transactions in "Payment confirmed" state.  For transactions in "Waiting for settlement" state payment reversal is possible till midnight of the given day, after this moment transactions are sent into settlement process. Only refund operation is possible for settled payments . 
 
-**6) Payment denied** <a name="payment-denied-state">&nbsp;</a> – This status was already discussed above. There are many reasons for payment denial, they are differentiated in detail in the [Operation Return Code](eAPI-1.5-EN#operation-return-code). Basically, they can be divided into several groups:
+**6) Payment denied** <a name="payment-denied-state">&nbsp;</a> – This status was already discussed above. There are many reasons for payment denial, they are differentiated in detail in the [Operation Return Code](eAPI-1.6-EN#operation-return-code). Basically, they can be divided into several groups:
 
 - Payment initiation contained erroneous data;
 - Merchant is not authorised to perform the payment operation;
@@ -125,7 +125,7 @@ If the card payment is unsuccessful, the payer’s card payments are not doomed 
 
 Payment Process Steps
 ---
-**Payment initiation** *[payment/init](eAPI-1.5-EN#payment-init-operation)*
+**Payment initiation** *[payment/init](eAPI-1.6-EN#payment-init-operation)*
 As soon as the final phase of a purchase is initiated in the e-shop, the payer proceeds to payment and chooses to pay by a card, the e-shop initiates a payment on the payment gateway. Besides standard information, such as merchant identification, amount and *order reference number*, the e-shop can forward purchase details, incl. cart items, to the payment gateway to make the payment process clearer and more transparent and to increase the customer confidence in the correct process of operations in the e-shop and payment gateway.  
 
 *Order reference number* is assigned by the merchant’s e-shop. Finally, the order reference number will appear on the bank statement of transactions. The number is thus used in the merchant’s system (accounting) for pairing of payments with orders. Therefore, the symbol is obligatory (numeric value with maximum 10 digits). Order reference number is displayed as *Variable symbol* in POSMerchant application.
@@ -136,13 +136,13 @@ Order number, which the merchant forwards to the payment gateway upon the paymen
 
 If the customer has logged in to the e-shop and his/her identity is known, it is possible to forward the customer’s unique identifier. This will enable the customer to have the gateway remember his/her payment card securely on the gateway and to use it again without having to enter the card’s long number.
 
-**Redirecting to gateway** *[payment/process](eAPI-1.5-EN#payment-process-operation)*
+**Redirecting to gateway** *[payment/process](eAPI-1.6-EN#payment-process-operation)*
 
 If the payment was successfully initiated on the gateway, the e-shop may redirect the payer to the gateway in the following steps. the e-shop forwards only the payment’s unique identifier in  the link, all the other details about the payment operation, as well as the content of the cart and the merchant’s identity, have been ready on the gateway since the payment initiation step.
 
 >*The Redirecting to the gateway* operation must be used if the customer moves repeatedly between the e-shop and the payment gateway (e.g. using the navigation in the browser). The *payment initiation* operation with the identical *order number* may not be called for the initiated payment with a set-up order number, where a unique `payID` was assigned to such payment by the gateway, a new payment with a duplicate *order number* would be created.
 
-**Payment status detection** *[payment/status](eAPI-1.5-EN#payment-status-operation)*
+**Payment status detection** *[payment/status](eAPI-1.6-EN#payment-status-operation)*
 The e-shop system may at any time detect the status of any of its payments on the gateway. Calling this method, the merchant will get information whether the payment is in progress, which step is taking place, and after the payment is completed, the merchant will also get information about the result of the payment.  
 
 This call is optional; it may not be used for simple e-shop implementations. In this case, the e-shop waits until the payer is redirected byck to the e-shop’s return URL.
@@ -153,26 +153,26 @@ Transaction Status Management
 ---
 As described earlier, the e-shop may verify the transaction status after its completion. The transaction is kept in the active section of the gateway 48 hours following the transaction completion. If the payer, e.g. by mistake, calls the payment gate from the browser’s history, there will be no complications. The payer will see the payment gateway’s confirmation page with the information about the payment result.
 
-The [Transaction Life Cycle](eAPI-1.5-EN#transaction-life-cycle) section suggests that after the transaction has been successfully completed, there are still a few steps in which the merchant can manage its status:
+The [Transaction Life Cycle](eAPI-1.6-EN#transaction-life-cycle) section suggests that after the transaction has been successfully completed, there are still a few steps in which the merchant can manage its status:
 
-**Transaction reversal** *[payment/reverse](eAPI-1.5-EN#payment-reverse-operation)*
-This method will reverse the successfully completed transaction and will exclude it from the system; the transaction will not be carried out and the funds on the card will be unblocked. The method may be used for unsettled transactions only. It is necessary to be aware that if the method is called in the [7) Waiting for settlement](eAPI-1.5-EN#waiting-for-settlement-state) status, the transaction settlement processing may be done, the method will return an error and the transaction will be settled.
+**Transaction reversal** *[payment/reverse](eAPI-1.6-EN#payment-reverse-operation)*
+This method will reverse the successfully completed transaction and will exclude it from the system; the transaction will not be carried out and the funds on the card will be unblocked. The method may be used for unsettled transactions only. It is necessary to be aware that if the method is called in the [7) Waiting for settlement](eAPI-1.6-EN#waiting-for-settlement-state) status, the transaction settlement processing may be done, the method will return an error and the transaction will be settled.
 
-**Putting transaction in the queue for settlement** *[payment/close](eAPI-1.5-EN#payment-close-operation)*
+**Putting transaction in the queue for settlement** *[payment/close](eAPI-1.6-EN#payment-close-operation)*
 This operation is called only if the transaction is not put in the queue for settlement automatically (this option is inactive during the payment initiation step). Calling this function will put the transaction in the queue for settlement; it can for instance be linked to the goods shipment in the e-shop.
 
-**Refund request** *[payment/refund](eAPI-1.5-EN#payment-refund-operation)*
-This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
+**Refund request** *[payment/refund](eAPI-1.6-EN#payment-refund-operation)*
+This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 and higher allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
 
 
 ----------
 Additional Interface Functions
 ---
 
-**Gateway verification** *[echo](eAPI-1.5-EN#echo-operation)*
+**Gateway verification** *[echo](eAPI-1.6-EN#echo-operation)*
 The method is used to verify the functionality of the gateway interface and to verify the correctness of signatures of both parties. The response includes the time of the gateway system.
 
-**Customer verification** *[customer/info](eAPI-1.5-EN#customer-info-operation)*
+**Customer verification** *[customer/info](eAPI-1.6-EN#customer-info-operation)*
 If the payer has logged in to the e-shop and his/her identity is known, he/she can remember card details for next visits of the e-shop. This method will enable the merchant to find out if the payer is known for the gateway and if the payer has any cards remembered for next payments. For security reasons, the gateway does not provide any other details. The function can also be used to promote payments by the remembered card.
 
 ------------
@@ -260,7 +260,7 @@ Please read the [business and design focused article](https://github.com/csob/pa
 
 Closing the payment only partially <a name="payment-close-desc">&nbsp;</a>
 ---
-eAPI v1.5 also newly allows you to close payment with an amount that is smaller than the originally authorised amount.
+eAPI v1.5 and higher also newly allows you to close payment with an amount that is smaller than the originally authorised amount.
 
 Use this feature when delivering the order to customer only partially (i.e. you are unable to ship part of the purchase because the item is not available anymore or in time), or in case the price for the purchase known only when when shipping the purchase (i.e. groceries sold by weight). 
 However - you can always foresee these cases and all you need to do is not to close the payment automatically (`"closePayment": true`), but keep the payment “open” and close it when you know the exact amount.
@@ -305,7 +305,7 @@ Description of Method Parameters
 Parameters in **bold** are mandatory for calls.
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.5/payment/init <a name="payment-init-operation">&nbsp;</a>
+####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.6/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Item | Type | Description
 |---|---|---
@@ -317,13 +317,13 @@ Parameters in **bold** are mandatory for calls.
 |**totalAmount**|*Number*|Total amount in hundredths of the basic currency. This value will appear on the payment gateway as the total amount to be paid
 |**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`
 |**closePayment**|*Boolean*|It indicates whether the payment should automatically be put in the queue for settlement and paid. Approved values: `true` / `false`
-|**returnUrl**	|*String*|URL to which the customer will be redirected after the payment has been completed. Maximum length is 300 characters. The [content of parameters transmitted](eAPI-1.5-EN#return-params) during redirecting is given below
+|**returnUrl**	|*String*|URL to which the customer will be redirected after the payment has been completed. Maximum length is 300 characters. The [content of parameters transmitted](eAPI-1.6-EN#return-params) during redirecting is given below
 |**returnMethod**	|*String*|The return method to e-shop’s URL. Approved values `POST`, `GET`. Recommended method is `POST`
-|**cart**			|*Object*	|A list of items to be displayed on the payment gateway. It contains *Item*, the description is [given below](eAPI-1.5-EN#cart-items)
+|**cart**			|*Object*	|A list of items to be displayed on the payment gateway. It contains *Item*, the description is [given below](eAPI-1.6-EN#cart-items)
 |**description**	|*String*|Brief description of the purchase for 3DS page: In case of customer verification on the issuing bank’s side, the detail of the cart cannot be displayed as it is possible on the payment gateway. Therefore, a brief description is sent to the bank. Maximum length is 255 characters
 |merchantData	|*String*|Any additional data which are returned in the redirect from the payment gateway to the merchant’s page. Such data may be used to keep continuity of the process in the e-shop, they must be BASE64 encoded. Maximum length for encoding is 255 characters
 |customerId		|*String*|Unique customer ID assigned by the e-shop. Maximum length is 50 characters. It is used if the customer’s card is remembered on the gateway and will be used to simplify next payments 
-|language		|*String*|Preferred language mutation to be displayed on the payment gateway. <newV1.6>Approved values: `CZ`, `EN`, `DE`, `SK`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`. The same languages can be used in eAPI v1 and v1.5 as well. This parameter is mandatory for eAPI 1.6 and higher (there is no fallback to Czech when no language is provided (as in eAPI 1 and 1.5)</newV1.6>
+|language		|*String*|Preferred language mutation to be displayed on the payment gateway. <newV1.6>Approved values: `CZ`, `EN`, `DE`, `SK`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`. The same languages can be used in eAPI v1 and v1.6 as well. This parameter is mandatory for eAPI 1.6 and higher (there is no fallback to Czech when no language is provided (as in eAPI 1 and 1.5)</newV1.6>
 |ttlSec	|*Number*|<newV1.6>Transaction lifetime in seconds, min. 300, max. 1800 (5-30 min). Use in case you need to limit the time the customer can </newV1.6>
 |logoVersion	|*Number*|<newV1.6>Version of the merchant logo. Approved version must be provided (if not, available approved version will be used). Should no approved logo be available for merchant, default placeholder will be shown.</newV1.6>
 |colorSchemeVersion	|*Number*|<newV1.6>Version of the merchant colour scheme. Approved version must be provided (if not, available approved version will be used). Should no approved logo be available for merchant, default placeholder will be shown.</newV1.6>
@@ -353,7 +353,7 @@ Parameters in **bold** are mandatory for calls.
 
 ***Example of call:***
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/payment/init \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -396,9 +396,9 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 |---|---|---
 |**payId**|*String*|Unique payment ID (assigned by the payment gateway in the init operation, it's 15 characters long string)
 |**dttm**|*String*|Date and time of the response in the YYYYMMDDHHMMSS format
-|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.5-EN#operation-return-code)
+|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.6-EN#operation-return-code)
 |**resultMessage**|*String*|Text description of operation result
-|paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-1.5-EN#transaction-life-cycle) 
+|paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-1.6-EN#transaction-life-cycle) 
 |authCode|*String*|Payment Authorisation code. It returns only if the payment’s status is *Payment confirmed* (4) or *Waiting for settlement* (7) or *payment settled* (8)
 |**signature**|*String*|Response signature, BASE64 encoded
 
@@ -434,10 +434,10 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 ----------
 
 
-####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.5/payment/process <a name="payment-process-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.6/payment/process <a name="payment-process-operation">&nbsp;</a>
 
 The request contains items directly in the URL
-https://api.platebnibrana.csob.cz/api/v1.5/payment/process/{merchantId}/{payId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/payment/process/{merchantId}/{payId}/{dttm}/{signature}
 
 Redirecting to the payment gateway after the previous payment initiation. Unlike the other eAPI operations (which can be sent using any http of the client from the merchant’s system and returns return values in the JSON format), the GET request must be sent from the payer’s browser in this case, the result is the payment gateway page.
 
@@ -453,7 +453,7 @@ Redirecting to the payment gateway after the previous payment initiation. Unlike
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/payment/process/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/payment/process/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
 ```
 The server returns redirect to the payment gateway page to display the request processing result …
 ```
@@ -465,7 +465,7 @@ If the request is processed correctly, the payment gateway page appears to enter
 ####**Return URL** - return to do e-shop <a name="return-params">&nbsp;</a>
 At this point it should be clarified what parameters the redirect from the payment gateway to the e-shop will contain.
 
-Return values are identical with the definition described with the [payment/init](eAPI-1.5-EN#payment-init-return-values) operation supplemented by the merchantData parameter. They are forwarded to the e-shop’s return address (`returnUrl` parameter obtained in the`payment/init`) via the payer’s browser using the `POST` or `GET` (`returnMethod` parameter) .
+Return values are identical with the definition described with the [payment/init](eAPI-1.6-EN#payment-init-return-values) operation supplemented by the merchantData parameter. They are forwarded to the e-shop’s return address (`returnUrl` parameter obtained in the`payment/init`) via the payer’s browser using the `POST` or `GET` (`returnMethod` parameter) .
 
 <newV1.6>
 Note: e-shop must support response processing of both `GET` and/or `POST` http methods (payment gateway will execute redirect according to  `returnMethod` parameter, but for specific actions -- e.g. cancel payment by user --  `GET` redirect is always performed).
@@ -490,10 +490,10 @@ Address: https://yourshop.com/gateway-return?payId=d165e3c4b624fBD&dttm=20140425
 Note: Parameter values are “URL encoded“.
 
 --------
-####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.5/payment/status <a name="payment-status-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.6/payment/status <a name="payment-status-operation">&nbsp;</a>
 
 The request contains items directly in the URL
-https://api.platebnibrana.csob.cz/api/v1.5/payment/status/{merchantId}/{payId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/payment/status/{merchantId}/{payId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -507,12 +507,12 @@ https://api.platebnibrana.csob.cz/api/v1.5/payment/status/{merchantId}/{payId}/{
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/payment/status/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/payment/status/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
 ```
 
 ####Return values
 
-Return values are identical with the definition contained in the [payment/init](eAPI-1.5-EN#payment-init-return-values) operation.
+Return values are identical with the definition contained in the [payment/init](eAPI-1.6-EN#payment-init-return-values) operation.
 
 
 ***Example of return values for payment/status:***
@@ -531,7 +531,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.5/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.6/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
 
 The operation reverses (i.e. cancels before the transaction is sent to the end-of-day procedure) an already authorised transaction. If such function is called for a transaction which has already left for the EoD procedure, an error returns. In this case a request for refund must be entered to reverse the transaction.
 
@@ -547,7 +547,7 @@ The operation reverses (i.e. cancels before the transaction is sent to the end-o
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/reverse \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/reverse \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -559,7 +559,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/reverse \
 
 ####Return values
 
-Return values are identical with the definition contained in the [payment/init](eAPI-1.5-EN#payment-init-return-values) operation.
+Return values are identical with the definition contained in the [payment/init](eAPI-1.6-EN#payment-init-return-values) operation.
 
 ***Example of return values for payment/reverse:***
 ```
@@ -575,7 +575,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.5/payment/close <a name="payment-close-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.6/payment/close <a name="payment-close-operation">&nbsp;</a>
 
 The operation will add the transaction to settlement.
 
@@ -591,7 +591,7 @@ The operation will add the transaction to settlement.
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/close \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -603,7 +603,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
 
 ####Return values
 
-Return values are identical with the definition contained in the [payment/init](eAPI-1.5-EN#payment-init-return-values) operation.
+Return values are identical with the definition contained in the [payment/init](eAPI-1.6-EN#payment-init-return-values) operation.
 
 ***Example of return values for payment/close:***
 ```
@@ -619,11 +619,11 @@ Return values are identical with the definition contained in the [payment/init](
 ```
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.5/payment/refund <a name="payment-refund-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.6/payment/refund <a name="payment-refund-operation">&nbsp;</a>
 
 ------
 
-By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<newV1.5>eAPI v1.5 supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.</newV1.5>
+By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<newV1.5>eAPI v1.5 and higher supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.</newV1.5>
 
 | Item | Type | Description
 |---|---|---
@@ -638,7 +638,7 @@ By calling the operation, a request for refund to the payer is made. This is app
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/refund \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/refund \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -650,7 +650,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/refund \
 
 ####Return values
 
-Return values are identical with the definition contained in the [payment/init](eAPI-1.5-EN#payment-init-return-values) operation.
+Return values are identical with the definition contained in the [payment/init](eAPI-1.6-EN#payment-init-return-values) operation.
 
 This operation is processed asynchronously on payment gateway side, response parameter `paymentStatus` contains current payment status (which will be *Settled payment*), monitoring of payment changes is available  via  `payment/status` operation.
 
@@ -667,10 +667,10 @@ This operation is processed asynchronously on payment gateway side, response par
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.5/echo <a name="echo-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.6/echo <a name="echo-operation">&nbsp;</a>
 
 An additional operation which is used to verify the correctness of the request signature, and to check the response signature during the application development. The operation may be called using the POST method (parameters are sent in the request body in the JSON format) or using the GET method – the request contains items directly in the URL:
-https://api.platebnibrana.csob.cz/api/v1.5/echo/{merchantId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/echo/{merchantId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -683,7 +683,7 @@ https://api.platebnibrana.csob.cz/api/v1.5/echo/{merchantId}/{dttm}/{signature}
 
 ***Example of call using the POST method:***
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/echo \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/echo \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -694,7 +694,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/echo \
 
 ***Example of call using the GET method:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/echo/012345/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/echo/012345/20140425131559/base64-encoded-request-signature
 ```
 Note: Parameter values must be “URL encoded“.
 
@@ -704,7 +704,7 @@ Note: Parameter values must be “URL encoded“.
 | Item | Type | Description
 |---|---|---
 |**dttm**		|*String*|DDate and time of the response in the YYYYMMDDHHMMSS format
-|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.5-EN#operation-return-code)
+|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.6-EN#operation-return-code)
 |**resultMessage**|*String*|Text description of the operation result
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -719,10 +719,10 @@ Note: Parameter values must be “URL encoded“.
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.5/customer/info <a name="customer-info-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.6/customer/info <a name="customer-info-operation">&nbsp;</a>
 
 The operation to find out information about customers with remembered cards. The request contains items directly in the URL  :
-https://api.platebnibrana.csob.cz/api/v1.5/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -736,7 +736,7 @@ https://api.platebnibrana.csob.cz/api/v1.5/customer/info/{merchantId}/{customerI
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/customer/info/012345/cust123%40mail.com/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/customer/info/012345/cust123%40mail.com/20140425131559/base64-encoded-request-signature
 ```
 Note: parametr values must be „URL encoded“.
 
@@ -748,7 +748,7 @@ Note: parametr values must be „URL encoded“.
 |**customerId**	|*String*|customer ID from e-shop
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature
-|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.5-EN#operation-return-code)
+|**resultCode**|*Number*|Operation result, [see the List](eAPI-1.6-EN#operation-return-code)
 |**resultMessage**|*String*|Text description of the operation result
 |**signature**	|*String*|Request signature, BASE64 encoded
 
@@ -910,7 +910,7 @@ Use SHA-1 based algorithms for signing. For example in Java, you need to initiat
 In the *Payment initiation* operation, the parameters are signed as follows …
 
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/payment/init \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -957,7 +957,7 @@ When constructing the `MESSAGE_STRING` value, the order of the items in the JSON
 
 In the *adding transaction to settlement* operation, the `merchantID`, `payID` and `dttm` are signed as follows …
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/close \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -980,7 +980,7 @@ Transmitted parameters must be “URL encoded“.
 
 
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/customer/info/012345/cust123%40mail.com/20140425131559/url-encoded-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/customer/info/012345/cust123%40mail.com/20140425131559/url-encoded-signature
 ```
 ```
 MESSAGE_STRING = "012345|cust123@mail.com|20140425131559"
