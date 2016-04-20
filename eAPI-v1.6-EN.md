@@ -9,7 +9,7 @@ This  document describes the method of payment gateway integration into the e-sh
 New functions in eAPI v1.6 (compared to eAPI v1.5)
 ---
 
-New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and renamed) payment available in version 1.5 using the `payment/recurrent` method. Therefore we added [oneclick payment description](eAPI-1.6#opakovaná-platba-) and descriptions of new methods *[payment/oneclick/init](eAPI-1.6-EN#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6-EN#payment-oneclick-start-operation)*
+New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and renamed) payment available in version 1.5 using the `payment/recurrent` method. Therefore we added description of new methods *[payment/oneclick/init](eAPI-1.6-EN#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6-EN#payment-oneclick-start-operation)*
 
 eAPI v1.6 also adds the ability to set (on a transaction level) a dynamic TTL for your transactions (eAPI v1 and v.5 used a default value of 30 minutes) and multibranding (ability to use various logos and colour schemes with one Merchant ID). Parameters for these new features are included in [_payment/init_](eAPI-1.6-EN#payment-init-operation) description.
 
