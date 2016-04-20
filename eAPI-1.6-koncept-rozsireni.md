@@ -9,4 +9,4 @@ URL eAPI pro komunikaci s platební bránou je stále stejné, jednotlivá rozš
 
 ### Implementovaná rozšíření
 
-[Datum zúčtování transakce](eAPI-v1.6-trx-dates)
+[Datum zúčtování transakce](eAPI-v1.6-datum-transakce)
