@@ -53,3 +53,7 @@ Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na 
 ### Schválení barevného schématu
 
 Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta schémata, které nezajišťují dostatečnou čitelnost textů celkové částky, tlačítka zrušení transakce a kontaktních údajů obchodníka.
+
+### Multibranding - podpora více barevných schémat pro jednoho obchodníka 
+
+Prodáváte-li pod více značkami (např. jedna pro český a druhá pro evropský e-shop) a současně prodejcem je stále jedna firma (jedno IČO), můžete použít multibrandovou funkci brány. Od verze API 1.6 je možné ve volání `payment/init` specifikovat, jaké se má použít barevné schéma (parametr `colorSchemeVersion`). Stejně tak můžete řídit i zobrazované logo (parametr `logoVersion`). Používejte, prosím, vždy jen schválené verze.
