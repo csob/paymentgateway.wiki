@@ -1,12 +1,13 @@
 Payment Gateway eAPI
 ===
 
+<newV1.6>
+⚠️ **This API version 1.0 is still supported on the payment gateway, however we strongly suggest using the newest version 1.6. It brings [new features as well as improvements](https://github.com/csob/paymentgateway/wiki#new-features-in-the-gateway-v16-and-the-eapi-16). Version 1.6 also introduces the [API extension concept](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-extension-concept), which is not available on v1.0.**
+</newV1.6>
+
 ČSOB payment gateway processes transactions from e-shops using an API, which has two key functions. It is used for client payments in your e-shop (or a mobile application), but it also enables you to manage the payment life cycle, to make refunds for complaints, etc. Communication between your e-shop and the payment gateway is secured by electronic signatures of all requests and responses.
 
 The present document describes the method of payment gateway integration into the e-shop environment, both for client payments and payment management. The integration includes API implementation into your e-shop environment and secure communication, i.e. certificate generation and its exchange with the bank.
-
-### **This version 1 of eAPI is currently supported, but the up-to-date version of eAPI is v1.5. Please refer to the eAPI v1.5 specification to implement the gateway with all currently supported features. For overview of API versions, refer to the [wiki homepage](https://github.com/csob/paymentgateway/wiki#using-the-new-eapi), or [read the change log of the version 1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5-EN#new-functions-in-eapi-v15-compared-to-eapi-v1)**
-
 
 Glossary
 ---
