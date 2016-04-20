@@ -13,7 +13,9 @@ New eAPI 1.6 version adds the **_oneclick payment_**, which is an improved (and 
 
 eAPI v1.6 also adds the ability to set (on a transaction level) a dynamic TTL for your transactions (eAPI v1 and v.5 used a default value of 30 minutes) and multibranding (ability to use various logos and colour schemes with one Merchant ID). Parameters for these new features are included in [_payment/init_](eAPI-1.6#payment-init-operation) description.
 
-:warning: TODO odkaz na samostatnou stranku - koncept extensions, odkaz na jednotlive public extensions (pozor, maskClnRP je pro 1.6 jina nez pro 1.5)
+Payment gateway supports "extensions" in versions 1.6 and higher. Extensions will help you retrieve additional parameters that might be interesting for your use-cases, but would rather bother other merchants. Please read the [general description of the concept](eAPI-1.6-extension-concept). Currently available extensions are:
+
+[Detailed transaction processing and settlement date/time](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-trx-dates)
 
 </newV1.6>
 
@@ -834,7 +836,7 @@ Operation starts authorisation of the on click payment.
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**signature**	|*String*|Request signature, BASE64 encoded
 
-Note: the recurrent transaction will use the `closePayment` and `merchantData` parameters from the template for recurrent payment.
+Note: the one click transaction will use the `closePayment` and `merchantData` parameters from the template for one click payment.
 
 ------
 
