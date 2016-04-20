@@ -53,3 +53,7 @@ We strongly recommend that you test the logo in the integration environment (cal
 ### Colour scheme approval
 
 All colour schemes for production system are subject to approval by the bank. We will reject mainly those schemes that do not ensure sufficient contract of the text on the background, mainly on the cancel button and merchant information.
+
+### Multibranding
+
+Shops selling under multiple brands (the seller being one entity) can use the multibrading feature of the gateway. Starting with eAPI 1.6, you can set the colour scheme in the `payment/init` call (using the parameter `colorSchemeVersion`). Your logo can be set in the same way (parameter `logoVersion`). Please note you always need to use approved versions.
