@@ -160,7 +160,7 @@ This method will reverse the successfully completed transaction and will exclude
 This operation is called only if the transaction is not put in the queue for settlement automatically (this option is inactive during the payment initiation step). Calling this function will put the transaction in the queue for settlement; it can for instance be linked to the goods shipment in the e-shop.
 
 **Refund request** *[payment/refund](eAPI-1.6-EN#payment-refund-operation)*
-This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
+This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 and v1.6 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
 
 
 ----------
@@ -258,7 +258,7 @@ Please read the [business and design focused article](https://github.com/csob/pa
 
 Closing the payment only partially <a name="payment-close-desc">&nbsp;</a>
 ---
-eAPI v1.5 also newly allows you to close payment with an amount that is smaller than the originally authorised amount.
+eAPI v1.5 and v1.6 also newly allows you to close payment with an amount that is smaller than the originally authorised amount.
 
 Use this feature when delivering the order to customer only partially (i.e. you are unable to ship part of the purchase because the item is not available anymore or in time), or in case the price for the purchase known only when when shipping the purchase (i.e. groceries sold by weight). 
 However - you can always foresee these cases and all you need to do is not to close the payment automatically (`"closePayment": true`), but keep the payment “open” and close it when you know the exact amount.
@@ -303,7 +303,7 @@ Description of Method Parameters
 Parameters in **bold** are mandatory for calls.
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.5/payment/init <a name="payment-init-operation">&nbsp;</a>
+####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.6/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Item | Type | Description
 |---|---|---
@@ -351,7 +351,7 @@ Parameters in **bold** are mandatory for calls.
 
 ***Example of call:***
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/payment/init \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -432,10 +432,10 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 ----------
 
 
-####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.5/payment/process <a name="payment-process-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.6/payment/process <a name="payment-process-operation">&nbsp;</a>
 
 The request contains items directly in the URL
-https://api.platebnibrana.csob.cz/api/v1.5/payment/process/{merchantId}/{payId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/payment/process/{merchantId}/{payId}/{dttm}/{signature}
 
 Redirecting to the payment gateway after the previous payment initiation. Unlike the other eAPI operations (which can be sent using any http of the client from the merchant’s system and returns return values in the JSON format), the GET request must be sent from the payer’s browser in this case, the result is the payment gateway page.
 
@@ -451,7 +451,7 @@ Redirecting to the payment gateway after the previous payment initiation. Unlike
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/payment/process/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/payment/process/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
 ```
 The server returns redirect to the payment gateway page to display the request processing result …
 ```
@@ -488,10 +488,10 @@ Address: https://yourshop.com/gateway-return?payId=d165e3c4b624fBD&dttm=20140425
 Note: Parameter values are “URL encoded“.
 
 --------
-####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.5/payment/status <a name="payment-status-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.6/payment/status <a name="payment-status-operation">&nbsp;</a>
 
 The request contains items directly in the URL
-https://api.platebnibrana.csob.cz/api/v1.5/payment/status/{merchantId}/{payId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/payment/status/{merchantId}/{payId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -505,7 +505,7 @@ https://api.platebnibrana.csob.cz/api/v1.5/payment/status/{merchantId}/{payId}/{
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/payment/status/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/payment/status/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
 ```
 
 ####Return values
@@ -529,7 +529,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.5/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.6/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
 
 The operation reverses (i.e. cancels before the transaction is sent to the end-of-day procedure) an already authorised transaction. If such function is called for a transaction which has already left for the EoD procedure, an error returns. In this case a request for refund must be entered to reverse the transaction.
 
@@ -545,7 +545,7 @@ The operation reverses (i.e. cancels before the transaction is sent to the end-o
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/reverse \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/reverse \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -573,7 +573,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.5/payment/close <a name="payment-close-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.6/payment/close <a name="payment-close-operation">&nbsp;</a>
 
 The operation will add the transaction to settlement.
 
@@ -589,7 +589,7 @@ The operation will add the transaction to settlement.
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/close \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -617,11 +617,11 @@ Return values are identical with the definition contained in the [payment/init](
 ```
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.5/payment/refund <a name="payment-refund-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.6/payment/refund <a name="payment-refund-operation">&nbsp;</a>
 
 ------
 
-By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<newV1.5>eAPI v1.5 supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.</newV1.5>
+By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<newV1.5>eAPI v1.5 and v1.6 supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.</newV1.5>
 
 | Item | Type | Description
 |---|---|---
@@ -636,7 +636,7 @@ By calling the operation, a request for refund to the payer is made. This is app
 
 ***Example of call:***
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/refund \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/refund \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -665,10 +665,10 @@ This operation is processed asynchronously on payment gateway side, response par
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.5/echo <a name="echo-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.6/echo <a name="echo-operation">&nbsp;</a>
 
 An additional operation which is used to verify the correctness of the request signature, and to check the response signature during the application development. The operation may be called using the POST method (parameters are sent in the request body in the JSON format) or using the GET method – the request contains items directly in the URL:
-https://api.platebnibrana.csob.cz/api/v1.5/echo/{merchantId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/echo/{merchantId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -681,7 +681,7 @@ https://api.platebnibrana.csob.cz/api/v1.5/echo/{merchantId}/{dttm}/{signature}
 
 ***Example of call using the POST method:***
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/echo \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/echo \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -692,7 +692,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/echo \
 
 ***Example of call using the GET method:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/echo/012345/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/echo/012345/20140425131559/base64-encoded-request-signature
 ```
 Note: Parameter values must be “URL encoded“.
 
@@ -717,10 +717,10 @@ Note: Parameter values must be “URL encoded“.
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.5/customer/info <a name="customer-info-operation">&nbsp;</a>
+####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.6/customer/info <a name="customer-info-operation">&nbsp;</a>
 
 The operation to find out information about customers with remembered cards. The request contains items directly in the URL  :
-https://api.platebnibrana.csob.cz/api/v1.5/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
+https://api.platebnibrana.csob.cz/api/v1.6/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
 
 | Item | Type | Description
 |---|---|---
@@ -734,7 +734,7 @@ https://api.platebnibrana.csob.cz/api/v1.5/customer/info/{merchantId}/{customerI
 
 ***Example of call:***
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/customer/info/012345/cust123%40mail.com/20140425131559/base64-encoded-request-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/customer/info/012345/cust123%40mail.com/20140425131559/base64-encoded-request-signature
 ```
 Note: parametr values must be „URL encoded“.
 
@@ -908,7 +908,7 @@ Use SHA-1 based algorithms for signing. For example in Java, you need to initiat
 In the *Payment initiation* operation, the parameters are signed as follows …
 
 ```
-curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.5/payment/init \
+curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.6/payment/init \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -955,7 +955,7 @@ When constructing the `MESSAGE_STRING` value, the order of the items in the JSON
 
 In the *adding transaction to settlement* operation, the `merchantID`, `payID` and `dttm` are signed as follows …
 ```
-curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.5/payment/close \
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.6/payment/close \
 -H "Content-Type:application/json" \
 -d '{
   "merchantId":"012345",
@@ -978,7 +978,7 @@ Transmitted parameters must be “URL encoded“.
 
 
 ```
-curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.5/customer/info/012345/cust123%40mail.com/20140425131559/url-encoded-signature
+curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.6/customer/info/012345/cust123%40mail.com/20140425131559/url-encoded-signature
 ```
 ```
 MESSAGE_STRING = "012345|cust123@mail.com|20140425131559"
