@@ -245,7 +245,7 @@ Platbu na klik provede obchodník následovně:
 - výsledek autorizace obchodník ověří pomocí volání `payment/status`
 </newV1.6>
 
-Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymentgateway/wiki/Opakovaná-platba), ve kterém se dočtete o pravidlech (banky a karetních asociací), které je třeba dodržet. Připravili jsme pro vás i několik doporučení jak platbu na klik nejlépe implementovat.
+Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik), ve kterém se dočtete o pravidlech (banky a karetních asociací), které je třeba dodržet. Připravili jsme pro vás i několik doporučení jak platbu na klik nejlépe implementovat.
  
 > Upozornění: vzhledem k charakteru platby na klik se vlastní zpracování následných plateb provádí bez interakce s plátcem / držitelem karty, tzn. probíhá bez zadávání CVC kódu a bez 3DS ověření. 
 
