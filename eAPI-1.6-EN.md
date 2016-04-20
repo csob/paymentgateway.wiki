@@ -19,7 +19,7 @@ API extensions bring new functionality without any impact on the core API method
 
 [Extension concept description](eAPI-1.6-extension-concept)
 
-[eAPI 1.6 extension - trx dates](eAPI-1.6-trx-dates)
+[eAPI 1.6 extension - trx dates](eAPI-v1.6-trx-dates)
 
 </newV1.6>
 
