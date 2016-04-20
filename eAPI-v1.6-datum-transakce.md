@@ -1,7 +1,7 @@
 eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce
 ===
 
-Toto [rozšíření (extension)](eAPI-1.6-extension-concept) předává v operaci `payment/status` údaje o datumu a času vytvoření transakce, její autorizaci a zúčtování. 
+Toto [rozšíření (extension)](eAPI-1.6-koncept-rozsireni) předává v operaci `payment/status` údaje o datumu a času vytvoření transakce, její autorizaci a zúčtování. 
 
 Obchodník musí mít tuto funkcionalitu na platební bráně povolenou.
 
