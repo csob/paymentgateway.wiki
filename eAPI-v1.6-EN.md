@@ -252,7 +252,7 @@ Oneclick payments are then executed using a new method:
 - merchant checks the result of the payment using the `payment/status` call.
 </newV1.6>
 
-Please read the [business and design focused article](https://github.com/csob/paymentgateway/wiki/Oneclick-payment) that describes the oneclick payment in the business context and compliance rules of the bank and card associations. We have also prepared a few best practices for oneclick payment implementation.
+Please read the [business and design focused article](https://github.com/csob/paymentgateway/wiki/One-Click-Payment) that describes the oneclick payment in the business context and compliance rules of the bank and card associations. We have also prepared a few best practices for oneclick payment implementation.
  
 > Please note that the processing of the oneclick payment is executed between the e-shop and payment gateway. There is no interaction between the customer and the gateway, even no involvement of the customer's web browser. 
 
