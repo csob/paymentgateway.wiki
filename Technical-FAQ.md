@@ -13,7 +13,7 @@ To create and verify signature use algorithm based on SHA-1. For example in Java
 
 ## Can the cart contain multiple items?
 
-The eAPI v1 requires at least one (e.g.”credit top-up) and maximum two cart (e.g. “mobile phone” and “shipping”) items. Future versions will introduce a new cart with broader options. 
+The eAPI v1, v1.5, v1.6 requires at least one (e.g.”credit top-up) and maximum two cart (e.g. “mobile phone” and “shipping”) items. Future versions will introduce a new cart with broader options. 
 
 ## I am getting response code 900 when calling payment/init operation
 
