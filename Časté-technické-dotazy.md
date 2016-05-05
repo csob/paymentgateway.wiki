@@ -14,7 +14,7 @@ Pro podepisování je potřeba použít algoritmus založený na SHA-1. Napřík
 
 ## Kolik může košík obsahovat položek?
 
-Ve verzi v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
+Ve verzi v1, v1.5, v1.6 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
 
 ## Při odesílání payment/init se vrací chybový kód 900
 
