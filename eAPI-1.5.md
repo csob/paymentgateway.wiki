@@ -12,7 +12,8 @@ Tato dokumentace popisuje způsob integrace platební brány do prostředí e-sh
 Funkční změny vůči eAPI v1
 ---
 
-V nové verzi eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
+V no
+ eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
 - doplněn [popis opakované platby](eAPI-1.5#opakovaná-platba-) a popis nové operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
 
@@ -345,7 +346,7 @@ Popis parametrů jednotlivých metod
 
 ***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA*
 
-**POZOR:** Ve verzi v1.5 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
+**POZOR:** Od verze v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
 
 ------
 
