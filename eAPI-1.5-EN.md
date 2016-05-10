@@ -345,7 +345,7 @@ Parameters in **bold** are mandatory for calls.
 
 ***Note:** If the amount=0, the cart content display on the payment gateway will indicate the text FREE*
 
-**CAUTION:** In version v1, at least 1 item (e.g. “credit charge”) and at most 2 items must be in the cart (e.g. “purchase for my shop” and “shipment costs”). The limit is caused by the graphic layout of the payment gateway, in another version the limit will be much higher.
+**CAUTION:** At least 1 item (e.g. “credit charge”) and at most 2 items must be in the cart (e.g. “purchase for my shop” and “shipment costs”). The limit is caused by the graphic layout of the payment gateway, in another version the limit will be much higher.
 
 ------
 
