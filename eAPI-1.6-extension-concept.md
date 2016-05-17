@@ -10,3 +10,5 @@ Extensions are not specific API operations. Extensions are integrated into the e
 ### List of currently implemented extensions
 
 [Transaction settlement date information](eAPI-v1.6-trx-dates)
+
+[Masked card number & card expiration for One Click Payment templates](eAPI-v1.6-mask-cln)
