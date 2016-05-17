@@ -17,7 +17,15 @@ Payment gateway supports "extensions" in versions 1.6 and higher. Extensions wil
 
 [Detailed transaction processing and settlement date/time](eAPI-v1.6-trx-dates)
 
+[Masked card number & card expiration for One Click Payment templates](eAPI-v1.6-mask-cln)
 </newV1.6>
+
+Document changelog (small changes without feature impact)
+---
+
+- [17.05.2016] added extension [Masked card number & card expiration for One Click Payment templates](eAPI-v1.6-mask-cln)
+
+
 
 Glossary
 ---
