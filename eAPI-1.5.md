@@ -12,7 +12,7 @@ Tato dokumentace popisuje způsob integrace platební brány do prostředí e-sh
 Funkční změny vůči eAPI v1
 ---
 
-V no
+Od verze
  eAPI 1.5 byla doplněna platební metoda **_opakovaná platba_**. Dále byla upravena operace `payment/refund` o _**možnost částečného refundu**_.
 - doplněn [popis opakované platby](eAPI-1.5#opakovaná-platba-) a popis nové operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - doplněn popis a parametry u stávající operace *[payment/refund](eAPI-1.5#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* pro částečný refund 
