@@ -10,3 +10,5 @@ URL eAPI pro komunikaci s platební bránou je stále stejné, jednotlivá rozš
 ### Implementovaná rozšíření
 
 [Datum zúčtování transakce](eAPI-v1.6-datum-transakce)
+
+[Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
