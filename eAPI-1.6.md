@@ -18,7 +18,14 @@ Od eAPI v1.6 byl doplněn koncept API rozšíření - přinášejí nové funkci
 
 [eAPI 1.6 extension - datum vytvoření, autorizace a zúčtování transakce](eAPI-v1.6-datum-transakce)
 
+[Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
+
 </newV1.6>
+
+Změny dokumentu od vydání (bez funkčního dopadu)
+---
+
+- [17.05.2016] doplněno eAPI rozšíření  [Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
 
 Slovníček nejdůležitějších pojmů
 ---
