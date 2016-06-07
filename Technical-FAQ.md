@@ -9,7 +9,7 @@ In most of the cases, the reason is the wrong signature. The most common mistake
 
 To create and verify signature use algorithm based on SHA-1. For example in Java for getting instance of class `java.security.Signature` use algorithm "SHA1withRSA", in PHP use "OPENSSL_ALGO_SHA1", default algorithm for `openssl_sign()` a `openssl_verify()` functions.
 
-[Example of crypto operations in Java](https://github.com/csob/paymentgateway/blob/master/eshop-integration/eAPI/v1.5/java/eAPI-v15-connector/src/main/java/cz/monetplus/mips/eapi/v15/service/CryptoServiceImpl.java)
+[Example of crypto operations in Java](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/java/eAPI-v16-connector/src/main/java/cz/monetplus/mips/eapi/v16/service/CryptoServiceImpl.java)
 
 [Example of crypto operations in .NET](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/dotNET/CsobGatewayExampleSnippet.cs)
 
