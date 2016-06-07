@@ -32,7 +32,7 @@ správně:
 
 ## Jak načíst veřejný klíč ve formátu PEM?
 
-Veřejný klíč platební brány potřebný na straně obchodníka k ověření podpisu odpovědi je distribuován v textovém PEM formátu. Níže jsou uvedeny příklady jeho inicializace před vlastním použitím v programovacích jazycích Java a PHP.
+Veřejný klíč platební brány potřebný na straně obchodníka k ověření podpisu odpovědi je distribuován v textovém PEM formátu. Níže jsou uvedeny příklady jeho inicializace před vlastním použitím v programovacích jazycích Java, PHP a pro platformu .NET.
 
 ### JAVA
 
@@ -58,6 +58,11 @@ $content = fread ($fp, filesize ( $publicKeyFileName ) );
 fclose ( $fp );
 $publicKey = openssl_get_publickey ( $content );
 ```
+
+### .NET
+
+Ukázka načítání klíče pro podepisování a ověřování podpisu je [v samostatném snippetu]
+(https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/dotNET/CsobGatewayExampleSnippet.cs)
 
 ## Při odeslání payment/process se vrací http status 404, not found
 
