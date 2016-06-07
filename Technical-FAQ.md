@@ -58,6 +58,10 @@ fclose ( $fp );
 $publicKey = openssl_get_publickey ( $content );
 ```
 
+### .NET
+
+Example of sign() and verify() operations [in this snippet](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/dotNET/CsobGatewayExampleSnippet.cs)
+
 ## The payment/process call returns http status 404, not found
 
 Operation [`payment/process`](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version)#get--httpsapiplatebnibranacsobczapiv1paymentprocess-) is called using the `GET` method. Please make sure that the last portion of the URL - `signature` parameter - is "URL encoded". The signature is transmitted to the gateway as Base64 encoded, therefore contains with a high probability the `/` character. Payment gateway will not accept the incorrectly formatted request (as it can not load the `signature`).
