@@ -11,6 +11,8 @@ To create and verify signature use algorithm based on SHA-1. For example in Java
 
 [Example of crypto operations in Java](https://github.com/csob/paymentgateway/blob/master/eshop-integration/eAPI/v1.5/java/eAPI-v15-connector/src/main/java/cz/monetplus/mips/eapi/v15/service/CryptoServiceImpl.java)
 
+[Example of crypto operations in .NET](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/dotNET/CsobGatewayExampleSnippet.cs)
+
 ## Can the cart contain multiple items?
 
 The eAPI v1, v1.5, v1.6 requires at least one (e.g.”credit top-up) and maximum two cart (e.g. “mobile phone” and “shipping”) items. Future versions will introduce a new cart with broader options. 
