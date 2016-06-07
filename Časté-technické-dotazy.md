@@ -12,6 +12,8 @@ Pro podepisování je potřeba použít algoritmus založený na SHA-1. Napřík
 
 [Příklad podepisování v Javě](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/java/eAPI-v16-connector/src/main/java/cz/monetplus/mips/eapi/v16/service/CryptoServiceImpl.java)
 
+[Příklad podepisování v .NET](https://github.com/csob/paymentgateway/blob/master/Integration%20Examples/eAPI%20v1.6/dotNET/CsobGatewayExampleSnippet.cs)
+
 ## Kolik může košík obsahovat položek?
 
 Ve verzi v1, v1.5, v1.6 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky (například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
