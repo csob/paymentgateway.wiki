@@ -3,7 +3,7 @@ The gateway allows you further personalization by setting a colour scheme, which
 <a href="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png"><img src="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png" height="428"/></a>
 <a href="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png"><img src="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png" height="428"></a>
 
-**Colour #1** = Merchant details text
+**Colour #1** = Merchant details text and cancel button background text
 
 **Colour #2** = Merchant column background / Cart background on the mobile 
 
@@ -23,7 +23,7 @@ The gateway allows you further personalization by setting a colour scheme, which
 
 3. The total amount text is always white. Use a contrasting colour #4 for the ribbon. The total amount is visually the most important information you want to show the customer. 
 
-4. Colour #6 is the cancel button background, please use a light colour to ensure readability of the text. 
+4. Colour #6 is the cancel button background, please use a light colour to ensure readability of the text, which inherits the colour #1. 
 
 5. Combine the text colour (#1) and background colour (#2) in a contrasting way to make the text stand out. Please note that the colour #1 sets also the text colour in the basket, which has always a white background on desktop, but has background colour #2 on mobile. 
 
