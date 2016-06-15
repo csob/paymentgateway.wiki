@@ -3,7 +3,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 <a href="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png"><img src="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png" height="428"/></a>
 <a href="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png"><img src="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png" height="428"></a>
 
-**Barva #1** = Barva textu kontaktních údajů a košíku
+**Barva #1** = Barva textu kontaktních údajů, košíku a textu tlačítka zrušení transakce
 
 **Barva #2** = Barva pozadí sloupce / Barva košíku a kontaktních údajů obchodníka na mobilu
 
@@ -21,11 +21,11 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 2. Barvy #4 a #5 nesmí být stejné. V opačném případě nebude vidět tlačítko rozbalení košíku na mobilu. Barvu #5 doporučujeme nastavit stejnout jako barvu #6 (protože pozadí částky je vždy tmavé a barva #6 by měla být ze všech použitých barev nejsvětlejší)
 
-3. Text celkové částky je vždy bílý. Volbou barvy zajistěte čitelnost textu.
+3. Text celkové částky je vždy bílý. Volbou barvy pozadí (barva #4) zajistěte čitelnost textu.
 
-4. Barva #6 vyplňuje tlačítko zrušení transakce, jehož text je vždy černý. Volbou barvy zajistěte čitelnost textu.
+4. Barva #6 vyplňuje tlačítko zrušení transakce, jehož text je barvou #1. Kombinací barev zajistěte čitelnost textu.
 
-5. Barva textu #1 ovlivňuje i barvu písma v košíku, jehož pozadí je na desktopu vždy bílé. Současně na mobilu odpovídá barva pozadí košíku barvě #2. 
+5. Barva textu #1 nastavuje i barvu písma v košíku, jehož pozadí je na desktopu vždy bílé. Současně na mobilu odpovídá barva pozadí košíku barvě #2. 
 
 6. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu. Současně nevolte barvu textu #1 příliš světlou a barvu pozadí #2 příliš tmavou tak, aby byl text v košíku čitelný jako na neměnném bílém pozadí na desktopu, tak na barevném pozadí (#2) na mobilu. 
 
