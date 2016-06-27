@@ -11,7 +11,7 @@ Date and time of transaction creation on payment gateway during `payment/init` c
 
 ### Authorisation date and time
 
-Date and time of authorisation, more precisely it's time of start of authorisation process on the payment gateway (after parameters are validated, before authorisation request is sent to authorisation processor system). Format is `YYYYMMDDHHMMSS`.
+Date and time of authorisation, more precisely it's time of start of authorisation process on the payment gateway (after parameters are validated, before authorisation request is sent to authorisation processor system). Format is `YYMMDDHHMMSS`.
 
 ### Settlement date
 
@@ -34,7 +34,7 @@ Parameters in **bold** will always be returned
 |**extension**|*String*|Extension ID (assigned by the gateway). It is always `trxDates` for this particular extension.
 |**dttm**|*String*|Date and time of response `YYYYMMDDHHMMSS`
 |**createdDate**|*String*|Date and time of transaction creation, `YYYY-MM-DD'T'HH:MM:SS.SSS'Z'` format.
-|*authDate*|*String*|Date and time of authorisation, `YYYYMMDDHHMMSS` format, present only if transaction is in authorised
+|*authDate*|*String*|Date and time of authorisation, `YYMMDDHHMMSS` format, present only if transaction is in authorised
 |*settlementDate*|*String*|Date of transaction settlement, `YYYYMMDD` format, present only if transaction is waiting for settlement or settled.
 |**signature**|*String*|Extension signature, BASE64 encoded
 
