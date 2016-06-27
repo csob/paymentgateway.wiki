@@ -11,7 +11,7 @@ Datum a čas založení transakce na platební bráně v rámci operace `payment
 
 ### Datum a čas autorizace
 
-Úplně přesně se jedná o okamžik začátku zpracování v autorizační části platební brány (po validaci parametrů, těsně před odesláním požadavku na autorizaci). Formát `YYYYMMDDHHMMSS` (přesnost na sekundy).
+Úplně přesně se jedná o okamžik začátku zpracování v autorizační části platební brány (po validaci parametrů, těsně před odesláním požadavku na autorizaci). Formát `YYMMDDHHMMSS` (přesnost na sekundy).
 
 ### Datum zúčtování
 
@@ -34,7 +34,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 |**extension**|*String*|ID rozšíření (přidělené na základě konfigurace platební bránou). Pro toto rošíření bude vždy nastaveno na konstantu `trxDates`.
 |**dttm**|*String*|Datum a čas odpovědi ve formátu `YYYYMMDDHHMMSS`
 |**createdDate**|*String*|Datum a čas vytvoření transakce na platební bráně, formát `YYYY-MM-DD'T'HH:MM:SS.SSS'Z'`
-|*authDate*|*String*|Datum a čas autorizace, formát `YYYYMMDDHHMMSS`, vyplněno pouze pokud je transakce autorizovaná
+|*authDate*|*String*|Datum a čas autorizace, formát `YYMMDDHHMMSS`, vyplněno pouze pokud je transakce autorizovaná
 |*settlementDate*|*String*|Datum zúčtování transakce, formát `YYYYMMDD`, vyplněno pouze pokud je transakce zařazena do zúčtování nebo je již zúčtována.
 |**signature**|*String*|Podpis rozšíření, kódováno v BASE64
 
