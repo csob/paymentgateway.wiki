@@ -10,10 +10,6 @@ Funkční změny vůči eAPI v1.5
 
 V nové verzi eAPI 1.6 byla doplněna platební metoda **_Platba na klik_**. Jedná se o přejmenování a vylepšení původní "opakované platby", která je v eAPI 1.5 dostupná pomocí operace `payment/recurrent`. Platba na klik umožňuje rychlejší platbu klientům, kteří již dříve v e-shopu nakupovali a dali souhlas s uložením karty. V anglosaském prostředí je známá často jako "card on file". Pro platbu na klik je doplněn [její popis](eAPI-1.6#platba-na-klik-) a popis souvisejících nových operací *[payment/oneclick/init](eAPI-1.6#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6#payment-oneclick-start-operation)*
 
-Změny dokumentu od vydání (bez funkčního dopadu)
----
-
-- [27.06.2016] povolené hodnoty parametru `currency` v operaci `payment/init` a `payment/oneclick/init` doplněny o hodnotu `HUF` a `PLN`
 
 **Koncept API rozšíření (extensions)**
 
@@ -31,6 +27,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 ---
 
 - [17.05.2016] doplněno eAPI rozšíření  [Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
+- [27.06.2016] povolené hodnoty parametru `currency` v operaci `payment/init` a `payment/oneclick/init` doplněny o hodnotu `HUF` a `PLN`
 
 Slovníček nejdůležitějších pojmů
 ---
