@@ -10,6 +10,11 @@ Funkční změny vůči eAPI v1.5
 
 V nové verzi eAPI 1.6 byla doplněna platební metoda **_Platba na klik_**. Jedná se o přejmenování a vylepšení původní "opakované platby", která je v eAPI 1.5 dostupná pomocí operace `payment/recurrent`. Platba na klik umožňuje rychlejší platbu klientům, kteří již dříve v e-shopu nakupovali a dali souhlas s uložením karty. V anglosaském prostředí je známá často jako "card on file". Pro platbu na klik je doplněn [její popis](eAPI-1.6#platba-na-klik-) a popis souvisejících nových operací *[payment/oneclick/init](eAPI-1.6#payment-oneclick-init-operation)* a *[payment/oneclick/start](eAPI-1.6#payment-oneclick-start-operation)*
 
+Změny dokumentu od vydání (bez funkčního dopadu)
+---
+
+- [27.06.2016] povolené hodnoty parametru `currency` v operaci `payment/init` a `payment/oneclick/init` doplněny o hodnotu `HUF` a `PLN`
+
 **Koncept API rozšíření (extensions)**
 
 Od eAPI v1.6 byl doplněn koncept API rozšíření - přinášejí nové funkcionality bez vlivu na základní konstrukci API volání a lze je přidávat jednodušším způsobem, protože nemají vliv na výpočet podpisu volání.
@@ -320,7 +325,7 @@ Popis parametrů jednotlivých metod
 |**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <newV1.6>`oneclickPayment`</newV1.6>
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-1.6#return-params)
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
@@ -796,7 +801,7 @@ Operace provede platbu na klik. Podmínkou je, že existuje autorizovaná platba
 |**orderNo**		|*String*|Referenční číslo objednávky využíné pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic. 
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
-|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
+|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
 |description		|*String*|Stručný popis nákupu. Maximální délka 255 znaků. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
