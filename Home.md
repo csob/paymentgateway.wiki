@@ -24,7 +24,7 @@ Do verze 1.5 měl klient na zaplacení vždy 30 minut. Ve verzi 1.6 můžete ten
 
 **Vlastní generování klíčů**
 
-Nechcete-li použít pro generování šifrovacích klíčů (nutných pro podepisování požadavků na platební bránu) použít náš online generátor, můžete si klíče vygenerovat sami a bance pouze poskytnout veřejnou část pro validaci podpisu. 
+Nechcete-li použít pro generování šifrovacích klíčů (nutných pro podepisování požadavků na platební bránu) náš online generátor, můžete si klíče vygenerovat sami a bance pouze poskytnout veřejnou část pro validaci podpisu. 
 
 **Podpora multibrandingu**
 
@@ -38,7 +38,7 @@ API rozšíření přinášejí nové funkcionality bez vlivu na základní kons
 
 Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou, návod jak simulovat různé transakční stavy a jaké používat testovací karty.
 
-V současné době jsou podporovány verze 1.0 a 1.5. 
+V současné době jsou podporovány verze 1.0, 1.5 a 1.6. 
 
 | Verze eAPI | Uvedeno | Nedoporučeno | Ukončeno| Nové funkce a změny
 |:---:|:--:|:---:|:---:|:---
@@ -112,7 +112,7 @@ API extensions bring new functionality without any impact on the core API method
 
 Please read the documentation (in this wiki) carefuly before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please confult the FAQ (both [commercial](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues) and [technical](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
 
-We currently support versions 1.0 and 1.5.
+We currently support versions 1.0, 1.5 and 1.6.
 
 | eAPI version | Launched | Deprecated | Discontinued | New features and changes
 |:---:|:---:|:---:|:---:|:---
