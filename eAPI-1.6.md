@@ -406,7 +406,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.6#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.6#trx-life-cycle) 
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.6#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
