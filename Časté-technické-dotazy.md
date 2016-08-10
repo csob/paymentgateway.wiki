@@ -72,3 +72,6 @@ Operace [`payment/process`](https://github.com/csob/paymentgateway/wiki/eAPI-v1-
 
 ## Legacy API (migrace z GP Webpay) a ověření stavu platby
 Legacy API neumožňuje ověření stavu platby. Operace [`payment/status`] je podporovaná v [eAPI](https://github.com/csob/paymentgateway/wiki/eApi-v1-CZ#payment-status-operation)
+
+## Jaké časové pásmo použít pro vyplnění hodnoty parametru dttm?
+Pro parametr `dttm` posílaný v požadavcích na platební bránu doporučujeme vyplnit hodnotu pro časové pásmo `Europe/Prague`. Stejné časové pásmo je použito pro vyplnění parametru `dttm` v odpovědích z platební brány. Přínosem pro obchodníka bude snažší orientace při dohledávání případných problémů v odesílaných požadavcích, platební brána nicméně nijak nekontroluje nastavené časové pásmo, tento parametr je primárně použit pro výpočet podpisu. 
