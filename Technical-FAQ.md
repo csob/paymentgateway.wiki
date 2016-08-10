@@ -70,3 +70,6 @@ Operation [`payment/process`](https://github.com/csob/paymentgateway/wiki/eAPI-v
 
 ## Legacy API (migration from GP Webpay) - how to call the transaction status
 Legacy API does not support the transaction status enquiry. The operation [`payment/status`] is supported the new [new eAPI](https://github.com/csob/paymentgateway/wiki/eApi-v1-(English-version)#payment-status-operation)
+
+## What time zone should I use for dttm parameter?
+The recommended settings is `Europe/Prague` timezone. The same settings is used in responses sent from payment gateway. The main benefit for merchant is easier tracking of sent communication, however payment gateway does not validate timezone of `dttm` parameter, this parameter is primarily used for signature computing.
