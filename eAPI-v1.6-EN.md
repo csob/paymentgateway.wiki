@@ -406,7 +406,7 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 |**dttm**|*String*|Date and time of the response in the YYYYMMDDHHMMSS format
 |**resultCode**|*Number*|Operation result, [see the List](eAPI-1.6-EN#operation-return-code)
 |**resultMessage**|*String*|Text description of operation result
-|paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-1.6-EN#transaction-life-cycle) 
+|paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-1.6-EN#transaction-life-cycle), will be set only if `resultCode` is `0`
 |authCode|*String*|Payment Authorisation code. It returns only if the payment’s status is *Payment confirmed* (4) or *Waiting for settlement* (7) or *payment settled* (8)
 |**signature**|*String*|Response signature, BASE64 encoded
 
