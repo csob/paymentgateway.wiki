@@ -73,3 +73,6 @@ Legacy API does not support the transaction status enquiry. The operation [`paym
 
 ## What time zone should I use for dttm parameter?
 The recommended settings is `Europe/Prague` timezone. The same settings is used in responses sent from payment gateway. The main benefit for merchant is easier tracking of sent communication, however payment gateway does not validate timezone of `dttm` parameter, this parameter is primarily used for signature computing.
+
+## What encoding should I use in JSON requests?
+Please use UTF-8 encoding in JSON requests in eAPI calls.
