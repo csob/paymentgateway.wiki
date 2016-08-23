@@ -75,3 +75,6 @@ Legacy API neumožňuje ověření stavu platby. Operace [`payment/status`] je p
 
 ## Jaké časové pásmo použít pro vyplnění hodnoty parametru dttm?
 Pro parametr `dttm` posílaný v požadavcích na platební bránu doporučujeme vyplnit hodnotu pro časové pásmo `Europe/Prague`. Stejné časové pásmo je použito pro vyplnění parametru `dttm` v odpovědích z platební brány. Přínosem pro obchodníka bude snažší orientace při dohledávání případných problémů v odesílaných požadavcích, platební brána nicméně nijak nekontroluje nastavené časové pásmo, tento parametr je primárně použit pro výpočet podpisu. 
+
+## Jaké kódování použít pro české znaky v JSON datech?
+Texty předávané v JSON požadavcích je potřeba kódovat v UTF-8.
