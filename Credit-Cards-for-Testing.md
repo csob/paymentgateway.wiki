@@ -40,7 +40,7 @@ If you want to test as fast as possible, use the card without 3D-Secure (listed 
 |:-:|---
 |**5332290001000202**|Use this card to test declined oneclick payment (e.g. due to insufficient funds) when using the `payment/recurrent` method (v1 and v1.5) or `payment/oneclick/start` (v1.6). Register this card for oneclick payment (this transaction will be authorised). Then try to pay using this card under the oneclick payment scheme and make your e-shop processes the transaction decline properly.
 
-## Testing of ČSOB card limitations
+## Testing of issuer and regional limitations
 
 | Card number | Description
 |:-:|---
