@@ -38,11 +38,13 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |:-:|---
 |**5332290001000202**|Určeno pro test zamítnutí platby (z jakéhokoli důvodu, např. nedostatek prostředků) při volání `payment/recurrent` (v1 a v1.5) nebo `payment/oneclick/start` (v1.6). Test proveďte tak, že nejprve kartu zaregistrujete pro příslušného klienta e-shopu pro prvotní platbu (tato transakce bude autorizována). Následně použijte kartu pro platbu na klik a ověřte, že e-shop korektně zpracuje zamítavou odpověď z brány.
 
-## Testovací karty ČSOB
+## Testovací karty dle regionů a vydavatelů
 
 | Číslo karty | Popis
 |:-:|---
 |**4407520211155310**|Určeno pro test restrikce akceptace na ČSOB karty. Tuto kartu použijí při testování pouze obchodníci, kteří chtějí akceptovat pouze karty ČSOB. Většiny obchodníků se proto tento test netýká. 
+|**4550550001000207**|Určeno pro test restrikce karty vydané v České republice a na Slovensku. Tuto kartu použijí při testování pouze obchodníci, kteří chtějí akceptovat pouze karty vydané v ČR a SR. Karta simuluje kartu vydanou v jiné evropské zemi. 
+|**4543320001000205**|Určeno pro test restrikce karty vydané mimo Evropu. Karta simuluje kartu vydanou v USA.
 
 
 ## Pravidla pro autorizace transakcí 
