@@ -45,6 +45,8 @@ If you want to test as fast as possible, use the card without 3D-Secure (listed 
 | Card number | Description
 |:-:|---
 |**4407520211155310**|If you intend to limit your card acceptance to ČSOB cards only, please use this card for testing. All other cards will not be usable - you will receive the in-line validation error "merchant accepts ČSOB cards only" when entering the card to the gateway. 
+|**4550550001000207**|Simulates card issued in the CZ & SK region. Use this card in case you want to test acceptance limitation to cards issues only in the Czech republic and Slovakia. This card simulates a card issued in other European country. 
+|**4543320001000205**|Simulates card issued outside of Europe. Use this card in case you want to test acceptance limitation to cards issues only in Europe. This card simulates a card issued in the USA. 
 
 ## Transaction authorization rules
 
