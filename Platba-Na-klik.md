@@ -23,7 +23,7 @@ Při zakládání platby Na klik je bezpodmínečně nutné získat souhlas klie
 
 ### Kdy platba Na klik končí, nebo je zrušena 
 
-V rámci schématu platby Na klik nemá klient možnost zrušit souhlas s prováděním následných transakcí podáním pokynu na webu obchodníka. Následné transakce již nelze provádět proti kartě, která expirovala. Existují však ještě dalsí případy, kdy zaniká možnost provádět platby Na klik. 
+V rámci schématu platby Na klik nemá klient možnost zrušit souhlas s prováděním následných transakcí podáním pokynu na webu obchodníka. Následné transakce již nelze provádět proti kartě, která expirovala. Existují však ještě další případy, kdy zaniká možnost provádět platby Na klik. 
 
 1. Registrační transakce nebyla dokončena - pokud není registrační transakce dokončena a neprojde kompletním clearingem, nemůže být považována za registrační transakci k opakované platbě. 
 
