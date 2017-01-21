@@ -1,1 +1,21 @@
-tbd
+<p align="center">
+[[/img/eet/etrzbylogo.jpg | height=200px]]
+</p>
+
+Platební brána ČSOB nabízí akceptaci platebních karet, které jsou (bez ohledu na provedení transakce v prostředí platebního terminálu nebo eCommerce) jednou z platebních metod, podléhajících hlášení tržeb do EET. V souvislosti s náběhem druhé vlny EET k 1.3.2017 pracujeme na zprovoznění podpory EET pro platební metody, akceptované platební bránou ČSOB. Služba EET na platební bráně doplní [již existující řešení EET pro platební terminály (POS)](https://www.csob.cz/portal/podnikatele-firmy-a-instituce/produkty/ucty-a-platebni-styk/platebni-karty-a-akceptace-karet/elektronicka-evidence-trzeb), které ČSOB úspěšně provozuje již od spuštění EET v prosinci 2016.
+
+EET řešení na platební bráně zajistí hlášení tržeb uskutečněných platebními metodami, které si sám obchodník zvolí k nahlášení (řešení je tedy univerzální a nevztahuje se jen na platební karty). Součástí zpracování vratky platební transakce na platební bráně bude nově možnost odhlášení části, nebo celé tržby.
+
+## Technické řešení a implementace do e-shopu
+
+Technicky je podpora EET řešena pomocí eAI rozšíření, které staví na [konceptu rozšíření](/wiki/eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](/wiki/Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](/wiki/Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce na platební bráně).  
+
+## Harmonogram zprovozňování služby EET na platební bráně
+
+1. **Vydání technické specifikace EET rozšíření eAPI** do 27.1.2017
+1. **Zprovoznění integračního prostředí na iBráně** do 3.2.2017
+1. **Spuštění do ostrého povozu** 17.2.2017
+
+## Novinky a průběžné informace o přípravách služby EET
+
+21.1.2017: zveřejnění základních informací, [často kladených otázek](/Časté-otázky-k-EET) a [popisu životního cyklu tržby](/wiki/Životn%C3%AD-cyklus-tržby) na platební bráně
