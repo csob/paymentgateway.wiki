@@ -16,6 +16,13 @@
    * [Koncept API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni)
    * [Detailní datum/čas zpracování a vypořádání transakce](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-datum-transakce)
 
+### 1. Podpora EET
+   * [Spouštění služby EET](/wiki/Spouštěn%C3%AD-služby-EET)
+   * [Hlášení tržeb z platební brány](/wiki/Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány)
+   * [Životní cyklus tržby](/wiki/Životn%C3%AD-cyklus-tržby)
+   * [Specifikace API rozšíření pro EET](/wiki/Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
+   * [Časté otázky k EET](/wiki/Časté-otázky-k-EET)
+
 ### 3. Časté dotazy (FAQ) 
    * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy) 
    * [Technické dotazy](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)
