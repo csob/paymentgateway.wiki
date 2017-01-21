@@ -1,0 +1,1 @@
+Technickou specifikaci rozšíření zveřejníme do 27.1.2017. Zatím se můžete podívat na obecné principy služby hlášení tržeb z platební brány a harmonogram spouštění produktu.
