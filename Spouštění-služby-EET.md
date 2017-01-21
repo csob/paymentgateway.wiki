@@ -8,7 +8,7 @@ EET řešení na platební bráně zajistí hlášení tržeb uskutečněných p
 
 ## Technické řešení a implementace do e-shopu
 
-Technicky je podpora EET řešena pomocí eAI rozšíření, které staví na [konceptu rozšíření](eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](/wiki/Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce na platební bráně).  
+Technicky je podpora EET řešena pomocí eAI rozšíření, které staví na [konceptu rozšíření](eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce na platební bráně).  
 
 ## Harmonogram zprovozňování služby EET na platební bráně
 
