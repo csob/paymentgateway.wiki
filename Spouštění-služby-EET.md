@@ -18,4 +18,4 @@ Technicky je podpora EET řešena pomocí eAI rozšíření, které staví na [k
 
 ## Novinky a průběžné informace o přípravách služby EET
 
-21.1.2017: zveřejnění základních informací, [často kladených otázek](/Časté-otázky-k-EET) a [popisu životního cyklu tržby](/wiki/Životn%C3%AD-cyklus-tržby) na platební bráně
+21.1.2017: zveřejnění základních informací, [často kladených otázek](/wiki/Časté-otázky-k-EET) a [popisu životního cyklu tržby](/wiki/Životn%C3%AD-cyklus-tržby) na platební bráně
