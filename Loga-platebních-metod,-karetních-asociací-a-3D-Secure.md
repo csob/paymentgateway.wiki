@@ -82,4 +82,4 @@ https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
 Loga platebních tlačítek jsou taktéž hostovaná, tentokrát však na platební bráně.
 
-🚧 popsat způsob volání assetu s resizingem 🚧
+🚧 resizing 🚧
