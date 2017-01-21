@@ -26,7 +26,7 @@ Tržba ve svém životním cyklu nabývá následujících stavů, které jsou t
 
 Průchod životním cyklem tržby lze znázornit na následujícím schématu. Čeveně jsou označeny změny v životním cyklu platební transakce, které iniciují přechody mezi stavy v životním cyklu stavů EET tržby. 
 
-[[img/eet/cz/eet-lc-cz.png | height=1100px]]
+[[img/eet/cz/eet-lc-cz.png | height=750px]]
 
 ## Konkrétní dopady životního cyklu tržby a stavů tržby na implementaci v e-shopu
 
