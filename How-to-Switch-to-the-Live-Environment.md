@@ -17,7 +17,7 @@ Before we activate the card acceptance on your e-shop, we need to make sure your
 ## Successfuly authorized payment
 
 1. perform the payment initialization (`payment/init`) and the subsequent redirect to the payment gateway (`payment/process`)
-1. use the test card # 4154610001000209, expiry 11/16 and CVC 100. Submit the payment. This will result in a successful payment authorization and redirect back to the e-shop. Check that you returned to the shop on the desired page. 
+1. use the test card # 4154610001000209, expiry 11/20 and CVC 100. Submit the payment. This will result in a successful payment authorization and redirect back to the e-shop. Check that you returned to the shop on the desired page. 
 1. check the response code (200 OK)
 1. check the signature of the response (using the key for the integration environment)
 1. in the returned JSON response - check `resultCode` (0),`paymentStatus` (4 or 7 depending on `closePayment` settings for the transaction)
@@ -41,7 +41,7 @@ Before we activate the card acceptance on your e-shop, we need to make sure your
 ## Payment reversal 
 
 1. perform the payment initialization (`payment/init`) and the subsequent redirect to the payment gateway (`payment/process`)
-1. use the test card # 5542860001000224, expiry 06/17 and CVC 100, submit the payment which will be authorized and you will be redirected to the shop
+1. use the test card # 5542860001000224, expiry 06/20 and CVC 100, submit the payment which will be authorized and you will be redirected to the shop
 1. check the response code (200 OK)
 1. check the signature of the response (using the key for the integration environment)
 1. in the returned JSON response - check `resultCode` (0),`paymentStatus` (4 or 7 depending on `closePayment` settings for the transaction)
