@@ -12,54 +12,53 @@ Návod na migraci z platební brány ČSOB GP Webpay na novou platební bránu �
 
 eAPI je zcela nové, moderní RESTful API pro komunikaci e-shopu s platební bránou a také základ pro rozvoj nových služeb. Kombinuje do jednoho interfacu jak transakční, tak obslužné funkce. 
 
-### Novinky ve verzi platební brány 1.6 (a s ní souvisejícím eAPI 1.6)
+### Novinky ve verzi platební brány 1.7 (a s ní souvisejícím eAPI 1.7)
 
-**Platba na klik**
+**MasterPass**
 
-Platba na klik je rozšíření a vylepšení opakované platby, která byla dostupná v eAPI 1.5. Zpracování je nyní spolehlivější, odolnější proti rozpadu komunikace mezi e-shopem a platební bránou. Vašim registrovaným klientům, kteří již dříve nakoupili a dali svolení s uložením karty na platební bráně, můžete nabídnout platbu opravdu na jedno kliknutí. 
+Platební brána nově podporuje platbu peněženkami dle globálního standardu MasterPass. Nová platební metoda bude dostupná pro všechny obchodníky přímo na platební bráně (tj. klient si může MasterPass jako preferovanou platbu vybrat po přesměrování na bránu). Chcete-li nabídnout zákazníkům komfortnější platbu MasterPass, můžete využít nových API funkcí (`payment/masterpass`) a vyvolávat platbu MasterPass přímo z e-shopu, bez potřeby přesměrování na platební bránu. Během takto implementované platby můžete z digitální peněženky MasterPass přijmout i adresu a další údaje klienta, které pak klient nemusí u vás v e-shopu vyplňovat.
 
-**Řízení času na zaplacení pro každou transakci**
+Spuštění podpory MasterPass předpokládáme v první polovině února 2017. Implementovat a testovat prosti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
 
-Do verze 1.5 měl klient na zaplacení vždy 30 minut. Ve verzi 1.6 můžete tento čas měnit ("čas životnosti transakce") na úrovni každé transakce (pomocí nového parametru při inicializaci platby). Tato funkce najde využití při prodeji služeb, které mají omezenou dobu rezervace (např. jízdenky, letenky) a s výchozím časem 30 minut by se mohlo stát, že klient zaplatí po vypršení rezervace. 
+**Platební tlačítka ČSOB a ERA**
 
-**Vlastní generování klíčů**
+V souvislosti s uzavíráním platebního systému PaySec přebírá platební brána zpracování transakcí platebními tlačítky ČSOB a ERA. Podobně jako u MasterPass je platba tlačítkem dostupná na bráně (bez nutnosti implementace v e-shopu), nebo jako přímá integrace do e-shopu pomocí nových API funkcí `payment/button`.
 
-Nechcete-li použít pro generování šifrovacích klíčů (nutných pro podepisování požadavků na platební bránu) náš online generátor, můžete si klíče vygenerovat sami a bance pouze poskytnout veřejnou část pro validaci podpisu. 
+Spuštění platebních tlačítek předpokládáme v dubnu 2017. Implementovat a testovat prosti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
 
-**Podpora multibrandingu**
-
-Prodáváte-li pod více značkami, ale prodejcem je jedna firma (jedno IČO), můžete na úrovni každé transakce nastavit barevné schéma a logo. 
-
-**Koncept API rozšíření (extensions)**
-
-API rozšíření přinášejí nové funkcionality bez vlivu na základní konstrukci API volání a lze je přidávat jednodušším způsobem, protože nemají vliv na výpočet podpisu volání. První rozšíření, zpřístupněné ve verzi 1.6 přidává do odpovědi na autorizaci transakce informaci o datumu zaúčtování. Zjednoduší tak interní účetní procesy obchodníka, který od okamžiku zpracování transakce ví, který den transakce přijde na účet. 
+Novinky ve starších verzích eAPI najdete [zde](/wiki/Přehled-novinek-v-eAPI).
 
 ### Využití eAPI
 
 Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou, návod jak simulovat různé transakční stavy a jaké používat testovací karty.
 
-V současné době jsou podporovány verze 1.0, 1.5 a 1.6. 
+V současné době jsou podporovány verze 1.0, 1.5 a 1.6. K dispozici je dokumentace verze 1.7, jejíž funkce budou postupně spouštěny v Q1/2017.
 
 | Verze eAPI | Uvedeno | Nedoporučeno | Ukončeno| Nové funkce a změny
 |:---:|:--:|:---:|:---:|:---
 | 1.0 | 06/2015 | n/a | n/a |Výchozí verze při spuštění nové platební brány do provozu
 | 1.5 | 10/2015 | n/a | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce
 | 1.6 | 04/2016 | n/a | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom Merchant ID (více barevných schémat, logotypů)
+| 1.7 | 01/2017 | n/a | n/a |Přidává podporu MasterPass a platebních tlačítek ČSOB a ERA (jako náhradu systému PaySec). Paralelně je spouštěna podpora EET, která je dostupná v eAPI 1.6 a vyšším.
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API. Ačkoli ukončování podpory starších verzí API není v roce 2015 a 2016 na pořadu dne, starší verze nebudou podporovány navždy. Zejména při výrazných vylepšeních funkcí budou starší verze omezovány, protože nové verze eAPI budou reagovat mimo jiné na změny v povinných pravidlech karetních asociací. 
 
-| Funkce | Volání | eAPI v1.0 | eAPI v1.5 | eAPI v1.6
-|:---|:--:|:---:|:---:|:---:
-| Založení platby |`payment/init`|:white_check_mark: *|:white_check_mark: *|:white_check_mark:
-| Přesměrování na bránu |`payment/process`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Opakovaná platba |`payment/recurrent`|:x:|:white_check_mark:|:x:
-| Platba na klik |`payment/oneclick`|:x:|:x:|:white_check_mark:
-| Zjištění stavu platby |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Odvolání transakce |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Zařazení transakce do zúčtování |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:
-| Žádost o vrácení transakce |`payment/refund`|:negative_squared_cross_mark: ***|:white_check_mark:|:white_check_mark: 
-| Kontrola brány |`echo`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Kontrola zákazníka |`customer/info`|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Funkce | Volání | eAPI v1.0 | eAPI v1.5 | eAPI v1.6 | eAPI v1.7
+|:---|:--:|:---:|:---:|:---:|:---:
+| Založení platby |`payment/init`|:white_check_mark: *|:white_check_mark: *|:white_check_mark:|:white_check_mark:
+| Přesměrování na bránu |`payment/process`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Opakovaná platba |`payment/recurrent`|:x:|:white_check_mark:|:x:|:x:
+| Platba na klik |`payment/oneclick`|:x:|:x:|:white_check_mark:|:white_check_mark:
+| MasterPass |`payment/masterpass`|:x:|:x:|:x:|:white_check_mark:
+| Platební tlačítko ČSOB |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Platební tlačítko ERA |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Zjištění stavu platby |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Odvolání transakce |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Zařazení transakce do zúčtování |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Žádost o vrácení transakce |`payment/refund`|:negative_squared_cross_mark: ***|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Kontrola brány |`echo`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Kontrola zákazníka |`customer/info`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Hlášení tržby EET | rozšíření |:x:|:x:|:white_check_mark:|:white_check_mark:
 
 _*) neumožňuje nastavit životnost transakce (pouze default 30 min), nepodporuje multibranding_
 
@@ -86,54 +85,54 @@ Necessary steps to be taken during the Legacy API migration are described in a [
 
 The eAPI is a completely new, modern, RESTful API for communication between your shop and the payment gateway. It is also a platform for new products and services that we will launch soon. This one API combines transaction as well as backoffice management functions. 
 
-### New features in the Gateway v1.6 (and the eAPI 1.6)
+### New features in the Gateway v1.7 (and the eAPI 1.7)
 
-**One click Payment**
+**MasterPass**
 
-One click Payment is an improved versions of the "recurrent payment" available in eAPI 1.5. Processing is now more reliable as we added measures to improve resilience to communication issues between the shop and gateway. This payment methods allows you to process returning customers' payments just with one click. 
+Payment gateway now supports digital wallets based on the global MasterPass standard. The new payment method is available for all merchants and their customers on the payment gateway (without the need to implement MasterPass functionality in the e-shop). We also offer new API integration of MasterPass for merchants who want to offer their customers a more convenient way to pay with MasterPass without leaving the shop. New API operation (`payment/masterpass`) allows you to extract shipping and billing data from the digital wallet, making your checkout experience faster and more convenient (as the customer do not need to type their address and other data). 
 
-**Dynamic transaction time (TTL)**
+We expect to launch MasterPass support by mid February 2017. However you can develop and test already now, based on eAPI 1.7 documentation.
 
-Customers has a fixed time of 30 minutes to complete the transaction on the gateway in versions 1 and 1.5. Starting with 1.6, you can dynamically set this time for each transaction. This feature will help you e.g. when selling services that rely on external reservation systems (e.g. when settling tickets that you are able to hold in external system for 15 minutes). Limiting the transaction processing time on the gateway will help you to prevent payments from customers received after their ticket hold expired. 
+**Payment Button ČSOB and ERA**
 
-**Ability to generate encryption keys entirely on your own**
+Payment buttons of ČSOB and ERA (invoke of transfer from a current account with a real time payment guarantee) . 
+Similar to MasterPass, the payment buttons are available both on the payment gateway and for direct implementation in your e-shop (using new eAPI operation `payment/button`).
 
-We offer all merchant a convenient and secure way of generating keys online (using our own online generator, that stores locally your keys and submits the public key to the bank). If you want to generate key completely on your own now, you can do so. 
+We expect to launch full support for payment buttons in April 2017. However you can develop and test already now, based on eAPI 1.7 documentation.
 
-**Multibranding support**
-
-Shops selling under multiple brands (the seller being one entity) can use the multibrading feature of the gateway. Both colour scheme and merchant logo can be set for each transaction, using parameters newly introduced in eAPI 1.6. 
-
-**API extension concept**
-
-API extensions bring new functionality without any impact on the core API methods. It is easier to add them, because the extension do not impact calculation of the cryptographic signature. The extension, rolled out with eAPI 1.6, adds settlement date to the transaction response. You can therefore streamline your accounting processes, knowing the settlement date to your merchant account already at the moment of transaction authorisation. 
+For new features in older eAPI versions, please refer to [overview](/wiki/New-eAPI-features) of all new features across eAPI versions.
 
 ### Using the eAPI
 
 Please read the documentation (in this wiki) carefuly before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please confult the FAQ (both [commercial](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues) and [technical](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
 
-We currently support versions 1.0, 1.5 and 1.6.
+We currently support versions 1.0, 1.5, 1.6. Documentation of eAPI 1.7 is available as of January 2017 and new features (MasterPass and payment buttons) will be launched gradually over the course of Q1/17.
 
 | eAPI version | Launched | Deprecated | Discontinued | New features and changes
 |:---:|:---:|:---:|:---:|:---
 | 1.0 | 06/2015 | n/a | n/a | Initial version
 | 1.5 | 10/2015 | n/a | n/a | Adds recurring payment, allows for partial refund
 | 1.6 | 04/2016 | n/a | n/a | Adds dynamic transaction TTL support, ability to use multiple brands and colour schemes with one Merchant ID
+| 1.7 | 01/2017 | n/a | n/a | Adds support for MasterPass and ČSOB/ERA payment button (feature replacement of the discontinued PaySec payment system). Support for electronic registration of sales ("EET") is launched in parallel to eAPI 1.7 and is available as extension for eAPI 1.6 and higher.
 
 We strongly suggest implementation of the up-to-date API version. While we do not intend to discontinue support of older API versions neither in 2015 nor in 2016, we will deprecate and discontinue older versions in the future. This will happen mainly with large releases of new features, often tied to changes in compulsory rules of Visa and MasterCard.
 
-| Feature | Call | eAPI v1.0 | eAPI v1.5 | eAPI v1.6
-|:---|:--:|:---:|:---:|:---:
-| Payment initiation |`payment/init`|:white_check_mark: *|:white_check_mark: *|:white_check_mark:
-| Redirecting to gateway |`payment/process`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Recurrent payment |`payment/recurrent`|:x:|:white_check_mark:|:x:
-| One click payment |`payment/oneclick`|:x:|:x:|:white_check_mark:
-| Payment status detection |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Transaction reversal |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Putting transaction in the queue for settlement |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:
-| Refund request |`payment/refund`|:negative_squared_cross_mark: ***|:white_check_mark:|:white_check_mark: 
-| Gateway verification |`echo`|:white_check_mark:|:white_check_mark:|:white_check_mark:
-| Customer verification |`customer/info`|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Feature | Call | eAPI v1.0 | eAPI v1.5 | eAPI v1.6 | eAPI v1.7
+|:---|:--:|:---:|:---:|:---:|:---:
+| Payment initiation |`payment/init`|:white_check_mark: *|:white_check_mark: *|:white_check_mark:|:white_check_mark:
+| Redirecting to gateway |`payment/process`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Recurrent payment |`payment/recurrent`|:x:|:white_check_mark:|:x:|:x:
+| One click payment |`payment/oneclick`|:x:|:x:|:white_check_mark:|:white_check_mark:
+| MasterPass |`payment/masterpass`|:x:|:x:|:x:|:white_check_mark:
+| Platební tlačítko ČSOB |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Platební tlačítko ERA |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Payment status detection |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Transaction reversal |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Confirm transaction and settle |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Refund request |`payment/refund`|:negative_squared_cross_mark: ***|:white_check_mark:|:white_check_mark:|:white_check_mark: 
+| Gateway verification |`echo`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Customer verification |`customer/info`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
+| Electronic records of sales | Extension |:x:|:x:|:white_check_mark:|:white_check_mark:
 
 _*) eAPI v1 and 1.5 does not support multibranding and dynamic transaction TTL (only default value of 30 minutes)_
 
