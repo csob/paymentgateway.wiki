@@ -15,6 +15,7 @@
 ### 2. API rozšíření
    * [Koncept API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni)
    * [Detailní datum/čas zpracování a vypořádání transakce](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-datum-transakce)
+   * [Data o kartě pro platbu na klik](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-maskovane-cislo-karty)
 
 ### 3. Podpora EET
    * [Spouštění služby EET](https://github.com/csob/paymentgateway/wiki/Spouštěn%C3%AD-služby-EET)
