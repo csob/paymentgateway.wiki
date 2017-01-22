@@ -1,7 +1,7 @@
 Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje údaje o vás jako o obchodníkovi (zejména logo a kontakty), košík a celkovou částku. Pro změnu barevnosti budete potřebovat nadefinovat celkem šest barev a dávat pozor na jejich vzájemné souvislosti. 
 
-<a href="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png"><img src="https://github.com/csob/paymentgateway/wiki/img/Barevna_schemata_brany.png" height="428"/></a>
-<a href="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png"><img src="https://github.com/csob/paymentgateway/wiki/img/mobile-zmena-barvy.png" height="428"></a>
+<a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png" height="428"/></a>
+<a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png" height="428"></a>
 
 **Barva #1** = Barva textu kontaktních údajů, košíku a textu tlačítka zrušení transakce
 
