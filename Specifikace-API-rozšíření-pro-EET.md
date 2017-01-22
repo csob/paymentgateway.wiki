@@ -1,1 +1,1 @@
-Technickou specifikaci rozšíření zveřejníme do 27.1.2017. Zatím se můžete podívat na obecné principy služby hlášení tržeb z platební brány a harmonogram spouštění produktu.
+Technickou specifikaci rozšíření zveřejníme do 27.1.2017. Zatím se můžete podívat na [obecné principy služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány) hlášení tržeb z platební brány a [harmonogram](Spouštěn%C3%AD-služby-EET) spouštění produktu.
