@@ -1,6 +1,6 @@
 **POZOR: tyto karty jsou určeny pouze pro použití na integračním prostředí platební brány (autorizace oproti simulátoru). V případě, že se použije číslo karty, které není v seznamu testovacích karet, je autorizace zamítnuta.**
 
-Hledáte-li jak provést testovací transakce vyžadované bankou po uzavření smlouvy pro aktivaci plateb ve vašem e-shopu, použijte, prosím, [tento postup testovacího scénáře](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčního-prostředí) a pro něj vyhrazené karty.  
+Hledáte-li jak provést testovací transakce vyžadované bankou po uzavření smlouvy pro aktivaci plateb ve vašem e-shopu, použijte, prosím, [tento postup testovacího scénáře](Přechod-do-produkčního-prostředí) a pro něj vyhrazené karty.  
 
 ***
 
@@ -36,7 +36,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | Číslo karty | Popis
 |:-:|---
-|**5332290001000202**|Určeno pro test zamítnutí platby (z jakéhokoli důvodu, např. nedostatek prostředků) při volání `payment/recurrent` (v1 a v1.5) nebo `payment/oneclick/start` (v1.6). Test proveďte tak, že nejprve kartu zaregistrujete pro příslušného klienta e-shopu pro prvotní platbu (tato transakce bude autorizována). Následně použijte kartu pro platbu na klik a ověřte, že e-shop korektně zpracuje zamítavou odpověď z brány.
+|**5332290001000202**|Určeno pro test zamítnutí platby (z jakéhokoli důvodu, např. nedostatek prostředků) při volání `payment/recurrent` (eAPI v1 a v1.5) nebo `payment/oneclick/start` (eAPI v1.6, v1.7). Test proveďte tak, že nejprve kartu zaregistrujete pro příslušného klienta e-shopu pro prvotní platbu (tato transakce bude autorizována). Následně použijte kartu pro platbu na klik a ověřte, že e-shop korektně zpracuje zamítavou odpověď z brány.
 
 ## Testovací karty dle regionů a vydavatelů
 
