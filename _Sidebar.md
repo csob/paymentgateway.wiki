@@ -38,16 +38,16 @@
 ##English :gb:
 
 ### 1. Gateway Integration
-   * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-(English-version))
-   * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5-EN)
-   * [eAPI v1.6](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-EN)
+   * [eAPI v1.7 documentation](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7-EN)
    * [One click payment](https://github.com/csob/paymentgateway/wiki/One-Click-Payment)
-   * [Credit Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
+   * [ČSOB and Poštovní spořitelna payment button](https://github.com/csob/paymentgateway/wiki/Payment-Buttons)
+   * [Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
    * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Association-&-3D-Secure-Acceptance-Marks)
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
    * [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization)
    * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
    * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay)
+   * [Archived eAPI versions](https://github.com/csob/paymentgateway/wiki/Archived eAPI versions)
 
 ### 2. MasterPass
    * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass-Wallet)
