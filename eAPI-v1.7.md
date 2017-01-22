@@ -69,11 +69,11 @@ Postup platebního procesu
 
 **Z pohledu plátce** e-shopu se platba odehrává standardním způsobem, na který je zvyklý u obdobných řešení využívaných bankami v České republice. Po dokončení nákupu proběhne z e-shopu přesměrování na platební bránu, kde plátce vyplní údaje karty a potvrdí platbu. Pokud má u své karty nastaveno 3D Secure ověření, je přesměrován na stránku své banky, kde provede ověření. V českém prostředí toto ověření probíhá nejčastěji pomocí SMS zprávy, kterou banka zašle plátci na jeho mobilní telefon a plátce tento kód přepisuje do ověřovacího formuláře. Následně proběhne platba, plátce je informován o jejím výsledku a přesměrován zpět do e-shopu.
 
-[[img/cz/payment-process-highlevel.png | height=484px]]
+[[img/cz/payment-process-highlevel-cz.png | height=484px]]
 
 **Pod pokličkou** se ovšem odehrává mnohem více událostí, které plátce nevidí. Jednotlivé operace odehrávající se na pozadí zachycuje následující obrázek. Dále projdeme jednotlivé kroky platebního procesu, popíšeme si data předávaná mezi jednotlivými systémy a probereme události odehrávající se uvnitř.
 
-[[img/cz/payment-process-detail.png | height=694px]]
+[[img/cz/payment-process-detail-cz.png | height=694px]]
 
 Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde k úspěšnému obchodu a odeslání zboží e-shopem. Pokud dojde ke komplikacím, změnám či zrušení objednávky ze strany plátce či obchodníka, je v dalším procesu k dispozici rozhraní umožňující správu platby a její dodatečně zrušení. To si ale probereme až v dále popsané sekci [správa stavu transakce](eAPI-v1.7#transaction-status-management).
 
@@ -82,7 +82,7 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
 ---
 **Transakce platby** prochází několika kroky, které ovlivňuje obchodník, plátce a stav platební karty. Celý životní cyklus od založení platby po její dokončení a možné následné stavy na popud obchodníka ukazuje diagram níže, popíšeme si je detailně:
 
-[[img/cz/state-transitions.png | height=679px]]
+[[img/cz/state-transitions-cz.png | height=679px]]
 
 **1) Platba založena** je úvodní stav po volání metody [payment/init](eAPI-v1.7#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek spadne do stavu [6) Platba zamítnuta](eAPI-v1.7#payment-denied-state).
 
@@ -184,7 +184,7 @@ Platební brána má k dispozici *veřejnou část klíče*, pomocí které mů�
 
 **První fáze** integrace následuje po sjednání poskytování služeb eCommerce v bance, kde obdržel obchodník své *MerchantID* a uvedl, ze které emailové adresy bude s bankou komunikovat. V tomto okamžiku již jeho identita v systému platební brány existuje a vyčkává na další kroky takto:
 
-[[img/cz/keys-concept.png | height=720px]]
+[[img/cz/keys-concept-cz.png | height=720px]]
 
 
 **Generování testovacích klíčů** Prostředky pro generování testovacích klíčů jsou dostupné na [stránkách banky](https://iplatebnibrana.csob.cz/keygen). Generátor pracuje tak, že přímo na stránce se do počítače obchodníka stáhne JavaScriptová aplikace obsahující generátor klíčů. Průvodce tohoto generátoru pak provede následující kroky:
@@ -272,7 +272,7 @@ Pomocí scénáře *basic* lze realizovat jednoduchou platbu. Po kliknutí na pl
 Potřebné údaje pro autorizaci se po zavření MasterPass peněženky předají na platební bránu a spustí se vlastní autorizace. Pro autorizaci se použije částka nastavená obchodníkem
 při založení transakce v rámci volání `payment/init`.
 
-[[img/cz/mpass-shop-basic.png]]
+[[img/cz/masterpass/mpass-shop-basic-cz.png]]
 
 Pomocí scénáře *standard* lze realizovat z pohledu obchodníka o něco málo složitější průběh transakce, a to předání údajů klienta, dopočítání finální ceny a následnou platbu.  
 Po kliknutí na platební tlačítko je zákazníkovi zobrazena nejprve MasterPass peněženka. Zákazník provede přihlášení a kromě karty vybírá doručovací adresu, případně věrnostní program pro uplatnění slevy u obchodníka. 
@@ -280,7 +280,7 @@ Po kliknutí na platební tlačítko je zákazníkovi zobrazena nejprve MasterPa
 Potřebné údaje pro autorizaci, adresa a údaje o věrnostním programu se po zavření MasterPass peněženky předají na platební bránu, obchodník dostává maskované číslo karty a expiraci, vybranou doručovací adresu a věrnostní program
 a na základě techto údajů přepočítá finální cenu objednávky a zobrazí v e-shopu tuto informaci zákazníkovi. Po odsouhlasení zákazníkem předá obchodník platební bráně finální cenu a dává pokyn ke spuštění autorizace.
 
-[[img/cz/mpass-shop-standard.png]]
+[[img/cz/masterpass/mpass-shop-standard-cz.png]]
 
 Obecnější informace o MasterPass platbě jsou popsány [v samostatném článku](MasterPass).
 
@@ -369,7 +369,7 @@ Obecnější informace o platbě platebním tlačítkem jsou popsány [v samosta
 
 Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo ERA. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
 
-[[img/cz/pt-shop.png]]
+[[img/cz/paymentbutton/pt-shop-cz.png]]
 
 Pro mobilní zařízení je výše popsané chování trochu odlišné: zákazník je po kliknutí na platební tlačítko přesměrován nejprve na rozcestník na platební bráně, kde má možnost zvolit, zda chce pro provedení platby použít Internetové bankovnictví ČSOB / ERA anebo zda se má otevřít Smartbanking mobilní aplikace dané banky.
 
