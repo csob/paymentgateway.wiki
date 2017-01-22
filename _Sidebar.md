@@ -42,7 +42,7 @@
    * [One click payment](https://github.com/csob/paymentgateway/wiki/One-Click-Payment)
    * [ČSOB and Poštovní spořitelna payment button](https://github.com/csob/paymentgateway/wiki/Payment-Buttons)
    * [Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
-   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Association-&-3D-Secure-Acceptance-Marks)
+   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Acceptance Marks of payment methods & card associations)
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
    * [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization)
    * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
