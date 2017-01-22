@@ -1,3 +1,7 @@
+<newV1.7>
+⚠️ **This API version 1.6 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI v1.7 EN). It brings new features such as [MasterPass wallet](MasterPass Wallet) support, integrates [payment buttons](Payment Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
+</newV1.7>
+
 Payment Gateway eAPI
 ===
 
