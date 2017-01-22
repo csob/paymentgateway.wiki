@@ -7,7 +7,7 @@ Tato dokumentace popisuje způsob integrace platební brány do prostředí e-sh
 <newV1.7>
 Funkční změny vůči eAPI v1.6
 ---
-V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB/ERA přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / ERA najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platebn%C3%AD-tlač%C3%ADtko-ČSOB-a-ERA). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-v1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-v1.7#payment-button-desc).
+V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platební tlačítko ČSOB a Poštovní spořitelny). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-v1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-v1.7#payment-button-desc).
 </newV1.7>
 
 Změny dokumentu od vydání (bez funkčního dopadu)
@@ -361,29 +361,29 @@ Dále pokračuje ve volání dalších operací (v případě *basic* volá `pay
 </newV1.7>
 
 <newV1.7-pt>
-Platba pomocí platebního tlačítka ČSOB / ERA <a name="payment-button-desc">&nbsp;</a>
+Platba pomocí platebního tlačítka ČSOB / Poštovní spořtelny <a name="payment-button-desc">&nbsp;</a>
 ---
 
-Platbu pomocí platebního tlačítka ČSOB/ERA přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
-Obecnější informace o platbě platebním tlačítkem jsou popsány [v samostatném článku](Platebn%C3%AD-tlač%C3%ADtko-ČSOB-a-ERA).
+Platbu pomocí platebního tlačítka ČSOB / Poštovní spořtelny přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
+Obecnější informace o platbě platebním tlačítkem jsou popsány [v samostatném článku](Platební tlačítko ČSOB a Poštovní spořitelny).
 
-Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo ERA. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
+Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořiteny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
 
 [[img/cz/paymentbutton/pt-shop-cz.png]]
 
-Pro mobilní zařízení je výše popsané chování trochu odlišné: zákazník je po kliknutí na platební tlačítko přesměrován nejprve na rozcestník na platební bráně, kde má možnost zvolit, zda chce pro provedení platby použít Internetové bankovnictví ČSOB / ERA anebo zda se má otevřít Smartbanking mobilní aplikace dané banky.
+Pro mobilní zařízení je výše popsané chování trochu odlišné: zákazník je po kliknutí na platební tlačítko přesměrován nejprve na rozcestník na platební bráně, kde má možnost zvolit, zda chce pro provedení platby použít Internetové bankovnictví ČSOB / Poštovní spořitelny anebo zda se má otevřít Smartbanking mobilní aplikace dané banky.
 
 Pro pt@shop je doplněna do eAPI v1.7 následující operace:
 
 |operace| popis
 |---|---
-|[/payment/button](eAPI-v1.7#payment-button-operation)|získání parametrů pro přesměrování na IB ČSOB / ERA nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / ERA
+|[/payment/button](eAPI-v1.7#payment-button-operation)|získání parametrů pro přesměrování na IB ČSOB / Poštovní spořitelny nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / Poštovní spořitelny
 
 Upozornění: autorizované transakce platebním tlačítkem jsou automaticky zaúčtované, nelze volat operaci `payment/reverse`, pro vrácení je možné použít pouze operaci `payment/refund`.
 
-####Vložení platebního tlačítka ČSOB / ERA
+####Vložení platebního tlačítka ČSOB / Poštovní spořitelny
 
-Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / ERA. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech TODO. Podrobnější popis je uveden na [samostatné stránce](Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure#platebn%C3%AD-tla%C4%8D%C3%ADtka-%C4%8Csob-a-era).
+Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech TODO. Podrobnější popis je uveden na [samostatné stránce](Loga platebních metod, karetních asociací a 3D Secure).
 
 ```
 <a href="#" onClick="/my-eshop/payment-button-handler-csob">
@@ -391,7 +391,7 @@ Do příslušné části html stránky eshopu je potřeba vložit odkazy na plat
 </a>
 
 <a href="#" onClick="/my-eshop/payment-button-handler-era">
-  <img src="https://platebnibrana.csob.cz/images/TODO" alt="Platba pomocí platebního tlačítka ERA">
+  <img src="https://platebnibrana.csob.cz/images/TODO" alt="Platba pomocí platebního tlačítka Poštovní spořitelny">
 </a>
 ```
 
@@ -1825,10 +1825,10 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |250	| <newV1.7>**MasterPass request token does not exist**</newV1.7>
 |260	| <newV1.7>**MasterPass server error** (MasterPass platbu nelze dokončit, chyba serveru)</newV1.7>
 |270    | <newV1.7>**MasterPass canceled by user** (zákazník nedokončil výběr karty/adresy v MasterPass wallet)</newV1.7>
-|400    | <newV1.7>**pt@shop (CSOB IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro CSOB IB)</newV1.7>
-|410    | <newV1.7>**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro ERA IB)</newV1.7>
-|420    | <newV1.7>**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop pro CSOB IB není dostupná)</newV1.7>
-|430    | <newV1.7>**pt@shop (ERA IB) unavailable** (platební metoda pt@shop pro ERA IB není dostupná)</newV1.7>
+|400    | <newV1.7>**pt@shop (CSOB IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro ČSOB)</newV1.7>
+|410    | <newV1.7>**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro Poštovní spořitelnu)</newV1.7>
+|420    | <newV1.7>**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro CSOB dostupná)</newV1.7>
+|430    | <newV1.7>**pt@shop (ERA IB) unavailable** (platební metoda pt@shop není pro Poštovní spořitelnu dostupná)</newV1.7>
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
 |810	|**Customer found, no saved card(s)**
 |820	|**Customer found, found saved card(s)**
