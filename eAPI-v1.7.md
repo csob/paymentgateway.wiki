@@ -386,11 +386,11 @@ Upozornění: autorizované transakce platebním tlačítkem jsou automaticky za
 Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedené příklady ukazují linkování české verze tlačítka ČSOB v rozměrech 160x36 a anglické verze tlačítka Poštovní spořitelny ve velikosti 290x64. Podrobnější popis je uveden v [článku věnovaném brandingu platebních metod](Loga platebních metod, karetních asociací a 3D Secure).
 
 ```
-<a href="#" onClick="/my-eshop/payment-button-handler-csob">
+<a href="/my-eshop/payment-button-handler-csob">
   <img src="https://platebnibrana.csob.cz/images/pay-csob-cz-160x36.png" alt="Okamžitá platba ČSOB">
 </a>
 
-<a href="#" onClick="/my-eshop/payment-button-handler-era">
+<a href="/my-eshop/payment-button-handler-era">
   <img src="https://platebnibrana.csob.cz/images/pay-era-en-290x64.png" alt="Okamžitá platba Poštovní spořitelny">
 </a>
 ```
