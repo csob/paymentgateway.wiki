@@ -3,7 +3,7 @@
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
    * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
-   * [Platební tlačítko ČSOB a ERA](https://github.com/csob/paymentgateway/wiki/Platebn%C3%AD-tlač%C3%ADtko-ČSOB-a-ERA)
+   * [Platební tlačítko ČSOB a Poštovní spořitelny](https://github.com/csob/paymentgateway/wiki/Platební tlačítko ČSOB a Poštovní spořitelny)
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
    * [Loga platebních metod, karetních asociací a 3D Secure](https://github.com/csob/paymentgateway/wiki/Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
