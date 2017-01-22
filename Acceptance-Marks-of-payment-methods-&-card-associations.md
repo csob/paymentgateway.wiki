@@ -8,7 +8,7 @@ Acceptance marks package in vector formats: [zip](img/assets/Acceptance_Marks_Ve
 
 Acceptance marks package in SVG format: [zip](img/assets/Acceptance_Marks_SVG.zip)
 
-MasterPass and CSOB & ERA Payment button assets are not provided for download, but hosted. You will need to link the assets following the instructions below.
+MasterPass and ČSOB & Poštovní spořitelna Payment button assets are not provided for download, but hosted. You will need to link the assets following the instructions below.
 
 The download packages include the following logos:
 * MasterCard
@@ -79,7 +79,7 @@ https://www.mastercard.com/mc_us/wallet/learnmore/en/CZ/
 
 https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
-# ČSOB and ERA payment button
+# ČSOB and Poštovní spořitelna payment button
 
 Brand logo and the actual payment button image are hosted as well, this time on the payment gateway. Please use the brand logo to inform your customers and offer them ČSOB and Poštovní spořitelna payments. Use the payment button image to initiate the transaction directly from your e-shop as described in the [eAPI v1.17 documentation](). 
 
