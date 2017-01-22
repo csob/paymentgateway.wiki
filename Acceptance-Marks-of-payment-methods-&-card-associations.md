@@ -81,7 +81,7 @@ https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
 # ČSOB and Poštovní spořitelna payment button
 
-Brand logo and the actual payment button image are hosted as well, this time on the payment gateway. Please use the brand logo to inform your customers and offer them ČSOB and Poštovní spořitelna payments. Use the payment button image to initiate the transaction directly from your e-shop as described in the [eAPI v1.17 documentation](). 
+Brand logo and the actual payment button image are hosted as well, this time on the payment gateway. Please use the brand logo to inform your customers and offer them ČSOB and Poštovní spořitelna payments. Use the payment button image to initiate the transaction directly from your e-shop as described in the [eAPI v1.17 documentation](eAPI-v1.7-EN#embedding-Čsob--poštovn%C3%AD-spořitelna-payment-buttons). 
 
 ## Logo 
 
