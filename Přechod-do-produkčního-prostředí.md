@@ -1,6 +1,6 @@
 Pro přechod z integračního do produkčního prostředí musí obchodník provést následující testovací scénáře. 
 
-Poznámka: Hledáte-li jak testovat během vývoje v rámci integračního prostředí, podívejte se na [speciální testovací karty i způsob řízení výsledku transakce pomocí CVC kódu](https://github.com/csob/paymentgateway/wiki/Testovací-karty). Tyto karty nejsou na produkčním prostředí použitelné. 
+⚠️ Hledáte-li jak testovat během vývoje v rámci integračního prostředí, podívejte se na [speciální testovací karty i způsob řízení výsledku transakce pomocí CVC kódu](Testovací-karty). Tyto karty nejsou na produkčním prostředí použitelné. 
 
 ## Test komunikace - echo (GET)
 
