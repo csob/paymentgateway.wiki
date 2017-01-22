@@ -3,6 +3,7 @@
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
    * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
+   * [Platební tlačítko ČSOB a ERA](https://github.com/csob/paymentgateway/wiki/Platebn%C3%AD-tlač%C3%ADtko-ČSOB-a-ERA)
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
    * [Loga platebních metod, karetních asociací a 3D Secure](https://github.com/csob/paymentgateway/wiki/Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
@@ -14,7 +15,6 @@
 ### 2. MasterPass
    * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass)
    * [Platba českou aplikací MasterPass by MasterCard](https://github.com/csob/paymentgateway/wiki/Platba-českou-aplikac%C3%AD-MasterPass-by-MasterCard)
-   * [Platební tlačítko ČSOB a ERA](https://github.com/csob/paymentgateway/wiki/Platebn%C3%AD-tlač%C3%ADtko-ČSOB-a-ERA)
    * [Přijímání údajů z peněženky MasterPass](https://github.com/csob/paymentgateway/wiki/Přij%C3%ADmán%C3%AD-údajů-z-peněženky-MasterPass)
 
 ### 3. API rozšíření
