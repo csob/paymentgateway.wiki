@@ -8,7 +8,7 @@
 
 Platební brána má momentálně dvě rozhraní. Legacy API umožňuje přechod z již používané brány GP Webpay pro většinu obchodníků bez vývoje. Legacy API podporuje základní trasakční funkce, nepodporuje však funkce související se zjišťováním stavu transakcí a správou objednávek. Pokud ve Vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte, prosím, rovnou nové eAPI, protože Legacy API tuto funkci nemá. 
 
-Návod na migraci z platební brány ČSOB GP Webpay na novou platební bránu ČSOB najdete [zde](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay). Legacy API nebude již nadále rozvíjeno a proto doporučujeme v horizontu do léta 2016 vyvinout ve vašem e-shopu podporu eAPI. Jedině tak budete moci využívat všechny chystané funkce nové platební brány.
+Návod na migraci z platební brány ČSOB GP Webpay na novou platební bránu ČSOB najdete [zde](Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay). Legacy API nebude již nadále rozvíjeno a proto doporučujeme v horizontu do léta 2016 vyvinout ve vašem e-shopu podporu eAPI. Jedině tak budete moci využívat všechny chystané funkce nové platební brány.
 
 eAPI je zcela nové, moderní RESTful API pro komunikaci e-shopu s platební bránou a také základ pro rozvoj nových služeb. Kombinuje do jednoho interfacu jak transakční, tak obslužné funkce. 
 
@@ -71,7 +71,7 @@ _***) eAPI v1 umožňuje návrat jen v plné výši, eAPI v1.5, v1.6 a v1.7 pak 
 
 Pro integraci a otestování napojení eshopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese https://iapi.iplatebnibrana.csob.cz. **iBrána není nic jiného než pískoviště otevřené na hraní - bez smlouvy a komplikací.** Dokumentaci i nástroj pro generování šifrovacích klíčů najdete tady na Gitu a můžete si naši platební bránu vyzkoušet ihned. 
 
-_V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru (takže prosím používejte [tyto karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)), nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Můžete si tak otestovat nejenom vlastní přechod z eshopu na platební bránu a zpět (předávání parametrů pomocí API) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu._
+_V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru (takže prosím používejte [tyto karty](Testovac%C3%AD-karty)), nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Můžete si tak otestovat nejenom vlastní přechod z eshopu na platební bránu a zpět (předávání parametrů pomocí API) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu._
 
 ##Welcome to the ČSOB payment gateway wiki!
 
@@ -81,7 +81,7 @@ _V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna
 
 The payment gateway features two APIs. The legacy API allows for a simple switch from the GP Webpay system (previously used by ČSOB to process eCommerce transactions). It supports basic transaction functions, but it does not suport the SOAP based backoffice calls. Therefore, if you currently use GP Webpay and you have implemented the transaction management through SOAP, please implment eAPI. 
 
-Necessary steps to be taken during the Legacy API migration are described in a [separate article](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay). Please remember this Legacy API will not be further developed in any way and all new features will be supported only by the new eAPI.
+Necessary steps to be taken during the Legacy API migration are described in a [separate article](Migration-from-GP-Webpay). Please remember this Legacy API will not be further developed in any way and all new features will be supported only by the new eAPI.
 
 The eAPI is a completely new, modern, RESTful API for communication between your shop and the payment gateway. It is also a platform for new products and services that we will launch soon. This one API combines transaction as well as backoffice management functions. 
 
@@ -104,7 +104,7 @@ For new features in older eAPI versions, please refer to [overview](/wiki/New-eA
 
 ### Using the eAPI
 
-Please read the documentation (in this wiki) carefuly before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please confult the FAQ (both [commercial](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues) and [technical](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
+Please read the documentation (in this wiki) carefuly before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please confult the FAQ (both [commercial](FAQ:-Features-and-Commercial-Issues) and [technical](Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
 
 We currently support versions 1.0, 1.5, 1.6. Documentation of eAPI 1.7 is available as of January 2017 and new features (MasterPass and payment buttons) will be launched gradually over the course of Q1/17.
 
