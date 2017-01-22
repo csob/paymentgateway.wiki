@@ -29,8 +29,8 @@
    * [Specifikace API rozšíření pro EET](https://github.com/csob/paymentgateway/wiki/Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
    * [Časté otázky k EET](https://github.com/csob/paymentgateway/wiki/Časté-otázky-k-EET)
 
-### 4. Časté dotazy (FAQ) 
-   * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy) 
+### 4. Časté dotazy (FAQ)
+   * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy)
    * [Technické dotazy](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)
    * [Stavy platební brány a komunikace s klientem](https://github.com/csob/paymentgateway/wiki/Stavy-platebn%C3%AD-brány-a-komunikace-s-klientem-(plátcem))
 
@@ -47,13 +47,19 @@
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
    * [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization)
    * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
-   * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay) 
+   * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay)
 
-### 2. API Extensions
+### 2. MasterPass
+   * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass-Wallet)
+   * [Specifics of CZ mobile Wallet App](https://github.com/csob/paymentgateway/wiki/Specifics-of-CZ-mobile-Wallet-App)
+   * [Retrieving Customer Data from MasterPass Wallet](https://github.com/csob/paymentgateway/wiki/Retrieving-customer-data-from-MasterPass-Wallet)
+
+### 3. API Extensions
    * [API extension concept](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-extension-concept)
    * [Detailed transaction processing and settlement date/time](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-trx-dates)
+   * [One-click card details](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-mask-cln)
 
-### 3. Frequently asked Questions
+### 4. Frequently asked Questions
    * [Features and Commercial Issues](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues)
    * [Technical questions](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)
    * [Gateway - Customer Interactions](https://github.com/csob/paymentgateway/wiki/Interactions-between-the-Customer-and-the-Gateway-in-the-most-typical-Situations)
