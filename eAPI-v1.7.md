@@ -386,11 +386,11 @@ Upozornění: autorizované transakce platebním tlačítkem jsou automaticky za
 Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech TODO. Podrobnější popis je uveden na [samostatné stránce](Loga platebních metod, karetních asociací a 3D Secure).
 
 ```
-<a href="#" onClick="/my-eshop/payment-button-handler-csob">
+<a href="/my-eshop/payment-button-handler-csob">
   <img src="https://platebnibrana.csob.cz/images/TODO" alt="Platba pomocí platebního tlačítka ČSOB">
 </a>
 
-<a href="#" onClick="/my-eshop/payment-button-handler-era">
+<a href="/my-eshop/payment-button-handler-era">
   <img src="https://platebnibrana.csob.cz/images/TODO" alt="Platba pomocí platebního tlačítka Poštovní spořitelny">
 </a>
 ```
