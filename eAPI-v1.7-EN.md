@@ -385,11 +385,11 @@ eAPI 1.7 supports new operation for direct processing of payment button transact
 Please follow the instructions [in the branding article](Acceptance-Marks-of-payment-methods-&-card-associations#Čsob-and-era-payment-button). The following first example is valid for english version of the ČSOB payment button site 160x36, the second example shows the czech version of the Poštovní spořitelna button 290x64. Please refer to the linked article for more information on minimum sizing and general branding of the payment method.
 
 ```
-<a href="#" onClick="/my-eshop/payment-button-handler-csob">
+<a href="/my-eshop/payment-button-handler-csob">
   <img src="https://platebnibrana.csob.cz/images/pay-csob-en-160x36.png" alt="ČSOB Payment">
 </a>
 
-<a href="#" onClick="/my-eshop/payment-button-handler-era">
+<a href="/my-eshop/payment-button-handler-era">
   <img src="https://platebnibrana.csob.cz/images/pay-era-cz-290x64.png" alt="Poštovní spořitelna Payment">
 </a>
 ```
