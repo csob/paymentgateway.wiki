@@ -2,9 +2,6 @@
 
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
-   * [eAPI v1.6](https://github.com/csob/paymentgateway/wiki/eAPI-1.6)
-   * [eAPI v1.5](https://github.com/csob/paymentgateway/wiki/eAPI-1.5)
-   * [eAPI v1](https://github.com/csob/paymentgateway/wiki/eAPI-v1-CZ)
    * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
    * [Loga platebních metod, karetních asociací a 3D Secure](https://github.com/csob/paymentgateway/wiki/Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure)
@@ -12,6 +9,7 @@
    * [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka)
    * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD)
    * [Přechod z brány GP Webpay](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay)
+   * [Archiv starších verzí eAPI](https://github.com/csob/paymentgateway/wiki/Archiv-starších-verzí-eAPI)
 
 ### 2. MasterPass
    * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass)
