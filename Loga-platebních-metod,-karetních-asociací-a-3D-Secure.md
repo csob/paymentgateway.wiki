@@ -85,6 +85,7 @@ Logo platebních metod ČSOB a Poštovní spořitelna okamžitá platba jsou tak
 ## Logo 
 
 Při vkládání loga do eshopu, prosím, dodržujte tato pravidla:
+
 1. minimální šířka je 34 px
 1. ochranná zóna je 1/4 výšky loga
 
@@ -131,6 +132,7 @@ https://platebnibrana.csob.cz/images/brand-pay-era-en-360x232.png
 ## Platební tlačítka
 
 Při vkládání platebních tlačítek do eshopu, prosím, dodržujte tato pravidla:
+
 1. minimální šířka je 60 px
 1. ochranná zóna je 1/4 výšky tlačítka
 
