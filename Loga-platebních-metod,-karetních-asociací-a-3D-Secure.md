@@ -80,6 +80,103 @@ https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
 # Platební tlačítka ČSOB a ERA
 
-Loga platebních tlačítek jsou taktéž hostovaná, tentokrát však na platební bráně.
+Logo platebních metod ČSOB a Poštovní spořitelna okamžitá platba jsou taktéž hostovaná, tentokrát však na platební bráně. 
 
-🚧 resizing 🚧
+## Logo 
+
+Při vkládání loga do eshopu, prosím, dodržujte tato pravidla:
+1. minimální šířka je 34 px
+1. ochranná zóna je 1/4 výšky loga
+
+### Česká verze ČSOB
+
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-73x47.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-96x61.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-108x70.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-121x78.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-159x102.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-207x133.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-cz-360x232.png
+
+### Česká verze Poštovní spořitelna 
+
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-era-cz-147x33.png
+
+### Anglická verze ČSOB
+
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/brand-pay-csob-en-147x33.png
+
+### Anglická verze Poštovní spořitelna
+
+https://platebnibrana.csob.cz/images/brand-pay-era-en-147x33.png
+
+
+
+## Platební tlačítka
+
+Při vkládání platebních tlačítek do eshopu, prosím, dodržujte tato pravidla:
+1. minimální šířka je 60 px
+1. ochranná zóna je 1/4 výšky tlačítka
+
+### Česká verze ČSOB
+
+https://platebnibrana.csob.cz/images/pay-csob-cz-147x33.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-160x36.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-166x37.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-180x40.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-290x64.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-317x70.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-326x72.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-360x80.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-376x83.png
+https://platebnibrana.csob.cz/images/pay-csob-cz-539x120.png
+
+### Česká verze Poštovní spořitelna 
+
+https://platebnibrana.csob.cz/images/pay-era-cz-147x33.png
+https://platebnibrana.csob.cz/images/pay-era-cz-160x36.png
+https://platebnibrana.csob.cz/images/pay-era-cz-166x37.png
+https://platebnibrana.csob.cz/images/pay-era-cz-180x40.png
+https://platebnibrana.csob.cz/images/pay-era-cz-290x64.png
+https://platebnibrana.csob.cz/images/pay-era-cz-317x70.png
+https://platebnibrana.csob.cz/images/pay-era-cz-326x72.png
+https://platebnibrana.csob.cz/images/pay-era-cz-360x80.png
+https://platebnibrana.csob.cz/images/pay-era-cz-376x83.png
+https://platebnibrana.csob.cz/images/pay-era-cz-539x120.png
+
+### Anglická verze ČSOB
+
+https://platebnibrana.csob.cz/images/pay-csob-en-147x33.png
+https://platebnibrana.csob.cz/images/pay-csob-en-160x36.png
+https://platebnibrana.csob.cz/images/pay-csob-en-166x37.png
+https://platebnibrana.csob.cz/images/pay-csob-en-180x40.png
+https://platebnibrana.csob.cz/images/pay-csob-en-290x64.png
+https://platebnibrana.csob.cz/images/pay-csob-en-317x70.png
+https://platebnibrana.csob.cz/images/pay-csob-en-326x72.png
+https://platebnibrana.csob.cz/images/pay-csob-en-360x80.png
+https://platebnibrana.csob.cz/images/pay-csob-en-376x83.png
+https://platebnibrana.csob.cz/images/pay-csob-en-539x120.png
+
+### Anglická verze Poštovní spořitelna
+
+https://platebnibrana.csob.cz/images/pay-era-en-147x33.png
+https://platebnibrana.csob.cz/images/pay-era-en-160x36.png
+https://platebnibrana.csob.cz/images/pay-era-en-166x37.png
+https://platebnibrana.csob.cz/images/pay-era-en-180x40.png
+https://platebnibrana.csob.cz/images/pay-era-en-290x64.png
+https://platebnibrana.csob.cz/images/pay-era-en-317x70.png
+https://platebnibrana.csob.cz/images/pay-era-en-326x72.png
+https://platebnibrana.csob.cz/images/pay-era-en-360x80.png
+https://platebnibrana.csob.cz/images/pay-era-en-376x83.png
+https://platebnibrana.csob.cz/images/pay-era-en-539x120.png
