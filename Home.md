@@ -22,17 +22,17 @@ Spuštění podpory MasterPass předpokládáme v první polovině února 2017. 
 
 **Platební tlačítka ČSOB a ERA**
 
-V souvislosti s uzavíráním platebního systému PaySec přebírá platební brána zpracování transakcí platebními tlačítky ČSOB a ERA. Podobně jako u MasterPass je platba tlačítkem dostupná na bráně (bez nutnosti implementace v e-shopu), nebo jako přímá integrace do e-shopu pomocí nových API funkcí `payment/button`.
+V souvislosti s uzavíráním platebního systému PaySec přebírá platební brána zpracování transakcí [platebními tlačítky ČSOB a Poštovní spořitelny](Platební tlačítko ČSOB a Poštovní spořitelny). Podobně jako u MasterPass je platba tlačítkem dostupná na bráně (bez nutnosti implementace v e-shopu), nebo jako přímá integrace do e-shopu pomocí nových API funkcí `payment/button`.
 
 Spuštění platebních tlačítek předpokládáme v dubnu 2017. Implementovat a testovat prosti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
 
-Novinky ve starších verzích eAPI najdete [zde](/wiki/Přehled-novinek-v-eAPI).
+Novinky ve starších verzích eAPI a archiv dokumentace najdete [zde](Archiv starších verzí eAPI).
 
 ### Využití eAPI
 
 Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou, návod jak simulovat různé transakční stavy a jaké používat testovací karty.
 
-V současné době jsou podporovány verze 1.0, 1.5 a 1.6. K dispozici je dokumentace verze 1.7, jejíž funkce budou postupně spouštěny v Q1/2017.
+V současné době jsou podporovány verze 1.0, 1.5, 1.6 a 1.7. K dispozici je dokumentace verze 1.7, jejíž funkce budou postupně spouštěny v Q1/2017.
 
 | Verze eAPI | Uvedeno | Nedoporučeno | Ukončeno| Nové funkce a změny
 |:---:|:--:|:---:|:---:|:---
@@ -51,7 +51,7 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Platba na klik |`payment/oneclick`|:x:|:x:|:white_check_mark:|:white_check_mark:
 | MasterPass |`payment/masterpass`|:x:|:x:|:x:|:white_check_mark:
 | Platební tlačítko ČSOB |`payment/button`|:x:|:x:|:x:|:white_check_mark:
-| Platební tlačítko ERA |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Platební tlačítko Poštovní spořitelny |`payment/button`|:x:|:x:|:x:|:white_check_mark:
 | Zjištění stavu platby |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
 | Odvolání transakce |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
 | Zařazení transakce do zúčtování |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:|:white_check_mark:
@@ -62,9 +62,9 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 
 _*) neumožňuje nastavit životnost transakce (pouze default 30 min), nepodporuje multibranding_
 
-_**) eAPI v1 umožňuje zaúčtování jen v plné výši, eAPI v1.5  a v1.6 pak i zaúčtování na menší částku_
+_**) eAPI v1 umožňuje zaúčtování jen v plné výši, eAPI v1.5, v1.6 a v1.7 pak i zaúčtování na menší částku_
 
-_***) eAPI v1 umožňuje návrat jen v plné výši, eAPI v1.5  a v1.6 pak i částečný refund_
+_***) eAPI v1 umožňuje návrat jen v plné výši, eAPI v1.5, v1.6 a v1.7 pak i částečný refund_
 
 
 ### Chcete si jen zkusit, jak brána funguje?
@@ -124,8 +124,8 @@ We strongly suggest implementation of the up-to-date API version. While we do no
 | Recurrent payment |`payment/recurrent`|:x:|:white_check_mark:|:x:|:x:
 | One click payment |`payment/oneclick`|:x:|:x:|:white_check_mark:|:white_check_mark:
 | MasterPass |`payment/masterpass`|:x:|:x:|:x:|:white_check_mark:
-| Platební tlačítko ČSOB |`payment/button`|:x:|:x:|:x:|:white_check_mark:
-| Platební tlačítko ERA |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Payment button ČSOB |`payment/button`|:x:|:x:|:x:|:white_check_mark:
+| Payment button Poštovní spořitelna |`payment/button`|:x:|:x:|:x:|:white_check_mark:
 | Payment status detection |`payment/status`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
 | Transaction reversal |`payment/reverse`|:white_check_mark:|:white_check_mark:|:white_check_mark:|:white_check_mark:
 | Confirm transaction and settle |`payment/close`|:white_check_mark:**|:white_check_mark:|:white_check_mark:|:white_check_mark:
@@ -136,6 +136,6 @@ We strongly suggest implementation of the up-to-date API version. While we do no
 
 _*) eAPI v1 and 1.5 does not support multibranding and dynamic transaction TTL (only default value of 30 minutes)_
 
-_**) eAPI v1 allows only closing payment with full amount while the eAPI v1.5 and v1.6 can process also a closing with a smaller amount than initially authorised_
+_**) eAPI v1 allows only closing payment with full amount while the eAPI v1.5, v1.6, v1.7 can process also a closing with a smaller amount than initially authorised_
 
-_***) eAPI v1 allows only for a full refunds while the eAPI v1.5 and v1.6 can process also a partial refund_
+_***) eAPI v1 allows only for a full refunds while the eAPI v1.5, v1.6, v1.7 can process also a partial refund_
