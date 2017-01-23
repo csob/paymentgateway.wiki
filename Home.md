@@ -100,7 +100,7 @@ Similar to MasterPass, the payment buttons are available both on the payment gat
 
 We expect to launch full support for payment buttons in April 2017. However you can develop and test already now, based on eAPI 1.7 documentation.
 
-For new features in older eAPI versions, please refer to [overview](/wiki/New-eAPI-features) of all new features across eAPI versions.
+For new features and documentation of older eAPI versions, please refer to [overview](Archived eAPI versions) of all new features across eAPI versions.
 
 ### Using the eAPI
 
