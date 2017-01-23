@@ -24,7 +24,7 @@ Spuštění podpory MasterPass předpokládáme v první polovině února 2017. 
 
 V souvislosti s uzavíráním platebního systému PaySec přebírá platební brána zpracování transakcí [platebními tlačítky ČSOB a Poštovní spořitelny](Platební tlačítko ČSOB a Poštovní spořitelny). Podobně jako u MasterPass je platba tlačítkem dostupná na bráně (bez nutnosti implementace v e-shopu), nebo jako přímá integrace do e-shopu pomocí nových API funkcí `payment/button`.
 
-Spuštění platebních tlačítek předpokládáme v dubnu 2017. Implementovat a testovat prosti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
+Spuštění platebních tlačítek předpokládáme v dubnu 2017. Implementovat a testovat proti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
 
 Novinky ve starších verzích eAPI a archiv dokumentace najdete [zde](Archiv starších verzí eAPI).
 
