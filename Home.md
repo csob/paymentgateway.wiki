@@ -18,7 +18,7 @@ eAPI je zcela nové, moderní RESTful API pro komunikaci e-shopu s platební br�
 
 Platební brána nově podporuje platbu peněženkami dle globálního standardu MasterPass. Nová platební metoda bude dostupná pro všechny obchodníky přímo na platební bráně (tj. klient si může MasterPass jako preferovanou platbu vybrat po přesměrování na bránu). Chcete-li nabídnout zákazníkům komfortnější platbu MasterPass, můžete využít nových API funkcí (`payment/masterpass`) a vyvolávat platbu MasterPass přímo z e-shopu, bez potřeby přesměrování na platební bránu. Během takto implementované platby můžete z digitální peněženky MasterPass přijmout i adresu a další údaje klienta, které pak klient nemusí u vás v e-shopu vyplňovat.
 
-Spuštění podpory MasterPass předpokládáme v první polovině února 2017. Implementovat a testovat prosti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
+Spuštění podpory MasterPass předpokládáme v první polovině února 2017. Implementovat a testovat proti prostředí iBrána můžete již nyní dle specifikace eAPI 1.7.
 
 **Platební tlačítka ČSOB a ERA**
 
