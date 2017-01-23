@@ -28,7 +28,7 @@ Spuštění platebních tlačítek předpokládáme v dubnu 2017. Implementovat 
 
 Novinky ve starších verzích eAPI a archiv dokumentace najdete [zde](Archiv starších verzí eAPI).
 
-### Využití eAPI
+### Podporované verze eAPI
 
 Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou, návod jak simulovat různé transakční stavy a jaké používat testovací karty.
 
