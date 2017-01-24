@@ -17,7 +17,7 @@ Zákazník se přihlásí do elektronického bankovnictví (pomocí uživatelsk�
 
 ### Jak probíhá transakce platebním tlačítkem - platba přímo v e-shopu
 
-Přímá integrace platebních tlačítek do e-shopu nabízí rychlejší a pohodlnější platbu pro zákazníka. Samotný proces platby v elektronickém bankonictví je stejný jako v případě platby tlačítkem umístěném na bráně (přesměrování do elektronického bankovnictví, podpis platby a návrat). Samotná platební brána je ale do platebního procesu vstupuje pouze na pozadí a zákazník vstupuje do elektronického bankovnictví přímo z e-shopu. Pro implementaci tlačítek přímo do e-shopu je použita nová API metoda `/payment/button` dle [popisu ve specifikaci API](eAPI-v1.7#payment-button-operation). Samotná platební tlačítka pro umístění do e-shopu naleznete společně s logy ostatních platebních metod [zde](Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure).
+Přímá integrace platebních tlačítek do e-shopu nabízí rychlejší a pohodlnější platbu pro zákazníka. Samotný proces platby v elektronickém bankovnictví je stejný jako v případě platby tlačítkem umístěném na bráně (přesměrování do elektronického bankovnictví, podpis platby a návrat). Samotná platební brána je ale do platebního procesu vstupuje pouze na pozadí a zákazník vstupuje do elektronického bankovnictví přímo z e-shopu. Pro implementaci tlačítek přímo do e-shopu je použita nová API metoda `/payment/button` dle [popisu ve specifikaci API](eAPI-v1.7#payment-button-operation). Samotná platební tlačítka pro umístění do e-shopu naleznete společně s logy ostatních platebních metod [zde](Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure).
 
 ### Platba tlačítkem na mobilu a tabletu
 
