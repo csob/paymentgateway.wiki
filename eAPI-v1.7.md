@@ -361,13 +361,13 @@ Dále pokračuje ve volání dalších operací (v případě *basic* volá `pay
 </newV1.7>
 
 <newV1.7-pt>
-Platba pomocí platebního tlačítka ČSOB / Poštovní spořtelny <a name="payment-button-desc">&nbsp;</a>
+Platba pomocí platebního tlačítka ČSOB / Poštovní spořitelny <a name="payment-button-desc">&nbsp;</a>
 ---
 
-Platbu pomocí platebního tlačítka ČSOB / Poštovní spořtelny přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
+Platbu pomocí platebního tlačítka ČSOB / Poštovní spořitelny přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
 Obecnější informace o platbě platebním tlačítkem jsou popsány [v samostatném článku](Platební tlačítko ČSOB a Poštovní spořitelny).
 
-Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořiteny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
+Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořitelny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
 
 [[img/cz/paymentbutton/pt-shop-cz.png]]
 
