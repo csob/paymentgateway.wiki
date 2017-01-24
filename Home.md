@@ -79,7 +79,7 @@ _V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna
 
 ### Differences between the Legacy API and modern new eAPI
 
-The payment gateway features two APIs. The legacy API allows for a simple switch from the GP Webpay system (previously used by ČSOB to process eCommerce transactions). It supports basic transaction functions, but it does not suport the SOAP based backoffice calls. Therefore, if you currently use GP Webpay and you have implemented the transaction management through SOAP, please implment eAPI. 
+The payment gateway features two APIs. The legacy API allows for a simple switch from the GP Webpay system (previously used by ČSOB to process eCommerce transactions). It supports basic transaction functions, but it does not support the SOAP based backoffice calls. Therefore, if you currently use GP Webpay and you have implemented the transaction management through SOAP, please implement eAPI. 
 
 Necessary steps to be taken during the Legacy API migration are described in a [separate article](Migration-from-GP-Webpay). Please remember this Legacy API will not be further developed in any way and all new features will be supported only by the new eAPI.
 
@@ -104,7 +104,7 @@ For new features and documentation of older eAPI versions, please refer to [over
 
 ### Using the eAPI
 
-Please read the documentation (in this wiki) carefuly before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please confult the FAQ (both [commercial](FAQ:-Features-and-Commercial-Issues) and [technical](Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
+Please read the documentation (in this wiki) carefully before starting your implementation. You will also find php and java examples in the repo itself. All information needed for a successfull implementation is listed in the wiki. Should you encounter a problem, feel free to [open an issue](https://github.com/csob/paymentgateway/issues). Please consult the FAQ (both [commercial](FAQ:-Features-and-Commercial-Issues) and [technical](Technical-FAQ)) and [past (closed) issued](https://github.com/csob/paymentgateway/issues?q=is%3Aissue+is%3Aclosed) before raising a new issue.
 
 We currently support versions 1.0, 1.5, 1.6. Documentation of eAPI 1.7 is available as of January 2017 and new features (MasterPass and payment buttons) will be launched gradually over the course of Q1/17.
 
