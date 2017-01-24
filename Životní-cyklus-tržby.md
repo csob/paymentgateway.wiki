@@ -9,7 +9,7 @@ Tržba ve svém životním cyklu nabývá následujících stavů, které jsou t
 |**E1** | Tržba založena | Na platební bráně byla založena platební transakce (voláním `payment/init`) a z údajů v EET extension k ní vznikla i tržba
 |**E2** | Odeslán první pokus o nahlášení | Po autorizaci transakce se platební brána pokusila nahlásit tržbu do systému Finanční správy
 |**E3** | Tržba nahlášena online | Kýžený výsledek – tržba nahlášena online bez problémů 
-|**E4** | Tržba evidována offline | Do timeoutu nepřišla na bránu odpověd. Platební brána předala obchodníkovi BKP, PKP a bude se snažit tzžbu nahlásit během následujících 48 hodin.
+|**E4** | Tržba evidována offline | Do timeoutu nepřišla na bránu odpověd. Platební brána předala obchodníkovi BKP, PKP a bude se snažit tržbu nahlásit během následujících 48 hodin.
 |**E5** | Finanční správa odmítla hlášení tržby | Obchodník odeslal špatné EET parametry 
 |**E6** | Tržba evidována offline a odeslána online během 48 hodin | Opakované hlášení se podařilo a tržba byla přijata serverem Finanční správy
 |**E7** | Tržba evidována offline a NEodeslána online během 48 hodin | EET je dlouhodobě nedostupné
