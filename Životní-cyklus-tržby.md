@@ -10,16 +10,17 @@ Tržba ve svém životním cyklu nabývá následujících stavů, které jsou t
 |**E2** | Odeslán první pokus o nahlášení | Po autorizaci transakce se platební brána pokusila nahlásit tržbu do systému Finanční správy
 |**E3** | Tržba nahlášena online | Kýžený výsledek – tržba nahlášena online bez problémů 
 |**E4** | Tržba evidována offline | Do timeoutu nepřišla na bránu odpověd. Platební brána předala obchodníkovi BKP, PKP a bude se snažit tzžbu nahlásit během následujících 48 hodin.
-|**E5** | FS odmítla hlášení tržby | Obchodník odeslal špatné EET parametry 
+|**E5** | Finanční správa odmítla hlášení tržby | Obchodník odeslal špatné EET parametry 
 |**E6** | Tržba evidována offline a odeslána online během 48 hodin | Opakované hlášení se podařilo a tržba byla přijata serverem Finanční správy
 |**E7** | Tržba evidována offline a NEodeslána online během 48 hodin | EET je dlouhodobě nedostupné
 |**E8** | Odeslán pokus o odhlášení | Obchodník nebo platební brána inicioval(a) částečné nebo úplné odhlášení tržby z EET
 |**E9** | Tržba odhlášena online | Kýžený výsledek odhlášení – vše proběhlo bez problémů a online | Výsledek pozitivního průchodu, předpoklad pro většinu vratek / odvolání transakcí / odhlášek tržeb.
-|**E10** | Odhlášení evidováno offline | Do timeoutu nepřišla na bránu odpověd. Platební brána předala obchodníkovi BKP, PKP a bude se snažit tzžbu odhlásit tržbu během následujících 48 hodin.
-|**E11** | Odhlášení evidováno offline a odesláno online během 48 hodin | Opakovaný(é) pokus(y) o odhlášení se podařil(y) a odhláška byla přijata serverem Finanční správy.
-|**E12** | Odhlášení evidováno offline a NEodesláno online během 48 hodin | EET je dlouhodobě nedostupné
-|**E13** | Tržba nenahlášena z důvodu opuštění platební transakce | Klient nedokončil transakci, žádné hlášení tržby neproběhlo
-|**E14** | Tržba nenahlášena z důvodu zamítnutí platební transakce | Autorizace transakce zamítnuta, žádné hlášení tržby neproběhlo
+|**E10** | Finanční správa odmítla odhlášení tržby | Obchodník odeslal špatné EET parametry 
+|**E11** | Odhlášení evidováno offline | Do timeoutu nepřišla na bránu odpověd. Platební brána předala obchodníkovi BKP, PKP a bude se snažit tzžbu odhlásit tržbu během následujících 48 hodin.
+|**E12** | Odhlášení evidováno offline a odesláno online během 48 hodin | Opakovaný(é) pokus(y) o odhlášení se podařil(y) a odhláška byla přijata serverem Finanční správy.
+|**E13** | Odhlášení evidováno offline a NEodesláno online během 48 hodin | EET je dlouhodobě nedostupné
+|**E14** | Tržba nenahlášena z důvodu opuštění platební transakce | Klient nedokončil transakci, žádné hlášení tržby neproběhlo
+|**E15** | Tržba nenahlášena z důvodu zamítnutí platební transakce | Autorizace transakce zamítnuta, žádné hlášení tržby neproběhlo
 
 ## Průchod tržby životním cyklem
 
