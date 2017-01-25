@@ -23,10 +23,10 @@
    * [Data o kartě pro platbu na klik](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-maskovane-cislo-karty)
 
 ### 4. Podpora EET
-   * [Spouštění služby EET](https://github.com/csob/paymentgateway/wiki/Spouštěn%C3%AD-služby-EET)
-   * [Hlášení tržeb z platební brány](https://github.com/csob/paymentgateway/wiki/Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány)
-   * [Životní cyklus tržby](https://github.com/csob/paymentgateway/wiki/Životn%C3%AD-cyklus-tržby)
-   * [Specifikace API rozšíření pro EET](https://github.com/csob/paymentgateway/wiki/Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
+   * [Spouštění služby EET](https://github.com/csob/paymentgateway/wiki/Spouštění-služby-EET)
+   * [Hlášení tržeb z platební brány](https://github.com/csob/paymentgateway/wiki/Hlášení-tržeb-z-platební-brány)
+   * [Životní cyklus tržby](https://github.com/csob/paymentgateway/wiki/Životní-cyklus-tržby)
+   * [Specifikace API rozšíření pro EET](https://github.com/csob/paymentgateway/wiki/Specifikace-API-rozšíření-pro-EET)
    * [Časté otázky k EET](https://github.com/csob/paymentgateway/wiki/Časté-otázky-k-EET)
 
 ### 4. Časté dotazy (FAQ)
