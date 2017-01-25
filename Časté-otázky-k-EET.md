@@ -1,10 +1,10 @@
 # Tématické bloky
 
-1. [Obecně k EET v e-shopech](Časté-otázky-k-EET#Obecně k EET v e-shopech)
-1. [Obecně k řešení na platební bráně ČSOB](Časté-otázky-k-EET#Obecně-k-řešení-na-platební-bráně-ČSOB)
-1. [Dostupnost služby a termíny](Časté-otázky-k-EET#Dostupnost-služby-a-termíny)
-1. [Transakční scénáře](Časté-otázky-k-EET#Transakční-scénáře)
-1. [Nastavení služby a specifické situace v EET](Časté-otázky-k-EET#Nastavení-služby-a-specifické-situace-v-EET)
+1. [Obecně k EET v e-shopech](Časté-otázky-k-EET#obecně-k-eet-v-e-shopech)
+1. [Obecně k řešení na platební bráně ČSOB](Časté-otázky-k-EET#obecně-k-řešen%C3%AD-na-platebn%C3%AD-bráně-Čsob)
+1. [Dostupnost služby a termíny](Časté-otázky-k-EET#dostupnost-služby-a-term%C3%ADny)
+1. [Transakční scénáře](Časté-otázky-k-EET#transakčn%C3%AD-scénáře)
+1. [Nastavení služby a specifické situace v EET](Časté-otázky-k-EET#nastaven%C3%AD-služby-a-specifické-situace-v-eet)
 
 # Obecně k EET v e-shopech 
 
