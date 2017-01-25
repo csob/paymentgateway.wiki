@@ -83,6 +83,10 @@ V takovém případě platební brána pro obchodníka zpracuje jak vratku samot
 
 V takovém případě musíte platbu odhlásit jinak. Platební brána vám umožní odhlásit tržbu pouze při použití API funkce `payment/reverse` nebo `payment/refund`, případně ručně v aplikaci POS Merchant. Vratkou jinak než na kartu jste porušili obchodní podmínky akceptace platebních karet, které vyžadují vratku výhradně na kartu, ze které bylo placeno. Zbytečně se vystavujete reklamačním rizikům karetních transakcí a příště použijte pro vracení funkci `payment/refund`, nebo zadejte vratku ručně v systému POS Merchant.
 
+## Co se děje když obchodník nahlásí tržbu špatně?
+
+Pokud Finanční správa odmítne hlášení tržby (například proto, že obchodník uvede špatné identifikační údaje provozovny), platební brána okamžitě platbu stornuje a obchodník se dozví o důvodech zamítnutí hlášení tržby. Protože platba byla až do tohoto momentu zpracovávána v mezibankovních systémech a obchodníkovi nebyla bankou platba garantována, z pohledu obchodníka tržba neexistuje a obchodník není vystaven rizikům spojeným s realizací tržby bez nahlášení. 
+
 # Nastavení služby a specifické situace v EET
 
 ## Co znamená provozovna a pokladna v EET? Jak nastavit při použití platební brány? 
