@@ -91,7 +91,7 @@ Pokud Finanční správa odmítne hlášení tržby (například proto, že obch
 
 ## Co znamená provozovna a pokladna v EET? Jak nastavit při použití platební brány? 
 
-Pro EET je principiálně nutné mít alespoň jednu provozovnu a jednu pokladnu. Číslo provozovny přiděluje Finanční správa, označení pokladny je na obchodníkovi. Řešení na platební bráně je z tohoto pohledu flexibilní. V každé transakci obchodník říká, pro jakou provozovnu a pokladnu chce tržbu nahlásit. Není tedy nutné bance žádné tyto údaje sdělovat a nechat nastavovat předem. Můžete si tak tržby z platební brány nastavit jako zcela novou provozovnu, nebo distribuujete-li objednávky z e-shopu v jedné z vašich provozoven, pak může být platební brána pojata jako nová pokladna v již existující provozovně.
+Pro EET je principiálně nutné mít alespoň jednu provozovnu a jednu pokladnu. Číslo provozovny přiděluje Finanční správa, označení pokladny je na obchodníkovi. Řešení na platební bráně je z tohoto pohledu flexibilní. V každé transakci obchodník říká, pro jakou provozovnu a pokladnu chce tržbu nahlásit. Není tedy nutné bance žádné tyto údaje sdělovat a nechat nastavovat předem. Provozovnou ve významu pro Zákon o evidenci tržeb je URL e-shopu. Provozujete-li s jedním bankovním Merchant ID platební bránu pro více e-shopů (např. cz, sk a eu domény pro stejnou firmu, stejné IČO a stejné Merchant ID), můžete posílat s každou transakcí na platební bránu jiné ID provozovny.
 
 ## Jak nastavím provozovnu a pokladnu? 
 
