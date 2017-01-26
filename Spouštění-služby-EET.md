@@ -18,6 +18,8 @@ Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [
 
 ## Novinky a průběžné informace o přípravách služby EET
 
+26.1.2017: úprava a zpřesnění popisu [využití jednoho bankovního Merchant ID na více doménách](Časté-otázky-k-EET#co-znamená-provozovna-a-pokladna-v-eet-jak-nastavit-při-použit%C3%AD-platebn%C3%AD-brány) jedné společnosti
+
 25.1.2017: aktualizace [často kladených otázek](Časté-otázky-k-EET)
 
 21.1.2017: zveřejnění základních informací, [často kladených otázek](Časté-otázky-k-EET) a [popisu životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně
