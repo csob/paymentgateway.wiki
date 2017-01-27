@@ -14,7 +14,7 @@ eAPI v1.7 introduces support for MasterPass and ČSOB / Poštovní spořitelna p
 Document changelog (small changes without feature impact)
 ---
 
-- none at this moment
+- [27.01.2017] added a new response code `500, EET rejected`, [see list](eAPI-v1.7-EN#operation-return-code)
 
 Glossary
 ---
@@ -1832,6 +1832,7 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 |410    | <newV1.7>**pt@shop (ERA IB) disabled** (payment method pt@shop - ERA IB - is not allowed for the merchant)</newV1.7>
 |420    | <newV1.7>**pt@shop (CSOB IB) unavailable** (payment method is unavailable at the moment)</newV1.7>
 |430    | <newV1.7>**pt@shop (ERA IB) unavailable** (payment method is unavailable at the moment)</newV1.7>
+|500    | <newV1.7>**EET Rejected** (EET report was rejected by FS)</newV1.7>
 |800	|**Customer not found** (customer identified by customerId not found)
 |810	|**Customer found, no remembered card(s)**
 |820	|**Customer found, found remebered card(s)**
