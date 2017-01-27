@@ -32,6 +32,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 - [17.05.2016] doplněno eAPI rozšíření  [Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
 - [27.06.2016] povolené hodnoty parametru `currency` v operaci `payment/init` a `payment/oneclick/init` doplněny o hodnotu `HUF` a `PLN`
+- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.6#operation-return-code)
 
 Slovníček nejdůležitějších pojmů
 ---
@@ -1083,6 +1084,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |140	| **Payment not found** (platba nenalezena)
 |150	| **Payment not in valid state** (nesprávný stav platby, operaci nelze provést)
 |180	| **Operation not allowed** (nepovolená operace)
+|500    | <newV1.7>**EET Rejected** (EET hlášení bylo odmítnuto FS)</newV1.7>
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
 |810	|**Customer found, no saved card(s)**
 |820	|**Customer found, found saved card(s)**
