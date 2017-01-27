@@ -10,11 +10,18 @@
 
 ##Proč je nutné evidovat platby v e-shopech?
 
-EET se netýká jen hotovostních tržeb, ale i bezhotovostních plateb, které splňují definici “inicializace plátcem prostřednictvím příjemce”. V českém prostředí je takovou platbou zejména platba kartou (jakéhokoli typu - debetní, kreditní, předplacenou). 
+EET se netýká jen hotovostních tržeb, ale i bezhotovostních plateb, které splňují definici “bezhotovostního převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce”. V českém prostředí je takovou platbou zejména platba kartou (jakéhokoli typu - debetní, kreditní, předplacenou). 
 
 ## Které platby online musí být hlášeny do EET?
 
 Z platebních metod nabízených platební branou ČSOB podléhají hlášení do EET běžná platba kartou, one-click platba kartou, MasterCard Mobile a MasterPass. EET nepodléhají platby platebními tlačítky ČSOB a ERA.
+
+## Kdy platební brána hlásí tržbu Finanční správě?
+
+K hlášení tržby dochází bezprostředně před zařazením transakce do zúčtování. Podmínkou pro nahlášení tržby je úspěšná autorizace transakce a žádost obchodníka o zařazení transakce do zúčtování podaná během sedmi dnů od autorizace. Pokud obchodník nepodá žádost o zařazení transakce do zúčtování během sedmi dnů, platební transakce zaniká a nelze ji zúčtovat (toto pravidlo platí na bráně obecně a je dáno lhůtami karetních asociací, EET na něj nemá vliv).
+
+Při zakládání transakce na platební bráně (operace `payment/init`) si může obchodník zvolit mezi automatickým a "manuálním" zařazením do zúčtování. Při automatickém zařazení transakce do zúčtování proběhe autorizace, nahlášení tržby do EET a zařazení transakce do zúčtování jako 3 akce bezprostředně za sebou, v rámci volání operace `payment/process`. 
+Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, může během sedmi dnů ovlivnit jak okamžik podání žádosti o zařazení transakce do zúčtování, tak její částku (tyto možnosti vystihnují princip "převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce"). Při expedici zboží, nebo po dopočtení konečné ceny nákupu může obchodník zažádat o zařazení transakce do zúčtování na autorizovanou, nebo nižší částku (technická realizace voláním operace payment/close). V ten moment provede platební brána hlášení tržby a je-li toto hlášení úspěšné, zařadí transakci do zúčtování.
 
 # Obecně k řešení na platební bráně ČSOB
 
