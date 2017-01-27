@@ -29,6 +29,7 @@ Document changelog (small changes without feature impact)
 
 - [17.05.2016] added extension [Masked card number & card expiration for One Click Payment templates](eAPI-v1.6-mask-cln)
 - [27.06.2016] added values `HUF` and `PLN` for `currency` parameter in `payment/init` and `payment/oneclick/init` operations
+- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.6-EN#operation-return-code)
 
 
 Glossary
@@ -1073,6 +1074,7 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 |140	| **Payment not found**
 |150	| **Payment not in valid state** (bad payment state, operation cannot be performed)
 |180	| **Operation not allowed**
+|500    | <newV1.7>**EET Rejected** (EET report was rejected by FS)</newV1.7>
 |800	|**Customer not found** (customer identified by customerId not found)
 |810	|**Customer found, no remembered card(s)**
 |820	|**Customer found, found remebered card(s)**
