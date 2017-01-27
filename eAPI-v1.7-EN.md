@@ -14,7 +14,7 @@ eAPI v1.7 introduces support for MasterPass and ČSOB / Poštovní spořitelna p
 Document changelog (small changes without feature impact)
 ---
 
-- [27.01.2017] added a new response code `500, EET rejected`, [see list](eAPI-v1.7-EN#operation-return-code)
+- [27.01.2017] added a new result code `500, EET rejected`, [see list](eAPI-v1.7-EN#operation-return-code)
 
 Glossary
 ---
