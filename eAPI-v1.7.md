@@ -13,7 +13,7 @@ V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB 
 Změny dokumentu od vydání (bez funkčního dopadu)
 ---
 
-- aktuálně žádné
+- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
 
 Slovníček nejdůležitějších pojmů
 ---
@@ -1829,6 +1829,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |410    | <newV1.7>**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro Poštovní spořitelnu)</newV1.7>
 |420    | <newV1.7>**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro CSOB dostupná)</newV1.7>
 |430    | <newV1.7>**pt@shop (ERA IB) unavailable** (platební metoda pt@shop není pro Poštovní spořitelnu dostupná)</newV1.7>
+|500    | <newV1.7>**EET Rejected** (EET hlášení bylo odmítnuto FS)</newV1.7>
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
 |810	|**Customer found, no saved card(s)**
 |820	|**Customer found, found saved card(s)**
