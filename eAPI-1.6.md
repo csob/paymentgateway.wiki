@@ -32,7 +32,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 - [17.05.2016] doplněno eAPI rozšíření  [Maskované číslo karty + expirace pro prvotní trx platby na klik](eAPI-1.6-maskovane-cislo-karty)
 - [27.06.2016] povolené hodnoty parametru `currency` v operaci `payment/init` a `payment/oneclick/init` doplněny o hodnotu `HUF` a `PLN`
-- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.6#operation-return-code)
+- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-1.6#operation-return-code)
 
 Slovníček nejdůležitějších pojmů
 ---
