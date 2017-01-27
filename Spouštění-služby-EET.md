@@ -8,18 +8,22 @@ EET řešení na platební bráně zajistí hlášení tržeb uskutečněných p
 
 ## Technické řešení a implementace do e-shopu
 
-Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [konceptu rozšíření](eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce na platební bráně).  
+Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [konceptu rozšíření](eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce kartami na platební bráně).  
 
 ## Harmonogram zprovozňování služby EET na platební bráně
 
-1. **Vydání technické specifikace EET rozšíření eAPI** do 27.1.2017
+1. ✅ **Vydání technické specifikace EET rozšíření eAPI** do 27.1.2017  
 1. **Zprovoznění integračního prostředí na iBráně** do 3.2.2017
 1. **Spuštění do ostrého povozu** 17.2.2017
 
 ## Novinky a průběžné informace o přípravách služby EET
 
-26.1.2017: úprava a zpřesnění popisu [využití jednoho bankovního Merchant ID na více doménách](Časté-otázky-k-EET#co-znamená-provozovna-a-pokladna-v-eet-jak-nastavit-při-použit%C3%AD-platebn%C3%AD-brány) jedné společnosti
+**27.1.2017**
+* Zveřejnili jsme [technickou specifikaci rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
+* Upravili jsme popisy související s hlášením tržeb při zařazení transakce do zúčtování na nižší částku, než bylo autorizováno. Používáte-li v eAPI operaci [payment/init](eAPI-v1.7#-post-httpsapiplatebnibranacsobczapiv17paymentinit-) parametr `closePayment` nastavený na hodnotu `false`, protože v momentu autorizace neznáte konečnou cenu nákupu, bude pro vás používání EET rozšíření jednodušší. Budete moci hlásit tržbu jen jednou, a to konečnou cenu nákupu.
 
-25.1.2017: aktualizace [často kladených otázek](Časté-otázky-k-EET)
+**26.1.2017:** úprava a zpřesnění popisu [využití jednoho bankovního Merchant ID na více doménách](Časté-otázky-k-EET#co-znamená-provozovna-a-pokladna-v-eet-jak-nastavit-při-použit%C3%AD-platebn%C3%AD-brány) jedné společnosti
 
-21.1.2017: zveřejnění základních informací, [často kladených otázek](Časté-otázky-k-EET) a [popisu životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně
+**25.1.2017:** aktualizace [často kladených otázek](Časté-otázky-k-EET)
+
+**21.1.2017:** zveřejnění základních informací, [často kladených otázek](Časté-otázky-k-EET) a [popisu životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně
