@@ -236,7 +236,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
 
 **Upozornění:**
 - v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/close` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
-- v případě, že FS odmítne daný požadavek na nahlášení (viz stav [E5](životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/close` neprovede, transakce je automaticky reverzována, operace vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
+- v případě, že FS odmítne daný požadavek na nahlášení (viz [stav E5](Životn%C3%AD-cyklus-tržby) v životním cyklu), platební brána operaci `payment/close` neprovede, transakce je automaticky reverzována, operace vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
 
 #### Příklad volání `payment/refund` s EET rozšířením
 
@@ -268,7 +268,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/refund \
 
 **Upozornění:**
 - v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/refund` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
-- v případě, že FS odmítne daný požadavek na odhlášení (viz stav [E10](životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/refund` neprovede, vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
+- v případě, že FS odmítne daný požadavek na odhlášení (viz [stav E10](Životn%C3%AD-cyklus-tržby) v životním cyklu), platební brána operaci `payment/refund` neprovede, vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
 
 >Pokud je parametr `verificationMode` eplicitně vyplněn v operaci `payment/init` na hodnotu 'true', musí jej obchodník vyplnit stejně i u případných volání `payment/close` nebo `payment/refund` s EET rozšířením v rámci dané platební transakce. Jinými slovy nelze nahlásit platbu v ověřovacím módu a následně ji odhlásit v neověřovacím módu.
 
@@ -292,7 +292,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 
 | Položka | Typ | Popis
 |---|---|---
-|**eetStatus**|*Number*|stav nahlášení platby, viz [životní cyklus tržby](životní-cyklus-tržby)
+|**eetStatus**|*Number*|stav nahlášení platby, viz [životní cyklus tržby](Životn%C3%AD-cyklus-tržby)
 |**data**|*Object*|Parametry pro nahlášení platby zadané obchodníkem, viz výše popis struktury `data`
 |**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
