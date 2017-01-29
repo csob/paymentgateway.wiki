@@ -23,6 +23,12 @@ K hlášení tržby dochází bezprostředně před zařazením transakce do zú
 Při zakládání transakce na platební bráně (operace `payment/init`) si může obchodník zvolit mezi automatickým a "manuálním" zařazením do zúčtování. Při automatickém zařazení transakce do zúčtování proběhe autorizace, nahlášení tržby do EET a zařazení transakce do zúčtování jako 3 akce bezprostředně za sebou, v rámci volání operace `payment/process`. 
 Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, může během sedmi dnů ovlivnit jak okamžik podání žádosti o zařazení transakce do zúčtování, tak její částku (tyto možnosti vystihnují princip "převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce"). Při expedici zboží, nebo po dopočtení konečné ceny nákupu může obchodník zažádat o zařazení transakce do zúčtování na autorizovanou, nebo nižší částku (technická realizace voláním operace payment/close). V ten moment provede platební brána hlášení tržby a je-li toto hlášení úspěšné, zařadí transakci do zúčtování.
 
+##Co se stane, když EET vypadne, nebo se nepodaří komunikovat s EET?
+
+V takovém případě za vás brána vygeneruje kódy BKP a FIK, které vám vrátí. Zákazníkovi pak předáte účtenku s těmito kódy. Následně se brána bude pokoušet po dobu dalších 48 hodin tržbu nahlásit. O tyto opakované pokusy se váš e-shop nemusí nijak starat. Jakmile se hlášení povede, brána získá a uloží FIK. Aktuální stav můžete kdykoli zjistit voláním `payment/status`. Zavoláte-li status po úspěšném nahlášení online, vrátí se vám i FIK. Další účtenku již vystavovat podle metodiky nemusíte, FIK v této situaci slouží pouze pro vaši evidenci.
+
+Jen pozor na to, že výpadek komunikace nebo EET je něco jiného, než zamítnuté hlášení tržby. Zamítne-li Finanční správa hlášení tržby, pak vám platbu zamítneme.
+
 # Obecně k řešení na platební bráně ČSOB
 
 Jaké jsou hlavní výhody řešení EET přes platební bránu ČSOB?
