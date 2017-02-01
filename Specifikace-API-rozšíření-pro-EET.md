@@ -8,7 +8,7 @@ Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro a
 Změny dokumentu od vydání (bez funkčního dopadu)
 ---
 
-- [01.02.2017] položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
+- [1.2.2017] položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
 
 Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3]
 (http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
