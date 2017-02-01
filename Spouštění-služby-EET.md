@@ -18,7 +18,7 @@ Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [
 
 ## Novinky a průběžné informace o přípravách služby EET
 
-**1.2.2017** Upravena [technická specifikace rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) - položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
+**1.2.2017**: upravena [technická specifikace rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) - položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
 
 **27.1.2017**
 * Zveřejnili jsme [technickou specifikaci rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
