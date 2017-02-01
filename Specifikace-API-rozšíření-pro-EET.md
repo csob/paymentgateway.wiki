@@ -5,6 +5,11 @@ Pomocí tohoto [rozšíření (extension)](eAPI-1.6-koncept-rozsireni) předáv�
 
 Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro aktivaci, prosím, kontaktujte svého bankéře nebo obchodního zástupce.
 
+Změny dokumentu od vydání (bez funkčního dopadu)
+---
+
+- [01.02.2017] položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
+
 Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3]
 (http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
 
@@ -296,11 +301,11 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 |**data**|*Object*|Parametry pro nahlášení platby zadané obchodníkem, viz výše popis struktury `data`
 |**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
-|**receiptNumber**|*String*|Pořadové číslo účtenky, formát `YYYYMMRXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `R` znak identifikující nahlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701R0000000004`
-|**receiptTime**|*String*|Datum a čas přijetí tržby
-|**evidenceMode**|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
-|**uuid**|*String*|UUID datové zprávy evidované tržby
-|**sendTime**|*String*|Datum a čas odeslání zprávy z platební brány
+|receiptNumber|*String*|Pořadové číslo účtenky, formát `YYYYMMRXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `R` znak identifikující nahlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701R0000000004`
+|receiptTime|*String*|Datum a čas přijetí tržby
+|evidenceMode|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
+|uuid|*String*|UUID datové zprávy evidované tržby
+|sendTime|*String*|Datum a čas odeslání zprávy z platební brány
 |acceptTime|*String*|Datum a čas přijetí zprávy na FS
 |bkp|*String*|Bezpečnostní kód poplatníka
 |pkp|*String*|Podpisový kód poplatníka
@@ -318,11 +323,11 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 |**data**|*Object*|Parametry pro odhlášení platby zadané obchodníkem, viz výše popis struktury `data`
 |**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
-|**receiptNumber**|*String*|Pořadové číslo účtenky, formát `YYYYMMCXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `C` znak identifikující odhlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701C0000000005`
-|**receiptTime**|*String*|Datum a čas přijetí tržby
-|**evidenceMode**|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
-|**uuid**|*String*|UUID datové zprávy evidované tržby
-|**sendTime**|*String*|Datum a čas odeslání zprávy z platební brány
+|receiptNumber|*String*|Pořadové číslo účtenky, formát `YYYYMMCXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `C` znak identifikující odhlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701C0000000005`
+|receiptTime|*String*|Datum a čas přijetí tržby
+|evidenceMode|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
+|uuid|*String*|UUID datové zprávy evidované tržby
+|sendTime|*String*|Datum a čas odeslání zprávy z platební brány
 |acceptTime|*String*|Datum a čas přijetí zprávy na FS
 |bkp|*String*|Bezpečnostní kód poplatníka
 |pkp|*String*|Podpisový kód poplatníka
