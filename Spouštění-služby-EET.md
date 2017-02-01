@@ -18,6 +18,8 @@ Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [
 
 ## Novinky a průběžné informace o přípravách služby EET
 
+**1.2.2017** Upravena [technická specifikace rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) - položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
+
 **27.1.2017**
 * Zveřejnili jsme [technickou specifikaci rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET)
 * Upravili jsme popisy související s hlášením tržeb při zařazení transakce do zúčtování na nižší částku, než bylo autorizováno. Používáte-li v eAPI operaci [payment/init](eAPI-v1.7#-post-httpsapiplatebnibranacsobczapiv17paymentinit-) parametr `closePayment` nastavený na hodnotu `false`, protože v momentu autorizace neznáte konečnou cenu nákupu, bude pro vás používání EET rozšíření jednodušší. Budete moci hlásit tržbu jen jednou, a to konečnou cenu nákupu.
