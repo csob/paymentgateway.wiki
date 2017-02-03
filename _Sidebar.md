@@ -27,6 +27,7 @@
    * [Hlášení tržeb z platební brány](https://github.com/csob/paymentgateway/wiki/Hlášení-tržeb-z-platební-brány)
    * [Životní cyklus tržby](https://github.com/csob/paymentgateway/wiki/Životní-cyklus-tržby)
    * [Specifikace API rozšíření pro EET](https://github.com/csob/paymentgateway/wiki/Specifikace-API-rozšíření-pro-EET)
+   * [Testování rozšíření pro EET a přechod do produkce](https://github.com/csob/paymentgateway/wiki/Testován%C3%AD-EET-a-přechod-do-produkce)
    * [Časté otázky k EET](https://github.com/csob/paymentgateway/wiki/Časté-otázky-k-EET)
 
 ### 4. Časté dotazy (FAQ)
