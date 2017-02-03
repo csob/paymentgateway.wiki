@@ -13,10 +13,12 @@ Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [
 ## Harmonogram zprovozňování služby EET na platební bráně
 
 1. ✅ **Vydání technické specifikace EET rozšíření eAPI** do 27.1.2017  
-1. **Zprovoznění integračního prostředí na iBráně** do 3.2.2017
+1. ✅ **Zprovoznění integračního prostředí na iBráně** do 3.2.2017
 1. **Spuštění do ostrého povozu** 17.2.2017
 
 ## Novinky a průběžné informace o přípravách služby EET
+
+**3.2.2017**: zprovoznili jsme podporu EET rozšíření na testovacím prostředí iBrána. Návod jak testovat různé stavy životního cyklu tržby najdete [zde](Testován%C3%AD-EET-a-přechod-do-produkce).
 
 **1.2.2017**: upravena [technická specifikace rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) - položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
 
