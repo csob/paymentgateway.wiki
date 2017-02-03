@@ -16,3 +16,7 @@ Platební brána umožňuje *na integračním prostředí iBrána* otestovat jed
 |**xxx**| E3 - Tržba nahlášena online | Jakákoli hodnota mimo výše uvedené simuluje úspěšné online nahlášení
 
 Simulace odhlášení je na platební bráně na integračním prostředí zjednodušena na stav *E9 - Tržba odhlášena online*.
+
+# Přechod do produkčního prostředí po otestování na iBráně 
+
+Informace doplníme nejpozději v momentě spuštění produkčního prostředí.
