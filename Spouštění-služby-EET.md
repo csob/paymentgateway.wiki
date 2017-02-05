@@ -6,6 +6,8 @@ Platební brána ČSOB nabízí akceptaci platebních karet, které jsou (bez oh
 
 EET řešení na platební bráně zajistí hlášení tržeb uskutečněných platebními metodami, které si sám obchodník zvolí k nahlášení (řešení je tedy univerzální a nevztahuje se jen na platební karty). Součástí zpracování vratky platební transakce na platební bráně bude nově možnost odhlášení části, nebo celé tržby.
 
+EET řešení platební brány ČSOB je plně v souladu se [Zákonem](http://www.etrzby.cz/assets/cs/prilohy/sb0043-2016(12).pdf) o evidenci tržeb, [Metodikou k evidenci tržeb](http://www.etrzby.cz/assets/cs/prilohy/Metodika-k-evidenci-trzeb_v1.0.pdf) i [stanoviskem](http://www.etrzby.cz/cs/novinky_Stanovisko-GFR-k-online-platbam) Generálního finančního ředitelství k online platbám. Více informací najdete v [častých otázkách k EET](Časté-otázky-k-EET#kdy-platebn%C3%AD-brána-hlás%C3%AD-tržbu-finančn%C3%AD-správě).
+
 ## Technické řešení a implementace do e-shopu
 
 Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [konceptu rozšíření](eAPI-1.6-koncept-rozsireni), představeném v eAPI v1.6. EET rozšíření bude dostupné pro eAPI ve verzích 1.6 a vyšší. Specifikaci eAPI rozšíření zveřejníme během několika následujících dní. Již nyní se můžete podívat na [popis životního cyklu tržby](Životn%C3%AD-cyklus-tržby) na platební bráně a [obecný popis fungování služby](Hlášen%C3%AD-tržeb-z-platebn%C3%AD-brány), jehož součástí je i popis případů užití v konkrétních situacích, se kterými se během hlášení tržeb setkáte (nejen hlášení a vratka, ale i některé situace specifické pro transakce kartami na platební bráně).  
