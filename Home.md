@@ -4,14 +4,6 @@
 
 :arrow_down:  _Please scroll down for :gb: English_ 
 
-### Rozdíly v integraci pomocí Legacy API a moderním eAPI
-
-Platební brána má momentálně dvě rozhraní. Legacy API umožňuje přechod z již používané brány GP Webpay pro většinu obchodníků bez vývoje. Legacy API podporuje základní trasakční funkce, nepodporuje však funkce související se zjišťováním stavu transakcí a správou objednávek. Pokud ve Vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte, prosím, rovnou nové eAPI, protože Legacy API tuto funkci nemá. 
-
-Návod na migraci z platební brány ČSOB GP Webpay na novou platební bránu ČSOB najdete [zde](Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay). Legacy API nebude již nadále rozvíjeno a proto doporučujeme v horizontu do léta 2016 vyvinout ve vašem e-shopu podporu eAPI. Jedině tak budete moci využívat všechny chystané funkce nové platební brány.
-
-eAPI je zcela nové, moderní RESTful API pro komunikaci e-shopu s platební bránou a také základ pro rozvoj nových služeb. Kombinuje do jednoho interfacu jak transakční, tak obslužné funkce. 
-
 ### Novinky ve verzi platební brány 1.7 (a s ní souvisejícím eAPI 1.7)
 
 **MasterPass**
@@ -75,15 +67,15 @@ _V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna
 
 ##Welcome to the ČSOB payment gateway wiki!
 
+### Rozdíly v integraci pomocí Legacy API a moderním eAPI
+
+Platební brána má momentálně dvě rozhraní. Legacy API umožňuje přechod z již používané brány GP Webpay pro většinu obchodníků bez vývoje. Legacy API podporuje základní trasakční funkce, nepodporuje však funkce související se zjišťováním stavu transakcí a správou objednávek. Pokud ve Vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte, prosím, rovnou nové eAPI, protože Legacy API tuto funkci nemá. 
+
+Návod na migraci z platební brány ČSOB GP Webpay na novou platební bránu ČSOB najdete [zde](Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay). Legacy API nebude již nadále rozvíjeno a proto doporučujeme v horizontu do léta 2016 vyvinout ve vašem e-shopu podporu eAPI. Jedině tak budete moci využívat všechny chystané funkce nové platební brány.
+
+eAPI je zcela nové, moderní RESTful API pro komunikaci e-shopu s platební bránou a také základ pro rozvoj nových služeb. Kombinuje do jednoho interfacu jak transakční, tak obslužné funkce. 
+
 :arrow_right:  _Please use the right sidebar to navigate_
-
-### Differences between the Legacy API and modern new eAPI
-
-The payment gateway features two APIs. The legacy API allows for a simple switch from the GP Webpay system (previously used by ČSOB to process eCommerce transactions). It supports basic transaction functions, but it does not support the SOAP based backoffice calls. Therefore, if you currently use GP Webpay and you have implemented the transaction management through SOAP, please implement eAPI. 
-
-Necessary steps to be taken during the Legacy API migration are described in a [separate article](Migration-from-GP-Webpay). Please remember this Legacy API will not be further developed in any way and all new features will be supported only by the new eAPI.
-
-The eAPI is a completely new, modern, RESTful API for communication between your shop and the payment gateway. It is also a platform for new products and services that we will launch soon. This one API combines transaction as well as backoffice management functions. 
 
 ### New features in the Gateway v1.7 (and the eAPI 1.7)
 
@@ -139,3 +131,11 @@ _*) eAPI v1 and 1.5 does not support multibranding and dynamic transaction TTL (
 _**) eAPI v1 allows only closing payment with full amount while the eAPI v1.5, v1.6, v1.7 can process also a closing with a smaller amount than initially authorised_
 
 _***) eAPI v1 allows only for a full refunds while the eAPI v1.5, v1.6, v1.7 can process also a partial refund_
+
+### Differences between the Legacy API and modern new eAPI
+
+The payment gateway features two APIs. The legacy API allows for a simple switch from the GP Webpay system (previously used by ČSOB to process eCommerce transactions). It supports basic transaction functions, but it does not support the SOAP based backoffice calls. Therefore, if you currently use GP Webpay and you have implemented the transaction management through SOAP, please implement eAPI. 
+
+Necessary steps to be taken during the Legacy API migration are described in a [separate article](Migration-from-GP-Webpay). Please remember this Legacy API will not be further developed in any way and all new features will be supported only by the new eAPI.
+
+The eAPI is a completely new, modern, RESTful API for communication between your shop and the payment gateway. It is also a platform for new products and services that we will launch soon. This one API combines transaction as well as backoffice management functions. 
