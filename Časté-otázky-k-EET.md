@@ -50,6 +50,10 @@ Při žádosti o zpracování platby obchodník připojí data pro hlášení tr
 
 Účtenku vytvoří a klientovi “předá” obchodník. Platební brána mu pro to poskytne všechny potřebné údaje. Účtenka může být jak papírová, tak elektronická a zákon způsob jejího předání neupravuje. Pokud tedy klient platí např. film v online video půjčovně, obchodník mu účtenku zašle nejspíše e-mailem (nebo jiným způsobem, v závislosti na tom, jak obchodník a klient komunikují). Je-li placena klasická objednávka zboží v e-shopu, obchodník může účtenku zaslat klasicky jako fakturu v krabici se zbožím. 
 
+## Prodávám v cízí měně a na bráně používám službu multicurrency. Jak nahlásím tržbu?
+
+Do EET se musí vše hlásit v korunách. Bez ohledu na měnu platební transakce tedy vyplňte do eAPI rozšíření pro EET částku tržby v Kč. Volba kurzu je v tomto případě zcela na vás, brána do konverze nijak nevstupuje. V praxi bude obchodník typicky volit svůj účetní kurz daného dne.
+
 ## Co EET na platební bráně neumí?
 
 EET na platební bráně není univerzální EET kanál, ale slouží pouze pro hlášení tržeb souvisejících s platebními transakcemi, procesovanými platební branou. Hotovostní tržbu na prodejně tedy přes bránu nenahlásíte. Platební brána také hlásí všechny platby v bežném režimu, nepodporuje hlášení ve zjednodušeném režimu. 
