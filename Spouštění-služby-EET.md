@@ -16,9 +16,11 @@ Technicky je podpora EET řešena pomocí eAPI rozšíření, které staví na [
 
 1. ✅ **Vydání technické specifikace EET rozšíření eAPI** do 27.1.2017  
 1. ✅ **Zprovoznění integračního prostředí na iBráně** do 3.2.2017
-1. **Spuštění do ostrého povozu** 17.2.2017
+1. ✅ **Spuštění do ostrého povozu** 17.2.2017
 
 ## Novinky a průběžné informace o přípravách služby EET
+
+**17.2.2017**: zprovoznili jsme podporu EET rozšíření na produkčním prostředí. V nejbližších dnech připravujeme doplnění popisu [přechodu do produkčního prostředí](Testován%C3%AD-EET-a-přechod-do-produkce) a doplnění dalších příkladů v [technické specifikaci rozšíření eAPI pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET).
 
 **3.2.2017**: zprovoznili jsme podporu EET rozšíření na testovacím prostředí iBrána. Návod jak testovat různé stavy životního cyklu tržby najdete [zde](Testován%C3%AD-EET-a-přechod-do-produkce).
 
