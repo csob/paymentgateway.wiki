@@ -17,6 +17,24 @@ Platební brána umožňuje *na integračním prostředí iBrána* otestovat jed
 
 Simulace odhlášení je na platební bráně na integračním prostředí zjednodušena na stav *E9 - Tržba odhlášena online*.
 
-# Přechod do produkčního prostředí po otestování na iBráně 
+## Potřebné kroky pro zprovoznění EET na iBráně
 
-Informace doplníme nejpozději v momentě spuštění produkčního prostředí.
+1. požádat ČSOB o povolení EET rozšíření pro daného obchodníka
+1. v aplikaci POSMerchant na [integračním prostředí](https://iposman.iplatebnibrana.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále  v části "Nastavení obchodního místa" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
+1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením, provést autorizaci transakce a případné zařazení do zučtování (pokud není nastaveno automatické zařazení do zúčtování)
+1. ověřit pomocí operace `payment/status` výsledek EET nahlášení 
+1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
+1. ověřit pomocí operace `payment/status` výsledek EET odhlášení
+
+
+Pozn. EET rozšíření bude automaticky povolené na obou prostředích - integračním i produkčním.
+
+## Přechod do produkčního prostředí po otestování na iBráně 
+
+1. v aplikaci POSMerchant na [produkčním prostředí](https://posman.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále  v části "Nastavení obchodního místa" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
+1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením s parametrem `verificationMode` nastaveným na hodnotu `true`, provést autorizaci transakce a případné zařazení do zučtování  (pokud není nastaveno automatické zařazení do zúčtování)
+1. ověřit pomocí operace `payment/status` výsledek EET nahlášení 
+1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
+1. ověřit pomocí operace `payment/status` výsledek EET odhlášení
+
+Pozn. po ověření funkčnosti je potřeba v ostrém provozu nastavit parametr `verificationMode` na hodnotu `false`.
