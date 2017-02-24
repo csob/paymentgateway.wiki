@@ -1,5 +1,9 @@
 # Testování implementace EET rozšíření eAPI do e-shopu
 
+### Změny
+
+* [24.2.2017] upřesněno nastavení EET v POSMerchant aplikaci
+
 [Rozšíření pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) je od 3.2.2017 dostupné v testovacím prostředí platební brány ("iBrána"). Podobně jako u základní integrace eAPI si můžete vyzkoušet volání brány a zpracování návratových informací do e-shopu.
 iBrána vrací smyšlená EET data, formátově odpovídající skutečným datům, které se na produkčním prostředí vrací od Finanční správy.
 
@@ -20,7 +24,7 @@ Simulace odhlášení je na platební bráně na integračním prostředí zjedn
 ## Potřebné kroky pro zprovoznění EET na iBráně
 
 1. požádat ČSOB o povolení EET rozšíření pro daného obchodníka
-1. v aplikaci POSMerchant na [integračním prostředí](https://iposman.iplatebnibrana.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále  v části "Nastavení obchodního místa" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
+1. v aplikaci POSMerchant na [integračním prostředí](https://iposman.iplatebnibrana.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále v části "Platební brány" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
 1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením, provést autorizaci transakce a případné zařazení do zučtování (pokud není nastaveno automatické zařazení do zúčtování)
 1. ověřit pomocí operace `payment/status` výsledek EET nahlášení 
 1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
@@ -31,7 +35,7 @@ Pozn. EET rozšíření bude automaticky povolené na obou prostředích - integ
 
 ## Přechod do produkčního prostředí po otestování na iBráně 
 
-1. v aplikaci POSMerchant na [produkčním prostředí](https://posman.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále  v části "Nastavení obchodního místa" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
+1. v aplikaci POSMerchant na [produkčním prostředí](https://posman.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále v části "Platební brány" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
 1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením s parametrem `verificationMode` nastaveným na hodnotu `true`, provést autorizaci transakce a případné zařazení do zučtování  (pokud není nastaveno automatické zařazení do zúčtování)
 1. ověřit pomocí operace `payment/status` výsledek EET nahlášení 
 1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
