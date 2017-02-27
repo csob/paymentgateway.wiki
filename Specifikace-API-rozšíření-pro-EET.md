@@ -10,6 +10,8 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 - [1.2.2017] položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
 - [20.2.2017] doplněny příklady a podrobnější popis použití EET rozšíření pro operaci `payment/oneclick/init`
+- [27.2.2017] doplněna poznámka k podepisování EET rozšíření (formátování částky)
+
 
 Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3]
 (http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
@@ -93,6 +95,8 @@ Popis změn v eAPI
 |priceSubsequentSettlement|*Number*|Celková částka plateb určená k následnému čerpání nebo zúčtování
 |priceUsedSubsequentSettlement|*Number*|Celková částka plateb, které jsou následným čerpáním nebo zúčtováním platby
 
+Poznámka: všechny předávané částky můsí být v řetezci pro podpis EET rozšíření formátované vždy na dvě desetinná místa
+
 ------
 
 #### Příklad volání `payment/init` s EET rozšířením na eAPI v1.7
@@ -148,6 +152,8 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/init \
 ```
 eetV3|20170125131559|181|00/2535/CN58|17896.00
 ```
+
+Poznámka: všechny předávané částky můsí být v řetezci pro podpis EET rozšíření formátované vždy na dvě desetinná místa
 
 #### Příklad volání `payment/init` s EET rozšířením - ověřovací mód
 
@@ -206,6 +212,8 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/init \
 ```
 eetV3|20170125131559|181|00/2535/CN58|17896.00|CZ00006947|true
 ```
+
+Poznámka: všechny předávané částky můsí být v řetezci pro podpis EET rozšíření formátované vždy na dvě desetinná místa
 
 **Upozornění:**
 - v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/init` platební brána danou transakci zamítne (transakce skončí ve stavu 6, Platba zamítnuta).
