@@ -13,10 +13,10 @@ Platební brána umožňuje *na integračním prostředí iBrána* otestovat jed
 
 | cashRegisterId | Simulovaný stav | Poznámka
 |:-:|:-:|---
-|**E4** | E4 - Tržba evidována offline |Simulace offline zpracování
+|**E4** | E4 - Tržba evidována offline |Simulace offline zpracování, platební brána se pokouší o EET nahlášení v hodinových intervalech následujících 48 hodin, v případě simulátoru druhý pokus projde a EET stav se změní na E6
 |**E5** | E5 - Finanční správa odmítla hlášení tržby|Simulace stavu, kdy nahlášení neproběhlo, u autorizované transakce se provádí okamžitý reversal
-|**E6** | E6 - Tržba evidována offline a odeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a přijetí serverem FS
-|**E7** | E7 - Tržba evidována offline a NEodeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a NEpřijetí serverem FS
+|**E6** | E6 - Tržba evidována offline a odeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a přijetí serverem FS, viz popis u stavu E4 (pro simulaci tohoto stavu je potřeba nastavit cashRegisterId na hodnotu E4 a vyčkat na provedení opakovaného nahlášení, pak se stav změní na E6)
+|**E7** | E7 - Tržba evidována offline a NEodeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a NEpřijetí serverem FS (podobné chování jako u E5, transakce je zamítnuta)
 |**xxx**| E3 - Tržba nahlášena online | Jakákoli hodnota mimo výše uvedené simuluje úspěšné online nahlášení
 
 Simulace odhlášení je na platební bráně na integračním prostředí zjednodušena na stav *E9 - Tržba odhlášena online*.
