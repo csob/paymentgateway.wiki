@@ -3,6 +3,7 @@
 ### Změny
 
 * [24.2.2017] upřesněno nastavení EET v POSMerchant aplikaci
+* [7.3.2017] upřesněn popis simulace stavů E4-E7
 
 [Rozšíření pro EET](Specifikace-API-rozš%C3%ADřen%C3%AD-pro-EET) je od 3.2.2017 dostupné v testovacím prostředí platební brány ("iBrána"). Podobně jako u základní integrace eAPI si můžete vyzkoušet volání brány a zpracování návratových informací do e-shopu.
 iBrána vrací smyšlená EET data, formátově odpovídající skutečným datům, které se na produkčním prostředí vrací od Finanční správy.
