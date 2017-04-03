@@ -4,6 +4,7 @@ Dokumentace eAPI Platební brány ČSOB v1.7
 Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má dvě klíčové funkce. Slouží k provedení platby klienta na vašem e-shopu (případně v mobilní aplikaci) a současně umožňuje i následně řídit životní cyklus platby, realizovat vratky v případě reklamace zboží apod. Komunikace mezi vaším e-shopem a platební bránou je zabezpečena pomocí elektronických podpisů všech požadavků i odpovědí.  
 
 Tato dokumentace popisuje způsob integrace platební brány do prostředí e-shopu jak pro platby klientů, tak jejich následnou správu. Součástí integrace je implementace API do prostředí vašeho e-shopu a zprovoznění zabezpečené komunikace, tedy vygenerování certifikátů a jejich výměna s bankou. 
+
 <newV1.7>
 Funkční změny vůči eAPI v1.6
 ---
@@ -1810,7 +1811,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
