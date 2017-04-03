@@ -4,8 +4,8 @@ Dokumentace eAPI Platební brány ČSOB v1.7
 Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má dvě klíčové funkce. Slouží k provedení platby klienta na vašem e-shopu (případně v mobilní aplikaci) a současně umožňuje i následně řídit životní cyklus platby, realizovat vratky v případě reklamace zboží apod. Komunikace mezi vaším e-shopem a platební bránou je zabezpečena pomocí elektronických podpisů všech požadavků i odpovědí.  
 
 Tato dokumentace popisuje způsob integrace platební brány do prostředí e-shopu jak pro platby klientů, tak jejich následnou správu. Součástí integrace je implementace API do prostředí vašeho e-shopu a zprovoznění zabezpečené komunikace, tedy vygenerování certifikátů a jejich výměna s bankou. 
-
 <newV1.7>
+
 Funkční změny vůči eAPI v1.6
 ---
 V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platební tlačítko ČSOB a Poštovní spořitelny). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-v1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-v1.7#payment-button-desc).
