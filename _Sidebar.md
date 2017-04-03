@@ -3,7 +3,7 @@
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
    * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
-   * [Platební tlačítko ČSOB a Poštovní spořitelny](https://github.com/csob/paymentgateway/wiki/Platební tlačítko ČSOB a Poštovní spořitelny)
+   * [Platební tlačítko ČSOB a Poštovní spořitelny](https://github.com/csob/paymentgateway/wiki/Platební-tlačítko-ČSOB-a-Poštovní-spořitelny)
    * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
    * [Loga platebních metod, karetních asociací a 3D Secure](https://github.com/csob/paymentgateway/wiki/Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure)
    * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
@@ -43,12 +43,12 @@
    * [One click payment](https://github.com/csob/paymentgateway/wiki/One-Click-Payment)
    * [ČSOB and Poštovní spořitelna payment button](https://github.com/csob/paymentgateway/wiki/Payment-Buttons)
    * [Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
-   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Acceptance Marks of payment methods & card associations)
+   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Acceptance-Marks-of-payment-methods-&-card-associations)
    * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
    * [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization)
    * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
    * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay)
-   * [Archived eAPI versions](https://github.com/csob/paymentgateway/wiki/Archived eAPI versions)
+   * [Archived eAPI versions](https://github.com/csob/paymentgateway/wiki/Archived-eAPI-versions)
 
 ### 2. MasterPass
    * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass-Wallet)
