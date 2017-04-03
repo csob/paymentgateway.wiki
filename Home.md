@@ -1,4 +1,4 @@
-##Vítejte ve wiki platební brány ČSOB!
+## Vítejte ve wiki platební brány ČSOB!
 
 :arrow_right:  _Obsah a jednotlivé články ve wiki najdete v navigačním sloupci po pravé straně_ 
 
@@ -65,7 +65,7 @@ Pro integraci a otestování napojení eshopu na eAPI platební brány je pro ob
 
 _V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru (takže prosím používejte [tyto karty](Testovac%C3%AD-karty)), nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Můžete si tak otestovat nejenom vlastní přechod z eshopu na platební bránu a zpět (předávání parametrů pomocí API) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu._
 
-##Welcome to the ČSOB payment gateway wiki!
+## Welcome to the ČSOB payment gateway wiki!
 
 ### Rozdíly v integraci pomocí Legacy API a moderním eAPI
 
