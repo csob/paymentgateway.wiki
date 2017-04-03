@@ -1,4 +1,4 @@
-##Česky
+## Česky
 
 ### 1. Integrace platební brány a e-shopu
    * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
@@ -36,7 +36,7 @@
    * [Stavy platební brány a komunikace s klientem](https://github.com/csob/paymentgateway/wiki/Stavy-platebn%C3%AD-brány-a-komunikace-s-klientem-(plátcem))
 
 
-##English :gb:
+## English :gb:
 
 ### 1. Gateway Integration
    * [eAPI v1.7 documentation](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7-EN)
