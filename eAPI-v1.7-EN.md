@@ -3,9 +3,8 @@ Payment Gateway eAPI
 
 ČSOB Payment gateway processes transactions from e-shops using an API named “eAPI”, which has two key functions. It is used (1) for client payments in your e-shop (or a mobile application), but it also (2) enables you to manage the payment life cycle, to make refunds etc. Communication between your e-shop and the payment gateway is secured by electronic signatures of all requests and responses.
 
-This  document describes the method of payment gateway integration into the e-shop environment, both for client payments and payment management. The integration includes API implementation into your e-shop environment and secure communication, i.e. certificate generation and its exchange with the bank.
+This  document describes the method of payment gateway integration into the e-shop environment, both for client payments and payment management. The integration includes API implementation into your e-shop environment and secure communication, i.e. certificate generation and its exchange with the bank.<newV1.7>
 
-<newV1.7>
 New functions in eAPI v1.7 (compared to eAPI v1.6)
 ---
 eAPI v1.7 introduces support for MasterPass and ČSOB / Poštovní spořitelna payment button direct e-shop integration. Please read more the new payment methods in dedicated articles on [MasterPass](MasterPass-EN) and [payment buttons](Payment button). Opening MasterPass payment in your e-shop (without redirecting the customer to the payment gateway) requires implementation of several [new API functions](eAPI-v1.7-EN#payment-masterpass-desc). Similar implementation i necessary for payment buttons, for which we introduce [new API functions](eAPI-v1.7-EN#payment-button-desc) as well.
@@ -1813,7 +1812,7 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0		|**OK** (operation was done correctly, transaction was initiated, status updated, etc.)
 |100	|**Missing parameter {name}** (missing mandatory parameter)
 |110	|**Invalid parameter {name}** (bad format of parameter)
