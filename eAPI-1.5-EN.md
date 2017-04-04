@@ -1,22 +1,21 @@
 Payment Gateway eAPI
 ===
 
-<newV1.7>
-⚠️ **This API version 1.5 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI v1.7 EN). It brings new features such as [MasterPass wallet](MasterPass Wallet) support, integrates [payment buttons](Payment Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
-</newV1.7>
-
+<!-- newV1.7 -->
+⚠️ **This API version 1.5 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI-v1.7-EN). It brings new features such as [MasterPass wallet](MasterPass-Wallet) support, integrates [payment buttons](Payment-Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
+<!-- /newV1.7 -->
 
 ČSOB Payment gateway processes transactions from e-shops using an API named “eAPI”, which has two key functions. It is used (1) for client payments in your e-shop (or a mobile application), but it also (2) enables you to manage the payment life cycle, to make refunds etc. Communication between your e-shop and the payment gateway is secured by electronic signatures of all requests and responses.
 
 This  document describes the method of payment gateway integration into the e-shop environment, both for client payments and payment management. The integration includes API implementation into your e-shop environment and secure communication, i.e. certificate generation and its exchange with the bank.
-<newV1.5>
+<!-- newV1.5 -->
 New functions in eAPI v1.5 (compared to eAPI v1)
 ---
 
 New eAPI version 1.5 adds new  **_recurrent payment_** function and API method. We have also added an option for a _**partial refund**_ to the existing `payment/refund` function.
 - added [description of the recurrent payment](eAPI-1.5-EN#recurrent-payment-) and new operation specification *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*
 - added description and parameters to *[payment/refund](eAPI-1.5-EN#puthttpsapiplatebnibranacsobczapiv15paymentrefund-)* for the partial refund function
-</newV1.5>
+<!-- /newV1.5 -->
 
 Document changelog (small changes without feature impact)
 ---
@@ -128,7 +127,7 @@ If the card payment is unsuccessful, the payer’s card payments are not doomed 
 
 **9) Refund processing** – if the merchant requests refund processing, the existing transaction gets into this status and the operation is in progress. Refund processing is approved by the bank on the basis of information provided by the merchant, this status may last for several days. 
 
-**10) Payment returned** – This phase is reached by the transaction life cycle after refund was approved and after the transaction was made in reverse order to the payer. <newV1.5><strike>This is a final status.</strike></newV1.5>
+**10) Payment returned** – This phase is reached by the transaction life cycle after refund was approved and after the transaction was made in reverse order to the payer. <!-- newV1.5 --><strike>This is a final status.</strike><!-- /newV1.5 -->
 
 Payment Process Steps
 ---
@@ -169,7 +168,7 @@ This method will reverse the successfully completed transaction and will exclude
 This operation is called only if the transaction is not put in the queue for settlement automatically (this option is inactive during the payment initiation step). Calling this function will put the transaction in the queue for settlement; it can for instance be linked to the goods shipment in the e-shop.
 
 **Refund request** *[payment/refund](eAPI-1.5-EN#payment-refund-operation)*
-This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<newV1.5>eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.</newV1.5>
+This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time-limits.<!-- newV1.5 -->eAPI v1.5 newly allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of her/his purchase.<!-- /newV1.5 -->
 
 
 ----------
@@ -237,7 +236,7 @@ The merchant has access to the PosMerchant system where the newly generated key 
 >
 > The test access for anonymous development is valid for one month, as the test keys. Accesses using anonymous development are monitored and in case they do not correspond to development and testing purposes, such services may be limited for this merchantID.
 
-<newV1.5>
+<!-- newV1.5 -->
 Recurrent payment <a name="payment-recurrent-desc">&nbsp;</a>
 ---
 Recurrent payments is a quick payment - without the need to redirect the customer to the payment gateway. It is available for customers who already purchased with you, registered a customer account in your shop and agreed to have their payment data stored for future purchases (all the three conditions must be met). All the data necessary for the payment execution is stored on the payment gateway (not by your shop). It is not possible to use recurrent payment for guest checkouts.
@@ -268,7 +267,7 @@ eAPI v1.5 also newly allows you to close payment with an amount that is smaller 
 Use this feature when delivering the order to customer only partially (i.e. you are unable to ship part of the purchase because the item is not available anymore or in time), or in case the price for the purchase known only when when shipping the purchase (i.e. groceries sold by weight). 
 However - you can always foresee these cases and all you need to do is not to close the payment automatically (`"closePayment": true`), but keep the payment “open” and close it when you know the exact amount.
 
-</newV1.5>
+<!-- /newV1.5 -->
 
 ----------
 eAPI calls
@@ -308,14 +307,14 @@ Description of Method Parameters
 Parameters in **bold** are mandatory for calls.
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.5/payment/init <a name="payment-init-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.5/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway 
 |**orderNo**	|*String*|Reference number of the order used to match payments. The number will also be indicated on the bank statement. A numeric value, 10 digits max.
 |**dttm**|String|Date and time of sending the request in the YYYYMMDDHHMMSS format
-|**payOperation**|*String*|Type of payment operation. Approved values: `payment`<newV1.5>`recurrentPayment`</newV1.5>
+|**payOperation**|*String*|Type of payment operation. Approved values: `payment`<!-- newV1.5 -->`recurrentPayment`<!-- /newV1.5 -->
 |**payMethod**	|*String*|Type of implicit payment method to be offered to the customer.  Approved values:  `card`
 |**totalAmount**|*Number*|Total amount in hundredths of the basic currency. This value will appear on the payment gateway as the total amount to be paid
 |**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`
@@ -329,9 +328,9 @@ Parameters in **bold** are mandatory for calls.
 |language		|*String*|Preferred language mutation to be displayed on the payment gateway. Czech mutation is by default. Approved values: `CZ`, `EN`, `DE`, `SK`
 |**signature**	|*String*|Request signature, BASE64 encoded
 
-<newV1.5>
+<!-- newV1.5 -->
 > Please note: when `payOperation` is set to `recurrentPayment`, the `customerId` parameter is ignored. Your customer will always need to enter the card details, it is not possible to convert a previously remembered card on the gateway to a *template for recurrent payments*. 
-</newV1.5>
+<!-- /newV1.5 -->
 -----
 >#### **item** - Cart item (object *cart*) <a name="cart-items">&nbsp;</a>
 >Items are specified in lines. Each line of the card contains the item’s name, quantity, price for the quantity of the items and optional auxiliary signature.
@@ -619,14 +618,14 @@ Return values are identical with the definition contained in the [payment/init](
 
 ------
 
-By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<newV1.5>eAPI v1.5 supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.</newV1.5>
+By calling the operation, a request for refund to the payer is made. This is applied to transactions already added to settlement.<!-- newV1.5 -->eAPI v1.5 supports partial refunds (by setting the `amount` parameter). This partial refund can be called multiple times, but the sum of refunds can not exceed the original transaction amount.<!-- /newV1.5 -->
 
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
 |**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
-|amount		|*Number*|<newV1.5>Requested refund amount for the partial refund in hundredths of the original currency</newV1.5>
+|amount		|*Number*|<!-- newV1.5 -->Requested refund amount for the partial refund in hundredths of the original currency<!-- /newV1.5 -->
 |**signature**	|*String*|Request signature, BASE64 encoded
 
 
@@ -758,7 +757,7 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
   "signature":"base64-encoded-response-signature",
  }
 ```
-<newV1.5>
+<!-- newV1.5 -->
 --------
 ####<i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.5/payment/recurrent <a name="payment-recurrent-operation">&nbsp;</a>
 
@@ -840,7 +839,7 @@ Transaction result
 
 The `payment/recurrent` call is synchronous and returns result in 15 seconds. In majority of the cases, this result will inform you whether the transaction is authorised or not. Should the authorisation take more than 15 seconds, the gateway returns transaction status *Payment in progress (2)* which is not a final status! You need to use `payment/status` to query the transaction status until it is authorised (status 4, 7) or declined (status 6).
 
-</newV1.5>
+<!-- /newV1.5 -->
 --------
 
 Call signature construction
@@ -859,9 +858,9 @@ signature = BASE64_ENCODE(RSA_SIGN(MESSAGE_STRING))
 
 If the signature of GET operations is verified on the payment gateway, the signature includes the values of the parameters which are “URL decoded”.   
 
-<newV1.5>
+<!-- newV1.5 -->
 Use SHA-1 based algorithms for signing. For example in Java, you need to initiate class `java.security.Signature` with "SHA1withRSA", for PHP use "OPENSSL_ALGO_SHA1", which is a default algorithm for functions `openssl_sign()` and `openssl_verify()`.
-</newV1.5>
+<!-- /newV1.5 -->
 
 ***Example of signature construction for a request sent by the POST method:***
 
@@ -1010,7 +1009,7 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0		|**OK** (operation was done correctly, transaction was initiated, status updated, etc.)
 |100	|**Missing parameter {name}** (missing mandatory parameter)
 |110	|**Invalid parameter {name}** (bad format of parameter)
