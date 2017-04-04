@@ -1,9 +1,9 @@
 Dokumentace eAPI Platební brány ČSOB
 ===
 
-<newV1.6>
-⚠️ **Verzi eAPI 1.0 platební brána stále podporuje, nicméně doporučujeme používat [nejnovější verzi 1.6](https://github.com/csob/paymentgateway/wiki/eAPI-1.6). Verze 1.6 přináší [novinky i vylepšení](https://github.com/csob/paymentgateway/wiki#novinky-ve-verzi-platebn%C3%AD-brány-16-a-s-n%C3%AD-souvisej%C3%ADc%C3%ADm-eapi-16) existujících funkcí. Nové možnosti přináší i koncept [API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni), které nejsou na verzi 1.0 dostupné.**
-</newV1.6>
+<!-- newV1.6 -->
+⚠️ **Verzi eAPI 1.0 platební brána stále podporuje, nicméně doporučujeme používat [nejnovější verzi 1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7). Verze 1.7 přináší [novinky i vylepšení](https://github.com/csob/paymentgateway/wiki#novinky-ve-verzi-platebn%C3%AD-brány-17-a-s-n%C3%AD-souvisej%C3%ADc%C3%ADm-eapi-17) existujících funkcí. Nové možnosti přináší i koncept [API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni), které nejsou na verzi 1.0 dostupné.**
+<!-- /newV1.6 -->
 
 
 Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má dvě klíčové funkce. Slouží k provedení platby klienta na vašem e-shopu (případně v mobilní aplikaci) a současně umožňuje i následně řídit životní cyklus platby, realizovat vratky v případě reklamace zboží apod. Komunikace mezi vaším e-shopem a platební bránou je zabezpečena pomocí elektronických podpisů všech požadavků i odpovědí.  
@@ -260,7 +260,7 @@ Popis parametrů jednotlivých metod
 **Tučně** uvedené parametry jsou pro volání povinné
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1/payment/init <a name="payment-init-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -336,7 +336,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1/payment/init \
 ```
 
 
-####Návratové hodnoty <a name="payment-init-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="payment-init-return-values">&nbsp;</a>
 
 eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `payment/reverse` a `payment/refund` jednotnou sadu parametrů popisujících aktuální stav platebního požadavku, výsledek operace (kód a textový popis), a případně autorizační kód pro úspěšně autorizované požadavky. U jednotlivých volání funkcí jsou již uvedeny pouze příklady návratových hodnot s odkazem na tuto společnou definici.
 
@@ -382,7 +382,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 ----------
 
 
-####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1/payment/process <a name="payment-process-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1/payment/process <a name="payment-process-operation">&nbsp;</a>
 
 Požadavek obsahuje položky přímo v URL adrese
 https://api.platebnibrana.csob.cz/api/v1/payment/process/{merchantId}/{payId}/{dttm}/{signature}
@@ -410,7 +410,7 @@ Location: https://platebnibrana.csob.cz/pay/vasobchod.cz/6544-4564-sd65111-GF544
 ```
 V případě korektního zpracování se zobrazí stránka platební brány pro zadání potřebných údajů pro zaplacení, v případě chyby při zpracování (neplatné parametry, chybný podpis požadavku, platba neexistuje apod.) se zobrazí stránka platební brány s popisem chyby.
 
-####**Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
+#### **Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
 V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrování z platební brány zpět na e-shop. 
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eApi-v1-CZ#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
@@ -437,7 +437,7 @@ Address: https://vasobchod.cz/gateway-return?payId=123456789&dttm=20140425131559
 Poznámka: hodnoty parametrů jsou „URL enkódovány“.
 
 --------
-####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1/payment/status <a name="payment-status-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1/payment/status <a name="payment-status-operation">&nbsp;</a>
 
 Požadavek obsahuje položky přímo v URL adrese
 https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dttm}/{signature}
@@ -457,7 +457,7 @@ https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dt
 curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/payment/status/012345/123456789/20140425131559/base64-encoded-request-signature
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eApi-v1-CZ#payment-init-return-values).
 
@@ -478,7 +478,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 
 
 --------
-####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
 
 Operace reversuje (zruší před odesláním do uzávěrky) již autorizovanou transakci. Při zavolání této funkce na transakci, která již do uzávěrky odešla se vrací chyba. V takovém případě je pro zrušení transakce potřeba zadat žádost o vrácení prostředků. 
 
@@ -504,7 +504,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/reverse \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eApi-v1-CZ#payment-init-return-values).
 
@@ -522,7 +522,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/close <a name="payment-close-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/close <a name="payment-close-operation">&nbsp;</a>
 
 Operace zařadí transakci do zúčtování.
 
@@ -548,7 +548,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/close \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eApi-v1-CZ#payment-init-return-values).
 
@@ -566,7 +566,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 ```
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/refund <a name="payment-refund-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/refund <a name="payment-refund-operation">&nbsp;</a>
 
 ------
 
@@ -594,7 +594,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/refund \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eApi-v1-CZ#payment-init-return-values). 
 
@@ -613,7 +613,7 @@ Zpracování u této operace je asynchronní, parametr `paymentStatus` v návrat
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1/echo <a name="echo-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1/echo <a name="echo-operation">&nbsp;</a>
 
 Pomocná operace, která slouží pro ověření správnosti složeného podpisu požadavku a kontrolu podpisu odpovědi při vývoji aplikace. Operaci je možné volat pomocí metody `POST` (parametry poslány v těle požadavku ve formátu JSON) nebo pomocí metody `GET` -- požadavek obsahuje položky přímo v URL adrese :
 https://api.platebnibrana.csob.cz/api/v1/echo/{merchantId}/{dttm}/{signature}
@@ -645,7 +645,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/echo/012345/2014042513
 Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 | Položka | Typ | Popis
 |---|---|---
@@ -665,7 +665,7 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1/customer/info <a name="customer-info-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1/customer/info <a name="customer-info-operation">&nbsp;</a>
 
 Operace pro zjištění informace o uloženém zákazníkovi. Požadavek obsahuje položky přímo v URL adrese :
 https://api.platebnibrana.csob.cz/api/v1/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
@@ -686,7 +686,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/customer/info/012345/c
 ```
 Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 
 | Položka | Typ | Popis
@@ -871,7 +871,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0		|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
