@@ -4,12 +4,12 @@ Dokumentace eAPI Platební brány ČSOB v1.7
 Platební brána ČSOB zpracovává transakce z e-shopů pomocí API, které má dvě klíčové funkce. Slouží k provedení platby klienta na vašem e-shopu (případně v mobilní aplikaci) a současně umožňuje i následně řídit životní cyklus platby, realizovat vratky v případě reklamace zboží apod. Komunikace mezi vaším e-shopem a platební bránou je zabezpečena pomocí elektronických podpisů všech požadavků i odpovědí.  
 
 Tato dokumentace popisuje způsob integrace platební brány do prostředí e-shopu jak pro platby klientů, tak jejich následnou správu. Součástí integrace je implementace API do prostředí vašeho e-shopu a zprovoznění zabezpečené komunikace, tedy vygenerování certifikátů a jejich výměna s bankou. 
-<newV1.7>
+<!-- newV1.7 -->
 
 Funkční změny vůči eAPI v1.6
 ---
 V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platební tlačítko ČSOB a Poštovní spořitelny). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-v1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-v1.7#payment-button-desc).
-</newV1.7>
+<!-- /newV1.7 -->
 
 Změny dokumentu od vydání (bez funkčního dopadu)
 ---
@@ -243,12 +243,12 @@ Celý proces obsahuje nejprve zpracování klasické platby:
 
 Platbu na klik provede obchodník následovně:
 
-<newV1.6>
+<!-- newV1.6 -->
 - obchodník volá na eAPI nejprve operaci `payment/oneclick/init`. V parametrech odkazuje na dříve provedenou platbu, která byla označena jako *šablona pro platby*, tato platba musí být úspěšně autorizována.
 - v rámci operace `payment/oneclick/init` se nejprve ověří vstupní parametry, transakci se přidělí unikátní `payId`, které se vrátí v odpovědi zpět obchodníkovi 
 - pro spuštění vlastní autorizace volá obchodník na eAPI operaci `payment/oneclick/start`. Jako jeden ze vstupních parametrů předává payId platby na klik přidělené v předchozím kroku. Platební brána provede načtení potřebných údajů z dříve provedené platby včetně čísla karty a expirace a požadavek se posílá do autorizace.
 - výsledek autorizace obchodník ověří pomocí volání `payment/status`
-</newV1.6>
+<!-- /newV1.6 -->
 
 Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik), ve kterém se dočtete o pravidlech (banky a karetních asociací), které je třeba dodržet. Připravili jsme pro vás i několik doporučení jak platbu na klik nejlépe implementovat.
  
@@ -263,7 +263,7 @@ Od eAPI v1.5 byla přidána možnost uzavřít transakci na menší částku ne�
 
 Z pohledu business procesu nově tedy eAPI umožňuje autorizovat a následně uzavřít na menší částku. Ať už z důvodu, že obchodník nemůže část zboží dodat, nebo že konečná cena nákupu vzniká až poté, co zákazník opustil e-shop. Obchodník nicméně tento okamžik umí předvídat - nezavře při inicializaci transakce automaticky pomocí `"closePayment": true`, je nicméně schopen uzavřít transakci později na jeden pokus.
 
-<newV1.7>
+<!-- newV1.7 -->
 Platba pomocí MasterPass <a name="payment-masterpass-desc">&nbsp;</a>
 ---
 
@@ -300,7 +300,7 @@ Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny 
 
 jednotlivé kroky potřebné pro integraci MasterPass platby do e-shopu:
 
-####Vložení odkazu na externí MasterPass.client.js
+#### Vložení odkazu na externí MasterPass.client.js
 
 Pro zprovoznění `mpass@shop` je nutné nejprve na stránku e-shopu, která bude obsahovat platební tlačítko, vložit odkaz na javascript hostovaný na serverech MasterPass. Skript vložte do hlavičky html stránky (element `<header>`).
 
@@ -314,7 +314,7 @@ Výše uvedený odkaz je určen pro produkční prostředí, pro testy na integr
 <script type="text/javascript" src="https://impass.iplatebnibrana.csob.cz/MasterPass.client.js"></script>
 ```
 
-####Vložení js funkce pro obsloužení MasterPass tlačítka
+#### Vložení js funkce pro obsloužení MasterPass tlačítka
 
 Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`.
 
@@ -338,7 +338,7 @@ function handleBuyWithMasterPass() {
 </script>
 ```
 
-####Vložení MasterPass tlačítka
+#### Vložení MasterPass tlačítka
 
 Dále je potřeba vložit do příslušné části html stránky vlastní MasterPass tlačítko. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech 147x34px. Podrobnější popis je uveden na [samostatné stránce](MasterPass-logo-a-tlačítko).
 
@@ -348,21 +348,21 @@ Dále je potřeba vložit do příslušné části html stránky vlastní Master
 </a>
 ```
 
-####Endpoint pro AJAX volání
+#### Endpoint pro AJAX volání
 
 Jako další krok je potřeba v e-shopu implementovat obsloužení AJAX volání, ve výše uvedeném příkladu je to endpoint pro `GET /my-eshop/mpass-checkout-handler`.
 
 Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` anebo `masterpass/standard/checkout`, je odpovědný za seskládání potřebných parametrů, podpis požadavku a poslání požadavku na platební bránu, následné přijetí odpovědi, ověření podpisu a vrácení návratových parametrů ve formátu JSON.
 
-####Endpoint pro callbackUrl
+#### Endpoint pro callbackUrl
 
 Jako poslední krok je potřeba v e-shopu implementovat obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
 Obchodník na tomto endpointu přijme GET parametry `mpstatus`, `oauth_token` a nepovinné `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
 Dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
 
-</newV1.7>
+<!-- /newV1.7 -->
 
-<newV1.7-pt>
+<!-- newV1.7-pt -->
 Platba pomocí platebního tlačítka ČSOB / Poštovní spořitelny <a name="payment-button-desc">&nbsp;</a>
 ---
 
@@ -383,7 +383,7 @@ Pro pt@shop je doplněna do eAPI v1.7 následující operace:
 
 Upozornění: autorizované transakce platebním tlačítkem jsou automaticky zaúčtované, nelze volat operaci `payment/reverse`, pro vrácení je možné použít pouze operaci `payment/refund`.
 
-####Vložení platebního tlačítka ČSOB / Poštovní spořitelny
+#### Vložení platebního tlačítka ČSOB / Poštovní spořitelny
 
 Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedené příklady ukazují linkování české verze tlačítka ČSOB v rozměrech 160x36 a anglické verze tlačítka Poštovní spořitelny ve velikosti 290x64. Podrobnější popis je uveden v [článku věnovaném brandingu platebních metod](Loga platebních metod, karetních asociací a 3D Secure).
 
@@ -397,13 +397,13 @@ Do příslušné části html stránky eshopu je potřeba vložit odkazy na plat
 </a>
 ```
 
-####Endpoint pro obsloužení kliknutí na platební tlačítko
+#### Endpoint pro obsloužení kliknutí na platební tlačítko
 
 Obchodník si na straně e-shopu implementuje obsloužení kliknutí na příslušné platební tlačítko, ve výše uvedeném příkladu je to endpoint pro `GET /my-eshop/payment-button-handler-csob` a endpoint pro `GET /my-eshop/payment-button-handler-era`.
 
 Obchodník zavolá na e-shop serveru "voláním zadem" operaci `payment/button` - je odpovědný za seskládání potřebných parametrů, podpis požadavku,  poslání požadavku na platební bránu, následné přijetí odpovědi, ověření podpisu a provedení redirectu přes prohlížeč zákazníka.
 
-</newV1.7-pt>
+<!-- /newV1.7-pt -->
 
 
 ----------
@@ -444,14 +444,14 @@ Popis parametrů jednotlivých metod
 **Tučně** uvedené parametry jsou pro volání povinné
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/init <a name="payment-init-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
 |**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <newV1.6>`oneclickPayment`</newV1.6>
+|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
 |**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`
@@ -462,15 +462,15 @@ Popis parametrů jednotlivých metod
 |**description**	|*String*|Stručný popis nákupu pro 3DS stránku: V případě ověření klienta na straně vydavatelské banky nelze zobrazit detail košíku jako na platební bráně. Do banky se proto posílá tento stručný popis nákupu. Maximální délka 255 znaků.
 |merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
 |customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu
-|**language**	|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. <newV1.6>Od verze 1.6 povinný parametr. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`. Stejnou jazykovou sadu lze použít i v eAPI v1 a v1.5</newV1.6>
-|ttlSec	|*Number*|<newV1.6>Nastavení žívotnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min)</newV1.6>
-|logoVersion	|*Number*|<newV1.6>Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka, pokud není, defaultní logo platební brány</newV1.6>
-|colorSchemeVersion	|*Number*|<newV1.6>Verze schváleného barevného schématu obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené barevné schéma, zobrazí se aktivní barevné schéma obchodníka, pokud není, zobrazí se defaultní barevné schéma platební brány</newV1.6>
+|**language**	|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. <!-- newV1.6 -->Od verze 1.6 povinný parametr. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`. Stejnou jazykovou sadu lze použít i v eAPI v1 a v1.5<!-- /newV1.6 -->
+|ttlSec	|*Number*|<!-- newV1.6 -->Nastavení žívotnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min)<!-- /newV1.6 -->
+|logoVersion	|*Number*|<!-- newV1.6 -->Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka, pokud není, defaultní logo platební brány<!-- /newV1.6 -->
+|colorSchemeVersion	|*Number*|<!-- newV1.6 -->Verze schváleného barevného schématu obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené barevné schéma, zobrazí se aktivní barevné schéma obchodníka, pokud není, zobrazí se defaultní barevné schéma platební brány<!-- /newV1.6 -->
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
-<newV1.6>
+<!-- newV1.6 -->
 > Upozornění: pokud je `payOperation` nastavena na `oneclickPayment`, ignoruje se předávaný parametr `customerId`. Při zpracování *šablony pro platbu* tedy lze zadat v rozhraní platební brány pouze novou kartu, nelze platit dříve uloženou kartou.
-</newV1.6>
+<!-- /newV1.6 -->
 
 -----
 >#### **item** - Položka košíku (objekt *cart*) <a name="cart-items">&nbsp;</a>
@@ -485,9 +485,9 @@ Popis parametrů jednotlivých metod
 
 ***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA*
 
-<newV1.6>
+<!-- newV1.6 -->
 **POZOR:** Od verze v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
-</newV1.6>
+<!-- /newV1.6 -->
 
 ------
 
@@ -528,7 +528,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/init \
 ```
 
 
-####Návratové hodnoty <a name="payment-init-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="payment-init-return-values">&nbsp;</a>
 
 eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `payment/reverse` a `payment/refund` jednotnou sadu parametrů popisujících aktuální stav platebního požadavku, výsledek operace (kód a textový popis), a případně autorizační kód pro úspěšně autorizované požadavky. U jednotlivých volání funkcí jsou již uvedeny pouze příklady návratových hodnot s odkazem na tuto společnou definici.
 
@@ -574,7 +574,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 ----------
 
 
-####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.7/payment/process <a name="payment-process-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1.7/payment/process <a name="payment-process-operation">&nbsp;</a>
 
 Požadavek obsahuje položky přímo v URL adrese
 https://api.platebnibrana.csob.cz/api/v1.7/payment/process/{merchantId}/{payId}/{dttm}/{signature}
@@ -602,14 +602,14 @@ Location: https://platebnibrana.csob.cz/pay/vasobchod.cz/6544-4564-sd65111-GF544
 ```
 V případě korektního zpracování se zobrazí stránka platební brány pro zadání potřebných údajů pro zaplacení, v případě chyby při zpracování (neplatné parametry, chybný podpis požadavku, platba neexistuje apod.) se zobrazí stránka platební brány s popisem chyby.
 
-####**Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
+#### **Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
 V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrování z platební brány zpět na e-shop. 
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
 
-<newV1.6>
+<!-- newV1.6 -->
 Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provadí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
-</newV1.6>
+<!-- /newV1.6 -->
 
 ***Příklad návratových hodnot při přesměrování z platební brány na e-shop pomocí metody POST:***
 ```
@@ -630,7 +630,7 @@ Address: https://vasobchod.cz/gateway-return?payId=d165e3c4b624fBD&dttm=20140425
 Poznámka: hodnoty parametrů jsou „URL enkódovány“.
 
 --------
-####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.7/payment/status <a name="payment-status-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1.7/payment/status <a name="payment-status-operation">&nbsp;</a>
 
 Požadavek obsahuje položky přímo v URL adrese
 https://api.platebnibrana.csob.cz/api/v1.7/payment/status/{merchantId}/{payId}/{dttm}/{signature}
@@ -650,7 +650,7 @@ https://api.platebnibrana.csob.cz/api/v1.7/payment/status/{merchantId}/{payId}/{
 curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.7/payment/status/012345/d165e3c4b624fBD/20140425131559/base64-encoded-request-signature
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
 
@@ -671,7 +671,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 
 
 --------
-####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.7/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1.7/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
 
 Operace reversuje (zruší před odesláním do uzávěrky) již autorizovanou transakci. Při zavolání této funkce na transakci, která již do uzávěrky odešla se vrací chyba. V takovém případě je pro zrušení transakce potřeba zadat žádost o vrácení prostředků. 
 
@@ -697,7 +697,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/reverse \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
 
@@ -715,7 +715,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.7/payment/close <a name="payment-close-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.7/payment/close <a name="payment-close-operation">&nbsp;</a>
 
 Operace zařadí transakci do zúčtování.
 
@@ -757,7 +757,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
 
@@ -775,7 +775,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 ```
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.7/payment/refund <a name="payment-refund-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1.7/payment/refund <a name="payment-refund-operation">&nbsp;</a>
 
 ------
 
@@ -804,7 +804,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/refund \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values). 
 
@@ -823,7 +823,7 @@ Zpracování u této operace je asynchronní, parametr `paymentStatus` v návrat
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.7/echo <a name="echo-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1.7/echo <a name="echo-operation">&nbsp;</a>
 
 Pomocná operace, která slouží pro ověření správnosti složeného podpisu požadavku a kontrolu podpisu odpovědi při vývoji aplikace. Operaci je možné volat pomocí metody `POST` (parametry poslány v těle požadavku ve formátu JSON) nebo pomocí metody `GET` -- požadavek obsahuje položky přímo v URL adrese :
 https://api.platebnibrana.csob.cz/api/v1.7/echo/{merchantId}/{dttm}/{signature}
@@ -855,7 +855,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.7/echo/012345/20140425
 Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 | Položka | Typ | Popis
 |---|---|---
@@ -875,7 +875,7 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.7/customer/info <a name="customer-info-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1.7/customer/info <a name="customer-info-operation">&nbsp;</a>
 
 Operace pro zjištění informace o uloženém zákazníkovi. Požadavek obsahuje položky přímo v URL adrese :
 https://api.platebnibrana.csob.cz/api/v1.7/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
@@ -896,7 +896,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.7/customer/info/012345
 ```
 Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 
 | Položka | Typ | Popis
@@ -917,9 +917,9 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
   "signature":"base64-encoded-response-signature",
  }
 ```
-<newV1.6>
+<!-- newV1.6 -->
 --------
-####<i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/init <a name="payment-oneclick-init-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/init <a name="payment-oneclick-init-operation">&nbsp;</a>
 
 Operace provede platbu na klik. Podmínkou je, že existuje autorizovaná platba (tzv. "šablona pro platbu"), která byla provedena na platební bráně standardním způsobem. 
 
@@ -951,7 +951,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/in
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
 
@@ -980,7 +980,7 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](e
 ```
 
 --------
-####<i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/start <a name="payment-oneclick-start-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/start <a name="payment-oneclick-start-operation">&nbsp;</a>
 
 Operace nastartuje autorizaci platby na klik.
 
@@ -1007,7 +1007,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/st
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
 
@@ -1036,13 +1036,13 @@ Pozn. Výsledek autorizace je potřeba zjistit následným voláním `payment/st
   "signature":"base64-encoded-response-signature"
  }
 ```
-</newV1.6>
+<!-- /newV1.6 -->
 
 
-<newV1.7>
+<!-- newV1.7 -->
 
 --------
-####<i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/checkout <a name="masterpass-basic-checkout-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/checkout <a name="masterpass-basic-checkout-operation">&nbsp;</a>
 
 ------
 
@@ -1072,7 +1072,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/ch
 }'
 ```
 
-####Návratové hodnoty <a name="masterpass-basic-checkout-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="masterpass-basic-checkout-return-values">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1122,7 +1122,7 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
  }
 ```
 
-####Ukázka volání MasterPass.client.checkout
+#### Ukázka volání MasterPass.client.checkout
 
 Parametry získané ve volání `masterpass/basic/checkout` vyplní obchodník do javascriptového volání
 
@@ -1140,7 +1140,7 @@ MasterPass.client.checkout({
 ```
 
 --------
-####<i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/finish <a name="masterpass-basic-finish-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/finish <a name="masterpass-basic-finish-operation">&nbsp;</a>
 
 ------
 
@@ -1200,7 +1200,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
 }'
 ```
 
-####Návratové hodnoty <a name="masterpass-basic-finish-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="masterpass-basic-finish-return-values">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1227,7 +1227,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
 
 
 --------
-####<i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/checkout <a name="masterpass-standard-checkout-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/checkout <a name="masterpass-standard-checkout-operation">&nbsp;</a>
 
 ------
 
@@ -1273,7 +1273,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 }'
 ```
 
-####Návratové hodnoty <a name="masterpass-standard-checkout-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="masterpass-standard-checkout-return-values">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1323,7 +1323,7 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
  }
 ```
 
-####Ukázka volání MasterPass.client.checkout
+#### Ukázka volání MasterPass.client.checkout
 
 Parametry získané ve volání `masterpass/standard/checkout` vyplní obchodník do javascriptového volání
 
@@ -1341,7 +1341,7 @@ MasterPass.client.checkout({
 ```
 
 --------
-####<i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/extract <a name="masterpass-standard-extract-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/extract <a name="masterpass-standard-extract-operation">&nbsp;</a>
 
 ------
 
@@ -1400,7 +1400,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 }'
 ```
 
-####Návratové hodnoty <a name="masterpass-standard-extract-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="masterpass-standard-extract-return-values">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1511,7 +1511,7 @@ Struktura objektu `rewardProgram`
 
 
 --------
-####<i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/finish <a name="masterpass-standard-finish-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST`https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard/finish <a name="masterpass-standard-finish-operation">&nbsp;</a>
 
 ------
 
@@ -1546,7 +1546,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 
 :memo: platební brána neumožňuje změnit `currency`, ta zůstává stejná z `payment/init`
 
-####Návratové hodnoty <a name="masterpass-standard-finish-return-values">&nbsp;</a>
+#### Návratové hodnoty <a name="masterpass-standard-finish-return-values">&nbsp;</a>
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1570,12 +1570,12 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
   "signature":"base64-encoded-response-signature"
  }
 ```
-</newV1.7>
+<!-- /newV1.7 -->
 
-<newV1.7-pt>
+<!-- newV1.7-pt -->
 
 --------
-####<i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/button <a name="payment-button-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/button <a name="payment-button-operation">&nbsp;</a>
 
 Přípraví parametry pro platbu platebním tlačítkem pro přesměrování uživatele z eshopu na elektronické bankovnictví.
 
@@ -1603,7 +1603,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 }'
 ```
 
-####Návratové hodnoty
+#### Návratové hodnoty
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1647,7 +1647,7 @@ Příklad řetězce pro ověření podpisu odpovědi:
 d165e3c4b624fBD|20140425131559|0|OK|1|GET|https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob
 ```
 
-</newV1.7-pt>
+<!-- /newV1.7-pt -->
 
 --------
 
@@ -1823,17 +1823,17 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |140	| **Payment not found** (platba nenalezena)
 |150	| **Payment not in valid state** (nesprávný stav platby, operaci nelze provést)
 |180	| **Operation not allowed** (nepovolená operace)
-|220	| <newV1.7>**mpass@shop disabled** (obchodník nemá povolenou přímou integraci MasterPass do e-shopu)</newV1.7>
-|230	| <newV1.7>**Merchant not onboarded for MasterPass** (obchodník není registrovaný v MasterPass)</newV1.7>
-|240	| <newV1.7>**MasterPass request token already initialized**</newV1.7>
-|250	| <newV1.7>**MasterPass request token does not exist**</newV1.7>
-|260	| <newV1.7>**MasterPass server error** (MasterPass platbu nelze dokončit, chyba serveru)</newV1.7>
-|270    | <newV1.7>**MasterPass canceled by user** (zákazník nedokončil výběr karty/adresy v MasterPass wallet)</newV1.7>
-|400    | <newV1.7>**pt@shop (CSOB IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro ČSOB)</newV1.7>
-|410    | <newV1.7>**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro Poštovní spořitelnu)</newV1.7>
-|420    | <newV1.7>**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro CSOB dostupná)</newV1.7>
-|430    | <newV1.7>**pt@shop (ERA IB) unavailable** (platební metoda pt@shop není pro Poštovní spořitelnu dostupná)</newV1.7>
-|500    | <newV1.7>**EET Rejected** (EET hlášení bylo odmítnuto FS)</newV1.7>
+|220	| <!-- newV1.7 -->**mpass@shop disabled** (obchodník nemá povolenou přímou integraci MasterPass do e-shopu)<!-- /newV1.7 -->
+|230	| <!-- newV1.7 -->**Merchant not onboarded for MasterPass** (obchodník není registrovaný v MasterPass)<!-- /newV1.7 -->
+|240	| <!-- newV1.7 -->**MasterPass request token already initialized**<!-- /newV1.7 -->
+|250	| <!-- newV1.7 -->**MasterPass request token does not exist**<!-- /newV1.7 -->
+|260	| <!-- newV1.7 -->**MasterPass server error** (MasterPass platbu nelze dokončit, chyba serveru)<!-- /newV1.7 -->
+|270    | <!-- newV1.7 -->**MasterPass canceled by user** (zákazník nedokončil výběr karty/adresy v MasterPass wallet)<!-- /newV1.7 -->
+|400    | <!-- newV1.7 -->**pt@shop (CSOB IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro ČSOB)<!-- /newV1.7 -->
+|410    | <!-- newV1.7 -->**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro Poštovní spořitelnu)<!-- /newV1.7 -->
+|420    | <!-- newV1.7 -->**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro CSOB dostupná)<!-- /newV1.7 -->
+|430    | <!-- newV1.7 -->**pt@shop (ERA IB) unavailable** (platební metoda pt@shop není pro Poštovní spořitelnu dostupná)<!-- /newV1.7 -->
+|500    | <!-- newV1.7 -->**EET Rejected** (EET hlášení bylo odmítnuto FS)<!-- /newV1.7 -->
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
 |810	|**Customer found, no saved card(s)**
 |820	|**Customer found, found saved card(s)**
