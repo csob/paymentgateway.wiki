@@ -14,7 +14,8 @@ V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB 
 Změny dokumentu od vydání (bez funkčního dopadu)
 ---
 
-- [27.01.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
+- [27.1.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
+- [4.4.2017] doplněn chybějící `paymentStatus` v návratových parametrech operace `payment/button`
 
 Slovníček nejdůležitějších pojmů
 ---
