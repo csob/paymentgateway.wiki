@@ -1,9 +1,9 @@
 Payment Gateway eAPI
 ===
 
-<newV1.7>
+<!-- newV1.7 -->
 ⚠️ **This API version 1.0 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI v1.7 EN). It brings new features such as [MasterPass wallet](MasterPass Wallet) support, integrates [payment buttons](Payment Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
-</newV1.7>
+<!-- /newV1.7 -->
 
 ČSOB payment gateway processes transactions from e-shops using an API, which has two key functions. It is used for client payments in your e-shop (or a mobile application), but it also enables you to manage the payment life cycle, to make refunds for complaints, etc. Communication between your e-shop and the payment gateway is secured by electronic signatures of all requests and responses.
 
@@ -259,7 +259,7 @@ Description of Method Parameters
 Parameters in **bold** are mandatory for calls.
 
 --------
-####<i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1/payment/init <a name="payment-init-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1/payment/init <a name="payment-init-operation">&nbsp;</a>
 
 | Item | Type | Description
 |---|---|---
@@ -335,7 +335,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1/payment/init \
 ```
 
 
-####Return values <a name="payment-init-return-values">&nbsp;</a>
+#### Return values <a name="payment-init-return-values">&nbsp;</a>
 
 eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/reverse` and `payment/refund` operations a uniform set of parameters describing the current state of the payment request, the operation result (code and text description), and an authorization code for successfully authorized requests, if applicable. For calls of functions, we only give examples of return values with reference to this definition.
 
@@ -381,7 +381,7 @@ eAPI returns for `payment/init`,  `payment/status`, `payment/close`, `payment/re
 ----------
 
 
-####<i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1/payment/process <a name="payment-process-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`  https://api.platebnibrana.csob.cz/api/v1/payment/process <a name="payment-process-operation">&nbsp;</a>
 
 The request contains items directly in the URL
 https://api.platebnibrana.csob.cz/api/v1/payment/process/{merchantId}/{payId}/{dttm}/{signature}
@@ -409,7 +409,7 @@ Location: https://platebnibrana.csob.cz/pay/vasobchod.cz/6544-4564-sd65111-GF544
 ```
 If the request is processed correctly, the payment gateway page appears to enter necessary payment details; if the request fails to be processed (invalid parameters, bad request signature, payment does not exist, etc.), the payment gateway page appears describing the error.
 
-####**Return URL** - return to do e-shop <a name="return-params">&nbsp;</a>
+#### **Return URL** - return to do e-shop <a name="return-params">&nbsp;</a>
 At this point it should be clarified what parameters the redirect from the payment gateway to the e-shop will contain.
 
 Return values are identical with the definition described with the [payment/init](eAPI-v1-(English-version)#payment-init-return-values) operation supplemented by the merchantData parameter. They are forwarded to the e-shop’s return address (`returnUrl` parameter obtained in the`payment/init`) via the payer’s browser using the `POST` or `GET` (`returnMethod` parameter) .
@@ -435,7 +435,7 @@ Address: https://vasobchod.cz/gateway-return?payId=123456789&dttm=20140425131559
 Note: Parameter values are “URL encoded“.
 
 --------
-####<i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1/payment/status <a name="payment-status-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET` https://api.platebnibrana.csob.cz/api/v1/payment/status <a name="payment-status-operation">&nbsp;</a>
 
 The request contains items directly in the URL
 https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dttm}/{signature}
@@ -455,7 +455,7 @@ https://api.platebnibrana.csob.cz/api/v1/payment/status/{merchantId}/{payId}/{dt
 curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/payment/status/012345/123456789/20140425131559/base64-encoded-request-signature
 ```
 
-####Return values
+#### Return values
 
 Return values are identical with the definition contained in the [payment/init](eAPI-v1-(English-version)#payment-init-return-values) operation.
 
@@ -476,7 +476,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT` https://api.platebnibrana.csob.cz/api/v1/payment/reverse <a name="payment-reverse-operation">&nbsp;</a>
 
 The operation reverses (i.e. cancels before the transaction is sent to the end-of-day procedure) an already authorized transaction. If such function is called for a transaction which has already left for the EoD procedure, an error returns. In this case a request for refund must be entered to reverse the transaction.
 
@@ -502,7 +502,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/reverse \
 }'
 ```
 
-####Return values
+#### Return values
 
 Return values are identical with the definition contained in the [payment/init](eAPI-v1-(English-version)#payment-init-return-values) operation.
 
@@ -520,7 +520,7 @@ Return values are identical with the definition contained in the [payment/init](
 
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/close <a name="payment-close-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/close <a name="payment-close-operation">&nbsp;</a>
 
 The operation will add the transaction to settlement.
 
@@ -546,7 +546,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/close \
 }'
 ```
 
-####Return values
+#### Return values
 
 Return values are identical with the definition contained in the [payment/init](eAPI-v1-(English-version)#payment-init-return-values) operation.
 
@@ -564,7 +564,7 @@ Return values are identical with the definition contained in the [payment/init](
 ```
 
 --------
-####<i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/refund <a name="payment-refund-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`PUT`https://api.platebnibrana.csob.cz/api/v1/payment/refund <a name="payment-refund-operation">&nbsp;</a>
 
 ------
 
@@ -592,7 +592,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1/payment/refund \
 }'
 ```
 
-####Return values
+#### Return values
 
 Return values are identical with the definition contained in the [payment/init](eAPI-v1-(English-version)#payment-init-return-values) operation.
 
@@ -611,7 +611,7 @@ This operation is processed asynchronously on payment gateway side, response par
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1/echo <a name="echo-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`/`POST` https://api.platebnibrana.csob.cz/api/v1/echo <a name="echo-operation">&nbsp;</a>
 
 An additional operation which is used to verify the correctness of the request signature, and to check the response signature during the application development. The operation may be called using the POST method (parameters are sent in the request body in the JSON format) or using the GET method – the request contains items directly in the URL:
 https://api.platebnibrana.csob.cz/api/v1/echo/{merchantId}/{dttm}/{signature}
@@ -643,7 +643,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/echo/012345/2014042513
 Note: Parameter values must be “URL encoded“.
 
 
-####Return values
+#### Return values
 
 | Item | Type | Description
 |---|---|---
@@ -663,7 +663,7 @@ Note: Parameter values must be “URL encoded“.
 ```
 
 --------
-####<i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1/customer/info <a name="customer-info-operation">&nbsp;</a>
+#### <i class="icon-refresh"></i>`GET`https://api.platebnibrana.csob.cz/api/v1/customer/info <a name="customer-info-operation">&nbsp;</a>
 
 The operation to find out information about a customer with remembered cards. The request contains items directly in the URL  :
 https://api.platebnibrana.csob.cz/api/v1/customer/info/{merchantId}/{customerId}/{dttm}/{signature}
@@ -684,7 +684,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1/customer/info/012345/c
 ```
 Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
-####Return values
+#### Return values
 
 
 | Item | Type | Description
@@ -873,7 +873,7 @@ Return Code Register <a name="operation-return-code">&nbsp;</a>
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0		|**OK** (operation was done correctly, transaction was initiated, status updated, etc.)
 |100	|**Missing parameter {name}** (missing mandatory parameter)
 |110	|**Invalid parameter {name}** (bad format of parameter)
