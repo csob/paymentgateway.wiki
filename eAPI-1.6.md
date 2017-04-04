@@ -1075,7 +1075,7 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 
 
 | resultCode | resultMessage
-|---|---|---
+|---|---
 |0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
