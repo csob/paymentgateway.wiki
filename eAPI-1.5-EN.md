@@ -75,11 +75,11 @@ Payment Process
 ---
 **From the e-shop payer’s point of view**, the payment is done in a standard way; it is similar to other solutions used by banking houses in the Czech Republic. After the purchase has been completed, the payer is redirected to the payment gateway to fill out the card details and to confirm the payment. If the 3D Secure verification has been set up in the card, the payer is redirected to their bank’s page where the verification will take place. In the Czech environment, the verification is typically done by a SMS message which the bank sends to the payer’s mobile telephone; the payer then enters the code in the verification form. Then, the payment is done, the payer is notified about its result and redirected back to the e-shop.
 
-[[img/en/payment-process-highlevel.png | height=481px]]
+[[img/en/payment-process-highlevel-en.png | height=481px]]
 
 **Under the hat**, much more events take place which the payer cannot see. The operations happening in the background are shown in the figure below. We will describe the steps of the payment process, data transferred between the systems and the events taking place inside. 
 
-[[img/en/payment-process-detail.png | height=720px]]
+[[img/en/payment-process-detail-en.png | height=720px]]
 
 The diagram shows that the payer has made the payment; it is assumed that the purchase will be successful and the items will be shipped by the e-shop. In case of any complications, changes or cancellations by the payer or the merchant, there is an interface available in the next process which enables payment management and additional payment cancellation. This will be described in more detail in the section [Transaction Status Management](eAPI-1.5-EN#transaction-status-management).
 
@@ -88,7 +88,7 @@ Transaction Life Cycle
 ---
 **Payment transactions** are done in several steps influenced by the merchant, payer and the payment card status. The whole life cycle, starting from the payment initiation to the payment completion, including any further statuses initiated by the merchant, are shown in the next diagram. We will describe them in detail:
 
-[[img/en/state-transitions.png | height=662px]]
+[[img/en/state-transitions-en.png | height=662px]]
 
 **1) Payment initiated** – this is the initial status after the [payment/init](eAPI-1.5-EN#payment-init-operation) method is called. If the initiation is successful, the payer is waiting until he/she is redirected from the e-shop to the payment gateway website. If the transaction may not be initiated, e.g. due to an error in entry data or because the merchant is not authorised to do such operation, the request falls into [6) Payment denied](eAPI-1.5-EN#payment-denied-state) status.
 
@@ -191,7 +191,7 @@ The payment gateway knows the *public key*, which it can use to verify whether t
 
 **Phase One** of the integration follows after the eCommerce service is approved by the bank. The bank assigned the *MerchantID* and the merchant notified the bank about the email address for communication purposes. At this moment, the merchant’s identity exists in the payment gateway system. Further steps are to take place, as follows: 
 
-[[img/en/keys-concept.png | height=718px]]
+[[img/en/keys-concept-en.png | height=718px]]
 
 
 **Test key generation** Tools for test key generation are available at the [bank's website](https://iplatebnibrana.csob.cz/keygen). The merchant downloads a JavaScript application containing the key generator to the merchant’s website. The generator wizard will perform the following steps:
