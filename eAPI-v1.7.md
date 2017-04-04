@@ -1610,6 +1610,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](bet-api-v1.0#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |redirect|*Object*|Struktura obsahující potřebné parametry pro přesměrování na elektronické bankovnictví
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
@@ -1630,6 +1631,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
   "dttm":"20140425131559",
   "resultCode": 0,
   "resultMessage":"OK",
+  "paymentStatus":1,
   "redirect": {
     "method":"GET",
     "url":"https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob"
@@ -1641,7 +1643,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 Příklad řetězce pro ověření podpisu odpovědi:
 
 ```
-d165e3c4b624fBD|20140425131559|0|OK|GET|https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob
+d165e3c4b624fBD|20140425131559|0|OK|1|GET|https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob
 ```
 
 </newV1.7-pt>
