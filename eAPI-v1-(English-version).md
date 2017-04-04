@@ -2,7 +2,7 @@ Payment Gateway eAPI
 ===
 
 <!-- newV1.7 -->
-⚠️ **This API version 1.0 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI v1.7 EN). It brings new features such as [MasterPass wallet](MasterPass Wallet) support, integrates [payment buttons](Payment Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
+⚠️ **This API version 1.0 is still supported on the payment gateway, however we strongly suggest using the newest [version 1.7](eAPI-v1.7-EN). It brings new features such as [MasterPass wallet](MasterPass-Wallet) support, integrates [payment buttons](Payment-Buttons) of ČSOB and Poštovní spořitelna. Version 1.6 introduced the [API extension concept](eAPI-1.6-extension-concept), which is supported in eAPI v1.7 as well.**
 <!-- /newV1.7 -->
 
 ČSOB payment gateway processes transactions from e-shops using an API, which has two key functions. It is used for client payments in your e-shop (or a mobile application), but it also enables you to manage the payment life cycle, to make refunds for complaints, etc. Communication between your e-shop and the payment gateway is secured by electronic signatures of all requests and responses.
