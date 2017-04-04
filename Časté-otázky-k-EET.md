@@ -8,7 +8,7 @@
 
 # Obecně k EET v e-shopech 
 
-##Proč je nutné evidovat platby v e-shopech?
+## Proč je nutné evidovat platby v e-shopech?
 
 EET se netýká jen hotovostních tržeb, ale i bezhotovostních plateb, které splňují definici “bezhotovostního převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce”. V českém prostředí je takovou platbou zejména platba kartou (jakéhokoli typu - debetní, kreditní, předplacenou). 
 
@@ -25,7 +25,7 @@ Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, mů�
 
 Tento postup zajistí hlášení tržby vždy dříve, než je limit stanovený [Stanoviskem](http://www.etrzby.cz/cs/novinky_Stanovisko-GFR-k-online-platbam) Generálního Finančního ředitelství jako "nejpozději v okamžiku, kdy se (poplatník) dozví o tom, že došlo k odepsání platby z účtu plátce (zákazníka) a jejímu odeslání poplatníkovi".
 
-##Co se stane, když EET vypadne, nebo se nepodaří komunikovat s EET?
+## Co se stane, když EET vypadne, nebo se nepodaří komunikovat s EET?
 
 V takovém případě za vás brána vygeneruje kódy BKP a FIK, které vám vrátí. Zákazníkovi pak předáte účtenku s těmito kódy. Následně se brána bude pokoušet po dobu dalších 48 hodin tržbu nahlásit. O tyto opakované pokusy se váš e-shop nemusí nijak starat. Jakmile se hlášení povede, brána získá a uloží FIK. Aktuální stav můžete kdykoli zjistit voláním `payment/status`. Zavoláte-li status po úspěšném nahlášení online, vrátí se vám i FIK. Další účtenku již vystavovat podle metodiky nemusíte, FIK v této situaci slouží pouze pro vaši evidenci.
 
