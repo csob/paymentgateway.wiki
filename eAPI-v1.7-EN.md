@@ -14,6 +14,7 @@ Document changelog (small changes without feature impact)
 ---
 
 - [27.01.2017] added a new result code `500, EET rejected`, [see list](eAPI-v1.7-EN#operation-return-code)
+- [4.4.2017] added missing `paymentStatus` in response parameters of `payment/button` operation
 
 Glossary
 ---
@@ -1610,6 +1611,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 |**dttm**|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |**resultCode**|*Number*|Operation result, [see the List](eAPI-v1.7-EN#operation-return-code)
 |**resultMessage**|*String*|Text description of operation result
+|paymentStatus|*Number*|Payment status, see [Transaction Life Cycle](eAPI-v1.7-EN#transaction-life-cycle), will be set only if `resultCode` is `0`
 |redirect|*Object*|redirect parameters to be passed to the electronic banking when redirecting the customer
 |**signature**|*String*|Response signature, BASE64 encoded
 
@@ -1629,6 +1631,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
   "dttm":"20140425131559",
   "resultCode": 0,
   "resultMessage":"OK",
+  "paymentStatus":1,
   "redirect": {
     "method":"GET",
     "url":"https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob"
@@ -1640,7 +1643,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 Example of redirect parameters:
 
 ```
-d165e3c4b624fBD|20140425131559|0|OK|GET|https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob
+d165e3c4b624fBD|20140425131559|0|OK|1|GET|https://platebnibrana.csob.cz/pay/vasobchod.cz/2c72d818-9788-45a1-878a-9db2a706edc5/pt-detect/csob
 ```
 </newV1.7-pt>
 --------
