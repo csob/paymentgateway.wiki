@@ -31,6 +31,11 @@ incorrect:
 "cart": { "name":"Reservation", "quantity":1, "amount":10000 }
 ```
 
+Beware of the "extensions" parameter formatting in case of EET, it is important as you can see below to format this parameter like a field not as an object.
+```
+"extensions":[ { "extension": "eetV3", "dttm": "20170125131559", "data": { "premiseId": 181, "cashRegisterId": "00/2535/CN58", "totalPrice": 17896.00 }, "signature": "base64-encoded-extension-signature" } ]
+```
+
 ## How to load the public key in PEM format?
 
 The public key of the payment gateway is distributed in the text PEM format. Please use the following examples for initialitaztion:
