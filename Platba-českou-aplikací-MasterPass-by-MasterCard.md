@@ -13,7 +13,8 @@ iOS - od verze 10 je nutné v aplikaci povolit URL schémata, která je povoleno
 ```
 <key>LSApplicationQueriesSchemes</key>
 <array>
-<string>cz.csob.mcmobile.era://payment</string>
+ <string>com.wnwallet.mcm</string>
+ <string>cz.csob.mcmobile.era</string>
 </array>
 ```
 
