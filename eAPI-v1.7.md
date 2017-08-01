@@ -16,7 +16,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 - [27.1.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
 - [4.4.2017] doplněn chybějící `paymentStatus` v návratových parametrech operace `payment/button`
-- [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nov0 lokalizace `HR` a `SI` 
+- [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
 
 Slovníček nejdůležitějších pojmů
 ---
