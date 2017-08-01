@@ -24,6 +24,7 @@ Document changelog (small changes without feature impact)
 - [4.12.2015] added more detailed description to the `closePayment` and `merchantData` in operation *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* including an example of declined request
 - [10.1.2016] added detailed description of `totalAmount` and `currency` parameters in *[payment/recurrent](eAPI-1.5-EN#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* operation, fixed data type of `currency` parameter
 - [30.3.2016] added detailed description of `quantity` parameter of cart item (must be integer)
+- [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
 
 Glossary
 ---
@@ -317,7 +318,7 @@ Parameters in **bold** are mandatory for calls.
 |**payOperation**|*String*|Type of payment operation. Approved values: `payment`<!-- newV1.5 -->`recurrentPayment`<!-- /newV1.5 -->
 |**payMethod**	|*String*|Type of implicit payment method to be offered to the customer.  Approved values:  `card`
 |**totalAmount**|*Number*|Total amount in hundredths of the basic currency. This value will appear on the payment gateway as the total amount to be paid
-|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`
+|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`
 |**closePayment**|*Boolean*|It indicates whether the payment should automatically be put in the queue for settlement and paid. Approved values: `true` / `false`
 |**returnUrl**	|*String*|URL to which the customer will be redirected after the payment has been completed. Maximum length is 300 characters. The [content of parameters transmitted](eAPI-1.5-EN#return-params) during redirecting is given below
 |**returnMethod**	|*String*|The return method to e-shop’s URL. Approved values `POST`, `GET`. Recommended method is `POST`
@@ -325,7 +326,7 @@ Parameters in **bold** are mandatory for calls.
 |**description**	|*String*|Brief description of the purchase for 3DS page: In case of customer verification on the issuing bank’s side, the detail of the cart cannot be displayed as it is possible on the payment gateway. Therefore, a brief description is sent to the bank. Maximum length is 255 characters
 |merchantData	|*String*|Any additional data which are returned in the redirect from the payment gateway to the merchant’s page. Such data may be used to keep continuity of the process in the e-shop, they must be BASE64 encoded. Maximum length for encoding is 255 characters
 |customerId		|*String*|Unique customer ID assigned by the e-shop. Maximum length is 50 characters. It is used if the customer’s card is remembered on the gateway and will be used to simplify next payments 
-|language		|*String*|Preferred language mutation to be displayed on the payment gateway. Czech mutation is by default. Approved values: `CZ`, `EN`, `DE`, `SK`
+|language		|*String*|Preferred language mutation to be displayed on the payment gateway. Czech mutation is by default. Approved values: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`
 |**signature**	|*String*|Request signature, BASE64 encoded
 
 <!-- newV1.5 -->
@@ -770,7 +771,7 @@ Executes recurrent payment for a customer who previously gave her/his consent wi
 |**orderNo**		|*String*|Reference number of the order used to match payments. The number will also be indicated on the bank statement. A numeric value, 10 digits max.
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |totalAmount		|*Number*|Total amount in hundredths of the basic currency. The value of the *template for recurrent payment* will be used when this parameter is blank. If `totalAmount` is set, parameter `currency` must be set too.
-|currency		|*String*|Currency code. Approved values:  `CZK`, `EUR`, `USD`, `GBP`. The value of the *template for recurrent payment* will be used when this parameter is blank. If `currency` is set, parameter `totalAmount` must be set too.
+|currency		|*String*|Currency code. Approved values:  `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`. The value of the *template for recurrent payment* will be used when this parameter is blank. If `currency` is set, parameter `totalAmount` must be set too.
 |description		|*String*|Brief description of the purchase. Maximum length is 255 characters. The value of the *template for recurrent payment* will be used when this parameter is blank.
 |**signature**	|*String*|Request signature, BASE64 encoded
 
