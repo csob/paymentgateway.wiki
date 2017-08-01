@@ -24,6 +24,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 - [4.12.2015] doplněn popis nastavení `closePayment` a `merchantData` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)* včetně doplnění příkladu zamítnutí
 - [10.1.2016] doplněn popis parametrů `totalAmount` a `currency` u operace *[payment/recurrent](eAPI-1.5#post-httpsapiplatebnibranacsobczapiv15paymentrecurrent-)*, u parametru `currency` opraven datový typ
 - [30.3.2016] doplněno upřesnění parametru `quantity` položky košíku (celé číslo)
+- [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
 
 <!-- /newV1.5 -->
 
@@ -318,7 +319,7 @@ Popis parametrů jednotlivých metod
 |**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.5 -->`recurrentPayment`<!-- /newV1.5 -->
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eApi-1.5#return-params)
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
@@ -326,7 +327,7 @@ Popis parametrů jednotlivých metod
 |**description**	|*String*|Stručný popis nákupu pro 3DS stránku: V případě ověření klienta na straně vydavatelské banky nelze zobrazit detail košíku jako na platební bráně. Do banky se proto posílá tento stručný popis nákupu. Maximální délka 255 znaků.
 |merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
 |customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu
-|language		|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. Defaultně je mutace česká. Povolené hodnoty: `CZ`, `EN`, `DE`, `SK`
+|language		|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. Defaultně je mutace česká. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 <!-- newV1.5 -->
@@ -788,7 +789,7 @@ Operace provede opakovanou platbu. Podmínkou je, že existuje autorizovaná pla
 |**orderNo**		|*String*|Referenční číslo objednávky využíné pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic. 
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
-|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
+|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
 |description		|*String*|Stručný popis nákupu. Maximální délka 255 znaků. Pokud není vyplněno, přebírá se hodnota ze *šablony pro opakovanou platbu*.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
