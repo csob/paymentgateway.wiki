@@ -30,7 +30,7 @@ Document changelog (small changes without feature impact)
 - [17.05.2016] added extension [Masked card number & card expiration for One Click Payment templates](eAPI-v1.6-mask-cln)
 - [27.06.2016] added values `HUF` and `PLN` for `currency` parameter in `payment/init` and `payment/oneclick/init` operations
 - [27.01.2017] added a new result code `500, EET rejected`, [see list](eAPI-v1.6-EN#operation-return-code)
-
+- [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
 
 Glossary
 ---
@@ -328,7 +328,7 @@ Parameters in **bold** are mandatory for calls.
 |**payOperation**|*String*|Type of payment operation. Approved values: `payment`<!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->
 |**payMethod**	|*String*|Type of implicit payment method to be offered to the customer.  Approved values:  `card`
 |**totalAmount**|*Number*|Total amount in hundredths of the basic currency. This value will appear on the payment gateway as the total amount to be paid
-|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`
+|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`
 |**closePayment**|*Boolean*|It indicates whether the payment should automatically be put in the queue for settlement and paid. Approved values: `true` / `false`
 |**returnUrl**	|*String*|URL to which the customer will be redirected after the payment has been completed. Maximum length is 300 characters. The [content of parameters transmitted](eAPI-1.6-EN#return-params) during redirecting is given below
 |**returnMethod**	|*String*|The return method to e-shop’s URL. Approved values `POST`, `GET`. Recommended method is `POST`
@@ -336,7 +336,7 @@ Parameters in **bold** are mandatory for calls.
 |**description**	|*String*|Brief description of the purchase for 3DS page: In case of customer verification on the issuing bank’s side, the detail of the cart cannot be displayed as it is possible on the payment gateway. Therefore, a brief description is sent to the bank. Maximum length is 255 characters
 |merchantData	|*String*|Any additional data which are returned in the redirect from the payment gateway to the merchant’s page. Such data may be used to keep continuity of the process in the e-shop, they must be BASE64 encoded. Maximum length for encoding is 255 characters
 |customerId		|*String*|Unique customer ID assigned by the e-shop. Maximum length is 50 characters. It is used if the customer’s card is remembered on the gateway and will be used to simplify next payments 
-|language		|*String*|Preferred language mutation to be displayed on the payment gateway. <!-- newV1.6 -->Approved values: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`. The same languages can be used in eAPI v1 and v1.6 as well. This parameter is mandatory for eAPI 1.6 and higher (there is no fallback to Czech when no language is provided (as in eAPI 1 and 1.5)<!-- /newV1.6 -->
+|language		|*String*|Preferred language mutation to be displayed on the payment gateway. <!-- newV1.6 -->Approved values: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`. The same languages can be used in eAPI v1 and v1.5 as well. This parameter is mandatory for eAPI 1.6 and higher (there is no fallback to Czech when no language is provided (as in eAPI 1 and 1.5)<!-- /newV1.6 -->
 |ttlSec	|*Number*|<!-- newV1.6 -->Transaction lifetime in seconds, min. 300, max. 1800 (5-30 min). Use in case you need to limit the time the customer can <!-- /newV1.6 -->
 |logoVersion	|*Number*|<!-- newV1.6 -->Version of the merchant logo. Approved version must be provided (if not, available approved version will be used). Should no approved logo be available for merchant, default placeholder will be shown.<!-- /newV1.6 -->
 |colorSchemeVersion	|*Number*|<!-- newV1.6 -->Version of the merchant colour scheme. Approved version must be provided (if not, available approved version will be used). Should no approved logo be available for merchant, default placeholder will be shown.<!-- /newV1.6 -->
@@ -788,7 +788,7 @@ Operation initiates one click payment (using card on file for the particular cus
 |**orderNo**		|*String*|Reference number of the order used to match payments. The number will also be indicated on the bank statement. A numeric value, 10 digits max.
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |totalAmount		|*Number*|Total amount in hundredths of the basic currency. The value of the *template for one click payments* will be used when this parameter is blank. If totalAmount is set, parameter currency must be set too.
-|currency		|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`. The value of the *template for one click payment* will be used when this parameter is blank. If currency is set, parameter `totalAmount` must be set too.
+|currency		|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`. The value of the *template for one click payment* will be used when this parameter is blank. If currency is set, parameter `totalAmount` must be set too.
 |description		|*String*|Brief description of the purchase. Maximum length is 255 characters. The value of the *template for one click payment* will be used when this parameter is blank.
 |**signature**	|*String*|Request signature, BASE64 encoded
 
