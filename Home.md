@@ -31,7 +31,7 @@ V současné době jsou podporovány verze 1.0, 1.5, 1.6 a 1.7. K dispozici je d
 | 1.0 | 06/2015 | n/a | n/a |Výchozí verze při spuštění nové platební brány do provozu
 | 1.5 | 10/2015 | n/a | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce
 | 1.6 | 04/2016 | n/a | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom Merchant ID (více barevných schémat, logotypů)
-| [1.7](eAPI v1.7) | 01/2017 | n/a | n/a |Přidává podporu [MasterPass](masterpass) a [platebních tlačítek ČSOB a ERA](Platební tlačítko ČSOB a ERA) (jako náhradu systému PaySec). Paralelně je spouštěna [podpora EET](Hlášení tržeb z platební brány), která je dostupná v eAPI 1.6 a vyšším.
+| [1.7](eAPI-v1.7) | 01/2017 | n/a | n/a |Přidává podporu [MasterPass](masterpass) a [platebních tlačítek ČSOB a ERA](Platební tlačítko ČSOB a ERA) (jako náhradu systému PaySec). Paralelně je spouštěna [podpora EET](Hlášení-tržeb-z-platební-brány), která je dostupná v eAPI 1.6 a vyšším.
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API. Ačkoli ukončování podpory starších verzí API není v roce 2017 na pořadu dne, starší verze nebudou podporovány navždy. Zejména při výrazných vylepšeních funkcí budou starší verze omezovány, protože nové verze eAPI budou reagovat mimo jiné na změny v povinných pravidlech karetních asociací. 
 
