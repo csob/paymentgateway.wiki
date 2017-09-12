@@ -17,6 +17,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 - [27.1.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
 - [4.4.2017] doplněn chybějící `paymentStatus` v návratových parametrech operace `payment/button`
 - [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
+- [12.9.2017] upraven popis integrace `MasterPass.client.checkout` pro `mpass@shop`
 
 Slovníček nejdůležitějších pojmů
 ---
@@ -317,16 +318,25 @@ Výše uvedený odkaz je určen pro produkční prostředí, pro testy na integr
 
 #### Vložení js funkce pro obsloužení MasterPass tlačítka
 
-Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`.
+Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu) anebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá buď `successCallback`, `cancelCallback` nebo `failureCallback`, v příkladu níže obsluha navázána na jednotný `mpassCallback`, který provede redirect na `callbackUrl` včetně předání příslušných parametrů).
 
 ```
 <script>
 function handleBuyWithMasterPass() {
     console.log("handleBuyWithMasterPass started ...");
     Ajax.get("/my-eshop/mpass-checkout-handler").then(function (data) {
+
+	var mpassCallback = function(response) {
+	     console.log(response);
+	     Ajax.redirect(data.callbackUrl, 'get', response);
+	};
+
         MasterPass.client.checkout({
              "requestToken": data.requestToken,
              "callbackUrl": data.callbackUrl,
+             "failureCallback": mpassCallback,
+             "cancelCallback": mpassCallback,
+             "successCallback": mpassCallback,
              "merchantCheckoutId":data.merchantCheckoutId,
              "allowedCardTypes":data.allowedCardTypes,
              "suppressShippingAddressEnable": data.suppressShippingAddressEnable,
@@ -358,7 +368,7 @@ Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` 
 #### Endpoint pro callbackUrl
 
 Jako poslední krok je potřeba v e-shopu implementovat obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
-Obchodník na tomto endpointu přijme GET parametry `mpstatus`, `oauth_token` a nepovinné `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
+Obchodník na tomto endpointu přijme GET parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
 Dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
 
 <!-- /newV1.7 -->
@@ -1131,6 +1141,9 @@ Parametry získané ve volání `masterpass/basic/checkout` vyplní obchodník d
 MasterPass.client.checkout({
   "requestToken":"6a79bf9e320a0460d08aee7ad154f7dab4e19503",
   "callbackUrl":"https://www.vasobchod.cz/masterpass/callback",
+  "failureCallback": mpassCallback,
+  "cancelCallback": mpassCallback,
+  "successCallback": mpassCallback,
   "merchantCheckoutId":"a4a6w4vzajswviqy5oeu11irc2e3yb51ws",
   "allowedCardTypes":"master,visa",
   "suppressShippingAddressEnable": "true",
@@ -1160,7 +1173,7 @@ Popis položek objektu `callbackParams`
 | Položka | Typ | Popis
 |---|---|---
 |**mpstatus**	|*String*|Status checkoutu v MasterPass wallet, hodnota získaná z parametru `mpstatus` předaného z MasterPass obchodníkovi přes `callbackUrl`
-|**oauthToken**	|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`
+|oauthToken	|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`
 |checkoutResourceUrl|*String*|URL pro získání dat z MasterPass wallet, vyplněno v případě, že zákazník úspěšně dokončí výběr karty v MasterPass wallet, hodnota získaná z parametru `checkout_resource_url` předaného z MasterPass obchodníkovi přes `callbackUrl` 
 |oauthVerifier	|*String*|Verifikační řetězec, který platební brána použije pro získání dat z MasterPass wallet, vyplněno v případě, že zákazník úspěšně dokončí výběr karty v MasterPass wallet, hodnota získaná z parametru `oauth_verifier` předaného z MasterPass obchodníkovi přes `callbackUrl` 
 
@@ -1194,8 +1207,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
   "payId":"d165e3c4b624fBD",
   "dttm":"20140425131559",
   "callbackParams": {
-    "mpstatus":"cancel",
-    "oauthToken": "6a79bf9e320a0460d08aee7ad154f7dab4e19503"
+    "mpstatus":"cancel"
   },
   "signature":"base64-encoded-request-signature"
 }'
@@ -1332,6 +1344,9 @@ Parametry získané ve volání `masterpass/standard/checkout` vyplní obchodní
 MasterPass.client.checkout({
   "requestToken":"6a79bf9e320a0460d08aee7ad154f7dab4e19503",
   "callbackUrl":"https://www.vasobchod.cz/masterpass/callback",
+  "failureCallback": mpassCallback,
+  "cancelCallback": mpassCallback,
+  "successCallback": mpassCallback,
   "merchantCheckoutId":"a4a6w4vzajswviqy5oeu11irc2e3yb51ws",
   "allowedCardTypes":"master,visa",
   "suppressShippingAddressEnable": "false",
@@ -1361,7 +1376,7 @@ Popis položek objektu `callbackParams`
 | Položka | Typ | Popis
 |---|---|---
 |**mpstatus**	|*String*|Status checkoutu v MasterPass wallet, hodnota získaná z parametru `mpstatus` předaného z MasterPass obchodníkovi přes `callbackUrl`
-|**oauthToken**	|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`
+|oauthToken	|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`
 |checkoutResourceUrl|*String*|URL pro získání dat z MasterPass wallet, vyplněno v případě, že zákazník úspěšně dokončí výběr karty v MasterPass wallet, hodnota získaná z parametru `checkout_resource_url` předaného z MasterPass obchodníkovi přes `callbackUrl` 
 |oauthVerifier	|*String*|Verifikační řetězec, který platební brána použije pro získání dat z MasterPass wallet, vyplněno v případě, že zákazník úspěšně dokončí výběr karty v MasterPass wallet, hodnota získaná z parametru `oauth_verifier` předaného z MasterPass obchodníkovi přes `callbackUrl` 
 
@@ -1394,8 +1409,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
   "payId":"d165e3c4b624fBD",
   "dttm":"20140425131559",
   "callbackParams": {
-    "mpstatus":"cancel",
-    "oauthToken": "6a79bf9e320a0460d08aee7ad154f7dab4e19503"
+    "mpstatus":"cancel"
   },
   "signature":"base64-encoded-request-signature"
 }'
