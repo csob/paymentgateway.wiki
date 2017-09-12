@@ -15,7 +15,8 @@ Document changelog (small changes without feature impact)
 
 - [27.01.2017] added a new result code `500, EET rejected`, [see list](eAPI-v1.7-EN#operation-return-code)
 - [4.4.2017] added missing `paymentStatus` in response parameters of `payment/button` operation
-- [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI` 
+- [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
+- [12.9.2017] updated description of MasterPass.client.checkout integration (mpass@shop)
 
 Glossary
 ---
@@ -310,16 +311,25 @@ Link the MasterPass javascript (which is hosted by MasterCard) on the page where
 #### Include js functions with the MasterPass checkout button
 
 In the next step, you need to include the following javascript into the header of the checkout page. It will process the click event on the MasterPass checkout button.
-This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`.
+This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`. Payment processing is transfered back to callbackUrl after wallet is closed (in case wallet was displayed in full screen mode) or is transfered via callback function (there are successCallback, cancelCallback or failureCallback calls according to wallet processing result, in example below there is used common mpassCallback, which results in redirect to callbackUrl with corresponding response parameters).
 
 ```
 <script>
 function handleBuyWithMasterPass() {
     console.log("handleBuyWithMasterPass started ...");
     Ajax.get("/my-eshop/mpass-checkout-handler").then(function (data) {
+
+        var mpassCallback = function(response) {
+	     console.log(response);
+	     Ajax.redirect(data.callbackUrl, 'get', response);
+	};
+
         MasterPass.client.checkout({
              "requestToken": data.requestToken,
              "callbackUrl": data.callbackUrl,
+             "failureCallback": mpassCallback,
+             "cancelCallback": mpassCallback,
+             "successCallback": mpassCallback,
              "merchantCheckoutId":data.merchantCheckoutId,
              "allowedCardTypes":data.allowedCardTypes,
              "suppressShippingAddressEnable": data.suppressShippingAddressEnable,
@@ -1110,6 +1120,9 @@ Merchant uses the parameters obtained in `masterpass/basic/checkout` call to fil
 MasterPass.client.checkout({
   "requestToken":"6a79bf9e320a0460d08aee7ad154f7dab4e19503",
   "callbackUrl":"https://www.vasobchod.cz/masterpass/callback",
+  "failureCallback": mpassCallback,
+  "cancelCallback": mpassCallback,
+  "successCallback": mpassCallback,
   "merchantCheckoutId":"a4a6w4vzajswviqy5oeu11irc2e3yb51ws",
   "allowedCardTypes":"master,visa",
   "suppressShippingAddressEnable": "true",
@@ -1140,7 +1153,7 @@ Object `callbackParams` description:
 | Item | Type | Description
 |---|---|---
 |**mpstatus**	|*String*| MasterPass wallet checkout status - value retrieved from the `mpstatus` provided by MasterPass to the merchant via `callbackUrl`
-|**oauthToken**	|*String*| Verification token - value retrieved from the `oauth_token` provided by MasterPass to the merchant via `callbackUrl`
+|oauthToken	|*String*| Verification token - value retrieved from the `oauth_token` provided by MasterPass to the merchant via `callbackUrl`
 |checkoutResourceUrl|*String*| URL used by the payment gateway to complete the transaction with MasterPass in case the customer chose card for payment - value retrieved from the `checkout_resource_url` provided by MasterPass to the merchant via `callbackUrl`
 |oauthVerifier	|*String*| Verification string - value retrieved from the `oauth_verifier` provided by MasterPass to the merchant via `callbackUrl`
 ------
@@ -1172,8 +1185,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
   "payId":"d165e3c4b624fBD",
   "dttm":"20140425131559",
   "callbackParams": {
-    "mpstatus":"cancel",
-    "oauthToken": "6a79bf9e320a0460d08aee7ad154f7dab4e19503"
+    "mpstatus":"cancel"
   },
   "signature":"base64-encoded-request-signature"
 }'
@@ -1332,6 +1344,9 @@ Parameters retrieved from `masterpass/standard/checkout` are subsequently used t
 MasterPass.client.checkout({
   "requestToken":"6a79bf9e320a0460d08aee7ad154f7dab4e19503",
   "callbackUrl":"https://www.vasobchod.cz/masterpass/callback",
+  "failureCallback": mpassCallback,
+  "cancelCallback": mpassCallback,
+  "successCallback": mpassCallback,
   "merchantCheckoutId":"a4a6w4vzajswviqy5oeu11irc2e3yb51ws",
   "allowedCardTypes":"master,visa",
   "suppressShippingAddressEnable": "false",
@@ -1362,7 +1377,7 @@ Object `callbackParams` description:
 | Item | Type | Description
 |---|---|---
 |**mpstatus**	|*String*| MasterPass wallet checkout status - value retrieved from the `mpstatus` provided by MasterPass to the merchant via `callbackUrl`
-|**oauthToken**	|*String*| Verification token - value retrieved from the `oauth_token` provided by MasterPass to the merchant via `callbackUrl`
+|oauthToken	|*String*| Verification token - value retrieved from the `oauth_token` provided by MasterPass to the merchant via `callbackUrl`
 |checkoutResourceUrl|*String*| URL used by the payment gateway to complete the transaction with MasterPass in case the customer chose card for payment - value retrieved from the `checkout_resource_url` provided by MasterPass to the merchant via `callbackUrl`
 |oauthVerifier	|*String*| Verification string - value retrieved from the `oauth_verifier` provided by MasterPass to the merchant via `callbackUrl`
 
@@ -1395,8 +1410,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
   "payId":"d165e3c4b624fBD",
   "dttm":"20140425131559",
   "callbackParams": {
-    "mpstatus":"cancel",
-    "oauthToken": "6a79bf9e320a0460d08aee7ad154f7dab4e19503"
+    "mpstatus":"cancel"
   },
   "signature":"base64-encoded-request-signature"
 }'
