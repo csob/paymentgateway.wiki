@@ -311,7 +311,7 @@ Link the MasterPass javascript (which is hosted by MasterCard) on the page where
 #### Include js functions with the MasterPass checkout button
 
 In the next step, you need to include the following javascript into the header of the checkout page. It will process the click event on the MasterPass checkout button.
-This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`. Payment processing is transfered back to callbackUrl after wallet is closed (in case wallet was displayed in full screen mode) or is transfered via callback function (there are successCallback, cancelCallback or failureCallback calls according to wallet processing result, in example below there is used common mpassCallback, which results in redirect to callbackUrl with corresponding response parameters).
+This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`. Payment processing is transfered back to `callbackUrl` after wallet is closed (in case wallet was displayed in full screen mode) or is transfered via callback function (there are `successCallback`, `cancelCallback` or `failureCallback` calls according to wallet processing result, in example below there is used common `mpassCallback`, which results in redirect to `callbackUrl` with corresponding response parameters).
 
 ```
 <script>
