@@ -83,3 +83,10 @@ Pro parametr `dttm` posílaný v požadavcích na platební bránu doporučujeme
 
 ## Jaké kódování použít pro české znaky v JSON datech?
 Texty předávané v JSON požadavcích je potřeba kódovat v UTF-8.
+
+## Založení platby proběhne neúspěšně z důvodu chybové SSL hlášky?
+
+Je možné, že používáte nepodporovanou/starou verzi openssl, případně krytografické protokoly SSL v2 nebo v3. Doporučujeme tedy aktualizovat verzi OpenSSL, v případě výskytu níže uvedené hlášky.
+```
+reason: error:14077410:SSL routines:SSL23 _GET_SERVER_HELLO:sslv3 alert handshake failure
+```
