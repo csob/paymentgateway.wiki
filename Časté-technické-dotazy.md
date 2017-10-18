@@ -90,3 +90,13 @@ Je možné, že používáte nepodporovanou/starou verzi openssl, případně kr
 ```
 reason: error:14077410:SSL routines:SSL23 _GET_SERVER_HELLO:sslv3 alert handshake failure
 ```
+
+## Založení platby proběhne neúspěšně z důvodu nedůvěryhodného certifikátu při komunikaci s eAPI
+
+Server obchodníka, na kterém běží jeho e-shop, komunikuje s eAPI pomocí adresy https://api.platebnibrana.csob.cz zabezpečené pomocí https protokolu. Obchodník na straně e-shopu v rámci integrace nastavuje nejenom adresu serveru platební brány, ale podle typu použité technologie (např. Java) musí provést i dodatečnou konfiguraci spočívající v přidání jednoho nebo více certifikátů, které jsou vystaveny pro https://api.platebnibrana.csob.cz do tzv. *truststore* souboru. Tímto způsobem je na straně eshopu nastaveno, že při navazování bezpečného spojení s https://api.platebnibrana.csob.cz má eshop tomuto serveru důvěřovat. 
+
+Certifikát pro https://api.platebnibrana.csob.cz je vydáván na omezenou dobu, aktuální končí ‎v úterý ‎24. ‎října ‎2017. Ve čtvrtek 19.10.2017 v 6:00 je naplánována výměna tohoto certifikátu za nový.
+
+V případě problémů s navázáním spojení s https://api.platebnibrana.csob.cz je potřeba stáhnout nový certifikát z https://api.platebnibrana.csob.cz včetně všech CA certifikátů, kterým je tento nový certifikát podepsán a je potřeba tento nový certifikát včetně souvisejících CA certifikátů přidat do *truststore* souboru.
+
+To, zda je nutné provést výše popsané přidání jednoho nebo více certifikátů do truststore souboru závisí na konkrétním nastavení daného systému, na kterém beží e-shop obchodníka. Je možné, že systém obchodníka na kterém běží e-shop používá v případě Java technologie defaultní *cacerts* soubor, ve kterém jsou uloženy kořenové certifikáty dodávané v rámci instalačního balíku Javy. V takovém případě s největší pravděpodobností nebude nutné provádět žádné úpravy (nový certifikát pro https://api.platebnibrana.csob.cz je podepsán pomocí certifikátu certifikační autority, který je podepsán kořenovým certifikátem uloženým v tomto *cacerts* souboru. Kořenový certifikát je pro původní i nový certifikát pro https://api.platebnibrana.csob.cz stejný).
