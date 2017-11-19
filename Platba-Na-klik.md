@@ -32,3 +32,7 @@ V rámci schématu platby Na klik nemá klient možnost zrušit souhlas s prová
 3. Registrační transakce (případně jakákoli transakce z řady) byla zpochybněna klientem, nebo jeho vydavatelskou bankou. 
 
 4. Klient podal u vydavatele své karty žádost o znemožnění dalších následných plateb.
+
+### Platba Na klik & MasterPass
+
+Registrační transakci pro Platbu na klik bohužel není možné provést peněženkou MasterPass. Zákazník musí kartu zadat na bráně včetně CVC kódu. 
