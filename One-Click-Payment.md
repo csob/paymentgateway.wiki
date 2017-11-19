@@ -34,3 +34,7 @@ Your customer can not cancel the one click payment (i.e. recall the consent) on 
 3. The original transaction (*template for one click payment*) or any other following transaction is subject to a chargeback or other dispute initiated by the customer's card issuer.
 
 4. The cardholder asked his/her card issuer not to honour any future payments initiated by the merchant without direct entry of card details on the payment gateway.
+
+### One Click Payment & MasterPass 
+
+The original transaction can not be completed using MasterPass wallet. The customer has to enter the card number, including the CVC code, on the payment gateway. 
