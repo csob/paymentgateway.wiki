@@ -376,6 +376,8 @@ The last step is implementation of endpoint for handling AJAX calls to finish Ma
 
 Merchant retrieves the input parameters and passes them on to the payment gateway in `masterpass/basic/finish` or `masterpass/standard/extract` call.
 
+The subsequent processing is similar to processing described in endpoint for callbackUrl service.
+
 <!-- /newV1.7 -->
 <!-- newV1.7-pt -->
 
