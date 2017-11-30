@@ -17,6 +17,7 @@ Document changelog (small changes without feature impact)
 - [4.4.2017] added missing `paymentStatus` in response parameters of `payment/button` operation
 - [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
 - [12.9.2017] updated description of MasterPass.client.checkout integration (mpass@shop)
+- [12.9.2017] added description of MasterPass.client.checkout integration (mpass@shop) for js callback
 
 Glossary
 ---
@@ -311,7 +312,7 @@ Link the MasterPass javascript (which is hosted by MasterCard) on the page where
 #### Include js functions with the MasterPass checkout button
 
 In the next step, you need to include the following javascript into the header of the checkout page. It will process the click event on the MasterPass checkout button.
-This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`. Payment processing is transfered back to `callbackUrl` after wallet is closed (in case wallet was displayed in full screen mode) or is transfered via callback function (there are `successCallback`, `cancelCallback` or `failureCallback` calls according to wallet processing result, in example below there is used common `mpassCallback`, which results in redirect to `callbackUrl` with corresponding response parameters).
+This function will use the AJAX call described more in detail below (in our example `/my-eshop/mpass-checkout-handler`) to retrieve the data required to call `MasterPass.client.checkout`. Payment processing is transfered back to `callbackUrl` after wallet is closed (in case wallet was displayed in full screen mode) or is transfered via callback function (there are `successCallback`, `cancelCallback` or `failureCallback` calls according to wallet processing result, in example below there is used common `mpassCallback`, which results in AJAX call to e-shop server (in example below `/my-eshop/mpass-finish-handler`) and subsequent trx processing.
 
 ```
 <script>
@@ -321,7 +322,8 @@ function handleBuyWithMasterPass() {
 
         var mpassCallback = function(response) {
 	     console.log(response);
-	     Ajax.redirect(data.callbackUrl, 'get', response);
+	     // merchant's implementation of AJAX call to /my-eshop/mpass-finish-handler
+             // and processing result
 	};
 
         MasterPass.client.checkout({
@@ -352,21 +354,27 @@ The button itself (the gif or png asset) is hosted by MasterCard. The following 
 </a>
 ```
 
-#### Set-up endpoint for AJAX call
+#### Set-up endpoint for AJAX call for MasterPass trx initialization
 
 The next step is implementation of the MasterPass checkout hander, which will provide the above described MasterPass javascript with the required parameters. Throughout in this documentation, we use `GET /my-eshop/mpass-checkout-handler` as an example.
 
-The handler communicates with the payment gateway and calls `masterpass/basic/checkout` or `masterpass/standard/checkout` (depending on the chosen integration model) and is responsible for full handling of the communication with the gateway (set-up the call, calculate the signature, retrieve the checkout parameters and validate the signature in the reply).
+The handler communicates with the payment gateway and calls `masterpass/basic/checkout` or `masterpass/standard/checkout` (depending on the chosen integration model) and is responsible for full handling of the communication with the gateway (set-up the call, calculate the signature, retrieve the checkout parameters and validate the signature in the reply) and returns response in JSON format back to browser js.
 
 #### Set-up endpoint for callbackUrl service
 
-The last step is customer's return from MasterPass wallet back to the shop. It requires implementation of a `GET` endpoint defined by the `callbackUrl` parameter in every `masterpass/basic/checkout` or `masterpass/standard/checkout` call. You are therefore free to name the endpoint.
+The next step is customer's return from MasterPass wallet back to the shop for non-js calls. It requires implementation of a `GET` endpoint defined by the `callbackUrl` parameter in every `masterpass/basic/checkout` or `masterpass/standard/checkout` call. You are therefore free to name the endpoint.
 
 Merchant retrieves the parameters `mpstatus`, `oauth_token` and `checkout_resource_url` and passes them on to the payment gateway in `masterpass/basic/finish` or `masterpass/standard/extract` call.
 
 The transaction then continues differently for both MasterPass basic and MasterPass standard scenarios:
 - for MasterPass *basic* the merchant calls `payment/status` to get the transaction authorisation result
 - for MasterPass *standard* the merchant leads the customer throughout the checkout process (calculates the final order price) and calls `masterpass/standard/finish` upon customer's purchase confirmation. The last step is `payment/status` call to get the transaction authorisation result.
+
+#### Set-up endpoint for AJAX call for finishing MasterPass trx
+
+The last step is implementation of endpoint for handling AJAX calls to finish MasterPass transaction (`/my-eshop/mpass-finish-handler` endpoint in example above). Input JSON data contains parametrs `mpstatus` and optional `oauth_token`, `checkout_resource_url` and `oauth_verifier`.
+
+Merchant retrieves the input parameters and passes them on to the payment gateway in `masterpass/basic/finish` or `masterpass/standard/extract` call.
 
 <!-- /newV1.7 -->
 <!-- newV1.7-pt -->
