@@ -17,7 +17,7 @@ Document changelog (small changes without feature impact)
 - [4.4.2017] added missing `paymentStatus` in response parameters of `payment/button` operation
 - [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
 - [12.9.2017] updated description of MasterPass.client.checkout integration (mpass@shop)
-- [12.9.2017] added description of MasterPass.client.checkout integration (mpass@shop) for js callback
+- [30.11.2017] added description of MasterPass.client.checkout integration (mpass@shop) for js callback
 
 Glossary
 ---
