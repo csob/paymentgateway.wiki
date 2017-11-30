@@ -306,7 +306,7 @@ Link the MasterPass javascript (which is hosted by MasterCard) on the page where
 ⚠️ For testing on the integration environment, please use the following script that allows you to use our MasterPass simulator for easier integration testing:
 
 ```
-<script type="text/javascript" src="TODO - odkaz na js hostovaný na ibráně ..."></script>
+<script type="text/javascript" src="https://impass.iplatebnibrana.csob.cz/MasterPass.client.js"></script>
 ```
 
 #### Include js functions with the MasterPass checkout button
