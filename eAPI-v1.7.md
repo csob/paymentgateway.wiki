@@ -18,6 +18,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 - [4.4.2017] doplněn chybějící `paymentStatus` v návratových parametrech operace `payment/button`
 - [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
 - [12.9.2017] upraven popis integrace `MasterPass.client.checkout` pro `mpass@shop`
+- [30.11.2017] doplněn popis integrace `MasterPass.client.checkout` pro `mpass@shop` pro js callback
 
 Slovníček nejdůležitějších pojmů
 ---
@@ -318,7 +319,7 @@ Výše uvedený odkaz je určen pro produkční prostředí, pro testy na integr
 
 #### Vložení js funkce pro obsloužení MasterPass tlačítka
 
-Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu) anebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá buď `successCallback`, `cancelCallback` nebo `failureCallback`, v příkladu níže obsluha navázána na jednotný `mpassCallback`, který provede redirect na `callbackUrl` včetně předání příslušných parametrů).
+Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu) anebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá buď `successCallback`, `cancelCallback` nebo `failureCallback`, v příkladu níže obsluha navázána na jednotný mpassCallback, který pomocí AJAX volání na server e-shopu ( v příkladu `/my-eshop/mpass-finish-handler`) předá parametry pro dokončení .
 
 ```
 <script>
@@ -328,7 +329,8 @@ function handleBuyWithMasterPass() {
 
 	var mpassCallback = function(response) {
 	     console.log(response);
-	     Ajax.redirect(data.callbackUrl, 'get', response);
+	     // merchant's implementation of AJAX call to /my-eshop/mpass-finish-handler
+             // and processing result
 	};
 
         MasterPass.client.checkout({
@@ -359,7 +361,7 @@ Dále je potřeba vložit do příslušné části html stránky vlastní Master
 </a>
 ```
 
-#### Endpoint pro AJAX volání
+#### Endpoint pro AJAX volání pro inicializaci MasterPass transakce
 
 Jako další krok je potřeba v e-shopu implementovat obsloužení AJAX volání, ve výše uvedeném příkladu je to endpoint pro `GET /my-eshop/mpass-checkout-handler`.
 
@@ -367,9 +369,18 @@ Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` 
 
 #### Endpoint pro callbackUrl
 
-Jako poslední krok je potřeba v e-shopu implementovat obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
+Jako další krok je potřeba v e-shopu implementovat obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
 Obchodník na tomto endpointu přijme GET parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
-Dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
+
+Výsledkem je e-shopem vygenerovaná html stránka s aktuálním stavem objednávky, přičemž obchodník pomocí AJAX volání dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
+
+#### Endpoint pro AJAX volání pro dokončení MasterPass transakce
+
+Poslední krok spočívá v implementaci obsloužení AJAX volání, ve výše uvedeném příkladu je to endpoint pro `/my-eshop/mpass-finish-handler`.
+
+Podobně jako u obsluhy endpointu pro callbackURL i zde obchodník předá přijaté vstupní parametry v JSON formátu (`mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier`) platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
+
+Další proces je podobný - obchodník pomocí AJAX volání dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
 
 <!-- /newV1.7 -->
 
