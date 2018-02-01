@@ -44,7 +44,11 @@ Ano, většina účetních programů podporuje import výpisů.
 
 ### Je možné strhnout klientovi peníze z karty až při odeslání zboží a současně mít garanci platby již v okamžiku objednávky?
 
-Jistě. U každé transakce můžete nastavit, zda se má transakce poslat do zúčtování automaticky na konci dne, nebo manuálně. V případě manuální uzávěrky jsou prostředky garantovány (blokovány) po dobu sedmi dní, během kterých je nutné platbu uzavřít buď v systému POS Merchant, nebo pomocí API platební brány. 
+Jistě. U každé transakce můžete nastavit, zda se má transakce poslat do zúčtování automaticky na konci dne, nebo manuálně. V případě manuální uzávěrky jsou prostředky garantovány (blokovány) po dobu sedmi dní, během kterých je nutné platbu uzavřít buď v systému POS Merchant, nebo pomocí API platební brány.
+
+### Transakce platebním tlačítkem ČSOB / Poštovní spořitelny je klientem z účtu zaplacena, v OS Merchantu ji vidím jako autorizovanou, ale v mém e-shopu je transakce zamítnutá. 
+
+Transakce platebním tlačítkem má jedno specifikum v životním cyklu - autorizovaná transakce se okamžitě dostane do stavu 8. Je možné, že váš e-shop vyhodnocuje jako "zaplaceno" pouze stavy 4 a 7. Je tedy nutné provést drobný zásah do integrace v e-shopu. Používáte-li náš WooCommerce plugin, aktualizujte na aktuální verzi a platby platebním tlačítkem budou plně funkční.
 
 ### Klient si stěžuje, že nemůže zaplatit kartou - jak můžeme zjistit kde je problém?
 
