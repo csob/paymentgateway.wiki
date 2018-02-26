@@ -90,6 +90,7 @@ Je možné, že používáte nepodporovanou/starou verzi openssl, případně kr
 reason: error:14077410:SSL routines:SSL23 _GET_SERVER_HELLO:sslv3 alert handshake failure
 ```
 Integrace - TLS v1.2 vyžadováno od 12/2017
+
 Produkce - TLS v1.2 vyžadováno od 07/2018
 
 ## Založení platby proběhne neúspěšně z důvodu nedůvěryhodného certifikátu při komunikaci s eAPI
