@@ -8,7 +8,7 @@ Stáhněte si balík ikon ve vektorových formátech: [zip](img/assets/Acceptanc
 
 Stáhněte si balík vybraných ikon (pouze MasterCard, Maestro, MasterCard SecureCode, kombinace MasterCard + Visa) jako SVG: [zip](img/assets/Acceptance_Marks_SVG.zip)
 
-**POZOR!** MasterPass i platební tlačítka ČSOB a ERA mají veškerou grafiku (i akční platební tlačítka pro přímé integrace do e-shopu hostovanou. Níže v popisu najdete způsob, jak na ni odkazovat. 
+**POZOR!** MasterPass i platební tlačítka ČSOB a Poštovní spořitelny mají veškerou grafiku (i akční platební tlačítka pro přímé integrace do e-shopu hostovanou. Níže v popisu najdete způsob, jak na ni odkazovat. 
 
 Balíky ikon obsahují následující loga:
 * MasterCard
@@ -78,7 +78,7 @@ https://www.mastercard.com/mc_us/wallet/learnmore/en/CZ/
 
 https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
-# Platební tlačítka ČSOB a ERA
+# Platební tlačítka ČSOB a Poštovní spořitelny
 
 Logo platebních metod ČSOB a Poštovní spořitelna okamžitá platba jsou taktéž hostovaná, tentokrát však na platební bráně. Logo využijte na informování klientů, že akceptujete platbu platebním tlačítkem ČSOB a/nebo Poštovní spořitelny. Platební tlačítko slouží pro inicializaci transakce s přímým přesměrováním z e-shopu do internetového bankovnictví, resp. na mobilní rozcestník ([viz specifikace eAPI v1.7](eAPI-v1.7#vložen%C3%AD-platebn%C3%ADho-tlač%C3%ADtka-Čsob--poštovn%C3%AD-spořitelny))
 
