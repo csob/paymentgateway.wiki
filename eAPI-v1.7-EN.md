@@ -7,7 +7,7 @@ This  document describes the method of payment gateway integration into the e-sh
 
 New functions in eAPI v1.7 (compared to eAPI v1.6)
 ---
-eAPI v1.7 introduces support for MasterPass and ČSOB / Poštovní spořitelna payment button direct e-shop integration. Please read more the new payment methods in dedicated articles on [MasterPass](MasterPass-EN) and [payment buttons](Payment button). Opening MasterPass payment in your e-shop (without redirecting the customer to the payment gateway) requires implementation of several [new API functions](eAPI-v1.7-EN#payment-masterpass-desc). Similar implementation i necessary for payment buttons, for which we introduce [new API functions](eAPI-v1.7-EN#payment-button-desc) as well.
+eAPI v1.7 introduces support for MasterPass and ČSOB / Poštovní spořitelna payment button direct e-shop integration. Please read more the new payment methods in dedicated articles on [MasterPass](MasterPass-EN) and [payment buttons](Payment-buttons). Opening MasterPass payment in your e-shop (without redirecting the customer to the payment gateway) requires implementation of several [new API functions](eAPI-v1.7-EN#payment-masterpass-desc). Similar implementation i necessary for payment buttons, for which we introduce [new API functions](eAPI-v1.7-EN#payment-button-desc) as well.
 <!-- /newV1.7 -->
 
 Document changelog (small changes without feature impact)
