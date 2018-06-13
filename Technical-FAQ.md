@@ -81,3 +81,6 @@ The recommended settings is `Europe/Prague` timezone. The same settings is used 
 
 ## What encoding should I use in JSON requests?
 Please use UTF-8 encoding in JSON requests in eAPI calls.
+
+## Generated key is not downloaded in Safari browser
+Generated key from [keygen application](https://platebnibrana.csob.cz/keygen/) in Safari browser is not automatically downloaded, key is only displayed in browser. This is limitation of used [js library](https://github.com/eligrey/FileSaver.js). We recommend to store key manually by ⌘+S.
