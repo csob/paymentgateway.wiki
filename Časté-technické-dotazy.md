@@ -106,3 +106,6 @@ To, zda je nutné provést výše popsané přidání jednoho nebo více certifi
 ### Transakce platebním tlačítkem ČSOB / Poštovní spořitelny je klientem z účtu zaplacena, v OS Merchantu ji vidím jako autorizovanou, ale v mém e-shopu je transakce zamítnutá. 
 
 Transakce platebním tlačítkem má jedno specifikum v životním cyklu - autorizovaná transakce se okamžitě dostane do stavu 8. Je možné, že váš e-shop vyhodnocuje jako "zaplaceno" pouze stavy 4 a 7. Je tedy nutné provést drobný zásah do integrace v e-shopu. Používáte-li náš WooCommerce plugin, aktualizujte na aktuální verzi a platby platebním tlačítkem budou plně funkční.
+
+## Vygenerovaný klíč nelze automaticky stáhnout v Safari prohlížeči
+Místo stažení se vygenerovaný klíč v [keygen aplikaci|https://platebnibrana.csob.cz/keygen/] v prolížeči Safari pouze zobrazí na stránce. Toto chování je dáno omezením v použité [js knihovně|https://github.com/eligrey/FileSaver.js]. Než bude toto chování opraveno v novější verzi prohlížeče, doporučujeme manuálně uložit pomocí ⌘+S.
