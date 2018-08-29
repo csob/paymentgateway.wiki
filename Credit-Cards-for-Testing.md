@@ -34,6 +34,13 @@ If you want to test as fast as possible, use the card without 3D-Secure (listed 
 |5542860001000216|3DS MC card. Simulation of 3D-Secure error in the issuer's system, customer has to use a different card.
 |5542860001000422|MC card. Simulation of a wrong reply from the MC 3D-Secure server. Continues to authorization without redirect to authentication.  
 
+## DINERS cards for testing
+
+| Card number | Description
+|:-:|---
+|30569309025904|DINERS card (no 3DS verification).
+|38520000023237|DINERS card (no 3DS verification).
+
 ## Oneclick payment tests
 
 | Card number | Description
