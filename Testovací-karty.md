@@ -36,8 +36,8 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | Číslo karty | Popis
 |:-:|---
-|**30569309025904**|DINERS karta bez 3DS ověření.
-|**38520000023237**|DINERS karta bez 3DS ověření.
+|30569309025904|DINERS karta (bez 3DS ověření).
+|38520000023237|DINERS karta (bez 3DS ověření).
 
 ## Testovací karty pro platbu na klik
 
