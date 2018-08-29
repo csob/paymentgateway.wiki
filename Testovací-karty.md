@@ -32,6 +32,13 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace.
 |5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace.
 
+## Testovací DINERS karty
+
+| Číslo karty | Popis
+|:-:|---
+|**30569309025904**|DINERS karta bez 3DS ověření.
+|**38520000023237**|DINERS karta bez 3DS ověření.
+
 ## Testovací karty pro platbu na klik
 
 | Číslo karty | Popis
