@@ -19,6 +19,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 - [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
 - [12.9.2017] upraven popis integrace `MasterPass.client.checkout` pro `mpass@shop`
 - [30.11.2017] doplněn popis integrace `MasterPass.client.checkout` pro `mpass@shop` pro js callback
+- [24.9.2017] doplněna podpora pro akceptaci nové měny `RON`, `NOK` a `SEK`
 
 Slovníček nejdůležitějších pojmů
 ---
@@ -477,7 +478,7 @@ Popis parametrů jednotlivých metod
 |**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-v1.7#return-params)
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
@@ -953,7 +954,7 @@ Operace provede platbu na klik. Podmínkou je, že existuje autorizovaná platba
 |**orderNo**		|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic. 
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
-|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
+|currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
 |description		|*String*|Stručný popis nákupu. Maximální délka 255 znaků. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
