@@ -18,6 +18,7 @@ Document changelog (small changes without feature impact)
 - [1.8.2017] added a new currency `HRK` and new languages `HR` and `SI`
 - [12.9.2017] updated description of MasterPass.client.checkout integration (mpass@shop)
 - [30.11.2017] added description of MasterPass.client.checkout integration (mpass@shop) for js callback
+- [24.9.2017] added new currencies `RON`, `NOK` and `SEK`
 
 Glossary
 ---
@@ -471,7 +472,7 @@ Parameters in **bold** are mandatory for calls.
 |**payOperation**|*String*|Type of payment operation. Approved values: `payment`<!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->
 |**payMethod**	|*String*|Type of implicit payment method to be offered to the customer.  Approved values:  `card`
 |**totalAmount**|*Number*|Total amount in hundredths of the basic currency. This value will appear on the payment gateway as the total amount to be paid
-|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`
+|**currency**	|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`
 |**closePayment**|*Boolean*|It indicates whether the payment should automatically be put in the queue for settlement and paid. Approved values: `true` / `false`
 |**returnUrl**	|*String*|URL to which the customer will be redirected after the payment has been completed. Maximum length is 300 characters. The [content of parameters transmitted](eAPI-v1.7-EN#return-params) during redirecting is given below
 |**returnMethod**	|*String*|The return method to e-shop’s URL. Approved values `POST`, `GET`. Recommended method is `POST`
@@ -930,7 +931,7 @@ Operation initiates one click payment (using card on file for the particular cus
 |**orderNo**		|*String*|Reference number of the order used to match payments. The number will also be indicated on the bank statement. A numeric value, 10 digits max.
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
 |totalAmount		|*Number*|Total amount in hundredths of the basic currency. The value of the *template for one click payments* will be used when this parameter is blank. If totalAmount is set, parameter currency must be set too.
-|currency		|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`. The value of the *template for one click payment* will be used when this parameter is blank. If currency is set, parameter `totalAmount` must be set too.
+|currency		|*String*|Currency code. Approved values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`. The value of the *template for one click payment* will be used when this parameter is blank. If currency is set, parameter `totalAmount` must be set too.
 |description		|*String*|Brief description of the purchase. Maximum length is 255 characters. The value of the *template for one click payment* will be used when this parameter is blank.
 |**signature**	|*String*|Request signature, BASE64 encoded
 
