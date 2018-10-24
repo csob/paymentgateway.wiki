@@ -8,13 +8,14 @@
 
 # Obecně k EET v e-shopech 
 
-## Proč je nutné evidovat platby v e-shopech?
+## Které platební metody podléhají EET?
 
-EET se netýká jen hotovostních tržeb, ale i bezhotovostních plateb, které splňují definici “bezhotovostního převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce”. V českém prostředí je takovou platbou zejména platba kartou (jakéhokoli typu - debetní, kreditní, předplacenou). 
+EET se původně netýkalo jen hotovostních tržeb, ale i bezhotovostních plateb, které splňují definici “bezhotovostního převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce”. Jednalo se tak zejména o platby kartou (jakéhokoli typu - debetní, kreditní, předplacenou).
+Po rozhodnutí Ústavního soudu se povinnost evidovat tržby od 1. března 2018 nevztahuje na platby kartou, a to jak prostřednictvím platebních terminálů, tak online platby přes internet.
 
 ## Které platby online musí být hlášeny do EET?
 
-Z platebních metod nabízených platební branou ČSOB podléhají hlášení do EET běžná platba kartou, one-click platba kartou, MasterCard Mobile a MasterPass. EET nepodléhají platby platebními tlačítky ČSOB a ERA.
+V současné době není povinné hlášení tržby, uhrazené žádnou platební metodou, kterou poskytuje platební brána ČSOB. Hlášení tržeb z platební brány je tedy dobrovolné.
 
 ## Kdy platební brána hlásí tržbu Finanční správě?
 
@@ -63,16 +64,6 @@ EET na platební bráně není univerzální EET kanál, ale slouží pouze pro 
 Ano, eAPI rozšíření pro EET je dostupné i na iBráně. V odpovědi dostanete smyšlená data, protože naše iBrána není propojena s Finanční správou a stejně jako u testování plateb na iBráně vše končí na simulátoru. Jakmile budeme mít na straně e-shopu technicky funkční implementaci, můžete si EET vyzkoušet v produkčním prostředí (tj. již s použitím vašich autentizačních údajů pro EET, označení provozovny, pokladny atd.). V ověřovacích transakcích na produkčním prostředí nezapomeňte vyplnit "Příznak ověřovacího módu odesílání".
 
 EET extension není zpřístupněna pro anonymní merchant id. Pro otestování extension je potřeba mít uzavřenou smlouvu s bankou a přidělené Merchant ID ve tvaru M1xxxxxxxx.
-
-# Dostupnost služby a termíny
-
-## Kdy bude služba dostupná?
-
-Již nyní je zde na GitHubu ČSOB (Spouštění-služby-EET) dostupný popis služby a základních principů jejího fungování. Do 27.1.2017 zveřejníme kompletní technickou specifikaci nových funkcí rozhraní platební brány. 3. února bude EET dostupné v integračním prostředí brány, které slouží obchodníkům pro vývoj a testování spojení s platební bránou. 17.2. pak spustíme ostrý provoz vůči serverům finanční správy. 
-
-## Dodržíte slibované termíny? 
-
-ČSOB již nyní provozuje [EET na platebních terminálech](https://www.csob.cz/portal/podnikatele-firmy-a-instituce/produkty/ucty-a-platebni-styk/platebni-karty-a-akceptace-karet/elektronicka-evidence-trzeb), disponujeme tedy již kompletním a funkčním propojením s Finanční správou, řešením pro správu EET certifikátů obchodníků atd. Platební brána se bude k tomuto existujícímu řešení připojovat a proto jsme schopni EET spustit ve slibovaných termínech. 
 
 ## Co musí obchodník udělat pro používání služby EET na platební bráně?
 
