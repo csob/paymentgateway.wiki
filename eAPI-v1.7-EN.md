@@ -735,11 +735,14 @@ Return values are identical with the definition contained in the [payment/init](
 
 The operation will add the transaction to settlement.
 
+Update/Fixed doc 22.2.2019: A new optional parameter `totalAmount` added to `payment/close` operation (putting transaction in the queue for settlement with a specific amount)
+
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant’s ID assigned by the payment gateway
 |**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the init operation)
 |**dttm**		|*String*|Date and time of sending the request in the YYYYMMDDHHMMSS format
+|totalAmount		|*Number*|Total amount in hundredths of the basic currency. Value must be positive and less or equal than original amount (see totalAmount parametr in payment/init operation)
 |**signature**	|*String*|Request signature, BASE64 encoded
 
 
@@ -753,6 +756,19 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
   "merchantId":"012345",
   "payId":"d165e3c4b624fBD",
   "dttm":"20140425131559",
+  "signature":"base64-encoded-request-signature"
+}'
+```
+
+***Example of call (with specific amount):***
+```
+curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
+-H "Content-Type:application/json" \
+-d '{
+  "merchantId":"012345",
+  "payId":"d165e3c4b624fBD",
+  "dttm":"20140425131559",
+  "totalAmount":10000,
   "signature":"base64-encoded-request-signature"
 }'
 ```
