@@ -36,7 +36,7 @@ Before we activate the card acceptance on your e-shop, we need to make sure your
 1. do NOT enter any card details, do NOT submit the payment and wait for 30 minutes for the automatic redirect back to the e-shop. You can alternatively close the window and call the `payment/status` after 30 or more minutes)
 1. check the response code (200 OK)
 1. check the signature of the response (using the key for the integration environment)
-1. in the returned JSON response - check `resultCode` (0), `paymentStatus` (6)
+1. in the returned JSON response - check `resultCode` (130), `paymentStatus` (6)
 
 ## Payment reversal 
 
