@@ -95,13 +95,25 @@ Produkce - TLS v1.2 vyžadováno od 07/2018
 
 ## Založení platby proběhne neúspěšně z důvodu nedůvěryhodného certifikátu při komunikaci s eAPI
 
-Server obchodníka, na kterém běží jeho e-shop, komunikuje s eAPI pomocí adresy https://api.platebnibrana.csob.cz zabezpečené pomocí https protokolu. Obchodník na straně e-shopu v rámci integrace nastavuje nejenom adresu serveru platební brány, ale podle typu použité technologie (např. Java) musí provést i dodatečnou konfiguraci spočívající v přidání jednoho nebo více certifikátů, které jsou vystaveny pro https://api.platebnibrana.csob.cz do tzv. *truststore* souboru. Tímto způsobem je na straně eshopu nastaveno, že při navazování bezpečného spojení s https://api.platebnibrana.csob.cz má eshop tomuto serveru důvěřovat. 
+Server obchodníka, na kterém běží jeho e-shop, komunikuje s eAPI pomocí adresy https://api.platebnibrana.csob.cz zabezpečené pomocí https protokolu. Obchodník na straně e-shopu v rámci integrace nastavuje nejenom adresu serveru platební brány, ale podle typu použité technologie (např. Java) musí/může provést i dodatečnou konfiguraci spočívající v přidání jednoho nebo více certifikátů, které jsou vystaveny pro https://api.platebnibrana.csob.cz do tzv. *truststore* souboru. Tímto způsobem je na straně eshopu nastaveno, že při navazování bezpečného spojení s https://api.platebnibrana.csob.cz má eshop tomuto serveru důvěřovat. Implementace důvěry certifikátů je na rozhodnutí programátora třetí aplikace. Doporučujeme tuto integraci z bezpečnostních důvodů používat.
 
-Certifikát pro https://api.platebnibrana.csob.cz je vydáván na omezenou dobu, aktuální končí ‎v úterý ‎24. ‎října ‎2017. Ve čtvrtek 19.10.2017 v 6:00 je naplánována výměna tohoto certifikátu za nový.
+Certifikát pro https://api.platebnibrana.csob.cz je vydáván na omezenou dobu. Aktuální platnost a výměna je popsána v sekci [Výměna certifikátu](https://github.com/csob/paymentgateway/wiki/%C4%8Cast%C3%A9-technick%C3%A9-dotazy/_edit#v%C3%BDm%C4%9Bna-certifik%C3%A1tu-httpsapiplatebnibranacsobcz)
 
-V případě problémů s navázáním spojení s https://api.platebnibrana.csob.cz je potřeba stáhnout nový certifikát z https://api.platebnibrana.csob.cz včetně všech CA certifikátů, kterým je tento nový certifikát podepsán a je potřeba tento nový certifikát včetně souvisejících CA certifikátů přidat do *truststore* souboru.
+V případě problémů s navázáním spojení s https://api.platebnibrana.csob.cz je potřeba stáhnout nový certifikát z https://api.platebnibrana.csob.cz včetně všech CA certifikátů, kterým je tento nový certifikát podepsán. Je potřeba tento nový certifikát včetně souvisejících CA certifikátů přidat do truststore souboru (např. Java).
 
-To, zda je nutné provést výše popsané přidání jednoho nebo více certifikátů do truststore souboru závisí na konkrétním nastavení daného systému, na kterém beží e-shop obchodníka. Je možné, že systém obchodníka na kterém běží e-shop používá v případě Java technologie defaultní *cacerts* soubor, ve kterém jsou uloženy kořenové certifikáty dodávané v rámci instalačního balíku Javy. V takovém případě s největší pravděpodobností nebude nutné provádět žádné úpravy (nový certifikát pro https://api.platebnibrana.csob.cz je podepsán pomocí certifikátu certifikační autority, který je podepsán kořenovým certifikátem uloženým v tomto *cacerts* souboru. Kořenový certifikát je pro původní i nový certifikát pro https://api.platebnibrana.csob.cz stejný).
+To, zda je nutné provést výše popsané přidání jednoho nebo více certifikátů do truststore souboru závisí na konkrétním nastavení daného systému, na kterém běží e-shop obchodníka. Je možné, že systém obchodníka na kterém běží e-shop používá v případě Java technologie defaultní *cacerts* soubor, ve kterém jsou uloženy kořenové certifikáty dodávané v rámci instalačního balíku Javy. V takovém případě s největší pravděpodobností nebude nutné provádět žádné úpravy (nový certifikát pro https://api.platebnibrana.csob.cz je podepsán pomocí certifikátu certifikační autority, který je podepsán kořenovým certifikátem uloženým v tomto *cacerts* souboru. Kořenový certifikát je pro původní i nový certifikát pro https://api.platebnibrana.csob.cz stejný). Je potřeba mít také updatovaný JAVA balíček, ve kterém jsou aktuální CA certifikáty.
+
+### Výměna certifikátu https://api.platebnibrana.csob.cz
+
+
+Týká se to zákazníků, kteří mají implementováno ověření důvěry certifikátů na https://api.platebnibrana.csob.cz.
+
+Konec platnosti serverového certifikátu je v pátek 18. ‎října ‎2019. Měsíc předem bude zde zveřejněn termín výměny serverového certifikátu za nový. Pozor s novým certifikátem se mění i všechny nadřazené CA certifikáty.
+
+Aktuální certifikát je možné nalést zde https://api.platebnibrana.csob.cz
+
+Více informací [v předchozí sekci](https://github.com/csob/paymentgateway/wiki/%C4%8Cast%C3%A9-technick%C3%A9-dotazy#zalo%C5%BEen%C3%AD-platby-prob%C4%9Bhne-ne%C3%BAsp%C4%9B%C5%A1n%C4%9B-z-d%C5%AFvodu-ned%C5%AFv%C4%9Bryhodn%C3%A9ho-certifik%C3%A1tu-p%C5%99i-komunikaci-s-eapi)
+
 
 ### Transakce platebním tlačítkem ČSOB / Poštovní spořitelny je klientem z účtu zaplacena, v OS Merchantu ji vidím jako autorizovanou, ale v mém e-shopu je transakce zamítnutá. 
 
