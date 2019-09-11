@@ -112,7 +112,7 @@ Konec platnosti serverového certifikátu je v pátek 18. ‎října ‎2019. M�
 
 Aktuální certifikát je možné nalést zde https://api.platebnibrana.csob.cz
 
-K výměně certifikátu dojde dne 25.9.2019. Prosíme o stáhnutí certifikátu a uložení do svých aplikací, 
+**K výměně certifikátu dojde dne 25.9.2019 v 6:00.** Prosíme o stáhnutí certifikátu a uložení do svých aplikací, 
 pokud podporujete validaci certifikátu ze strany serveru.
 Aktuální certifikáty po 25.9.2019 ke stáhnutí zde:
 
