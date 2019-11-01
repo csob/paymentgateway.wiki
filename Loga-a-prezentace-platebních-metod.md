@@ -1,4 +1,4 @@
-Na stránku košíku ve vašem e-shopu, případně do popisu platebních metod, doporučujeme umístit loga produktů asociací Visa, MasterCard a DinersClub, které budete prostřednictvím platební brány ČSOB ve vašem obchodě akceptovat. Žádné logo by nemělo být zobrazeno ve větší velikosti, než ostatní loga. Použijete-li PNG ikony, nezvětšujte je, prosím. Potřebujete-li konkrétní velikost, vyrobte si jej z vektorových formátů, nebo použijte SVG.
+Na stránku košíku ve vašem e-shopu, případně do popisu platebních metod, doporučujeme umístit loga produktů asociací Visa, MasterCard a DinersClub, které budete prostřednictvím platební brány ČSOB ve vašem obchodě akceptovat. Žádné logo by nemělo být zobrazeno ve větší velikosti, než ostatní loga. Použijete-li PNG ikony, nezvětšujte je, prosím. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů, nebo použijte SVG.
 
 # Platební karty (Visa, MasterCard, DinersClub)
 
@@ -91,6 +91,10 @@ https://www.mastercard.com/mc_us/wallet/learnmore/en/CZ/
 ### Němčina - více informací o MasterPass
 
 https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
+
+# Mall Pay
+
+Pravidla pro prezentaci platební metody Mall Pay a loga Mall Pay naleznete [jako PDF zde](img/assets/mallpay/20190917_mallpay_checkout_prezentace.pdf). Logo Mall Pay je k dispozici [ve formátu SVG](img/assets/mallpay/mallpay-logos-checkout.zip).
 
 # Platební tlačítka ČSOB a Poštovní spořitelny
 
