@@ -2,8 +2,8 @@
 
 |metoda| popis
 |---|---
-|[applepay/init](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
-|[applepay/start](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
+|[`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
+|[`applepay/start`](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
 
 **Tučně** uvedené parametry jsou pro volání povinné
 
@@ -112,7 +112,7 @@ Poznámka: nastavení `closePayment` (příznak, zda se platba zařadí do zúč
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [applepay/init](Metody-pro-Apple-Pay#applepay-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [`applepay/init`](Metody-pro-Apple-Pay#applepay-init-return-values).
 
 ***Příklad návratových hodnot pro /applepay/start***
 ```JSON
