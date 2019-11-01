@@ -73,17 +73,15 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 
 _1) neumožňuje nastavit životnost transakce (pouze default 30 min), nepodporuje multibranding_
 
-_2) od [eAPI 1.8](eAPI-1.8) byla operace `payment/oneclick/init` přejmenována na `oneclick/init`_
+_2) od [eAPI 1.8](Metody-pro-OneClick) byla operace `payment/oneclick/init` přejmenována na `oneclick/init`_
 
-_3) od [eAPI 1.8](eAPI-1.8) byla operace `payment/button` přejmenována na `button/init`_
+_3) od [eAPI 1.8](Metody-pro-platební-tlačítko) byla operace `payment/button` přejmenována na `button/init`_
 
 _4) [eAPI 1.0](eAPI-1.0) umožňuje zaúčtování jen v plné výši, [eAPI 1.5](eAPI-1.5), [eAPI 1.6](eAPI-1.6), [eAPI 1.7](eAPI-1.7) a [v1.8](Přehled-eAPI-metod) pak i [zaúčtování na menší částku](Zaúčtování-na-menší-částku)_
 
-_5) [eAPI 1.0](eAPI-1.0) umožňuje návrat jen v plné výši, [eAPI 1.5](eAPI-1.5), [eAPI 1.6](eAPI-1.6), [eAPI 1.7](eAPI-1.7) a [v1.8](Přehled-eAPI-metod) pak i částečný refund_
+_5) [eAPI 1.0](eAPI-1.0) umožňuje návrat jen v plné výši, [eAPI 1.5](eAPI-1.5), [eAPI 1.6](eAPI-1.6), [eAPI 1.7](eAPI-1.7) a [v1.8](Základní-metody) pak i částečný refund_
 
-_6) od [eAPI 1.8](eAPI-1.8) byla operace `customer/info` přejmenována na `echo/customer`_
-
-
+_6) od [eAPI 1.8](Základní-metody#echo-operation) byla operace `customer/info` přejmenována na `echo/customer`_
 
 ## Chcete si jen zkusit, jak brána funguje?
 
