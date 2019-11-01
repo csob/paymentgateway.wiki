@@ -40,8 +40,8 @@ Pro platební metodu Apple Pay je potřeba, aby obchodník implementovat násled
 
 |metoda| popis
 |---|---
-|[applepay/init](Metody-pro-ApplePay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
-|[applepay/start](Metody-pro-ApplePay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
+|[applepay/init](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
+|[applepay/start](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
 
 ### Integrace metod pro MasterPass platbu (mpass@shop)
 
@@ -70,10 +70,10 @@ Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: 
 
 |metoda| popis
 |---|---
-|[mallpay/init](Metody-pro-MallPay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop
-|[mallpay/logistics](Metody-pro-MallPay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
-|[mallpay/cancel](Metody-pro-MallPay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu
-|[mallpay/refund](Metody-pro-MallPay#mallpay-refund-operation)|Provedení vratky částky MALL Pay transakce
+|[mallpay/init](Metody-pro-Mall-Pay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop
+|[mallpay/logistics](Metody-pro-Mall-Pay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
+|[mallpay/cancel](Metody-pro-Mall-Pay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu
+|[mallpay/refund](Metody-pro-Mall-Pay#mallpay-refund-operation)|Provedení vratky částky MALL Pay transakce
 
 ### Pomocné metody
 
@@ -81,4 +81,4 @@ Následující operace jsou volitelné.
 
 |metoda| popis
 |---|---
-|[echo/customer](Základní-metody#echo/customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
+|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
