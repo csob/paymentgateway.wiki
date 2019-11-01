@@ -109,7 +109,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
 |customerCode|*String*|<!-- newV1.8 -->Kód platby na míru pro předání zákazníkovi. Vrací se pouze v opovědi na operaci `payment/init` pro `payOperation` nastavenou na `customPayment` a pouze v případě, že platba je ve stavu *Platba založena* (1)<!-- /newV1.8 -->
-|statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Detailní-stav-platby), vyplněno v případě, že `resultCode` je `0`
+|statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Detailní-mikrostavy-transakcí), vyplněno v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
 
