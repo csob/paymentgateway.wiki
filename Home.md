@@ -58,6 +58,7 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Založení platby |`payment/init`|✔️ <sup>1</sup>|✔️ <sup>1</sup>|✔️|✔️|✔️
 | Opakovaná platba |`payment/recurrent`|–|✔️|–|–|–
 | Platba na klik |`oneclick/init`|–|–|✔️<sup>2</sup>|✔️<sup>2</sup>|✔️
+| Apple Pay |`applepay/init`|–|–|–|–|✔️
 | Platba na míru |`payment/init`|–|–|–|–|✔️
 | Mall Pay |`mallpay/init`|–|–|–|–|✔️
 | MasterPass |`masterpass/init`|–|–|–|✔️|✔️
