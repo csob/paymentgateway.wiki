@@ -176,7 +176,7 @@ Přesměrování na platební bránu po předchozí inicializaci platby. Na rozd
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 <!-- newV1.8 -->
-V případě *platby na míru* pro přechod na platební bránu nelze použít operaci `payment/process`, platební brána umožní dokončit transakci pouze přes adresu https://platebnibrana.csob.cz/zaplat/{customerCode} obsahující přidělený `customerCode`. Pro integrační prostředí platí adresa https://iplatebnibrana.csob.cz/zaplat/{customerCode}
+V případě *platby na míru* pro přechod na platební bránu nelze použít operaci `payment/process`, platební brána umožní dokončit transakci pouze přes adresu `https://platebnibrana.csob.cz/zaplat/{customerCode}` obsahující přidělený `customerCode`. Pro integrační prostředí platí adresa `https://iplatebnibrana.csob.cz/zaplat/{customerCode}`
 <!-- /newV1.8 -->
 
 
@@ -196,7 +196,7 @@ V případě korektního zpracování se zobrazí stránka platební brány pro 
 #### **Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
 V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrování z platební brány zpět na e-shop. 
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](Základní-metody#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
+Návratové hodnoty jsou shodné s definicí popsanou u operace [`payment/init`](Základní-metody#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
 
 <!-- newV1.6 -->
 Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provádí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
