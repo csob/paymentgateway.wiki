@@ -2,8 +2,8 @@
 
 |metoda| popis
 |---|---
-|[`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
-|[`applepay/start`](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
+|[applepay/init](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
+|[applepay/start](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
 
 **Tučně** uvedené parametry jsou pro volání povinné
 
