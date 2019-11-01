@@ -40,4 +40,4 @@ API rozšíření přinášejí nové funkcionality bez vlivu na základní kons
 
 ### eAPI 1.0
 
-[Dokumentace eAPI v1](eAPI-v1-CZ)
+[Dokumentace eAPI v1.0](eAPI-1.0)
