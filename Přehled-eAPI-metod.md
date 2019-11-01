@@ -81,4 +81,4 @@ Následující operace jsou volitelné.
 
 |metoda| popis
 |---|---
-|[echo/customer](Základní-metody#echo/customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
+|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
