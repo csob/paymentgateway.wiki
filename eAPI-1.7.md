@@ -8,13 +8,13 @@ Tato dokumentace popisuje způsob integrace platební brány do prostředí e-sh
 
 Funkční změny vůči eAPI v1.6
 ---
-V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-v1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-v1.7#payment-button-desc).
+V eAPI v1.7 je nově dostupná platba MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny přímo z e-shopu, bez přesměrování na bránu. Více informací o platbě peněženkami MasterPass a platebními tlačítky ČSOB / Poštovní spořitelny najdete v samostatných sekcích pro [MasterPass](MasterPass) a [platební tlačítka](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny). Volání platby MasterPass bez přesměrování na bránu vyžaduje implementaci [nových API funkcí](eAPI-1.7#payment-masterpass-desc). Podobným způsobem jsou řešeny i [nové API funkce pro platební tlačítko](eAPI-1.7#payment-button-desc).
 <!-- /newV1.7 -->
 
 Změny dokumentu od vydání (bez funkčního dopadu)
 ---
 
-- [27.1.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-v1.7#operation-return-code)
+- [27.1.2017] doplněn nový návratový kód `500, EET rejected`, [viz seznam](eAPI-1.7#operation-return-code)
 - [4.4.2017] doplněn chybějící `paymentStatus` v návratových parametrech operace `payment/button`
 - [1.8.2017] doplněna podpora pro akceptaci nové měny `HRK` a nové lokalizace `HR` a `SI` 
 - [12.9.2017] upraven popis integrace `MasterPass.client.checkout` pro `mpass@shop`
@@ -81,7 +81,7 @@ Postup platebního procesu
 
 [[img/cz/payment-process-detail-cz.png | height=694px]]
 
-Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde k úspěšnému obchodu a odeslání zboží e-shopem. Pokud dojde ke komplikacím, změnám či zrušení objednávky ze strany plátce či obchodníka, je v dalším procesu k dispozici rozhraní umožňující správu platby a její dodatečně zrušení. To si ale probereme až v dále popsané sekci [správa stavu transakce](eAPI-v1.7#transaction-status-management).
+Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde k úspěšnému obchodu a odeslání zboží e-shopem. Pokud dojde ke komplikacím, změnám či zrušení objednávky ze strany plátce či obchodníka, je v dalším procesu k dispozici rozhraní umožňující správu platby a její dodatečně zrušení. To si ale probereme až v dále popsané sekci [správa stavu transakce](eAPI-1.7#transaction-status-management).
 
 ----------
 Životní cyklus transakce <a name="trx-life-cycle">&nbsp;</a>
@@ -90,14 +90,14 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
 
 [[img/cz/state-transitions-cz.png | height=679px]]
 
-**1) Platba založena** je úvodní stav po volání metody [payment/init](eAPI-v1.7#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek spadne do stavu [6) Platba zamítnuta](eAPI-v1.7#payment-denied-state).
+**1) Platba založena** je úvodní stav po volání metody [payment/init](eAPI-1.7#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek spadne do stavu [6) Platba zamítnuta](eAPI-1.7#payment-denied-state).
 
 **2) Platba probíhá** po přesměrování plátce na stránku platební brány se transakce přepne do stavu probíhající platby. Na pozadí probíhající platby se odehrává mnoho kroků od ověření parametrů přes zjištění zda karta patří do 3D ověření, jeho samotný průběh u vydavatelské banky a následné provedení platby kartou. Tyto kroky jsou pro obchodníka skryty za průběhem platby, zajímá ho až samotná výsledek. Ten může být:
 
- - [3) Platba zrušena](eAPI-v1.7#payment-cancelled-state) - platba byla zrušena plátcem na platební bráně
- - [6) Platba zamítnuta](eAPI-v1.7#payment-denied-state) - zamítnuto bankou z důvodu nedostatku prostředků, nepotvrzení 3D ověření plátcem či jiného důvodu a nebo byl proces přerušen, např. protože plátce zavřel prohlížeč
- - [4) Platba potvrzena](eAPI-v1.7#payment-confirmed-state) - platba byla provedena a čeká až ji obchodník zařadí do zúčtování. Do tohoto stavu se úspěšná platba dostane, pokud je automatické zařazení do zúčtování vypnuto.
- - [7) Čekání na zúčtování](eAPI-v1.7#waiting-for-settlement-state) - platba byla provedena a automaticky zařazena do zúčtování
+ - [3) Platba zrušena](eAPI-1.7#payment-cancelled-state) - platba byla zrušena plátcem na platební bráně
+ - [6) Platba zamítnuta](eAPI-1.7#payment-denied-state) - zamítnuto bankou z důvodu nedostatku prostředků, nepotvrzení 3D ověření plátcem či jiného důvodu a nebo byl proces přerušen, např. protože plátce zavřel prohlížeč
+ - [4) Platba potvrzena](eAPI-1.7#payment-confirmed-state) - platba byla provedena a čeká až ji obchodník zařadí do zúčtování. Do tohoto stavu se úspěšná platba dostane, pokud je automatické zařazení do zúčtování vypnuto.
+ - [7) Čekání na zúčtování](eAPI-1.7#waiting-for-settlement-state) - platba byla provedena a automaticky zařazena do zúčtování
 
 **3) Platba zrušena** <a name="payment-cancelled-state">&nbsp;</a> Tento stav nastane, pokud plátce na stránce platební brány klikne na tlačítko zrušit. Plátce se vrací automaticky do e-shopu (platební brána jej přesměruje) a z pohledu životního cyklu transakce je tento stav koncový. Chce-li plátce znovu tu samou objednávku v e-shopu zaplatit opět kartou, e-shop musí vygenerovat zcela nový platební požadavek.
 
@@ -109,7 +109,7 @@ V tomto stavu je možné ponechat platbu maximálně po dobu sedmi dní, kdy je 
 
 Spoléhat na možnost odvolání platby lze pouze u transakcí, které dosud nebyly zúčtovány. Odvolat platbu lze u transakcí ve stavu „Platba potvrzena“ (4) do té doby dokud nebude zařazena do zúčtování a neproběhne samotné zúčtování. U transakcí ve stavu „Čekání na zúčtování“ (7) lze odvolat platbu maximálně do půlnoci daného dne, po této době se provádí zúčtování transakcí, u zúčtovanou platby lze již jen provést operaci **vrácení prostředků**. 
 
-**6) Platba zamítnuta** <a name="payment-denied-state">&nbsp;</a> Tento stav byl již popsán výše, důvodů zamítnutí platby je více a jsou detailně rozlišeny v [návratovém kódu operace](eAPI-v1.7#operation-return-code). Principielně je lze řadit do několika skupin:
+**6) Platba zamítnuta** <a name="payment-denied-state">&nbsp;</a> Tento stav byl již popsán výše, důvodů zamítnutí platby je více a jsou detailně rozlišeny v [návratovém kódu operace](eAPI-1.7#operation-return-code). Principielně je lze řadit do několika skupin:
 
  - Inicializace platby obsahovala chybná data
  - Obchodník nemá povolenu platební operaci
@@ -132,7 +132,7 @@ Specifickým stavem je zamítnutí platby ze strany banky. Teprve návratový k�
 
 Jednotlivé kroky platebního procesu
 ---
-**Založení platby** *[payment/init](eAPI-v1.7#payment-init-operation)*
+**Založení platby** *[payment/init](eAPI-1.7#payment-init-operation)*
 V okamžiku, kdy je na e-shopu iniciována koncová fáze nákupu, přechází se k platbě a je vybrána metoda platby kartou, e-shop zakládá platbu na platební bráně. Kromě standardních údajů, jako je vlastní identifikace obchodníka, částka a *referenční číslo objednávky*, může e-shop zaslat do platební brány také detail nákupu včetně položek košíku. Tím se výrazně zpřehlední platební proces a zvýší důvěra zákazníka v korektní průběh operací na e-shopu a platební bráně.
 
 *Referenční číslo objednávky* přiděluje e-shop obchodníka. Ve výsledku se referenční číslo objednávky objeví na výpisu transakcí z banky. Použije se tedy v systému obchodníka (účetnictví) pro párování plateb e-shopu proti bankovnímu účtu a musí tedy splňovat podmínku variabilního symbolu - numerickou hodnotu o maximálně deseti místech. V aplikaci POSMerchant je referenční číslo objednávky zobrazeno ve sloupci *Variabilní symbol*.
@@ -143,12 +143,12 @@ Po založení platby přiřadí platební brána každé transakci *jednoznačn�
 
 Pokud je zákazník na e-shopu přihlášen a jeho identita je známá, je možné předat také jednoznačný identifikátor zákazníka. To umožní, aby si zákazník na bráně svou platební kartu bezpečně uložil a při následných návštěvách tohoto e-shopu ji mohl znovu použít bez opisování dlouhého čísla karty.
 
-**Přesměrování na bránu** *[payment/process](eAPI-v1.7#payment-process-operation)*
+**Přesměrování na bránu** *[payment/process](eAPI-1.7#payment-process-operation)*
 Pokud je platba na bráně úspěšně založena, může v následných krocích e-shop přesměrovat plátce na bránu. V odkaze předává pouze svůj jednoznačný identifikátor této platby, všechna ostatní data platební operace, stejně jako obsah košíku a identita obchodníka, jsou již na bráně připraveny během kroku Založení platby.
 
 > Operaci *přesměrování na bránu* je potřeba použít v případě, že zákazník opakovaně přechází tam a zpět mezi e-shopem a platební bránou (např. pomocí navigace v prohlížeči). Pro jednou založenou platbu s již nastaveným *číslem objednávky*, kdy tato platba má na platební bráně přidělené unikátní `payId` nelze volat znovu operaci *založení platby* se stejným číslem objednávky -- vznikla by nová platba s duplicitním *číslem objednávky*.
 
-**Zjištění stavu platby** *[payment/status](eAPI-v1.7#payment-status-operation)*
+**Zjištění stavu platby** *[payment/status](eAPI-1.7#payment-status-operation)*
 Systém e-shopu může kdykoli zjistit stav kterékoli své platby na platební bráně. Zavoláním této metody dostává zpět informaci, zda platba probíhá, případně ve kterém kroku se nachází a po dokončení platby pak informaci s jakým výsledkem byla platba dokončena. 
 
 Toto volání je nepovinné, u jednodušších implementací e-shopu nemusí být použito a čeká se pouze na návrat plátce zpět jeho přesměrováním na návratovou URL e-shopu.
@@ -158,15 +158,15 @@ Správa stavu transakce <a name="transaction-status-management">&nbsp;</a>
 ---
 Jak jsme si výše řekli, stav transakce může e-shop ověřit po jejím skončení. Transakce je držena v aktivní části brány následujících 48 hodin po jejím provedení. Pokud plátce, třeba omylem, vyvolá z historie prohlížeče opět platební bránu, nedojde k žádným komplikacím. bude mu zobrazena korektní potvrzovací stránka platební brány s informací, jak tato platba dopadla. 
 
-Jak vyplývá z výše popsaného [životního cyklu transakce](eAPI-v1.7#trx-life-cycle), po jejím úspěšném dokončení je ještě několik kroků, kterými může obchodník řídit její stav:
+Jak vyplývá z výše popsaného [životního cyklu transakce](eAPI-1.7#trx-life-cycle), po jejím úspěšném dokončení je ještě několik kroků, kterými může obchodník řídit její stav:
 
-**Odvolání transakce** *[payment/reverse](eAPI-v1.7#payment-reverse-operation)*
-Metoda odvolá úspěšně autorizovanou transakci a vyřadí ji ze systému, transakce nebude provedena a prostředky na kartě plátce se uvolní. Metodu lze použít pouze pro nezaúčtované transakce. Je nutno počítat s tím, že při volání metody ve stavu [7) Čekání na zúčtování](eAPI-v1.7#waiting-for-settlement-state) může dojít ke zpracování zúčtování transakce, metoda vrátí chybu a transakce již bude proplacena.
+**Odvolání transakce** *[payment/reverse](eAPI-1.7#payment-reverse-operation)*
+Metoda odvolá úspěšně autorizovanou transakci a vyřadí ji ze systému, transakce nebude provedena a prostředky na kartě plátce se uvolní. Metodu lze použít pouze pro nezaúčtované transakce. Je nutno počítat s tím, že při volání metody ve stavu [7) Čekání na zúčtování](eAPI-1.7#waiting-for-settlement-state) může dojít ke zpracování zúčtování transakce, metoda vrátí chybu a transakce již bude proplacena.
 
-**Zařazení transakce do zúčtování** *[payment/close](eAPI-v1.7#payment-close-operation)*
+**Zařazení transakce do zúčtování** *[payment/close](eAPI-1.7#payment-close-operation)*
 Tuto operaci voláme pouze v případě, že v založení platby máme vypnuto její automatické zařazení do zúčtování. Volání této funkce zařadí transakci do zúčtování a může být v e-shopu například spojena s okamžikem odeslání zboží.
 
-**Žádost o vrácení transakce** *[payment/refund](eAPI-v1.7#payment-refund-operation)*
+**Žádost o vrácení transakce** *[payment/refund](eAPI-1.7#payment-refund-operation)*
 Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plátci. Příkladem je třeba reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. Nově od eAPI v1.5 lze provést tzv. částečný refund, vrácená částka je menší než původní autorizovaná částka.
 
 
@@ -174,11 +174,11 @@ Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plát
 Pomocné funkce rozhraní
 ---
 
-**Kontrola brány** *[echo](eAPI-v1.7#echo-operation)*
+**Kontrola brány** *[echo](eAPI-1.7#echo-operation)*
 Metoda pouze profoukne bránu a ověří vzájemnou funkčnost a korektnost podpisů obou stran. V odpovědi vrací čas systému na bráně.
 </FONT>
 
-**Kontrola zákazníka** *[customer/info](eAPI-v1.7#customer-info-operation)*
+**Kontrola zákazníka** *[customer/info](eAPI-1.7#customer-info-operation)*
 Pokud je plátce na e-shopu přihlášen a jeho identita je známá, může si při platbě na bráně uložit své karty pro příští návštěvu e-shopu. Tato metoda umožní obchodníkovi zjistit, zda je pro bránu tento plátce známý a má uloženou nějakou kartu. Žádné další detaily však z důvodu bezpečnosti brána neposkytuje. Funkci lze využít např. pro propagaci platby uloženou kartou.
 
 ------------
@@ -295,11 +295,11 @@ Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny 
 
 |operace| popis
 |---|---
-|[/masterpass/basic/checkout](eAPI-v1.7#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
-|[/masterpass/basic/finish](eAPI-v1.7#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
-|[/masterpass/standard/checkout](eAPI-v1.7#masterpass-standard-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `standard`
-|[/masterpass/standard/extract](eAPI-v1.7#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
-|[/masterpass/standard/finish](eAPI-v1.7#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
+|[/masterpass/basic/checkout](eAPI-1.7#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
+|[/masterpass/basic/finish](eAPI-1.7#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
+|[/masterpass/standard/checkout](eAPI-1.7#masterpass-standard-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `standard`
+|[/masterpass/standard/extract](eAPI-1.7#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
+|[/masterpass/standard/finish](eAPI-1.7#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
 
 ### Integrace javascript volání do eshopu
 
@@ -403,7 +403,7 @@ Pro pt@shop je doplněna do eAPI v1.7 následující operace:
 
 |operace| popis
 |---|---
-|[/payment/button](eAPI-v1.7#payment-button-operation)|získání parametrů pro přesměrování na IB ČSOB / Poštovní spořitelny nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / Poštovní spořitelny
+|[/payment/button](eAPI-1.7#payment-button-operation)|získání parametrů pro přesměrování na IB ČSOB / Poštovní spořitelny nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / Poštovní spořitelny
 
 Upozornění: autorizované transakce platebním tlačítkem jsou automaticky zaúčtované, nelze volat operaci `payment/reverse`, pro vrácení je možné použít pouze operaci `payment/refund`.
 
@@ -480,9 +480,9 @@ Popis parametrů jednotlivých metod
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
 |**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
-|**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-v1.7#return-params)
+|**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-1.7#return-params)
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
-|**cart**			|*Object*	|Seznam položek nákupu, který bude zobrazen na platební bráně. Obsahuje položky *Item*, popis položky [viz níže](eAPI-v1.7#cart-items)
+|**cart**			|*Object*	|Seznam položek nákupu, který bude zobrazen na platební bráně. Obsahuje položky *Item*, popis položky [viz níže](eAPI-1.7#cart-items)
 |**description**	|*String*|Stručný popis nákupu pro 3DS stránku: V případě ověření klienta na straně vydavatelské banky nelze zobrazit detail košíku jako na platební bráně. Do banky se proto posílá tento stručný popis nákupu. Maximální délka 255 znaků.
 |merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
 |customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu
@@ -560,9 +560,9 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
@@ -629,7 +629,7 @@ V případě korektního zpracování se zobrazí stránka platební brány pro 
 #### **Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
 V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrování z platební brány zpět na e-shop. 
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
 
 <!-- newV1.6 -->
 Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provadí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
@@ -676,7 +676,7 @@ curl -v –X GET https://api.platebnibrana.csob.cz/api/v1.7/payment/status/01234
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values).
 
 
 ***Příklad návratových hodnot pro payment/status:***
@@ -723,7 +723,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/reverse \
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values).
 
 ***Příklad návratových hodnot pro payment/reverse:***
 ```
@@ -783,7 +783,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values).
 
 ***Příklad návratových hodnot pro payment/close:***
 ```
@@ -830,7 +830,7 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/refund \
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values). 
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values). 
 
 Zpracování u této operace je asynchronní, parametr `paymentStatus` v návratových hodnotách proto obsahuje aktuální stav platebního požadavku (*Platba zúčtována*), stav platebního požadavku je možné sledovat přes `payment/status`.
 
@@ -884,7 +884,7 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 | Položka | Typ | Popis
 |---|---|---
 |**dttm**		|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -927,7 +927,7 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 |---|---|---
 |**customerId**	|*String*|ID zákazníka přidělené v e-shopu
 |**dttm**		|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -977,7 +977,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/in
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values).
 
 ***Příklad návratových hodnot pro payment/oneclick/init -- úspěšně založená transakce:***
 ```
@@ -1033,7 +1033,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/oneclick/st
 
 #### Návratové hodnoty
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-v1.7#payment-init-return-values).
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values).
 
 ***Příklad návratových hodnot pro payment/oneclick/start***
 ```
@@ -1102,9 +1102,9 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/ch
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |lightboxParams|*Object*|Potřebné parametry pro volání lightboxu pro následné zobrazení MasterPass wallet v e-shopu obchodníka, vyplněno v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
@@ -1232,9 +1232,9 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
 ------
@@ -1305,9 +1305,9 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |lightboxParams|*Object*|Potřebné parametry pro volání lightboxu pro následné zobrazení MasterPass wallet v e-shopu obchodníka, vyplněno v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
@@ -1434,9 +1434,9 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |**checkoutParams**|*Object*|parametry vyčtené z MasterPass wallet po úspěšném výběru karty, doručovací adresy a věrnostního programu, struktura je vyplněna v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
@@ -1580,9 +1580,9 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-v1.7#operation-return-code)
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
 ------
@@ -1639,7 +1639,7 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](bet-api-v1.0#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-v1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
 |redirect|*Object*|Struktura obsahující potřebné parametry pro přesměrování na elektronické bankovnictví
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
