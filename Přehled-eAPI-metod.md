@@ -40,8 +40,8 @@ Pro platební metodu Apple Pay je potřeba, aby obchodník implementovat násled
 
 |metoda| popis
 |---|---
-|[applepay/init](Metody-pro-ApplePay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
-|[applepay/start](Metody-pro-ApplePay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
+|[applepay/init](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
+|[applepay/start](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
 
 ### Integrace metod pro MasterPass platbu (mpass@shop)
 
