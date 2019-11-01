@@ -1,65 +1,59 @@
-## Česky
+### :credit_card: Platební brána
+1. [Slovníček nejdůležitějších pojmů](Slovníček-nejdůležitějších-pojmů)
+1. [Průběh platby, správa stavu transakce](Průběh-platby)
+1. [Detailní mikrostavy transakcí](Detailní-mikrostavy-transakcí)
+1. [Postup integrace, zabezpečení pomocí klíčů](Postup-integrace,-zabezpečení-pomocí-klíčů)
+1. [Testovací karty](Testovací-karty)
+1. [Loga a prezentace platebních metod](Loga-a-prezentace-platebních-metod)
 
-### 1. Integrace platební brány a e-shopu
-   * [eAPI v1.7](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7)
-   * [Platba na klik](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik)
-   * [Platební tlačítko ČSOB a Poštovní spořitelny](https://github.com/csob/paymentgateway/wiki/Platební-tlačítko-ČSOB-a-Poštovní-spořitelny)
-   * [Testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty)
-   * [Loga platebních metod, karetních asociací a 3D Secure](https://github.com/csob/paymentgateway/wiki/Loga-platebn%C3%ADch-metod,-karetn%C3%ADch-asociac%C3%AD-a-3D-Secure)
-   * [Nastavení vlastního barevného schématu](https://github.com/csob/paymentgateway/wiki/Změna-barevného-schématu-brány)
-   * [Logo obchodníka](https://github.com/csob/paymentgateway/wiki/Logo-obchodn%C3%ADka)
-   * [Návod na přechod do produkčního prostředí](https://github.com/csob/paymentgateway/wiki/Přechod-do-produkčn%C3%ADho-prostřed%C3%AD)
-   * [Přechod z brány GP Webpay](https://github.com/csob/paymentgateway/wiki/Přechod-z-již-použ%C3%ADvané-platebn%C3%AD-brány-GP-Webpay)
-   * [Archiv starších verzí eAPI](https://github.com/csob/paymentgateway/wiki/Archiv-starších-verzí-eAPI)
+### :moneybag: Platby
 
-### 2. MasterPass
-   * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass)
-   * [Platba českou aplikací MasterPass by MasterCard](https://github.com/csob/paymentgateway/wiki/Platba-českou-aplikac%C3%AD-MasterPass-by-MasterCard)
-   * [Přijímání údajů z peněženky MasterPass](https://github.com/csob/paymentgateway/wiki/Přij%C3%ADmán%C3%AD-údajů-z-peněženky-MasterPass)
+1. [Platba na klik](Platba-na-klik)
+1. [Platba na míru](Platba-na-míru)
+1. [Zaúčtování na menší částku](Zaúčtování-na-menší-částku)
+1. [Apple Pay](Apple-Pay)
+1. [MasterPass](MasterPass)
+1. [Platební tlačítko ČSOB a Poštovní spořitelny](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny)
+1. [Mall Pay](Mall-Pay)
 
-### 3. API rozšíření
-   * [Koncept API rozšíření](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-koncept-rozsireni)
-   * [Detailní datum/čas zpracování a vypořádání transakce](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-datum-transakce)
-   * [Data o kartě pro platbu na klik](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-maskovane-cislo-karty)
-
-### 4. Podpora EET
-   * [Hlášení tržeb z platební brány](https://github.com/csob/paymentgateway/wiki/Hlášení-tržeb-z-platební-brány)
-   * [Životní cyklus tržby](https://github.com/csob/paymentgateway/wiki/Životní-cyklus-tržby)
-   * [Specifikace API rozšíření pro EET](https://github.com/csob/paymentgateway/wiki/Specifikace-API-rozšíření-pro-EET)
-   * [Testování rozšíření pro EET a přechod do produkce](https://github.com/csob/paymentgateway/wiki/Testován%C3%AD-EET-a-přechod-do-produkce)
-   * [Časté otázky k EET](https://github.com/csob/paymentgateway/wiki/Časté-otázky-k-EET)
-
-### 4. Časté dotazy (FAQ)
-   * [Funkční a komerční dotazy](https://github.com/csob/paymentgateway/wiki/Časté-funkčn%C3%AD-a-komerčn%C3%AD-dotazy)
-   * [Technické dotazy](https://github.com/csob/paymentgateway/wiki/Časté-technické-dotazy)
-   * [Stavy platební brány a komunikace s klientem](https://github.com/csob/paymentgateway/wiki/Stavy-platebn%C3%AD-brány-a-komunikace-s-klientem-(plátcem))
+### :microscope: eAPI 1.8
+1. [Volání rozhraní eAPI](Volání-rozhraní-eAPI)
+1. [Podpis požadavku a ověření podpisu odpovědi](Podpis-požadavku-a-ověření-podpisu-odpovědi)
+1. [Přehled eAPI metod](Přehled-eAPI-metod)
+1. [Základní metody](Základní-metody)
+1. [Metody pro platbu na klik](Metody-pro-OneClick)
+1. [Metody pro Apple Pay](Metody-pro-Apple-Pay)
+1. [Metody pro MasterPass](Metody-pro-MasterPass)
+1. [Metody pro platební tlačítko](Metody-pro-platební-tlačítko)
+1. [Metody pro Mall Pay](Metody-pro-Mall-Pay)
 
 
-## English :gb:
+### :triangular_ruler: Návody a podklady
+1. [Nastavení vlastního barevného schématu](Změna-barevného-schématu-brány)
+1. [Nastavení loga obchodníka](Logo-obchodníka)
+1. [Návod na přechod do produkčního prostředí](Přechod-do-produkčního-prostředí)
+1. [Návod na přechod z brány GP Webpay](Přechod-z-již-používané-platební-brány-GP-Webpay)
 
-### 1. Gateway Integration
-   * [eAPI v1.7 documentation](https://github.com/csob/paymentgateway/wiki/eAPI-v1.7-EN)
-   * [One click payment](https://github.com/csob/paymentgateway/wiki/One-Click-Payment)
-   * [ČSOB and Poštovní spořitelna payment button](https://github.com/csob/paymentgateway/wiki/Payment-Buttons)
-   * [Cards for Testing](https://github.com/csob/paymentgateway/wiki/Credit-Cards-for-Testing)
-   * [Association & 3D-Secure Acceptance Marks](https://github.com/csob/paymentgateway/wiki/Acceptance-Marks-of-payment-methods-&-card-associations)
-   * [Setting the colour scheme](https://github.com/csob/paymentgateway/wiki/Setting-the-colour-scheme)
-   * [Merchant logo personalization](https://github.com/csob/paymentgateway/wiki/Merchant-logo-personalization)
-   * [How to Switch to the Live Environment](https://github.com/csob/paymentgateway/wiki/How-to-Switch-to-the-Live-Environment)
-   * [Migration from GP Webpay](https://github.com/csob/paymentgateway/wiki/Migration-from-GP-Webpay)
-   * [Archived eAPI versions](https://github.com/csob/paymentgateway/wiki/Archived-eAPI-versions)
+### :pager: API rozšíření
+1. [Koncept API rozšíření](koncept-API-rozšíření)
+1. [Detailní datum/čas zpracování a vypořádání transakce](API-extension-datum-transakce)
+1. [Data o kartě pro platbu na klik](API-extension-detail-karty-pro-platbu-na-klik)
 
-### 2. MasterPass
-   * [MasterPass](https://github.com/csob/paymentgateway/wiki/MasterPass-Wallet)
-   * [Specifics of CZ mobile Wallet App](https://github.com/csob/paymentgateway/wiki/Specifics-of-CZ-mobile-Wallet-App)
-   * [Retrieving Customer Data from MasterPass Wallet](https://github.com/csob/paymentgateway/wiki/Retrieving-customer-data-from-MasterPass-Wallet)
+### :postbox: Podpora EET
+1. [Hlášení tržeb z platební brány](Hlášení-tržeb-z-platební-brány)
+1. [Životní cyklus tržby](Životní-cyklus-tržby)
+1. [Specifikace API rozšíření pro EET](Specifikace-API-rozšíření-pro-EET)
+1. [Testování rozšíření pro EET a přechod do produkce](Testování-EET-a-přechod-do-produkce)
+1. [Časté otázky k EET](Časté-otázky-k-EET)
 
-### 3. API Extensions
-   * [API extension concept](https://github.com/csob/paymentgateway/wiki/eAPI-1.6-extension-concept)
-   * [Detailed transaction processing and settlement date/time](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-trx-dates)
-   * [One-click card details](https://github.com/csob/paymentgateway/wiki/eAPI-v1.6-mask-cln)
+### :wrench: Časté dotazy (FAQ)
+1. [Funkční a komerční dotazy](Časté-funkční-a-komerční-dotazy)
+1. [Technické dotazy](Časté-technické-dotazy)
+1. [Stavy platební brány a komunikace s klientem](Stavy-platební-brány-a-komunikace-s-klientem-(plátcem))
 
-### 4. Frequently asked Questions
-   * [Features and Commercial Issues](https://github.com/csob/paymentgateway/wiki/FAQ:-Features-and-Commercial-Issues)
-   * [Technical questions](https://github.com/csob/paymentgateway/wiki/Technical-FAQ)
-   * [Gateway - Customer Interactions](https://github.com/csob/paymentgateway/wiki/Interactions-between-the-Customer-and-the-Gateway-in-the-most-typical-Situations)
+### :satellite: Archiv starších verzí eAPI
+1. [Přehled novinek ve verzích](Přehled-novinek-ve-verzích)
+1. [eAPI 1.7](eAPI-1.7)
+1. [eAPI 1.6](eAPI-1.6)
+1. [eAPI 1.5](eAPI-1.5)
+1. [eAPI 1.0](eAPI-1.0)

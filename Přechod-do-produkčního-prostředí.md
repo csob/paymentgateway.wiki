@@ -1,0 +1,57 @@
+Pro přechod z integračního do produkčního prostředí musí obchodník provést následující testovací scénáře. 
+
+⚠️ Hledáte-li jak testovat během vývoje v rámci integračního prostředí, podívejte se na [speciální testovací karty i způsob řízení výsledku transakce pomocí CVC kódu](Testovací-karty). Tyto karty nejsou na produkčním prostředí použitelné. 
+
+## Test komunikace - echo (GET)
+
+1. zavolat operaci `echo` pomocí metody `GET`
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0)
+
+## Test komunikace - echo (POST)
+
+1. zavolat operaci `echo` pomocí metody `POST`
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0)
+
+## Úspěšně autorizovaná platba
+
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
+1. na platební bráně zadat testovací kartu 4154610001000209, expiraci 11/20 a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (4 anebo 7 podle nastavení `closePayment` předaného v rámci inicializace platby)
+
+## Uživatelem zrušená platba
+
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
+1. na platební bráně zrušit platbu kliknutím na odkaz "Zrušit platbu a návrat zpět do e-shopu"
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (3)
+
+## Expirovaná (zrušená) platba
+
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
+1. nezadávat údaje pro autorizaci, po 30 minutách se provede přesměrování zpět do e-shopu obchodníka (pokud se okno prohlížeče zavře, transakce na serveru platební brány expiruje, stav transakce lze zjistit pomocí volání `payment/status`)
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (130), dále `paymentStatus` (6)
+
+## Reverzovaná platba
+
+1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
+1. na platební bráně zadat testovací kartu 5542860001000224, expiraci 06/20 a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (4 anebo 7 podle nastavení `closePayment` předaného v rámci inicializace platby)
+1. provést reverzování platby pomocí operace `payment/reverse`
+1. zkontrolovat response code (200 OK)
+1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
+1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (5)
+
+## Ukončení práce v integračním prostředí
+
+Po dokončení všech testovacích scénářů je nutné potvrdit dokončení těchto testů v systému [ČSOB POS Merchant](https://iposman.iplatebnibrana.csob.cz/posmerchant).
