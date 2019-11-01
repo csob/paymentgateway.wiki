@@ -70,10 +70,10 @@ Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: 
 
 |metoda| popis
 |---|---
-|[mallpay/init](Metody-pro-MallPay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop
-|[mallpay/logistics](Metody-pro-MallPay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
-|[mallpay/cancel](Metody-pro-MallPay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu
-|[mallpay/refund](Metody-pro-MallPay#mallpay-refund-operation)|Provedení vratky částky MALL Pay transakce
+|[mallpay/init](Metody-pro-Mall-Pay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop
+|[mallpay/logistics](Metody-pro-Mall-Pay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
+|[mallpay/cancel](Metody-pro-Mall-Pay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu
+|[mallpay/refund](Metody-pro-Mall-Pay#mallpay-refund-operation)|Provedení vratky částky MALL Pay transakce
 
 ### Pomocné metody
 
