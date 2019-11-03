@@ -1,8 +1,8 @@
 **3D Secure** - standard asociací Visa a MasterCard, vystupující pod komerčními názvy MasterCard SecureCode a Verified by Visa. Zajištuje vyšší bezpečnost online plateb kartami. 
 
-**3D Secure na straně vydavatele karty** - ověření platby u vydavatele karty, probíhá po přesměrování z platební brány na webové stránky vydavatele karty. Samotné ověření probíhá v prostředí České republiky nejčastěji formou zadání SMS kódu, zaslaného na kontaktní telefon držitele karty. Může nicméně probíhat i jinými způsoby. Ne všechny karty podporují 3D Secure na straně vydavatele - rozdíly nicméně obchodníkovi plně řeší platební brána a zpracování platby je z pohledu obchodníka shodné. 
+**3D Secure na straně vydavatele karty** - ověření platby u vydavatele karty, probíhá po přesměrování z platební brány na webové stránky vydavatele karty. Samotné ověření probíhá v prostředí České republiky nejčastěji formou zadání SMS kódu, zaslaného na kontaktní telefon držitele karty. Může ale probíhat i jinými způsoby. Ne všechny karty podporují 3D Secure na straně vydavatele - nicméně rozdíly ve zpracování transakcí pro obchodníka plně řeší platební brána a zpracování platby je z pohledu obchodníka shodné. 
 
-**3D Secure na straně platební brány** - zabezpečení platby v podobě zadávání citlivých platebních údajů držitelem karty nikoli obchodníkovi, ale přímo do webové stránky banky obchodníka. Tímto způsobem zadávání údajů zabraňuje 3D Secure standard zneužití citlivých platebních údajů obchodníkem.
+**3D Secure** - zabezpečení transakce pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. zasláním SMS na mobilní telefon zákazníka nebo biometricky pomocí mobilní aplikace.
 
 **API** - rozhraní mezi platební bránou a e-shopem, specifikované touto dokumentací
 
@@ -16,15 +16,15 @@
 
 **e-shop** - elektronický obchod provozovaný prostřednictvím WWW stránek nebo mobilní aplikace
 
-**Karta** - platební nástroj používaný plátcem,  souhrnné označení pro kreditní, debetní, předplacené a charge karty 
+**Karta** - platební nástroj používaný plátcem, souhrnné označení pro kreditní, debetní, předplacené a charge karty 
 
 **Košík** - všechny položky nákupu, kde součet cen položek včetně aplikovatelné DPH odpovídá hodnotě transakce 
 
-**MasterPass** - peněženkové řešení asociace MasterCard, umožňující platby kartou (resp. více kartami), zaregistrovanou do peněženky MasterPass, bez zadávání údajů o kartě
+**MasterPass** - peněženkové řešení asociace MasterCard umožňující platby kartou (resp. více kartami) zaregistrovanou do peněženky MasterPass bez zadávání údajů o kartě
 
 **Obchodník** - provozovatel e-shopu, příjemce plateb od plátců
 
-**Objednávka** - objednávka a její interní označení v e-shopu, skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakcí na platební bráně. Objednávka je plně řízena e-shopem, stejně jako přiřazení transakce objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
+**Objednávka** - objednávka a její interní označení v e-shopu, skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakce na platební bráně. Objednávka je plně řízena e-shopem, stejně jako přiřazení transakce k objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
 
 **PCI DSS** - Payment Card Industry Data Security Standard (více na www.pcistandard.cz)
 
