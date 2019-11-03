@@ -1,4 +1,4 @@
-Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (acceptance marks) asociací Visa, MasterCard a DinersClub. Peněženky Apple Pay, MasterPass, platební tlačítka ČSOB / Poštovní spořitelny a Mall Pay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti, než ostatní loga. Použijete-li PNG ikony, nezvětšujte je, prosím. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů, nebo použijte SVG.
+Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (acceptance marks) asociací Visa, MasterCard a DinersClub. Peněženky Apple Pay, MasterPass, platební tlačítka ČSOB / Poštovní spořitelny a Mall Pay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti než ostatní loga. Použijete-li PNG ikony, nezvětšujte je. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů, nebo použijte SVG.
 
 # Platební karty (Visa, MasterCard, DinersClub)
 
@@ -8,7 +8,7 @@ Stáhněte si balík ikon ve vektorových formátech: [zip](img/assets/Acceptanc
 
 Stáhněte si balík vybraných ikon (pouze MasterCard, Maestro, kombinace MasterCard + Visa, loga ověření pomocí 3D Secure - MasterCard Identity Check a Verified by Visa) jako SVG: [zip](img/assets/Acceptance_Marks_SVG.zip)
 
-**POZOR!** MasterPass i platební tlačítka ČSOB a Poštovní spořitelny mají veškerou grafiku (i akční platební tlačítka pro přímé integrace do e-shopu hostovanou. Níže v popisu najdete způsob, jak na ni odkazovat. 
+**POZOR!** MasterPass i platební tlačítka ČSOB a Poštovní spořitelny mají veškerou grafiku (i akční platební tlačítka pro přímé integrace do e-shopu) hostovanou. Níže v popisu najdete způsob, jak na ni odkazovat. 
 
 Balíky ikon obsahují následující loga:
 * MasterCard
@@ -25,7 +25,7 @@ Obě asociace používají pro bezpečnostní technologii 3d-Secure odlišné ko
 
 # Apple Pay
 
-Akceptační loga a pravidla pro prezentaci Apple Pay v e-shopu a mobilních aplikacích použijte, prosím, podle aktuálních pravidel Apple:
+Akceptační loga a pravidla pro prezentaci Apple Pay v e-shopu a mobilních aplikacích použijte prosím podle aktuálních pravidel Apple:
 
 * [Marketingová pravidla prezentace metody Apple Pay](https://developer.apple.com/apple-pay/marketing/)
 * [Vývojářská pravidla pro použití Apple Pay tlačítek (Human Interface Guidelines)](https://developer.apple.com/design/human-interface-guidelines/apple-pay/overview/buttons-and-marks/)
@@ -41,11 +41,11 @@ GooglePay používá logo, mark ve formátu platební karty a tlačítko pro pla
 
 [[img/assets/google-pay-logo.png | height=60px]]
 
-Pravidla pro použití loga, označení platební metody a tlačítka pro platbu se liší pro web a Android. Aktuální pravidla najdete na stránkách GooglePay ([pro web](https://developers.google.com/pay/api/web/guides/brand-guidelines) a [pro Android aplikace](https://developers.google.com/pay/api/android/guides/brand-guidelines))
+Pravidla pro použití loga, označení platební metody a tlačítka pro platbu se liší pro web a Android. Aktuální pravidla najdete na stránkách GooglePay ([pro web](https://developers.google.com/pay/api/web/guides/brand-guidelines) a [pro Android aplikace](https://developers.google.com/pay/api/android/guides/brand-guidelines)).
 
-Logo a mark jsou [ke stažení](https://developers.google.com/pay/api/download-assets/Google-Pay-Acceptance.zip) na stránkách GooglePay. Grafiku platebního tlačítka pro vás zajistí GooglePay JavaScript metoda, kterou budete integrovat do e-shopu. Jazykové nastavení tlačítka pak odpovídá nastavení browseru uživatele. 
+Logo a mark jsou [ke stažení](https://developers.google.com/pay/api/download-assets/Google-Pay-Acceptance.zip) na stránkách GooglePay. Grafiku platebního tlačítka pro vás zajistí GooglePay JavaScript metoda, kterou budete integrovat do e-shopu. Jazykové nastavení tlačítka pak odpovídá nastavení prohlížeče uživatele. 
 
-V českém prostředí, prosím, respektujte zejména zákaz skloňování slov "Google" a "Pay", stejně jako zákaz překládání slova "Pay". 
+V českém prostředí respektujte zejména zákaz skloňování slov "Google" a "Pay" a zákaz překládání slova "Pay". 
 -->
 
 # MasterPass
@@ -60,7 +60,7 @@ Základní logo MasterPass je univerzální, pravidla pro zacházení jsou násl
 
 1. minimální velikost 34 px / 12 mm
 1. ochranná zóna je 1/8 výšky loga
-1. velikost loga nesmí být menší, než loga ostatních platebních metod, nabízených obchodníkem
+1. velikost loga nesmí být menší než loga ostatních platebních metod nabízených obchodníkem
 1. "MasterPass" se v češtině neskloňuje
 
 Odkazy na velikostní varianty akceptačního loga MasterPass.
@@ -71,7 +71,7 @@ https://www.mastercard.com/mc_us/wallet/img/en/CZ/mp_acc_046px_gif.gif https://w
 
 Rozhodnete-li se pro přímou integraci MasterPass do e-shopu, budete potřebovat kromě běžného MasterPass loga (jak bylo popsáno výše) ještě platební tlačítko. Po jeho stisku se rozběhne celý MasterPass platební proces v lightboxu tak, jak je popsán v API specifikaci.
 
-Každá jazyková mutace obsahuje odkazy na několik rozměrů tlačítka "Nakupuj s MasterPass" a odkaz na speciálně formátovanou stránku s více informacemi o MasterPass. Tato informační stránka je jazykově specifická. Níže uvádíme odkazy v nejběžnějších jazycích platební brány, hledáte-li další jazyky, najdete je [v tomto dokumentu (externí PDF na stránkách MasterCardu).](https://developer.mastercard.com/media/9e/94/40e007314e72914628fc839658f0Masterpass%20Digital%20Assets%20-%20Buttons%20and%20Learn%20More%20Links.pdf) Odkazovaný dokument obsahuje linky na jazykově specifická tlačítka (protože dříve byl v MasterPass tlačítku text). Aktuálně není nutné linkovat jazykově specifická tlačítka (tj. můžete pro všechny jazyky e-shopu použít tlačítko např. v CZ verzi).
+Každá jazyková mutace obsahuje odkazy na několik rozměrů tlačítka "Nakupuj s MasterPass" a odkaz na speciálně formátovanou stránku s více informacemi o MasterPass. Tato informační stránka je jazykově specifická. Níže uvádíme odkazy v nejběžnějších jazycích platební brány. Hledáte-li další jazyky, najdete je [v tomto dokumentu (externí PDF na stránkách MasterCardu).](https://developer.mastercard.com/media/9e/94/40e007314e72914628fc839658f0Masterpass%20Digital%20Assets%20-%20Buttons%20and%20Learn%20More%20Links.pdf) Odkazovaný dokument obsahuje linky na jazykově specifická tlačítka (protože dříve byl v MasterPass tlačítku text). Aktuálně není nutné linkovat jazykově specifická tlačítka (tj. můžete pro všechny jazyky e-shopu použít tlačítko např. v CZ verzi).
 
 ![nakup-s-masterpass](https://www.mastercard.com/mc_us/wallet/img/cs/CZ/mcpp_wllt_btn_chk_290x068px.png)
 
