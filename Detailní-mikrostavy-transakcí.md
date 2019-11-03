@@ -53,4 +53,4 @@ Pro transakce, u nichž došlo k vratce, rozlišuje platební brána následují
 | statusDetail | popis
 |---|---
 |`refunded.full#mallpay`|provedena plná vratka (jedna nebo více částečných)
-|`refunded.partial#mallpay`|provedena jedna nebo více částečných vratek (nedosažena suma původní transakce)
+|`refunded.partial#mallpay`|provedena částečná vratka (jedna nebo více částečných, přičemž nebyla dosažena suma původní transakce)
