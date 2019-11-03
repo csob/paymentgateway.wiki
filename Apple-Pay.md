@@ -26,7 +26,7 @@ Platby Apple Pay jsou zabezpečené plně v souladu se směrnicí PSD2 a požada
 
 Při zakládání transakce do Apple Pay prosím používejte alespoň popis nákupu, v lepším případě i položkový košík. Apple Pay je hlavním místem interakce zákazníka s platbou, místem, kde dává souhlas s provedením platby. Platební bránu zákazník v průběhu Apple Pay platby neuvidí. Proto není (na rozdíl od běžné karetní platby) posílán na platební bránu nákupní košík.
 
-Pozor! Do Apple Pay a následně na platební bránu je nutné poslat stejnou částku. Důvodem jsou pravidla silné autentizace klienta dle Směrnice PSD2, která vyžaduje autorizaci (tu provádí platební brána) na stejnou (nebo nižší) částku než autentizovanou částku (autentizaci provádí Apple Pay). 
+Pozor! Do Apple Pay a následně na platební bránu je nutné poslat stejnou částku. Důvodem jsou pravidla silné autentizace klienta dle Směrnice PSD2, která vyžaduje autorizaci (tu provádí platební brána) na stejnou (nebo nižší) částku než autentizovanou částku (zde autentizaci provádí Apple Pay). 
 
 ##  Implementace  - Registrace obchodníka pro Apple Pay
 
@@ -46,7 +46,7 @@ Kromě samotné integrace s platební bránou je nutné registrovat se jako obch
 1. U vybrané platební brány kliknout na ikonku "Apple Pay certifikáty" a poté na tlačítko "Nový".
 1. Ve formuláři pro vytvoření žádosti (certificate request) vyplnit následující informace:
     - Common Name (Název certifikátu) - označení (název), které bude uvedeno ve výsledném certifikátu, doporučujeme zadat hodnotu obsahující Merchant ID
-    - Email Address - může odpovídat použitému AppleID, pod kterým je obchodník přihlášený do https://developer.apple.com/
+    - E-mail Address - může odpovídat použitému AppleID, pod kterým je obchodník přihlášený do https://developer.apple.com/
     - Country Name (stát) - ve formátu "2 letter code", např. "CZ"
     - Locality Name (sídlo) - zadejte sídlo (město) obchodníka
     - Organization Name (název organizace) - název obchodníka
@@ -63,21 +63,21 @@ Kromě samotné integrace s platební bránou je nutné registrovat se jako obch
 
 #### Nahrání a aktivace "Apple Pay Payment Processing Certificate" v ČSOB POS Merchant
 
-1. Přihlásit se do ČSOB POS Merchant a přejít do sekce "Platební brány". 
-1. Vyhledat příslušnou platební bránu, pro kterou má být provedeno nahrání "Apple Pay Payment Processing Certificate" do Apple Pay.
-1. U vybrané platební brány kliknout na ikonku "Apple Pay certifikáty", vyhledat v seznamu certifikátů příslušný záznam a provést nahrání souboru s příponou .CER z předchozí části.
+1. Přihlásit se do ČSOB POS Merchant a přejít do sekce "Platební brány"; 
+1. Vyhledat příslušnou platební bránu, pro kterou má být provedeno nahrání "Apple Pay Payment Processing Certificate" do Apple Pay;
+1. U vybrané platební brány kliknout na ikonku "Apple Pay certifikáty", vyhledat v seznamu certifikátů příslušný záznam a provést nahrání souboru s příponou .CER z předchozí části;
 1. Provést aktivaci vybraného certifikátu v ČSOB POS Merchant (vždy může být aktivní pouze jeden certifikát, aktivní certifikát musí odpovídat platnému "aktivnímu" certifikátu evidovanému v rámci https://developer.apple.com/). 
 
-Výše uvedený postup zaručí bezpečné vygenerování klíče, který bude použit na straně platební brány k dešifrování *payloadu* obsahujícícho údaje pro autorizaci Apple Pay transakce. Pouze platební brána jako vlastník klíče bude moct payload dešifrovat a provést autorizaci.
+Výše uvedený postup zaručí bezpečné vygenerování klíče, který bude použit na straně platební brány k dešifrování *payloadu* obsahujícícho údaje pro autorizaci Apple Pay transakce. Pouze platební brána jako vlastník klíče bude moci payload dešifrovat a provést autorizaci.
 
 **Upozornění:** Certifikát má dobu platnosti 25 měsíců, bude jej tedy potřeba před uplynutím doby platnosti nahradit novějším.
 
-#### Ověření domény (integrace Apple Pay na eshopu obchodníka)
+#### Ověření domény (integrace Apple Pay na e-shopu obchodníka)
 
-1. U merchant ID vytvořeného v rámci https://developer.apple.com/ zvolit možnost "Add domain" v části "Apple Pay Payment Processing on the Web"
-1. Zadat doménu odpovídající eshopu obchodníka
-1. Provést download souboru `apple-developer-merchantid-domain-association.txt` a umístit jej do odpovídajícího adresáře `.well-known` v rootu webserveru
-1. Provést verifikaci https://developer.apple.com/ (Apple ověří, že na zadané doméně je přístupný `apple-developer-merchantid-domain-association.txt` soubor a provede ověření jeho konzistence)
+1. U merchant ID vytvořeného v rámci https://developer.apple.com/ zvolit možnost "Add domain" v části "Apple Pay Payment Processing on the Web";
+1. Zadat doménu odpovídající e-shopu obchodníka;
+1. Provést download souboru `apple-developer-merchantid-domain-association.txt` a umístit jej do odpovídajícího adresáře `.well-known` v rootu webserveru;
+1. Provést verifikaci https://developer.apple.com/ (Apple ověří, že na zadané doméně je přístupný `apple-developer-merchantid-domain-association.txt` soubor, a provede ověření jeho konzistence).
 
 **Upozornění:** výše popsané ověření domény, ze které lze platit pomocí Apple Pay, bude nutné periodicky obnovovat, má omezenou platnost.
 
@@ -89,9 +89,9 @@ Níže uvedený postup zaručí bezpečné vygenerování klíče a vystavení k
 ```
  openssl req -new -newkey rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
 ``` 
-2. U merchant ID vytvořeného v předchozí části zvolit možnost "Create Certificate" v části "Apple Pay Merchant Identity Certificate"
-1. Provést upload souboru `merchant_identity.csr` vytvořeného v prvním kroku
-1. Provést download vygenerovaného "Apple Pay Merchant Identity Certificate" (soubor s příponou .CER, v dalším popisu je používán název `merchant_identity.cer`)
+2. U merchant ID vytvořeného v předchozí části zvolit možnost "Create Certificate" v části "Apple Pay Merchant Identity Certificate";
+1. Provést upload souboru `merchant_identity.csr` vytvořeného v prvním kroku;
+1. Provést download vygenerovaného "Apple Pay Merchant Identity Certificate" (soubor s příponou .CER, v dalším popisu je používán název `merchant_identity.cer`);
 1. Soubory `merchant_identity.key` a `merchant_identity.cer` nastaví obchodník v konfiguraci e-shopu tak, aby pomocí nich bylo možné provést https spojení pomocí klientského certifikátu na servery Apple pro získání *Apple Pay Session*, viz dále.
 
 **Upozornění:** Certifikát má dobu platnosti 25 měsíců, bude jej tedy potřeba před uplynutím doby platnosti měnit. "Apple Pay Merchant Identity Certificate" je použitý jen na straně obchodníka, platební brána jej pro *applepay@shop* nepotřebuje a nijak s ním nepracuje.
