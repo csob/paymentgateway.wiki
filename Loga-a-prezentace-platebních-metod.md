@@ -1,4 +1,4 @@
-Na stránku košíku ve vašem e-shopu, případně do popisu platebních metod, doporučujeme umístit loga produktů asociací Visa, MasterCard a DinersClub, které budete prostřednictvím platební brány ČSOB ve vašem obchodě akceptovat. Žádné logo by nemělo být zobrazeno ve větší velikosti, než ostatní loga. Použijete-li PNG ikony, nezvětšujte je, prosím. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů, nebo použijte SVG.
+Na stránku košíku ve vašem e-shopu (případně do popisu platebních metod) umístěte loga platebních metod, které příjímáte. U platebních karet jsou to tzv. akceptační loga (acceptance marks) asociací Visa, MasterCard a DinersClub. Peněženky Apple Pay, MasterPass, platební tlačítka ČSOB / Poštovní spořitelny a Mall Pay mají vlastní loga a pravidla. Obecně platí, že žádné logo by nemělo být zobrazeno ve větší velikosti, než ostatní loga. Použijete-li PNG ikony, nezvětšujte je, prosím. Potřebujete-li konkrétní velikost, vyrobte si ji z vektorových formátů, nebo použijte SVG.
 
 # Platební karty (Visa, MasterCard, DinersClub)
 
@@ -6,7 +6,7 @@ Stáhněte si balík webových ikon ve formátu PNG: [zip](img/assets/Acceptance
 
 Stáhněte si balík ikon ve vektorových formátech: [zip](img/assets/Acceptance_Marks_Vector.zip)
 
-Stáhněte si balík vybraných ikon (pouze MasterCard, Maestro, MasterCard SecureCode, kombinace MasterCard + Visa) jako SVG: [zip](img/assets/Acceptance_Marks_SVG.zip)
+Stáhněte si balík vybraných ikon (pouze MasterCard, Maestro, kombinace MasterCard + Visa, loga ověření pomocí 3D Secure - MasterCard Identity Check a Verified by Visa) jako SVG: [zip](img/assets/Acceptance_Marks_SVG.zip)
 
 **POZOR!** MasterPass i platební tlačítka ČSOB a Poštovní spořitelny mají veškerou grafiku (i akční platební tlačítka pro přímé integrace do e-shopu hostovanou. Níže v popisu najdete způsob, jak na ni odkazovat. 
 
@@ -20,8 +20,19 @@ Balíky ikon obsahují následující loga:
 * kombinace Visa + MasterCard horizontální a vertikální
 
 Obě asociace používají pro bezpečnostní technologii 3d-Secure odlišné komerční názvy, které mají i logo:
-* MasterCard Secure Core
+* MasterCard Identity Check
 * Verified by Visa
+
+# Apple Pay
+
+Akceptační loga a pravidla pro prezentaci Apple Pay v e-shopu a mobilních aplikacích použijte, prosím, podle aktuálních pravidel Apple:
+
+* [Marketingová pravidla prezentace metody Apple Pay](https://developer.apple.com/apple-pay/marketing/)
+* [Vývojářská pravidla pro použití Apple Pay tlačítek (Human Interface Guidelines)](https://developer.apple.com/design/human-interface-guidelines/apple-pay/overview/buttons-and-marks/)
+
+# Mall Pay
+
+Pravidla pro prezentaci platební metody Mall Pay a loga Mall Pay naleznete [jako PDF zde](img/assets/mallpay/20190917_mallpay_checkout_prezentace.pdf). Logo Mall Pay je k dispozici [ve formátu SVG](img/assets/mallpay/mallpay-logos-checkout.zip).
 
 <!--
 # GooglePay
@@ -30,9 +41,9 @@ GooglePay používá logo, mark ve formátu platební karty a tlačítko pro pla
 
 [[img/assets/google-pay-logo.png | height=60px]]
 
-Pravidla pro použití loga, označení platební metody a tlačítka pro platbu se líší pro web a Android. Aktuální pravidla najdete na stránkách GooglePay ([pro web](https://developers.google.com/pay/api/web/guides/brand-guidelines) a [pro Android aplikace](https://developers.google.com/pay/api/android/guides/brand-guidelines))
+Pravidla pro použití loga, označení platební metody a tlačítka pro platbu se liší pro web a Android. Aktuální pravidla najdete na stránkách GooglePay ([pro web](https://developers.google.com/pay/api/web/guides/brand-guidelines) a [pro Android aplikace](https://developers.google.com/pay/api/android/guides/brand-guidelines))
 
-Logo a mark jsou [ke stažení](https://developers.google.com/pay/api/download-assets/Google-Pay-Acceptance.zip) na stránkách GooglePay. Grafiku platebního tlačíka pro vás zajistí GooglePay JavaScript metoda, kterou budete integrovat do e-shopu. Jazykové nastavení tlačítka pak odpovídá nastavení browseru uživatele. 
+Logo a mark jsou [ke stažení](https://developers.google.com/pay/api/download-assets/Google-Pay-Acceptance.zip) na stránkách GooglePay. Grafiku platebního tlačítka pro vás zajistí GooglePay JavaScript metoda, kterou budete integrovat do e-shopu. Jazykové nastavení tlačítka pak odpovídá nastavení browseru uživatele. 
 
 V českém prostředí, prosím, respektujte zejména zákaz skloňování slov "Google" a "Pay", stejně jako zákaz překládání slova "Pay". 
 -->
@@ -91,10 +102,6 @@ https://www.mastercard.com/mc_us/wallet/learnmore/en/CZ/
 ### Němčina - více informací o MasterPass
 
 https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
-
-# Mall Pay
-
-Pravidla pro prezentaci platební metody Mall Pay a loga Mall Pay naleznete [jako PDF zde](img/assets/mallpay/20190917_mallpay_checkout_prezentace.pdf). Logo Mall Pay je k dispozici [ve formátu SVG](img/assets/mallpay/mallpay-logos-checkout.zip).
 
 # Platební tlačítka ČSOB a Poštovní spořitelny
 
