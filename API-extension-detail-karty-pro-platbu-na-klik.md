@@ -1,12 +1,12 @@
 Maskované číslo karty + expirace pro prvotní transakce platby na klik
 ===
 
-Toto [rozšíření (extension)](extension-koncept-rozsireni) předává v operaci `payment/status` nové údaje o prvotní transakci u platby na klik (u tzv. šablony pro platby na klik). Pokud je prvotní platba autorizována, předává se obchodníkovi maskované číslo použité platební karty a její expirace. 
+Toto [rozšíření (extension)](koncept-API-rozšíření) předává v operaci `payment/status` nové údaje o prvotní transakci u platby na klik (u tzv. šablony pro platby na klik). Pokud je prvotní platba autorizována, předává se obchodníkovi maskované číslo použité platební karty a její expirace. 
 
 Obchodník musí mít tuto funkcionalitu na platební bráně povolenou.
 
 
-Funkčnost extension v eAPI 1.6
+Funkčnost extension v eAPI 1.6 a vyšším
 ---
 
 #### Rozšíření parametrů odpovědi operace payment/status
