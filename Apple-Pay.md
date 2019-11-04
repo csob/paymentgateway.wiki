@@ -14,7 +14,9 @@ Apple Pay platba je běžnou karetní platbou ze všech hledisek s výjimkou kli
 
 Z platby Apple Pay není možné založit OneClick šablonu. Důvodem je bezpečnostní princip Apple Pay a tzv. karetní tokenizace. V iPhonu, nebo v Apple Watch není uloženo číslo karty zákazníka, ale tzv. token. Ten sice "vypadá" jako běžné číslo karty, ale v průběhu autorizace transakce je překládán na původní číslo karty a v ten okamžik je kontrolováno, zda transakce pochází ze zařízení, pro které byl token vytvořen. Proto není možné uložit token na platební bráně a použít pro opakované transakce. 
 
-###  Poplatky
+###  Podmínky použití a poplatky
+
+Při použití Apple Pay v e-shopu, nebo v mobilní aplikaci, je nutné dodržet [podmínky Apple pro Apple Pay](https://developer.apple.com/apple-pay/acceptable-use-guidelines-for-websites/). Kromě omezení přijímání plateb pro ilegální aktivity věnujte, prosím, pozornost zejména omezení vztahujícímu se na prodej cigaret a tabáku a dobíjení elektronických peněženek. Z pohledu UX implementace je nutné dodržet pravidlo nastavení Apple Pay jako výchozí platební metody v případě, že prvním voláním Apple Pay API zjistíte, že uživatel má v Apple Pay aktivní kartu.
 
 Pro obchodníky je Apple Pay zdarma. Apple sice na placení vydělává, ale poplatky si vybírá od vydavatelů karet.
 
