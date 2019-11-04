@@ -116,4 +116,4 @@ Aktuální certifikát je možné nalézt na https://api.platebnibrana.csob.cz
 Transakce platebním tlačítkem má jedno specifikum v životním cyklu - autorizovaná transakce se okamžitě dostane do stavu 8. Je možné, že váš e-shop vyhodnocuje jako "zaplaceno" pouze stavy 4 a 7. Je tedy nutné provést drobný zásah do integrace v e-shopu.
 
 ## Vygenerovaný klíč nelze automaticky stáhnout v Safari prohlížeči
-Místo stažení se vygenerovaný klíč v [keygen aplikaci](https://platebnibrana.csob.cz/keygen/) v prolížeči Safari pouze zobrazí na stránce. Toto chování je dáno omezením v použité [js knihovně](https://github.com/eligrey/FileSaver.js). Než bude toto chování opraveno v novější verzi prohlížeče, doporučujeme manuálně uložit pomocí ⌘+S.
+Místo stažení se vygenerovaný klíč v [keygen aplikaci](https://platebnibrana.csob.cz/keygen/) se ve starších verzích prolížeče Safari pouze zobrazí na stránce. Pokud nemůžete aktualizovat na novější verzi Safari, doporučujeme manuálně uložit pomocí ⌘+S.
