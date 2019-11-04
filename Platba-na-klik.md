@@ -10,7 +10,7 @@ První (registrační) transakce probíhá velice podobně jako běžná platba 
 
 Registrační transakci pro Platbu na klik bohužel také není možné provést peněženkou MasterPass, ani pomocí Apple Pay. Zákazník musí kartu zadat na bráně a transakce musí být autorizována.
 
-## Následné transakce Na klik bez zadávání čísla karty
+## Následné transakce Na klik (již bez zadávání čísla karty)
 
 Následné transakce, které jsou již z pohledu klienta "Na klik" (nemusí zadávat karetní údaje, případně se platba děje bez jeho přítomnosti v e-shopu), jsou prováděny na pozadí, aniž by klient odcházel z e-shopu na platební bránu. Klient po celou dobu vidí pouze "točící se kolečko" v e-shopu. Transakce je potvrzena (zaplacena) nebo zamítnuta a tím končí. Výsledek platby se klient dozví v e-shopu.
 
@@ -43,11 +43,15 @@ Celý proces obsahuje nejprve zpracování klasické platby, kterou je platba na
 - obchodník pošle při založení platby v rámci operace `payment/init` v parametru `payOperation` hodnotu `oneclickPayment` (platba je na bráně označena jako *šablona pro platby*)
 - platba dále probíhá klasickým způsobem, tzn. plátce je z eshopu obchodníka přesměrován na platební bránu pomocí operace `payment/process`, na platební bráně zadá potřebné údaje pro vlastní platbu (číslo karty, expiraci a CVC kód), po dokončení autorizace  je plátce přesměrován z platební brány zpět na eshop.
 
-Platbu na klik provede obchodník následovně:
+### Platbu na klik provede obchodník následovně:
 
 - obchodník volá na eAPI nejprve operaci `oneclick/init`. V parametrech odkazuje na dříve provedenou platbu, která byla označena jako *šablona pro platby*, tato platba musí být úspěšně autorizována.
 - v rámci operace `oneclick/init` se nejprve ověří vstupní parametry, transakci se přidělí unikátní `payId`, které se vrátí v odpovědi zpět obchodníkovi 
 - pro spuštění vlastní autorizace volá obchodník na eAPI operaci `oneclick/start`. Jako jeden ze vstupních parametrů předává payId platby na klik přidělené v předchozím kroku. Platební brána provede načtení potřebných údajů z dříve provedené platby včetně čísla karty a expirace a požadavek se posílá do autorizace.
 - výsledek autorizace obchodník ověří pomocí volání `payment/status`
 
-Kromě výše uvedených operací může obchodník pomocí operace `oneclick/echo` ověřit, v jakém stavu se nachází *šablona pro platbu*. Tato operace může být provolána např. před vlastním založením oneclick platby, další možné použití je provolání `oneclick/echo` před zobrazením *platebních karet pro oneclick* pro daného zákazníka (např. v rámci jeho zákaznického účtu v eshopu).
+### Ověření stavu šablony pro platbu
+
+Kromě výše uvedených operací může obchodník pomocí operace `oneclick/echo` ověřit, v jakém stavu se nachází *šablona pro platbu*. Pomocí této operace se můžete ještě před nabídnutím platby Na klik ujistit, že šablonu je možné použít. Pokud není šablona použitelná, platbu Na klik nenabízejte. Vysvětlete zákazníkovi, že platba dříve uloženou kartou již není možná a nabídněte uložení karty nové. Zabráníte tak zbytečnému odmítnutí platby a zvyšujete pravděpodobnost, že si zákazník uloží novou kartu.
+
+Druhým příkladem použití je zjištění stavu šablony při zobrazování uložených karet v zákaznickém účtu. Podle výsledku volání `oneclick/echo` můžete ve zobrazení graficky odlišovat aktivní a neaktivní šablony. U neaktivních lze případně nabízet výměnu za jinou kartu pomocí korunové registrační transakce.
