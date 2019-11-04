@@ -13,8 +13,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 - [27.2.2017] doplněna poznámka k podepisování EET rozšíření (formátování částky)
 
 
-Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3]
-(http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
+Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3](http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
 
 | XML jméno (dokumentace EET) | Popis | Parametr v EET rozíření
 |---|---|---
