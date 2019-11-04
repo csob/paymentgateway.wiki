@@ -1,7 +1,7 @@
 Datum vytvoření, autorizace a zúčtování transakce
 ===
 
-Toto [rozšíření (extension)](extensions-koncept-rozsireni) předává v operaci `payment/status` údaje o datumu a času vytvoření transakce, její autorizaci a zúčtování. 
+Toto [rozšíření (extension)](koncept-API-rozšíření) předává v operaci `payment/status` údaje o datumu a času vytvoření transakce, její autorizaci a zúčtování. 
 
 Obchodník musí mít tuto funkcionalitu na platební bráně povolenou.
 
