@@ -1,9 +1,6 @@
 ### 3D Secure
 standard asociací Visa a MasterCard, vystupující pod komerčními názvy MasterCard SecureCode a Verified by Visa. Zajištuje vyšší bezpečnost online plateb kartami. 
 
-### 3D Secure na straně vydavatele karty
-Ověření platby u vydavatele karty, probíhá po přesměrování z platební brány na webové stránky vydavatele karty. Samotné ověření probíhá v prostředí České republiky nejčastěji formou zadání SMS kódu, zaslaného na kontaktní telefon držitele karty. Může ale probíhat i jinými způsoby. Ne všechny karty podporují 3D Secure na straně vydavatele - nicméně rozdíly ve zpracování transakcí pro obchodníka plně řeší platební brána a zpracování platby je z pohledu obchodníka shodné. 
-
 ### 3D Secure
 Zabezpečení transakce pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. zasláním SMS na mobilní telefon zákazníka nebo biometricky pomocí mobilní aplikace.
 
@@ -62,7 +59,7 @@ Při výběru zaplacení objednávky kartou vzniká přesměrováním plátce na
 viz transakce
 
 ### Vydavatel karty
-Banka nebo jiná finanční instituce, která vede účet držitele karty, zajištuje zúčtování transakcí a během transakce provádí ověření držitele karty v rámci 3D Secure na straně vydavatele.
+Banka nebo jiná finanční instituce, která vede účet držitele karty, zajištuje zúčtování transakcí a během transakce provádí ověření držitele karty pomocí technologie 3D Secure.
 
 ### Zákazník e-shopu
 viz plátce
