@@ -13,7 +13,7 @@
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.8/oneclick/echo```
 
-Operace ověří stav šablony pro platby na klik. Tato operace může být provolána např. před vlastním založením oneclick platby, další možné použití je provolání `oneclick/echo` před zobrazením *platebních karet pro oneclick platby* pro daného zákazníka (např. v rámci jeho zákaznického účtu v eshopu).
+Operace ověří stav šablony pro platby na klik. Zjištění stavu šablony doporučujeme použít před nabídnutím platby Na klik v košíku, případně při zobrazení uložených karet v zákaznickém účtu ([více informací v obecném popisu funkce platby Na klik](Platba-na-klik#ověření-stavu-šablony-pro-platbu)). Pro ověření stavu šablony použijte tuto operaci, nevolejte stav prvotní (registrační) transakce.
 
 | Položka | Typ | Popis
 |---|---|---
