@@ -67,18 +67,18 @@ Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat 
 
 ### Storno, vratky & reklamace - Best Practices
 
-**Co když zákazník žádá storno objednávky nebo storno položky.** Zákazníci mají samozřejmě možnost stornovat položky z objednávky, stejně jako obchodník, pokud se stane, že nějaké zboží nemá skladem. Obchodník by tuto informaci měl předat přes platební bránu ČSOB do Mall Pay, jedině před momentem expedice (v případě storna položky). Obchodník pak technicky volá storno na objednávku. Při „částečném vyskladnění“ obchodník předává informaci, které položky expedoval nebo doručil.
+**Zákazník žádá storno objednávky nebo storno položky:** Zákazníci mají samozřejmě možnost stornovat položky z objednávky, stejně jako obchodník, pokud se stane, že nějaké zboží není skladem. Obchodník by tuto informaci měl předat přes platební bránu ČSOB do Mall Pay, jedině před momentem expedice (v případě storna položky). Obchodník pak technicky volá storno na objednávku. Při „částečném vyskladnění“ obchodník předává informaci, které položky expedoval nebo doručil.
 
-**Zákazník zboží vracel, ale objednávku už hradil na Mall Pay.** Tato situace může nastat, jakmile nám ale obchodník předá informaci o vrácení a finančně se s Mall Pay vyrovná, pak na objednávce z pohledu zákazníka vzniká přeplatek. Zákaznické centrum služby Mall Pay kontaktuje zákazníka s touto informací, vyžádá si od něj číslo účtu a finanční oddělení Mall Pay platbu posílá zpět zákazníkovi.
+**Zákazník zboží vracel, ale objednávku už hradil na Mall Pay:** Tato situace může nastat, jakmile nám ale obchodník předá informaci o vrácení a finančně se s Mall Pay vyrovná, pak na objednávce z pohledu zákazníka vzniká přeplatek. Zákaznické centrum služby Mall Pay kontaktuje zákazníka s touto informací, vyžádá si od něj číslo účtu a finanční oddělení Mall Pay platbu posílá zpět zákazníkovi.
 
-**Zákazník si zásilku nepřevzal.** V případě, že si zboží zákazník nevyzvedne, zásilka by se měla vrátit zpět do e-shopu, který považuje věc za standardní vrácení. Jelikož za Mall Pay odchází transakční komunikace na zákazníka s připomínkou o blížícím se datu splatnosti, zákazník zpravidla kontaktuje Mall Pay s touto informací. Mall Pay si skutečnost ověří s obchodníkem a objednávku interně upraví tak, aby zákazníkovi už komunikace neodcházela, následně čeká na potvrzení informace o Vrácení a finančním vyrovnání mezi Mall Pay a obchodníkem.
+**Zákazník si zásilku nepřevzal:** V případě, že si zboží zákazník nevyzvedne, zásilka by se měla vrátit zpět do e-shopu, který považuje věc za standardní vrácení. Jelikož za Mall Pay odchází transakční komunikace na zákazníka s připomínkou o blížícím se datu splatnosti, zákazník zpravidla kontaktuje Mall Pay s touto informací. Mall Pay si skutečnost ověří s obchodníkem a objednávku interně upraví tak, aby zákazníkovi už komunikace neodcházela, následně čeká na potvrzení informace o Vrácení a finančním vyrovnání mezi Mall Pay a obchodníkem.
 
 ## Vyúčtování provize
 
-* Jednou měsíčně fakturuje Mall Pay e-shopu poplatek za využití služby, který je počítán jako % z objemu plateb
-* Poplatek je domluven individuálně s obchodníkem a zanesen do ACQ Smlouvy o akceptaci platebních karet a dalších platebních metod
+* Jednou měsíčně fakturuje Mall Pay e-shopu poplatek za využití služby, který je počítán jako % z objemu plateb.
+* Poplatek je domluven individuálně s obchodníkem a zanesen do ACQ Smlouvy o akceptaci platebních karet a dalších platebních metod.
 
-* Rozdíl mezi účtováním za využití služby Mall Pay a za využití platební brány je ten, že platební brána si poplatky z karetních transakcí a dalších operací, strhává automaticky a na účet obchodníka připisuje čistou částku bez poplatků. Poplatek za využití služby Mall Pay je obchodníkem hrazen až na základě vystavené faktury společnosti Mall Pay, tedy běžným příkazem k úhradě
+* Rozdíl mezi účtováním za využití služby Mall Pay a za využití platební brány je ten, že platební brána si poplatky z karetních transakcí a dalších operací strhává automaticky a na účet obchodníka připisuje čistou částku bez poplatků. Poplatek za využití služby Mall Pay je obchodníkem hrazen až na základě vystavené faktury společnosti Mall Pay, tedy běžným příkazem k úhradě.
 * Fakturu zašleme na Vámi zadaný kontakt (zpravidla finanční oddělení Vaší společnosti)
 
 ## Doklady a další náležitosti	
