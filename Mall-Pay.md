@@ -15,12 +15,15 @@ Zákazník přebírá nákup dle zvoleného typu dopravy (na poště, od dopravc
 ## User Experience
 
 **První objednávka s Mall Pay**  
+
 Zákazník může mít pouze jednu nezaplacenou objednávku. Splatnost objednávky je vždy 16 nebo 14 dní od odeslání/doručení zboží. Zákazníkovi datum splatnosti a platební instrukce průběžně komunikujeme. 
 
 **Druhá a další objednávky s Mall Pay** 
+
 Zákazník může mít libovolný počet objednávek do výše svého přiděleného nákupního limitu. Splatnost objednávky je vždy 16 nebo 14 dní od odeslání/doručení zboží. Platit je možné za všechny objednávky pod jedním variabilním symbolem. Lhůta pro vrácení zboží zůstává zákonem daných 14 dní od doručení zboží.
 
 **Klientská nákupní zóna Mall Pay** 
+
 Už při prvním využití služby Mall Pay zákazník získá přístup do zabezpečeného prostředí, kde má přehled o veškerých svých objednávkách, při kterých si jako platební metodu zvolil Mall Pay. Zákazník si může založit Mall Pay účet zdarma zadáním svého jména, příjmení, e-mailu a telefonního čísla na registrační stránce. Na zadaný e-mail přijde po registraci odkaz na dokončení registrace, kde si zákazník zvolí své přístupové heslo do Mall Pay účtu. E-mailová adresa slouží ke komunikaci se zákazníkem, a také jako přihlašovací jméno. Telefonní číslo slouží k autorizaci nákupů a ke komunikaci se zákazníkem. Pro vstup do zabezpečené Klientské zóny si zvolí zákazník své tajné a specifické heslo, verifikuje své tel. číslo, pokud ho neznáme z předchozí objednávky.
 
 ### Self-care zóna umožňuje zákazníkovi vidět
