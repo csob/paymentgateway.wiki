@@ -3,7 +3,7 @@
 Platba Mall Pay je bezpečná platba pro zákazníka, navíc zcela zdarma. Nahrazuje dobírku a pomáhá odstraňovat obavy zákazníků z online nákupů. 
 Zákazník si metodu vybírá v košíku na e-shopu mezi ostatními platebními metodami. Mall Pay může být zobrazen i dříve, např. na produktovém detailu.
 Zákazník si tedy volí platbu Mall Pay, spustí se automatické a pro zákazníka neviditelné ověření jeho bonity. V případě zamítnutí je mu okamžitě nabídnuta jiná platební metoda, se kterou objednávku může dokončit. V naprosté většině případů je ale jeho žádost schválena a on přechází do prostředí Mall Pay, kde objednávku dokončí. Zákazník nijak nepřijde do kontaktu s platební bránou, která v tomto případě pouze zajišťuje výměnu informací mezi obchodníkem a Mall Pay. Brána zajišťuje jen samotný settlement platby důležitý pro obchodníka.
-Zákazník přebírá nákup dle zvoleného typu dopravy (na poště, od dopravce), do 14 dní pak hradí objednávku v zákaznické zóně Mall Pay. Platbu je možné provést převodem, kartou, platebním tlačítkem.
+Zákazník přebírá nákup dle zvoleného typu dopravy (na poště, od dopravce), do 14 dnů pak hradí objednávku v zákaznické zóně Mall Pay. Platbu je možné provést převodem, kartou či platebním tlačítkem.
 
 ## Obecné podmínky platby Mall Pay
 
@@ -14,56 +14,56 @@ Zákazník přebírá nákup dle zvoleného typu dopravy (na poště, od dopravc
 
 ## User Experience
 
-**První objednávka s Mall Pay:** Zákazník může mít pouze jednu nezaplacenou objednávku. Splatnost objednávky je vždy 16 nebo 14 dní od odeslání/doručení zboží. Zákazníkovi datum splatnosti a platební instrukce průběžně komunikujeme. 
+**První objednávka s Mall Pay:** Zákazník může mít pouze jednu nezaplacenou objednávku. Splatnost objednávky je vždy 16 nebo 14 dní od odeslání/doručení zboží. Zákazníkovi datum splatnosti a platební instrukce průběžně sdělujeme. 
 
 **Druhá a další objednávky s Mall Pay:** Zákazník může mít libovolný počet objednávek do výše svého přiděleného nákupního limitu. Splatnost objednávky je vždy 16 nebo 14 dní od odeslání/doručení zboží. Platit je možné za všechny objednávky pod jedním variabilním symbolem. Lhůta pro vrácení zboží zůstává zákonem daných 14 dní od doručení zboží.
 
 **Klientská nákupní zóna Mall Pay:** Už při prvním využití služby Mall Pay zákazník získá přístup do zabezpečeného prostředí, kde má přehled o veškerých svých objednávkách, při kterých si jako platební metodu zvolil Mall Pay. Zákazník si může založit Mall Pay účet zdarma zadáním svého jména, příjmení, e-mailu a telefonního čísla na registrační stránce. Na zadaný e-mail přijde po registraci odkaz na dokončení registrace, kde si zákazník zvolí své přístupové heslo do Mall Pay účtu. E-mailová adresa slouží ke komunikaci se zákazníkem, a také jako přihlašovací jméno. Telefonní číslo slouží k autorizaci nákupů a ke komunikaci se zákazníkem. Pro vstup do zabezpečené Klientské zóny si zvolí zákazník své tajné a specifické heslo, verifikuje své tel. číslo, pokud ho neznáme z předchozí objednávky.
 
-### Self-care zóna umožňuje zákazníkovi vidět
+### Self-care zóna umožňuje zákazníkovi vidět:
 
 * přehled Mall Pay plateb/objednávek (detail produktu, informace)
 * finanční hodnotu objednávek
 * termíny splatnosti, platební instrukce
-* osobní údaje (email, telefon, nacionále, fakturační nebo doručovací adresy)
+* osobní údaje (e-mail, telefon, nacionále, fakturační nebo doručovací adresy)
 * aktuálně odsouhlasené a platné VOP
-* různé marketingové akce včetně refferal programu a Odměn (sbírání bodů za nákupy)
+* různé marketingové akce včetně refferal programu a odměn (sbírání bodů za nákupy)
 
 
-# Proč je Mall Pay zajímavá platební metoda pro Váš e-shop?
+# Proč je Mall Pay zajímavá platební metoda pro váš e-shop?
 
-Platební metoda Mall Pay umožňuje obchodníkům prodat zboží i nerozhodnutým zákazníkům bez rizika za případné pozdější neuhrazení zboží. Toto riziko na sebe bere Mall Pay formou postoupení pohledávky od obchodníka. Obchodník umožní platbu metodou Mall Pay na svých webových stránkách. Pokud ji zákazník využije a je schválen na straně Mall Pay, je pak obchodníkovi připsána platba do dvou pracovních dní od obdržení informace o odeslání nebo doručení. Případné reklamace nebo vrácení zboží je pak řešeno standardním způsobem jako u ostatních nákupů a platebních metod.
+Platební metoda Mall Pay umožňuje obchodníkům prodat zboží i nerozhodnutým zákazníkům bez rizika za případné pozdější neuhrazení zboží. Toto riziko na sebe bere Mall Pay formou postoupení pohledávky od obchodníka. Obchodník umožní platbu metodou Mall Pay na svých webových stránkách. Pokud ji zákazník využije a je schválen na straně Mall Pay, je pak obchodníkovi připsána platba do dvou pracovních dnů od obdržení informace o odeslání nebo doručení. Případné reklamace nebo vrácení zboží je pak řešeno standardním způsobem jako u ostatních nákupů a platebních metod.
 Další výhodou této platební metody je její začlenění vedle ostatní platební metody z pohledu integrace a následného vypořádání. Pro komunikaci a předávání stavů je použito standardní eAPI platební brány. Úhrady transakcí vám pošleme na bankovní účet stejně jako například karetní platby, výpisy mají stejný formát i datovou strukturu. I díky tomu můžete Mall Pay jednoduše integrovat do finančních procesů v e-shopu. 
 
 # Finanční principy platební metody Mall Pay
 
 ## Odkup pohledávky
 
-* Pohledávka je uzavřená Kupní smlouva mezi Obchodníkem a zákazníkem
-* E-shop může postupovat na Mall Pay Pohledávku z každé uzavřené Kupní smlouvy, kterou Mall Pay schválí
-* Schválení pohledávky ze strany Mall Pay je příslib budoucí platby vůči Obchodníkovi, pokud dojde k oznámení logistického stavu objednávky
-* Pohledávky jsou propláceny Obchodníkovi v rámci denního vyúčtování od platební brány ČSOB, Mall Pay zahrnuje do vyúčtování pohledávky 2 pracovní dny po oznámení logistického stavu objednávky (expedice nebo doručení objednávky)
-* Pohledávka je proplácena celá, tj. včetně dopravy, doplňkových služeb, případně slev a poukazů, obchodníkovi je tedy částka za objednávku splacena v plné výši
-* Mall Pay garantuje proplacení pohledávek a bere na sebe riziko jejich nezaplacení zákazníkem
+* Pohledávka je uzavřená Kupní smlouva mezi Obchodníkem a Zákazníkem;
+* E-shop může postupovat na Mall Pay Pohledávku z každé uzavřené Kupní smlouvy, kterou Mall Pay schválí;
+* Schválení pohledávky ze strany Mall Pay je příslib budoucí platby vůči Obchodníkovi, pokud dojde k oznámení logistického stavu objednávky;
+* Pohledávky jsou propláceny Obchodníkovi v rámci denního vyúčtování od platební brány ČSOB, Mall Pay zahrnuje do vyúčtování pohledávky 2 pracovní dny po oznámení logistického stavu objednávky (expedice nebo doručení objednávky);
+* Pohledávka je proplácena celá, tj. včetně dopravy, doplňkových služeb, případně slev a poukazů, obchodníkovi je tedy částka za objednávku splacena v plné výši;
+* Mall Pay garantuje proplacení pohledávek a bere na sebe riziko jejich nezaplacení zákazníkem.
 
 ### Nastavení zahrnutí do vyúčtování dle logistických stavů 
 
-Logistické stavy jsou pro platbu Mall Pay momentem, kdy postoupené pohledávky zahrnuje do vyúčtování. Logistickým stavem rozumíme moment expedice (moment, kdy nákup/zásilka odchází ze skladu obchodníku nebo moment, kdy dochází k předání zásilky dopravci) nebo moment doručení zásilky zákazníkovi. Předávání logistické informace je ukotvena ve smluvním nastavení. Obchodník se tak tímto zavazuje, že tuto informaci bude přes platební bránu předávat do Mall Pay.
+Logistické stavy jsou pro platbu Mall Pay momentem, kdy postoupené pohledávky zahrnuje do vyúčtování. Logistickým stavem rozumíme moment expedice (moment, kdy nákup/zásilka odchází ze skladu obchodníka, nebo moment, kdy dochází k předání zásilky dopravci) nebo moment doručení zásilky zákazníkovi. Předávání logistické informace je ukotveno ve smluvním nastavení. Obchodník se tak tímto zavazuje, že tuto informaci bude přes platební bránu předávat do Mall Pay.
 
 ### Doporučení pro vztah vyúčtování a postupování pohledávek
 
-Pro většinu obchodníků je složité sdílet tracking zásilek od svých dopravců, proto si naši stávající partneři volí logistický stav na moment expedice (stav Odesláno). Pokud ale obchodník umí předat logistický stav Doručeno, (předání zásilky zákazníkovi, ať už přes výdejní místo nebo napřímo od dopravce), je tento stav přívětivější.
+Pro většinu obchodníků je složité sdílet tracking zásilek od svých dopravců, proto si naši stávající partneři volí logistický stav na moment expedice (stav Odesláno). Pokud ale obchodník umí předat logistický stav Doručeno (předání zásilky zákazníkovi, ať už přes výdejní místo nebo napřímo od dopravce), je tento stav přívětivější.
 
-Moment doručení a následně postoupení pohledávky od obchodníku je přívětivý především ze zákaznického pohledu. Lze se tak vyhnout zákaznickým negativním user experience jako například nevyzvednutí zásilky nebo stornu objednávky, i když už byla zásilka expedovaná. Pokud takové situace totiž nastanou a moment fakturace je nastaven na expedici ze skladu, Mall Pay odkupuje pohledávku a obchodník se pak musí následně finančně vypořádat s Mall Pay. 
+Moment doručení a následně postoupení pohledávky od obchodníka je přívětivý především ze zákaznického pohledu. Lze se tak vyhnout zákaznickým negativním zušenostem, jako jsou například nevyzvednutí zásilky nebo storno objednávky, i když už byla zásilka expedovaná. Pokud takové situace totiž nastanou a moment fakturace je nastaven na expedici ze skladu, Mall Pay odkupuje pohledávku a obchodník se pak musí následně finančně vypořádat s Mall Pay. 
 
 ## Vratky a reklamace
 
 Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat přes funkcionalitu [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) platební brány. Vypořádání vratek se zpracovává na úrovni denního vyúčtování platební brány:
-* U nevyzvednutých, vrácených nebo reklamovaných objednávkách obchodník neodesílá peníze, ale ponižuje se proplacená částka za přijaté platby v rámci denního vyúčtování
-* Finanční prostředky v rámci [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) transakce mohou být ponížené o poštovné, balné a jiné - tj. vratka může být částečná a vracená částka se nemusí rovnat celkové částce transakce (výši pohledávky)
-* Platební brána ČSOB o této skutečnosti informuje Mall Pay
-* V případě Mall Pay platby nesmí e-shop nikdy vrátit finanční prostředky zákazníkovi
-* Pokud e-shop nevyužívá funkcionalitu Refund, pak vratky, reklamace a nevyzvednuté zásilky řeší manuálním procesem přes admin POS Merchant 
+* U nevyzvednutých, vrácených nebo reklamovaných objednávek obchodník neodesílá peníze, ale ponižuje se proplacená částka za přijaté platby v rámci denního vyúčtování;
+* Finanční prostředky v rámci [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) transakce mohou být ponížené o poštovné, balné a jiné - tj. vratka může být částečná a vracená částka se nemusí rovnat celkové částce transakce (výši pohledávky);
+* Platební brána ČSOB o této skutečnosti informuje Mall Pay;
+* V případě Mall Pay platby nesmí e-shop nikdy vrátit finanční prostředky zákazníkovi;
+* Pokud e-shop nevyužívá funkcionalitu Refund, pak vratky, reklamace a nevyzvednuté zásilky řeší manuálním procesem přes admin POS Merchant. 
 
 ### Storno, vratky & reklamace - Best Practices
 
