@@ -83,8 +83,8 @@ Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat 
 
 ## Doklady a další náležitosti	
 * Zákazník dostává od e-shopu fakturu za zboží, kopii faktury může e-shop manuálně předávat do administrativního rozhraní Mall Pay;
-* Zákazník hradí za objednávky pod VS, který mu sděluje Mall Pay (transakční e-maily), informace k úhradě najde přímo ve svém zákaznickém účtu v Mall Pay;
-* V případě, že zákazník objednávku nebo její část vrací (odstupuje od kupní smlouvy do 14 dní) nebo reklamuje, pak e-shop vystavuje tzv. Dobropis (účetní doklad oproti původní faktuře)
+* Zákazník hradí objednávky pod VS, který mu sděluje Mall Pay (transakční e-maily), informace k úhradě najde přímo ve svém zákaznickém účtu v Mall Pay;
+* V případě, že zákazník objednávku nebo její část vrací (odstupuje od kupní smlouvy do 14 dní) nebo reklamuje, pak e-shop vystavuje tzv. Dobropis (účetní doklad oproti původní faktuře).
 
 ### Náležitosti faktury
 
@@ -101,9 +101,9 @@ a) Na dokladu je vyznačeno:
 Způsob platby: Mall Pay
 Včetně poznámky: Pohledávka byla postoupena společnosti Mall Pay s.r.o.
 Bankovní spojení: účet Obchodníka
-Dobropis se vystavuje na jméno zákazníka (jako jméno zákazníka na faktuře)
+Dobropis se vystavuje na jméno zákazníka (stejné jako jméno zákazníka na faktuře).
 
-b) Dobropis by měl být doručen zákazníkovi (zpravidla přes e-mail, pokud vratku doručil dopravce přímo na sklad) nebo vydán osobně (pokud zákazník vrací či reklamuje zboží přímo na výdejně). Stejný dobropis je potřeba  doručit i do Mall Pay (lze řešit přes email finance@mallpay.cz nebo ručním nahráním do adminu Mall Pay)
+b) Dobropis by měl být doručen zákazníkovi elektronicky (zpravidla přes e-mail, pokud vratku doručil dopravce přímo na sklad), nebo vydán osobně (pokud zákazník vrací či reklamuje zboží přímo na výdejně). Stejný dobropis je potřeba  doručit i do Mall Pay (což lze řešit přes e-mail finance@mallpay.cz nebo ručním nahráním do adminu Mall Pay).
 
 # Detailní popis procesu zpracování objednávky a přechody stavů žádosti
 
@@ -116,10 +116,10 @@ Pre-check odfiltruje například zákazníky, kteří jsou na blacklistu v Mall 
 ## Zpracování žádosti 
 
 Zákazník prochází Mall Pay procesem schvalování v prostředí Mall Pay. Obchodník čeká na výsledek, _**transakce je stále ve stavu 2 - "Platba probíhá"**_. Výsledkem zpracování Žádosti je její schválení nebo zamítnutí systémem Mall Pay.
-Délka na vyhodnocení žádosti je standardně nastavena v parametrizaci platební metody Mall Pay. Timeout pro možnost dokončení žádosti je nastaven na 12 hodin, tedy po tuto dobu je zákazník schopen se do objednávky vrátit, například pokud mu chybí doplnit nějaké údaje nebo nechce dokončit žádost na mobilu. Obchodník může tuto lhůtu v případě potřeby zkrátit v initu transakce. (typicky u rychloobrátkového zboží – potraviny). 
-Většina zákazníků dokončí žádost v řadu desítek sekund, objednávku pouze autorizují SMS kódem, který zasílá Mall Pay.
+Délka na vyhodnocení žádosti je standardně nastavena v parametrizaci platební metody Mall Pay. Timeout pro možnost dokončení žádosti je nastaven na 12 hodin, tedy po tuto dobu je zákazník schopen se do objednávky vrátit, například pokud mu chybí doplnit nějaké údaje nebo nechce dokončit žádost na mobilu. Obchodník může tuto lhůtu v případě potřeby zkrátit v initu transakce (typicky u rychloobrátkového zboží – potraviny). 
+Většina zákazníků dokončí žádost v řádu desítek sekund, objednávku pouze autorizují SMS kódem, který zasílá Mall Pay.
 
-## Schválení, zamítnutí, nebo expirace žádosti 
+## Schválení, zamítnutí nebo expirace žádosti 
 
 Po schválení nebo zamítnutí žádosti je zákazník přesměrován z prostředí Mall Pay přes platební bránu nazpět do e-shopu. V případě zamítnutí nabídněte zákazníkovi jinou platební metodu. _**V případě schválení přejde transakce do stavu 4 - "platba potvrzena"**_ a obchodník začíná řešit logistiku zásilky – osobní odběr, předání zásilky dopravci, nebo v případě virtuálního zboží/služby přímé dodání. Schválení pohledávky ze strany Mall Pay je příslib budoucí platby vůči Obchodníkovi, pokud dojde k oznámení logistického stavu objednávky.
 Výsledkem může být také **nedokončení žádosti**, pokud zákazník objednávku nedokončí (opustí). V takovém případě _**přejde transakce na platební bráně do stavu 3**_ (_**„platba zrušena“**_ pokud zákazník zrušil zpracování Žádosti v Mall Pay a vrátil se do e-shopu), _**nebo 6**_ (_**„platba zamítnuta“**_ pokud zákazník zcela z Mall Pay odešel a žádost po uplynutí časového limitu expirovala). Pokud zákazník zruší zpracování Žádosti, je přesměrován do e-shopu. Pokud se zákazník nevrátí do e-shopu před uplynutím životnosti transakce, zjistí si obchodník po uplynutí času životnosti transakcí pomocí funkce `payment/status` aktuální stav transakce.
