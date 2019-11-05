@@ -7,9 +7,9 @@ Zákazník přebírá nákup dle zvoleného typu dopravy (na poště, od dopravc
 
 ## Obecné podmínky platby Mall Pay
 
-* Platba Mall Pay je umožněna jen zletilé fyzické osobě, která není omezena na svéprávnosti,
-* Zákazník nákupem zboží na e-shopu uzavírá kupní smlouvu s obchodníkem („Kupní smlouva“), ve smyslu příslušných ustanovení zákona č. 89/2012 Sb., Občanský zákoník, ve znění pozdějších předpisů,
-* Maximální limit na první nákup je 5 000 Kč, další nákupy jsou maximálně do 15 000 Kč,
+* Platba Mall Pay je umožněna jen zletilé fyzické osobě, která není omezena na svéprávnosti;
+* Zákazník nákupem zboží na e-shopu uzavírá kupní smlouvu s obchodníkem („Kupní smlouva“) ve smyslu příslušných ustanovení zákona č. 89/2012 Sb., Občanský zákoník, ve znění pozdějších předpisů;
+* Maximální limit na první nákup je 5 000 Kč, další nákupy jsou maximálně do 15 000 Kč;
 * Nejprve je nutné uhradit první nákup, aby zákazník mohl neomezeně nakupovat do výše svého limitu a to i opakovaně včetně více nákupů z různých e-shopů ve stejnou chvíli 
 
 ## User Experience
@@ -107,27 +107,27 @@ b) Dobropis by měl být doručen zákazníkovi (zpravidla přes email, pokud vr
 
 # Detailní popis procesu zpracování objednávky a přechody stavů žádosti
 
-## Založení žádosti (objednávky) a přesměrování na Mall Pay 
+## Založení žádosti (objednávky) a přesměrování na Mall Pay 
 
-Obchodník založí žádost (zákazníkova objednávka) pomocí funkce [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation) na eAPI brány. Na rozdíl od ostatních metod musí obchodník předat detailní informace o zákazníkovi (osobní údaje) a jeho nákupu (položky košíku). 
-Platební brána provede tzv. pre-check v systému Mall Pay, který indikuje, zda zákazník platbu Mall Pay umožní či nikoliv. 
-Pre-check odfiltruje například zákazníky, kteří jsou na blacklistu v Mall Pay nebo mají překročené limity (tj. musí splatit část dřívějších nákupů, aby mohli nakupovat dál). Při úspěšném pre-checku se pokračuje v procesu dál a v Mall Pay je úspěšně založena Žádost. Výsledkem založení transakce na bráně a založení žádosti v Mall Pay jsou pro obchodníka přesměrovávací parametry. Obchodník následně přesměrovává zákazníka do platebního prostředí Mall Pay. _**Od okamžiku založení je transakce ve stavu 2 - "Platba probíhá"**_
+Obchodník založí žádost (zákazníkova objednávka) pomocí funkce [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation) na eAPI brány. Na rozdíl od ostatních metod musí obchodník předat detailní informace o zákazníkovi (osobní údaje) a jeho nákupu (položky košíku). 
+Platební brána provede tzv. pre-check v systému Mall Pay, který indikuje, zda zákazník platbu Mall Pay umožní či nikoliv. 
+Pre-check odfiltruje například zákazníky, kteří jsou na blacklistu v Mall Pay nebo mají překročené limity (tj. musí splatit část dřívějších nákupů, aby mohli nakupovat dál). Při úspěšném pre-checku se pokračuje v procesu dál a v Mall Pay je úspěšně založena Žádost. Výsledkem založení transakce na bráně a založení žádosti v Mall Pay jsou pro obchodníka přesměrovávací parametry. Obchodník následně přesměrovává zákazníka do platebního prostředí Mall Pay. _**Od okamžiku založení je transakce ve stavu 2 - "Platba probíhá"**_
 
 ## Zpracování žádosti 
 
 Zákazník prochází Mall Pay procesem schvalování v prostředí Mall Pay. Obchodník čeká na výsledek, _**transakce je stále ve stavu 2 - "Platba probíhá"**_. Výsledkem zpracování Žádosti je její schválení nebo zamítnutí systémem Mall Pay.
-Délka na vyhodnocení žádosti je standardně nastavena v parametrizaci platební metody Mall Pay. Timeout pro možnost dokončení žádosti je nastaven na 12 hodin, tedy po tuto dobu je zákazník schopen se do objednávky vrátit, například pokud mu chybí doplnit nějaké údaje nebo nechce dokončit žádost na mobilu. Obchodník může tuto lhůtu v případě potřeby zkrátit v initu transakce. (typicky u rychloobrátkového zboží – potraviny). 
+Délka na vyhodnocení žádosti je standardně nastavena v parametrizaci platební metody Mall Pay. Timeout pro možnost dokončení žádosti je nastaven na 12 hodin, tedy po tuto dobu je zákazník schopen se do objednávky vrátit, například pokud mu chybí doplnit nějaké údaje nebo nechce dokončit žádost na mobilu. Obchodník může tuto lhůtu v případě potřeby zkrátit v initu transakce. (typicky u rychloobrátkového zboží – potraviny). 
 Většina zákazníků dokončí žádost v řadu desítek sekund, objednávku pouze autorizují SMS kódem, který zasílá Mall Pay.
 
 ## Schválení, zamítnutí, nebo expirace žádosti 
 
-Po schválení nebo zamítnutí žádosti je zákazník přesměrován z prostředí Mall Pay přes platební bránu nazpět do e-shopu. V případě zamítnutí nabídněte zákazníkovi jinou platební metodu. _**V případě schválení přejde transakce do stavu 4 - "platba potvrzena"**_ a obchodník začíná řešit logistiku zásilky – osobní odběr, předání zásilky dopravci, nebo v případě virtuálního zboží/služby přímé dodání. Schválení pohledávky ze strany Mall Pay je příslib budoucí platby vůči Obchodníkovi, pokud dojde k oznámení logistického stavu objednávky.
-Výsledkem může být také **nedokončení žádosti**, pokud zákazník objednávku nedokončí (opustí). V takovém případě _**přejde transakce na platební bráně do stavu 3**_ (_**„platba zrušena“**_ pokud zákazník zrušil zpracování Žádosti v Mall Pay a vrátil se do e-shopu), _**nebo 6**_ (_**„platba zamítnuta“**_ pokud zákazník zcela z Mall Pay odešel a žádost po uplynutí časového limitu expirovala). Pokud zákazník zruší zpracování Žádosti, je přesměrován do e-shopu. Pokud se zákazník nevrátí do e-shopu před uplynutím životnosti transakce, zjistí si obchodník po uplynutí času životnosti transakcí pomocí funkce `payment/status` aktuální stav transakce.
+Po schválení nebo zamítnutí žádosti je zákazník přesměrován z prostředí Mall Pay přes platební bránu nazpět do e-shopu. V případě zamítnutí nabídněte zákazníkovi jinou platební metodu. _**V případě schválení přejde transakce do stavu 4 - "platba potvrzena"**_ a obchodník začíná řešit logistiku zásilky – osobní odběr, předání zásilky dopravci, nebo v případě virtuálního zboží/služby přímé dodání. Schválení pohledávky ze strany Mall Pay je příslib budoucí platby vůči Obchodníkovi, pokud dojde k oznámení logistického stavu objednávky.
+Výsledkem může být také **nedokončení žádosti**, pokud zákazník objednávku nedokončí (opustí). V takovém případě _**přejde transakce na platební bráně do stavu 3**_ (_**„platba zrušena“**_ pokud zákazník zrušil zpracování Žádosti v Mall Pay a vrátil se do e-shopu), _**nebo 6**_ (_**„platba zamítnuta“**_ pokud zákazník zcela z Mall Pay odešel a žádost po uplynutí časového limitu expirovala). Pokud zákazník zruší zpracování Žádosti, je přesměrován do e-shopu. Pokud se zákazník nevrátí do e-shopu před uplynutím životnosti transakce, zjistí si obchodník po uplynutí času životnosti transakcí pomocí funkce `payment/status` aktuální stav transakce.
 
-## Předání logistického stavu 
+## Předání logistického stavu 
 
-Následně musí obchodník předat platební bráně pomocí funkce [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) informaci o vyskladnění nebo dodání nákupu zákazníkovi. Volání obsahuje i identifikaci položek z nákupního košíku. Pokud obchodník dodává pouze část nákupu, identifikuje v logistickém volání položky, které byly skutečně zákazníkovi odeslány nebo dodány. Informaci o logistice může obchodník předávat buď v okamžiku odeslání, nebo doručení. Tato informace je ukotvena ve smluvním nastavení. _**Úspěšným předáním informace o odeslání nebo doručení přechází transakce do stavu 7 - "čeká na zúčtování".**_
-Obchodník může logistický stav zadat i manuálně v systému ČSOB POS Merchant. Obchodník zvolí, zda odesílá doručeno nebo odesláno (v závislosti na smluvním nastavení s Mall Pay v závislosti na svých logistických možnostech a sledování zásilek od dopravců). Následně platební brána předává tyto informace na Mall Pay. Obchodník může danou objednávku editovat také přímo v Mall Pay backoffice systému a zaznamenat tak logistický stav doručeno/odesláno. V takovém případě tento záznam spustí v Mall Pay proces odkupu pohledávky stejně jako předání logistické informace prostřednictvím Mall Pay API.
+Následně musí obchodník předat platební bráně pomocí funkce [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) informaci o vyskladnění nebo dodání nákupu zákazníkovi. Volání obsahuje i identifikaci položek z nákupního košíku. Pokud obchodník dodává pouze část nákupu, identifikuje v logistickém volání položky, které byly skutečně zákazníkovi odeslány nebo dodány. Informaci o logistice může obchodník předávat buď v okamžiku odeslání, nebo doručení. Tato informace je ukotvena ve smluvním nastavení. _**Úspěšným předáním informace o odeslání nebo doručení přechází transakce do stavu 7 - "čeká na zúčtování".**_
+Obchodník může logistický stav zadat i manuálně v systému ČSOB POS Merchant. Obchodník zvolí, zda odesílá doručeno nebo odesláno (v závislosti na smluvním nastavení s Mall Pay v závislosti na svých logistických možnostech a sledování zásilek od dopravců). Následně platební brána předává tyto informace na Mall Pay. Obchodník může danou objednávku editovat také přímo v Mall Pay backoffice systému a zaznamenat tak logistický stav doručeno/odesláno. V takovém případě tento záznam spustí v Mall Pay proces odkupu pohledávky stejně jako předání logistické informace prostřednictvím Mall Pay API.
 
 _**Jakmile je transakce uhrazena od Mall Pay a částka transakce je připravena k převodu na účet obchodníka, přechází transakce do stavu 8 - "platba zúčtována".**_
 
@@ -137,20 +137,20 @@ _**Jakmile je transakce uhrazena od Mall Pay a částka transakce je připravena
 
 ## Zrušení žádosti (objednávky) 
 
-Obchodník může žádost Mall Pay zrušit pouze v okamžiku, kdy zákazník mění něco ve své objednávce (počet kusů zboží, způsob doprav) nebo zpravidla tehdy, pokud zjistí, že položky v objednávce nemá skladem a ani je mít nebude (skladová nedostupnost). Žádost o storno objednávky musí obchodník zaslat před zasláním logistického stavu. Zrušení probíhá pomocí funkce [`mallpay/cancel`](Metody-pro-MallPay#mallpay-cancel-operation) na eAPI a obchodník bude uvádět povinné důvody zrušení. (viz. technická specifikace).
+Obchodník může žádost Mall Pay zrušit pouze v okamžiku, kdy zákazník mění něco ve své objednávce (počet kusů zboží, způsob doprav) nebo zpravidla tehdy, pokud zjistí, že položky v objednávce nemá skladem a ani je mít nebude (skladová nedostupnost). Žádost o storno objednávky musí obchodník zaslat před zasláním logistického stavu. Zrušení probíhá pomocí funkce [`mallpay/cancel`](Metody-pro-MallPay#mallpay-cancel-operation) na eAPI a obchodník bude uvádět povinné důvody zrušení. (viz. technická specifikace).
 
 ## Vratky a reklamace 
 
-* Zákazník odstupuje od smlouvy v zákonné lhůtě pro část nákupu 
-* Zákazník odstupuje od smlouvy v zákonné lhůtě pro celý nákup
-* Zákazník reklamuje zboží jako část svého nákupu
+* Zákazník odstupuje od smlouvy v zákonné lhůtě pro část nákupu 
+* Zákazník odstupuje od smlouvy v zákonné lhůtě pro celý nákup
+* Zákazník reklamuje zboží jako část svého nákupu
 * Zákazník reklamuje zboží jako celek 
 
-Vratky a reklamace obchodník provádí tak, že tuto informaci předá Mall Pay přes platební bránu a její funkcionalitu tzv. Refund platby. Obchodník volá [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) pro částečnou nebo úplnou vratku. 
+Vratky a reklamace obchodník provádí tak, že tuto informaci předá Mall Pay přes platební bránu a její funkcionalitu tzv. Refund platby. Obchodník volá [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) pro částečnou nebo úplnou vratku. 
 
 # Ochrana osobních údajů a GDPR 
 
-Pro objednávky s platnou Mall Pay platbou se stává obchodník i firma Mall Pay s.r.o. správci zákaznických údajů. Zákazník souhlasí s podmínkami VOP obchodníku, ideálně obsahující informace o platbě Mall Pay. Mall Pay s.r.o. nikterak nezasahuje do práva na odstoupení od kupní smlouvy, ani do jiných dohod mezi zákazníkem a e-shopem. 
+Pro objednávky s platnou Mall Pay platbou se stává obchodník i firma Mall Pay s.r.o. správci zákaznických údajů. Zákazník souhlasí s podmínkami VOP obchodníku, ideálně obsahující informace o platbě Mall Pay. Mall Pay s.r.o. nikterak nezasahuje do práva na odstoupení od kupní smlouvy, ani do jiných dohod mezi zákazníkem a e-shopem. 
 
 * Zákazník souhlasí s podmínkami VOP obchodníku, ideálně obsahující informace o platbě Mall Pay
 * Doporučujeme obchodníkům zobrazovat zákazníkům VOP i Informační memorandum platby Mall Pay v košíku, dle svých možností, ať už přímo při vybrání způsobu platby v košíku nebo při celkovém potvrzení a dokončení objednávky v košíku obchodníku. Ideálně tedy zakomponovat podmínky služby do svých VOP a url linkem na ně odkazovat.
@@ -162,23 +162,23 @@ Link na Informační memorandum -> https://mallpay.cz/informacni-memorandum
 
 ### Klientská data a data o nákupu
 
-Platba Mall Pay vyžaduje předání následujících údajů o zákazníkovi a nákupu z e-shopu. 
-Obchodník předává: 
+Platba Mall Pay vyžaduje předání následujících údajů o zákazníkovi a nákupu z e-shopu. 
+Obchodník předává: 
 
 _**Informace o zákazníkovi**_
-* Jméno a příjmení 
+* Jméno a příjmení 
 * E-mail
-* Telefonní číslo 
+* Telefonní číslo 
 
 _**Informace o objednávce**_
-* Číslo objednávky
-* Celková cena včetně DPH
-* Celkem DPH rozdělená dle sazeb
-* Adresa (doručovací a/nebo fakturační, povinná je alespoň fakturační) 
-* Země
-* Město
+* Číslo objednávky
+* Celková cena včetně DPH
+* Celkem DPH rozdělená dle sazeb
+* Adresa (doručovací a/nebo fakturační, povinná je alespoň fakturační) 
+* Země
+* Město
 * Ulice
-* Číslo domu o PSČ 
+* Číslo domu o PSČ 
 * Typ adresy
 
 _**Informace o nákupu – pro každou položku**_
@@ -189,7 +189,7 @@ _**Informace o nákupu – pro každou položku**_
 
 ## Jak Mall Pay efektivně komunikovat na Vašem e-shopu? 
 
-Nabídka a zobrazení dostupných plateb u obchodníků je různá a variabilní. Platba Mall Pay muže být zobrazena jen textově názvem platby (Mall Pay), logem nebo třeba prodejním claimem platby „Nakoupím teď, zaplatím za 14 dní“, "Zaplatím do 14 dní", "Prohlédnu, platím do 14 dní" a další. Konkrétní claim s námi vždy konzultujte předem. Obchodníkům doporučujeme po integraci platby Mall Pay službu promovat v produktovém detailu, ve způsobech platby a také na homepage obchodníka. Ideálně o platbě vytvořit na svých stránkách i microsite stránku, kde je služba detailněji popsána. S vytvořením stránky rádi pomůžeme, kontaktujte nás na marketing@mallpay.cz. 
+Nabídka a zobrazení dostupných plateb u obchodníků je různá a variabilní. Platba Mall Pay muže být zobrazena jen textově názvem platby (Mall Pay), logem nebo třeba prodejním claimem platby „Nakoupím teď, zaplatím za 14 dní“, "Zaplatím do 14 dní", "Prohlédnu, platím do 14 dní" a další. Konkrétní claim s námi vždy konzultujte předem. Obchodníkům doporučujeme po integraci platby Mall Pay službu promovat v produktovém detailu, ve způsobech platby a také na homepage obchodníka. Ideálně o platbě vytvořit na svých stránkách i microsite stránku, kde je služba detailněji popsána. S vytvořením stránky rádi pomůžeme, kontaktujte nás na marketing@mallpay.cz. 
 
 # Na co si dát při implementaci pozor aneb rozdíly mezi Mall Pay a karetními transakcemi
 
