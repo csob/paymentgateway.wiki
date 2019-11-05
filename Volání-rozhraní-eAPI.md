@@ -1,6 +1,6 @@
 Pro vývoj a integraci řešení je testovací platební brána pro obchodníky dostupná na adrese https://iapi.iplatebnibrana.csob.cz/.
 
-Migraci na produkční prostředí pak, po odsouhlasení řešení ze strany banky, lze provést výměnou testovacích klíčů za produkční a přesměrováním api na https://api.platebnibrana.csob.cz/.
+Migraci na produkční prostředí (po odsouhlasení řešení ze strany banky) lze provést výměnou testovacích klíčů za produkční a přesměrováním api na https://api.platebnibrana.csob.cz/.
 
 > **Omezení autorizace v integračním prostředí**
 > 
@@ -8,7 +8,7 @@ Migraci na produkční prostředí pak, po odsouhlasení řešení ze strany ban
 > 
 > Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém eshopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
 
-eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jsou posílaná v JSON formátu.  Jednotlivé operace jsou implementované pomocí následujících HTTP metod:
+eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jsou posílaná v JSON formátu. Jednotlivé operace jsou implementované pomocí následujících HTTP metod:
 
 | Metoda volání | Popis 
 |:-:|---
@@ -36,7 +36,7 @@ Při zpracování požadavku jsou nejprve kontrolovány základní parametry a o
 
 | resultCode | resultMessage
 |---|---
-|0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
+|0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod.)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
 |120	|**Merchant blocked** (obchodník nemá povoleny platby)
@@ -59,6 +59,6 @@ Při zpracování požadavku jsou nejprve kontrolovány základní parametry a o
 |730	|**Oneclick template customer rejected** (šablona pro platbu na klik byla zrušena na pokyn zákazníka)
 |740	|**Oneclick template payment reversed** (šablona pro platbu na klik byla reverzována)
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
-|810	|**Customer found, no saved card(s)** (zákazník identifikovaný pomocí `customerId` byl nalezen, nemá žádné dříve uložené karty na platební bráně)
-|820	|**Customer found, found saved card(s)** (zákazník identifikovaný pomocí `customerId` byl nalezen, má uložené karty na platební bráně)
+|810	|**Customer found, no saved card(s)** (zákazník identifikovaný pomocí `customerId` byl nalezen, ale nemá žádné dříve uložené karty na platební bráně)
+|820	|**Customer found, found saved card(s)** (zákazník identifikovaný pomocí `customerId` byl nalezen a má uložené karty na platební bráně)
 |900	|**Internal error** (interní chyba ve zpracování požadavku)
