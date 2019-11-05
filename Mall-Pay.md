@@ -79,12 +79,12 @@ Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat 
 * Poplatek je domluven individuálně s obchodníkem a zanesen do ACQ Smlouvy o akceptaci platebních karet a dalších platebních metod.
 
 * Rozdíl mezi účtováním za využití služby Mall Pay a za využití platební brány je ten, že platební brána si poplatky z karetních transakcí a dalších operací strhává automaticky a na účet obchodníka připisuje čistou částku bez poplatků. Poplatek za využití služby Mall Pay je obchodníkem hrazen až na základě vystavené faktury společnosti Mall Pay, tedy běžným příkazem k úhradě.
-* Fakturu zašleme na Vámi zadaný kontakt (zpravidla finanční oddělení Vaší společnosti)
+* Fakturu zašleme na vámi zadaný kontakt (zpravidla finanční oddělení vaší společnosti).
 
 ## Doklady a další náležitosti	
-* Zákazník dostává od e-shopu fakturu za zboží, kopii faktury může e-shop manuálně předávat do administrativního rozhraní Mall Pay
-* Zákazník hradí za objednávky pod VS, který mu komunikuje Mall Pay (transakční emaily), informace k úhradě najde přímo ve svém zákaznickém účtu v Mall Pay
-* V případě, že zákazník objednávku nebo její část vrací (odstupuje od kupní smlouvy do 14 dní) nebo reklamuje, pak e-shop vystavuje tzv. Dobropis obchodník(účetní doklad oproti původní faktuře)
+* Zákazník dostává od e-shopu fakturu za zboží, kopii faktury může e-shop manuálně předávat do administrativního rozhraní Mall Pay;
+* Zákazník hradí za objednávky pod VS, který mu sděluje Mall Pay (transakční e-maily), informace k úhradě najde přímo ve svém zákaznickém účtu v Mall Pay;
+* V případě, že zákazník objednávku nebo její část vrací (odstupuje od kupní smlouvy do 14 dní) nebo reklamuje, pak e-shop vystavuje tzv. Dobropis (účetní doklad oproti původní faktuře)
 
 ### Náležitosti faktury
 
@@ -103,7 +103,7 @@ Včetně poznámky: Pohledávka byla postoupena společnosti Mall Pay s.r.o.
 Bankovní spojení: účet Obchodníka
 Dobropis se vystavuje na jméno zákazníka (jako jméno zákazníka na faktuře)
 
-b) Dobropis by měl být doručen zákazníkovi (zpravidla přes email, pokud vratku doručil dopravce přímo na sklad) nebo vydán osobně (pokud zákazník vrací či reklamuje zboží přímo na výdejně). Stejný dobropis je potřeba  doručit i do Mall Pay (lze řešit přes email finance@mallpay.cz nebo ručním nahráním do adminu Mall Pay)
+b) Dobropis by měl být doručen zákazníkovi (zpravidla přes e-mail, pokud vratku doručil dopravce přímo na sklad) nebo vydán osobně (pokud zákazník vrací či reklamuje zboží přímo na výdejně). Stejný dobropis je potřeba  doručit i do Mall Pay (lze řešit přes email finance@mallpay.cz nebo ručním nahráním do adminu Mall Pay)
 
 # Detailní popis procesu zpracování objednávky a přechody stavů žádosti
 
