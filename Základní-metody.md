@@ -11,7 +11,7 @@
 |[echo](Základní-metody#echo-operation)|Operace pro ověření dostupnosti platební brány, případně pro ověření podpisu zprávy pro snazší integraci
 |[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi
 
-**Tučně** uvedené parametry jsou pro volání povinné
+**Tučně** uvedené parametry jsou pro volání povinné.
 
 --------
 ### <i class="icon-refresh"></i>Metoda `payment/init` <a name="payment-init-operation">&nbsp;</a>
