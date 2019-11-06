@@ -21,7 +21,7 @@ Pro podepisování je potřeba použít algoritmus založený na <!--<newV1.8>--
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST:***
 
-V operaci pro *založení platby* podepisujeme parametry následujícím způsobem ...
+V operaci pro *založení platby* podepisujeme parametry následujícím způsobem:
 
 ```
 curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.8/payment/init \
@@ -69,7 +69,7 @@ Při vytváření hodnoty `RETEZEC_ZPRAVY` nezáleží na pořadí položek v JS
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody PUT:***
 
-V operaci pro *zařazení transakce do zúčtování* podepisujeme parametry `merchantId`, `payId` a `dttm` následujícím způsobem ...
+V operaci pro *zařazení transakce do zúčtování* podepisujeme parametry `merchantId`, `payId` a `dttm` následujícím způsobem:
 ```
 curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.8/payment/close \
 -H "Content-Type:application/json" \
@@ -88,7 +88,7 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET:***
 
-V operaci pro *zjištění informací o uloženém zákazníkovi* podepisujeme parametry `merchantId`, `customerId` a `dttm` následujícím způsobem ...
+V operaci pro *zjištění informací o uloženém zákazníkovi* podepisujeme parametry `merchantId`, `customerId` a `dttm` následujícím způsobem:
 
 Přenášené parametry musí být „URL enkódovány“.
 ```
@@ -122,7 +122,7 @@ bude řetězec pro ověření podpisu následující:
 RETEZEC_ZPRAVY = "d165e3c4b624fBD|20140425131559|0|OK|1"
 ```
 
-U transakcí ve stavu `4` nebo `7` (odpověď u operací `payment/status`, `payment/close` apod) se posílá se i autorizační kód, který je také součástí podpisu:
+U transakcí ve stavu `4` nebo `7` (odpověď u operací `payment/status`, `payment/close` apod.) se posílá i autorizační kód, který je také součástí podpisu:
 ```
 {
   "payId":"d165e3c4b624fBD",
@@ -156,4 +156,4 @@ Při přesměrování z platební brány zpět na e-shop je součástí odpověd
 ```
 RETEZEC_ZPRAVY = "d165e3c4b624fBD|20140425131559|0|OK|7|qwFDF32|base64-encoded-merchant-data"
 ```
-Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchantData` se přidávají do řetězce pro ověření podpisu jen pokud jsou vyplněné (např. pro transakci ve stavu `3` nebude vyplněn `authCode` ale bude vyplněn parametr `merchantData`, výsledný řetězec pak bude ve formátu `payId|dttm|resultCode|resultMessage|paymentStatus|merchantData`).
+Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchantData` se přidávají do řetězce pro ověření podpisu, jen pokud jsou vyplněné (např. pro transakci ve stavu `3` nebude vyplněn `authCode`, ale bude vyplněn parametr `merchantData`, výsledný řetězec pak bude ve formátu `payId|dttm|resultCode|resultMessage|paymentStatus|merchantData`).
