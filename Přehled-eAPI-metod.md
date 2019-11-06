@@ -1,6 +1,6 @@
 ### Iniciální integrace na eAPI, ověření podpisu
 
-Pro napojení e-shopu na eAPI proveďte nejprve provolání operace `echo`. Otestujete si tak podepsání požadavku i ověření podpisu v odpovědi od platební brány. Provolání je možné naimplementovat jak přes `GET`, tak i přes `POST` HTTP method. 
+Pro napojení e-shopu na eAPI proveďte nejprve provolání operace `echo`. Otestujete si tak podepsání požadavku i ověření podpisu v odpovědi od platební brány. Provolání je možné naimplementovat jak přes `GET`, tak přes `POST` HTTP method. 
 
 |metoda|popis
 |---|---
@@ -31,7 +31,7 @@ Pokud obchodník bude využívat *Platbu na Klik*, musí naimplementovat násled
 |metoda| popis
 |---|---
 |[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|Založení platby na klik na platební bráně
-|[oneclick/start](Metody-pro-OneClick#oneclick-start-operation)|Operace nastartuje autorizaci platby na klik.
+|[oneclick/start](Metody-pro-OneClick#oneclick-start-operation)|Operace nastartuje autorizaci platby na klik
 |[oneclick/echo](Metody-pro-OneClick#oneclick-echo-operation)|Ověření stavu šablony pro platby na klik
 
 ### Integrace metod pro Apple Pay platbu (applepay@shop)
@@ -77,7 +77,7 @@ Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: 
 
 ### Pomocné metody
 
-Následující operace jsou volitelné. 
+Následující operace jsou volitelné: 
 
 |metoda| popis
 |---|---
