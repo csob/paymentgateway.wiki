@@ -21,7 +21,7 @@ Dále je nutné naimplementovat volání následujících operací, pomocí kter
 |---|---
 |[payment/status](Základní-metody#payment-status-operation)|Zjištění stavu platby
 |[payment/reverse](Základní-metody#payment-reverse-operation)|Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci
-|[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování.
+|[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování
 |[payment/refund](Základní-metody#payment-refund-operation)|Operace zažádá o plný nebo částečný návrat prostředků nazpět plátci
 
 ### Integrace metod pro platbu na klik (oneclick@shop)
