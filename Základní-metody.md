@@ -41,7 +41,7 @@
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 <!-- newV1.6 -->
-> Upozornění: pokud je `payOperation` nastavena na `oneclickPayment` <!-- newV1.8 --> nebo na `customPayment` <!-- /newV1.8 -->, ignoruje se předávaný parametr `customerId`. Při zpracování *šablony pro platbu* tedy lze zadat v rozhraní platební brány pouze novou kartu, nelze platit dříve uloženou kartou. <!-- /newV1.6 --><!-- newV1.8 --> Podobně u platby na míru - nelze platit dříve uloženými kartami.<!-- /newV1.8 -->
+> Upozornění: pokud je `payOperation` nastavena na `oneclickPayment` <!-- newV1.8 --> nebo na `customPayment`, <!-- /newV1.8 --> ignoruje se předávaný parametr `customerId`. Při zpracování *šablony pro platbu* tedy lze zadat v rozhraní platební brány pouze novou kartu, nelze platit dříve uloženou kartou. <!-- /newV1.6 --><!-- newV1.8 --> Podobně u platby na míru - nelze platit dříve uloženými kartami.<!-- /newV1.8 -->
 
 -----
 >#### **item** - Položka košíku (objekt *cart*) <a name="cart-items">&nbsp;</a>
