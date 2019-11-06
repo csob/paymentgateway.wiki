@@ -1,8 +1,5 @@
 ### 3D Secure
-standard asociací Visa a MasterCard, vystupující pod komerčními názvy MasterCard SecureCode a Verified by Visa. Zajištuje vyšší bezpečnost online plateb kartami. 
-
-### 3D Secure
-Zabezpečení transakce pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. zasláním SMS na mobilní telefon zákazníka nebo biometricky pomocí mobilní aplikace.
+Zabezpečení transakce pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. zasláním SMS na mobilní telefon zákazníka nebo biometricky pomocí mobilní aplikace. Komerční názvy pro technlogii 3D Secure jsou MasterCard SecureCode a Verified by Visa.
 
 ### API
 Rozhraní mezi platební bránou a e-shopem, specifikované touto dokumentací.
