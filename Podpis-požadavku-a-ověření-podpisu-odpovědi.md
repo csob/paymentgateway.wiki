@@ -17,7 +17,7 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 
 V případě ověření podpisu na platební bráně u GET operací do podpisu vstupují hodnoty parametrů, které jsou „URL dekódovány“.
 
-Pro podepisování je potřeba použít algoritmus založený na <!--<newV1.8>-->**SHA-256** (Pozor, v předchozích verzích eAPI byl použit algoritmus SHA-1). <!-- </newV1.8>--> Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA256withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA256", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
+Pro podepisování je potřeba použít algoritmus založený na <!--<newV1.8>-->**SHA-256**. (Pozor, v předchozích verzích eAPI byl použit algoritmus SHA-1). <!-- </newV1.8>--> Například v Javě je potřeba použít při inicializaci třídy `java.security.Signature` algoritmus "SHA256withRSA", v PHP je potřeba použít "OPENSSL_ALGO_SHA256", což je defaultní algoritmus pro funkce `openssl_sign()` a `openssl_verify()`.
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST:***
 
@@ -64,7 +64,7 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 ```
 Jak je vidět, nepovinný parametr `customerId` není v požadavku vyplněn, není ani součástí hodnoty `RETEZEC_ZPRAVY`, po hodnotě `merchantData` následuje hodnota parametru `language` -- bez nutnosti vkládat extra odddělovač `|` pro nevyplněný parametr. 
 
-Při vytváření hodnoty `RETEZEC_ZPRAVY` nezáleží na pořadí položek v JSON požadavku, určující je pořadí parametrů uvedených v této specifikaci -- viz příklad umístění parametrů `returnUrl` a `returnMethod`.
+Při vytváření hodnoty `RETEZEC_ZPRAVY` nezáleží na pořadí položek v JSON požadavku, určující je pořadí parametrů uvedených v této specifikaci -- viz. příklad umístění parametrů `returnUrl` a `returnMethod`.
 
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody PUT:***
