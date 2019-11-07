@@ -138,8 +138,8 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
 |**allowedCardTypes**|*String*|Povolené typy karet, které se zákazníkovi zobrazí v MasterPass wallet, vyplněno platební bránou v souladu s nastavením obchodníka
 |**suppressShippingAddressEnable**|*String*|Povolení/zakázání výběru adresy v MasterPass wallet. Pro scénář `basic` (pouze platba) bude vždy vyplněno na hodnotu `true` (= výběr adresy je zakázán)
 |**loyaltyEnabled**|*String*|Povolení/zakázání výběru věrnostního programu. wallet. Pro scénář `basic` (pouze platba) bude vždy vyplněno na hodnotu `false` (= výběr věrnostního programu je zakázán)
-|**version**|*String*|verze použitého MasterPass wallet
-|**shippingLocationProfile**|*String*|nastavení restrikce při výběru dodací adresy
+|**version**|*String*|Verze použitého MasterPass wallet
+|**shippingLocationProfile**|*String*|Nastavení restrikce při výběru dodací adresy
 
 ------
 
@@ -248,7 +248,7 @@ Popis položek objektu `callbackParams`
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
@@ -277,7 +277,7 @@ Popis položek objektu `callbackParams`
 
 ------
 
-Voláním operace je provedena inicializace masterpass session (získání request tokenu a inicializace masterpass košíku). Výsledkem jsou parametry pro javascriptové volání pro otevření lighboxu v eshopu obchodníka.
+Voláním operace je provedena inicializace masterpass session (získání request tokenu a inicializace masterpass košíku). Výsledkem jsou parametry pro javascriptové volání pro otevření lighboxu v e-shopu obchodníka.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -285,7 +285,7 @@ Voláním operace je provedena inicializace masterpass session (získání reque
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**callbackUrl**	|*String*|Callback URL, kterou masterpass wallet použije pro předání parametrů po zavření masterpass wallet, musí obsahovat platnou adresu e-shopu obchodníka včetně protokolu `http://` nebo `https://`
-|shippingLocationProfile|*String*|volitelné nastavení restrikce při výběru dodací adresy, v případě, že parametr nebude vyplněn, nastavuje platební brána pro volání `MasterPass.client.checkout` defaultní hodnotu `SP-0001`.
+|shippingLocationProfile|*String*|Volitelné nastavení restrikce při výběru dodací adresy. V případě, že parametr nebude vyplněn, nastavuje platební brána pro volání `MasterPass.client.checkout` defaultní hodnotu `SP-0001`
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 
@@ -319,7 +319,7 @@ Voláním operace je provedena inicializace masterpass session (získání reque
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
@@ -333,12 +333,12 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
 |---|---|---
 |**requestToken**|*String*|Session ID pro MasterPass wallet
 |**callbackUrl**|*String*|Callback URL obchodníka předaná v parametrech požadavku
-|**merchantCheckoutId**|*String*|Identifikace obchodníka, registrovaného v MasterPass
+|**merchantCheckoutId**|*String*|Identifikace obchodníka registrovaného v MasterPass
 |**allowedCardTypes**|*String*|Povolené typy karet, které se zákazníkovi zobrazí v MasterPass wallet, vyplněno platební bránou v souladu s nastavením obchodníka
 |**suppressShippingAddressEnable**|*String*|Povolení/zakázání výběru adresy v MasterPass wallet. Pro scénář `standard` bude vždy vyplněno na hodnotu `false` (= výběr adresy je povolen)
 |**loyaltyEnabled**|*String*|Povolení/zakázání výběru věrnostního programu. wallet. Pro scénář `standard` bude vždy vyplněno na hodnotu `true` (= výběr věrnostního programu je povolen)
-|**version**|*String*|verze použitého MasterPass wallet
-|**shippingLocationProfile**|*String*|nastavení restrikce při výběru dodací adresy
+|**version**|*String*|Verze použitého MasterPass wallet
+|**shippingLocationProfile**|*String*|Nastavení restrikce při výběru dodací adresy
 
 ------
 
@@ -367,7 +367,7 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
 
 #### Ukázka volání MasterPass.client.checkout
 
-Parametry získané ve volání `masterpass/standard/checkout` vyplní obchodník do javascriptového volání
+Parametry získané ve volání `masterpass/standard/checkout` vyplní obchodník do javascriptového volání.
 
 ```
 MasterPass.client.checkout({
@@ -392,7 +392,7 @@ MasterPass.client.checkout({
 
 ------
 
-Voláním operace předává obchodník callback parametry z MasterPass na platební bránu. Po kontrole a validaci parametrů je provedeno následné vytažení parametrů (karta, adresa, loyalty program) potřebných pro vypočtení finální ceny v eshopu obchodníka a následné dokončení nákupu (spuštění autorizace na platební bráně). Citlivé údaje jako číslo karty jsou  po vytažení z MasterPass uchovávány pouze na platební bráně, nejsou předávány obchodníkovi.
+Voláním operace předává obchodník callback parametry z MasterPass na platební bránu. Po kontrole a validaci parametrů je provedeno následné vytažení parametrů (karta, adresa, loyalty program) potřebných pro vypočtení finální ceny v e-shopu obchodníka a následné dokončení nákupu (spuštění autorizace na platební bráně). Citlivé údaje jako číslo karty jsou po vytažení z MasterPass uchovávány pouze na platební bráně, nejsou předávány obchodníkovi.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -446,42 +446,42 @@ Popis položek objektu `callbackParams`
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
 |paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**checkoutParams**|*Object*|parametry vyčtené z MasterPass wallet po úspěšném výběru karty, doručovací adresy a věrnostního programu, struktura je vyplněna v případě, že `resultCode` je `0`
+|**checkoutParams**|*Object*|Parametry vyčtené z MasterPass wallet po úspěšném výběru karty, doručovací adresy a věrnostního programu, struktura je vyplněna v případě, že `resultCode` je `0`
 |**signature**|*String*|Podpis odpovědi, kódováno v BASE64
 
 Struktura objektu `checkoutParams`
 
 | Položka | Typ | Popis
 |---|---|---
-|**card**|*Object*|zákazníkem vybraná bankovní karta
-|shippingAddress|*Object*|zákazníkem vybraná doručovací adresa
-|contact|*Object*|informace o zákazníkovi
-|rewardProgram|*Object*|zákazníkem vybraný věrnostní program
+|**card**|*Object*|Zákazníkem vybraná bankovní karta
+|shippingAddress|*Object*|Zákazníkem vybraná doručovací adresa
+|contact|*Object*|Informace o zákazníkovi
+|rewardProgram|*Object*|Zákazníkem vybraný věrnostní program
 
 Struktura objektu `card`
 
 | Položka | Typ | Popis
 |---|---|---
 |**maskedCln**|*String*|Maskované číslo platební karty ve formátu `****XXXX`, kde `XXXX` jsou poslední 4 číslice z čísla platební karty
-|**expiration**|*String*|Expirace platební karty ve formátu `MM/YY`.
-|**billingAddress**|*Object*|zákazníkem vybraná fakturační adresa
+|**expiration**|*String*|Expirace platební karty ve formátu `MM/YY`
+|**billingAddress**|*Object*|Zákazníkem vybraná fakturační adresa
 
 Struktura objektu `billingAddress` obsahující údaje o fakturační adrese zákazníka
 
 | Položka | Typ | Popis
 |---|---|---
-|**city**|*String*|fakturační adresa - město
-|**country**|*String*|fakturační adresa - země
-|countrySubdivision|*String*|fakturační adresa - region
-|**line1**|*String*|fakturační adresa - první řádek adresy - obsahuje zpravidla ulici a číslo
-|line2|*String*|fakturační adresa - druhý řádek adresy
-|line3|*String*|fakturační adresa - třetí řádek adresy
-|postalCode|*String*|fakturační adresa - poštovní směrovací kód
+|**city**|*String*|Fakturační adresa - město
+|**country**|*String*|Fakturační adresa - země
+|countrySubdivision|*String*|Fakturační adresa - region
+|**line1**|*String*|Fakturační adresa - první řádek adresy - obsahuje zpravidla ulici a číslo
+|line2|*String*|Fakturační adresa - druhý řádek adresy
+|line3|*String*|Fakturační adresa - třetí řádek adresy
+|postalCode|*String*|Fakturační adresa - poštovní směrovací kód
 
 Struktura objektu `shippingAddress` obsahující údaje o doručovací adrese zákazníka spolu s kontaktními údaji
 
@@ -489,13 +489,13 @@ Struktura objektu `shippingAddress` obsahující údaje o doručovací adrese z�
 |---|---|---
 |**recipientName**|*String*|Jméno a příjmení zákazníka
 |**recipientPhoneNumber**|*String*|Telefonní číslo zákazníka
-|**city**|*String*|doručovací adresa - město
-|**country**|*String*|doručovací adresa - země
-|countrySubdivision|*String*|doručovací adresa - region
-|**line1**|*String*|doručovací adresa - první řádek adresy - obsahuje zpravidla ulici a číslo
-|line2|*String*|doručovací adresa - druhý řádek adresy
-|line3|*String*|doručovací adresa - třetí řádek adresy
-|postalCode|*String*|doručovací adresa - poštovní směrovací kód
+|**city**|*String*|Doručovací adresa - město
+|**country**|*String*|Doručovací adresa - země
+|countrySubdivision|*String*|Doručovací adresa - region
+|**line1**|*String*|Doručovací adresa - první řádek adresy - obsahuje zpravidla ulici a číslo
+|line2|*String*|Doručovací adresa - druhý řádek adresy
+|line3|*String*|Doručovací adresa - třetí řádek adresy
+|postalCode|*String*|Doručovací adresa - poštovní směrovací kód
 
 Struktura objektu `contact`
 
@@ -504,9 +504,9 @@ Struktura objektu `contact`
 |**firstName**|*String*|Křestní jméno
 |middleName|*String*|Prostřední jméno
 |**lastName**|*String*|Příjmení
-|**country**|*String*|stát
-|**emailAddress**|*String*|email
-|**phoneNumber**|*String*|tel. číslo
+|**country**|*String*|Stát
+|**emailAddress**|*String*|E-mail
+|**phoneNumber**|*String*|Tel. číslo
 
 Struktura objektu `rewardProgram`
 
@@ -515,7 +515,7 @@ Struktura objektu `rewardProgram`
 |**rewardNumber**|*String*|Číslo věrnostní karty
 |**rewardId**|*String*|Identifikátor věrnostní karty
 |**rewardName**|*String*|Název věrnostního programu
-|**expiration**|*String*|Expirace věrnostní karty ve formátu `MM/YY`.
+|**expiration**|*String*|Expirace věrnostní karty ve formátu `MM/YY`
 
 ------
 
@@ -559,15 +559,15 @@ Struktura objektu `rewardProgram`
 
 ------
 
-Voláním operace předává obchodník platební bráně finální cenu pro autorizaci požadavku, platební brána spuští autorizaci. Získání výsledku autorizace provádí obchodník již standardně pomocí existující operace `payment/status`.
+Voláním operace předává obchodník platební bráně finální cenu pro autorizaci požadavku, platební brána spouští autorizaci. Získání výsledku autorizace provádí obchodník již standardně pomocí existující operace `payment/status`.
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**oauthToken**		|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`, potřebné pro správné spárování jednotlivých MasterPass volání na straně platební brány
-|**totalAmount**	|*Number*|Celková cena v setinách základní měny. Finální částka transakce vypočtená obchodníkem na základě parametrů ziskaných po checkoutu v  MasterPass wallet (dodací adresa pro úpravu poštovného, věrnostní program pro aplikování slevy)
+|**oauthToken**		|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`; potřebné pro správné spárování jednotlivých MasterPass volání na straně platební brány
+|**totalAmount**	|*Number*|Celková cena v setinách základní měny. Finální částka transakce vypočtená obchodníkem na základě parametrů ziskaných po checkoutu v MasterPass wallet (dodací adresa pro úpravu poštovného, věrnostní program pro aplikování slevy)
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 
@@ -592,7 +592,7 @@ Voláním operace předává obchodník platební bráně finální cenu pro aut
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
