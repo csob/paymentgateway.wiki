@@ -21,7 +21,7 @@
 1. [Podpis požadavku a ověření podpisu odpovědi](Podpis-požadavku-a-ověření-podpisu-odpovědi)
 1. [Přehled eAPI metod](Přehled-eAPI-metod)
 1. [Základní metody](Základní-metody)
-1. [Metody pro platbu na klik](Metody-pro-OneClick)
+1. [Metody pro platbu Na klik](Metody-pro-OneClick)
 1. [Metody pro Apple Pay](Metody-pro-Apple-Pay)
 1. [Metody pro MasterPass](Metody-pro-MasterPass)
 1. [Metody pro platební tlačítko](Metody-pro-platební-tlačítko)
