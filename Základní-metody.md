@@ -20,10 +20,10 @@
 
 | Položka | Typ | Popis
 |---|---|---
-|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic
-|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->, <!-- newV1.8 -->`customPayment`<!-- /newV1.8 -->
+|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou.
+|**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
+|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS.
+|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->, <!-- newV1.8 -->`customPayment`<!-- /newV1.8 -->.
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení.
 |**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
@@ -35,9 +35,9 @@
 |customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu.
 |**language**	|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. <!-- newV1.6 -->Od verze 1.6 povinný parametr. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`.<!-- /newV1.6 -->.
 |ttlSec	|*Number*|<!-- newV1.6 -->Nastavení životnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min). Pokud je nastaven typ platby `payOperation` na hodnotu `customPayment`, tato životnost transakce `ttlSec` se ignoruje a zákazník je schopen dokončit platbu po celou dobu až 60 dní, nastavenou v parametru `customExpiry`.<!-- /newV1.6 -->
-|logoVersion	|*Number*|<!-- newV1.6 -->Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka, pokud není, defaultní logo platební brány<!-- /newV1.6 -->.
+|logoVersion	|*Number*|<!-- newV1.6 -->Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka. Pokud není, použije se defaultní logo platební brány<!-- /newV1.6 -->.
 |colorSchemeVersion	|*Number*|<!-- newV1.6 -->Verze schváleného barevného schématu obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené barevné schéma, zobrazí se aktivní barevné schéma obchodníka, pokud není, zobrazí se defaultní barevné schéma platební brány<!-- /newV1.6 -->.
-|customExpiry	|*String*|<!-- newV1.8 -->Expirace platby na míru, formát YYYYMMDDHHMMSS (volitelný parametr, který je kontrolován pouze v případě, že `payOperation` je nastaven na hodnotu `customPayment`). Zadaná hodnota nesmí být v minulosti, maximální povolená platnost platby na míru je 60 dní.<!-- /newV1.8 -->
+|customExpiry	|*String*|<!-- newV1.8 -->Expirace platby na míru, formát YYYYMMDDHHMMSS (volitelný parametr, který je kontrolován pouze v případě, že `payOperation` je nastaven na hodnotu `customPayment`). Zadaná hodnota nesmí být v minulosti. Maximální povolená platnost platby na míru je 60 dní.<!-- /newV1.8 -->
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 <!-- newV1.6 -->
@@ -45,7 +45,7 @@
 
 -----
 >#### **item** - Položka košíku (objekt *cart*) <a name="cart-items">&nbsp;</a>
->Položky jsou uváděny po řádcích. Každý řádek košíku má název položky, počet ks, celkovou cenu za uvedený počet ks položky a nepovinný pomocný popis.
+>Položky jsou uváděny po řádcích. Každý řádek košíku má název položky, počet ks, celkovou cenu za uvedený počet ks dané položky a nepovinný pomocný popis.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -57,7 +57,7 @@
 ***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA*
 
 <!-- newV1.6 -->
-**POZOR:** Od verze v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
+**POZOR:** Od verze v1 musí být v košíku nejméně jedna (například "dobití kreditu") a nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
 <!-- /newV1.6 -->
 
 ------
@@ -98,7 +98,7 @@
 
 #### Návratové hodnoty <a name="payment-init-return-values">&nbsp;</a>
 
-eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `payment/reverse` a `payment/refund` jednotnou sadu parametrů popisujících aktuální stav platebního požadavku, výsledek operace (kód a textový popis), a případně autorizační kód pro úspěšně autorizované požadavky. U jednotlivých volání funkcí jsou již uvedeny pouze příklady návratových hodnot s odkazem na tuto společnou definici.
+eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `payment/reverse` a `payment/refund` jednotnou sadu parametrů popisujících aktuální stav platebního požadavku, výsledek operace (kód a textový popis) a případně autorizační kód pro úspěšně autorizované požadavky. U jednotlivých volání funkcí jsou již uvedeny pouze příklady návratových hodnot s odkazem na tuto společnou definici.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -210,7 +210,7 @@ Payload:
 payId=d165e3c4b624fBD&dttm=20190925131559&resultCode=0&resultMessage=OK&paymentStatus=4
 &authCode=F7A23E&merchantData=base64-encoded-merchant-data&signature=base64-encoded-response-signature
 ```
-Poznámka: parametry jsou předávané jako Form URL Encoded data posílané v těle POST požadavku
+Poznámka: parametry jsou předávané jako Form URL Encoded data posílané v těle POST požadavku.
 
 ***Příklad návratových hodnot při přesměrování z platební brány na e-shop pomocí metody GET:***
 ```
@@ -223,7 +223,7 @@ Poznámka: hodnoty parametrů jsou „URL enkódovány“.
 --------
 ### <i class="icon-refresh"></i>Metoda `payment/status` <a name="payment-status-operation">&nbsp;</a>
 
-Požadavek obsahuje položky přímo v URL adrese
+Požadavek obsahuje položky přímo v URL adrese.
 
 ```GET https://api.platebnibrana.csob.cz/api/v1.8/payment/status/{merchantId}/{payId}/{dttm}/{signature}```
 
@@ -477,7 +477,7 @@ Operace pro zjištění informace o uloženém zákazníkovi.
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**customerId**	|*String*|ID zákazníka přidělené v e-shopu, maximální délka 50 znaků.
+|**customerId**	|*String*|ID zákazníka přidělené v e-shopu, maximální délka 50 znaků
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
