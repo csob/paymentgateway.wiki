@@ -66,7 +66,7 @@ Pro integraci platebního tlačítka pro platbu převodem z účtů ČSOB a Poš
 
 ### Integrace metod pro MALL Pay platbu (mallpay@shop)
 
-Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: obchodník sice nejprve založí platbu pomocí `mallpay/init` a zjišťuje její stav pomocí `payment/status`, další průběh zpracování je ale odlišný - obchodník může transakci zrušit (`mallpay/cancel`). Dále poté, co doručil nebo odeslal zboží zákazníkovi, předává na platební bránu logistický stav (`mallpay/logistics`) a odlišně se provádí i vrácení (`mallpay/logistics`).
+Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: obchodník sice nejprve založí platbu pomocí `mallpay/init` a zjišťuje její stav pomocí `payment/status`, další průběh zpracování je ale odlišný - obchodník může transakci zrušit (`mallpay/cancel`). Dále poté, co doručil nebo odeslal zboží zákazníkovi, předává na platební bránu logistický stav (`mallpay/logistics`) a odlišně se provádí i vrácení (`mallpay/refund`).
 
 |metoda| popis
 |---|---
