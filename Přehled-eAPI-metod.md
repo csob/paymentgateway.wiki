@@ -13,7 +13,7 @@ Pro základní integraci e-shopu na platební bránu slouží operace `payment/i
 |metoda|popis
 |---|---
 |[payment/init](Základní-metody#payment-init-operation)|Založení platby na platební bráně
-|[payment/process](Základní-metody#payment-process-operation)|Přesměrování na platební bránu po předchozí inicializaci platby.
+|[payment/process](Základní-metody#payment-process-operation)|Přesměrování na platební bránu po předchozí inicializaci platby
 
 Dále je nutné naimplementovat volání následujících operací, pomocí kterých je možné řídit životní cyklus platby:
 
@@ -36,7 +36,7 @@ Pokud obchodník bude využívat *Platbu na Klik*, musí naimplementovat násled
 
 ### Integrace metod pro Apple Pay platbu (applepay@shop)
 
-Pro platební metodu Apple Pay je potřeba, aby obchodník implementovat následující dvě operace `applepay/init` a `applepay/start`.
+Pro platební metodu Apple Pay je potřeba, aby obchodník implementoval následující dvě operace `applepay/init` a `applepay/start`.
 
 |metoda| popis
 |---|---
@@ -45,16 +45,16 @@ Pro platební metodu Apple Pay je potřeba, aby obchodník implementovat násled
 
 ### Integrace metod pro MasterPass platbu (mpass@shop)
 
-Pro platbu pomocí MasterPass peneženky v eshopu jsou k dispozici dva základní [scénáře (basic a standard checkout)](MasterPass#platba-masterpass-technicky). Obchodník tak naimplementuje operaci `masterpass/init` pro založení transakce a podle zvoleného scénáře příslušnou sadu operací:
+Pro platbu pomocí MasterPass peneženky v e-shopu jsou k dispozici dva základní [scénáře (basic a standard checkout)](MasterPass#platba-masterpass-technicky). Obchodník tak naimplementuje operaci `masterpass/init` pro založení transakce a podle zvoleného scénáře příslušnou sadu operací:
 
 |metoda| popis
 |---|---
 |[masterpass/init](Metody-pro-MasterPass#masterpass-init-operation)|Založení MasterPass transakce pro mpass@shop
-|[masterpass/basic/checkout](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
-|[masterpass/basic/finish](Metody-pro-MasterPass#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
-|[masterpass/standard/checkout](Metody-pro-MasterPass#masterpass-standard-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `standard`
-|[masterpass/standard/extract](Metody-pro-MasterPass#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
-|[masterpass/standard/finish](Metody-pro-MasterPass#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
+|[masterpass/basic/checkout](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|Získání parametrů pro volání MasterPass wallet pro scénář `basic`
+|[masterpass/basic/finish](Metody-pro-MasterPass#masterpass-basic-finish-operation)|Dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
+|[masterpass/standard/checkout](Metody-pro-MasterPass#masterpass-standard-checkout-operation)|Získání parametrů pro volání MasterPass wallet pro scénář `standard`
+|[masterpass/standard/extract](Metody-pro-MasterPass#masterpass-standard-extract-operation)|Dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
+|[masterpass/standard/finish](Metody-pro-MasterPass#masterpass-standard-finish-operation)|Spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
 
 ### Integrace platebního tlačítka ČSOB a Poštovní spořitelny (pt@shop)
 
@@ -81,4 +81,4 @@ Následující operace jsou volitelné:
 
 |metoda| popis
 |---|---
-|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
+|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi
