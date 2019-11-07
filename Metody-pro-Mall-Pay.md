@@ -111,16 +111,16 @@ V následující části je uveden přehled výše zmíněných **základních d
 |ean|*String*|Kód EAN.
 |**name**|*String*|Název položky.
 |type|*String*|Typ položky. Povolené hodnoty:<br/>`PHYSICAL` pro fyzické zboží, které zákazníkovi obchodník doručuje nebo si jej zákazník vyzvedává; <br/>`DISCOUNT` použijte, pokud uvádíte slevu jako samostatnou položku na faktuře; <br/>`DIGITAL` použijte pro digitální položky, například elektronické licence nebo média; <br/>`GIFT_CARD` použijte při prodeji dárkových karet; <br/>`STORE_CREDIT` použijte, pokud zákazníkovi prodáváte nebo dáváte dárkovou kartu použitelnou pouze ve vašem obchodě; <br/> `SALES_TAX` použijte, pokud uvádíte daně (např. DPH) jako samostatnou položku na faktuře (v českém prostředí se typicky nepoužije); <br/>`SHIPPING_FEE` použijte pro dopravné; <br/>`INSURANCE` použijte, pokud uvádíte pojištění jako samostatnou položku na faktuře; <br/>`FEE` použijte pro ostatní poplatky.
-|quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1
-|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti...) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Mall Pay nikde nezobrazuje)
-|description|*String*|Krátký popisek produktu
-|producer|*String*|Výrobce
-|categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Mall Pay nikde nezobrazuje)
+|quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1.
+|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti apod.) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Mall Pay nikde nezobrazuje).
+|description|*String*|Krátký popisek produktu.
+|producer|*String*|Výrobce.
+|categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Mall Pay nikde nezobrazuje).
 |unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-Mall-Pay#price), uvedená jako cena bez daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
 |unitVat|*Object*|Jednotová daň za jeden kus položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
 |**totalPrice**|*Object*|Celková cena položky, [viz datová struktura Částka](Metody-pro-Mall-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky bez daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
-|**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
-|productUrl|*String*|URL odpovídající popisu položky v e-shopu 
+|**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
+|productUrl|*String*|URL odpovídající popisu položky v e-shopu. 
 
 
 ***Příklad položky objednávky***
@@ -149,15 +149,15 @@ V následující části je uveden přehled výše zmíněných **složitější
 |---|---|---
 |**firstName**|*String*|Křestní jméno zákazníka. Povinné v případě, že `fullName` je prázdné.
 |**lastName**|*String*|Příjmení zákazníka. Povinné v případě, že `fullName` je prázdné.
-|**fullName**|*String*|Celé jméno zákazníka (zadávané na rozdíl od `firstName` a `lastName` jako jedna položka), včetně akademických titulů. Povinné pouze v případě, že `firstName` a `lastName` jsou prázdné.
+|**fullName**|*String*|Celé jméno zákazníka (zadávané na rozdíl od `firstName` a `lastName` jako jedna položka) včetně akademických titulů. Povinné pouze v případě, že `firstName` a `lastName` jsou prázdné.
 |titleBefore|*String*|Akademický titul před jménem.
 |titleAfter|*String*|Akademický titul za jménem.
-|**email**|*String*|E-mailová adresa zákazníka
-|**phone**|*String*|Telefonní číslo včetně mezinárodní předvolby (včetně úvodního znaku +)
-|tin|*String*|IČO zákazníka
-|vatin|*String*|DIČ zákazníka
+|**email**|*String*|E-mailová adresa zákazníka.
+|**phone**|*String*|Telefonní číslo včetně mezinárodní předvolby (včetně úvodního znaku +).
+|tin|*String*|IČO zákazníka.
+|vatin|*String*|DIČ zákazníka.
 
-***Příklad plnění customer dat (vyplnění oddělených položek pro jméno a příjmení)***
+***Příklad plnění customer dat (vyplnění oddělených položek pro jméno a příjmení):***
 ```JSON
 {
   "firstName":"Adam",
@@ -167,7 +167,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 }
 ```
 
-***Příklad plnění customer dat (vyplnění položky fullName pro jméno a příjmení)***
+***Příklad plnění customer dat (vyplnění položky fullName pro jméno a příjmení):***
 ```JSON
 {
   "fullName":"Adam Beran",
@@ -181,16 +181,16 @@ V následující části je uveden přehled výše zmíněných **složitější
 
 | Položka | Typ | Popis
 |---|---|---
-|**totalPrice**|*Object*|Celková cena, popis [viz datová struktura Price](Metody-pro-Mall-Pay#price)
-|**totalVat**|*Array*|Rozpad celkové ceny na jednu nebo více daňových sazeb, popis [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
+|**totalPrice**|*Object*|Celková cena, popis [viz datová struktura Price](Metody-pro-Mall-Pay#price).
+|**totalVat**|*Array*|Rozpad celkové ceny na jednu nebo více daňových sazeb, popis [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
 |**addresses**|*Array*|Seznam adres. U objednávky je povinná fakturační adresa (typ `BILLING`), nepovinná je doručovací adresa (typ `DELIVERY`). Doporučujeme zasílat navíc doručovací adresu (pokud je odlišná od fakturační).
-|deliveryType|*String*|Typ doručení, v případě hodnoty `DELIVERY_CARRIER` je možné doručení upřesnit v parametru `carrierId` nebo `carrierCustom`.<br/>Povolené hodnoty:<br/>`DELIVERY_CARRIER` (zaslání dopravcem na adresu specifikovanou zákazníkem)<br/>`PERSONAL_BRANCH` (osobní vyzvednutí na provozovně e-shopu)<br/>`PERSONAL_PARTNER` (osobní vyzvednutí na provozovně distribučního partnera e-shopu)<br/>`ONLINE` (elektronické doručení - např. pro elektronické licence, dárkové karty apod.)
+|deliveryType|*String*|Typ doručení. V případě hodnoty `DELIVERY_CARRIER` je možné doručení upřesnit v parametru `carrierId` nebo `carrierCustom`.<br/>Povolené hodnoty:<br/>`DELIVERY_CARRIER` (zaslání dopravcem na adresu specifikovanou zákazníkem)<br/>`PERSONAL_BRANCH` (osobní vyzvednutí na provozovně e-shopu)<br/>`PERSONAL_PARTNER` (osobní vyzvednutí na provozovně distribučního partnera e-shopu)<br/>`ONLINE` (elektronické doručení - např. pro elektronické licence, dárkové karty apod.)
 |carrierId|*String*|Identifikace dopravce, povolené hodnoty:<br/>`CZ_POST_HAND`<br/>`CZ_POST_OFFICE`<br/>`CZ_POST_OTHER`<br/>`PPL`<br/>`DPD`<br/>`GEIS`<br/>`IN_TIME`<br/>`TOP_TRANS`<br/>`GEBRUDER_WEISS`<br/>`LOCAL_COURIER`<br/>`TNT`<br/>`GLS`<br/>`HDS_COMFORT`<br/>`HDS_STANDARD`<br/>`MALL_DEPOSIT`. 
-|carrierCustom|*String*|Upřesnění dopravce v případě, že jej nelze specifikovat pomocí `carrierId`
-|**items**|*Array*|Položky objednávky, popis [viz datová struktura order item](Metody-pro-Mall-Pay#order-item)
+|carrierCustom|*String*|Upřesnění dopravce v případě, že jej nelze specifikovat pomocí `carrierId`.
+|**items**|*Array*|Položky objednávky, popis [viz datová struktura order item](Metody-pro-Mall-Pay#order-item).
 
 
-***Příklad vyplnění objednávky (jedna položka, uvedena povinná fakturační adresa)***
+***Příklad vyplnění objednávky (jedna položka, uvedena povinná fakturační adresa):***
 ```JSON
 {
   "totalPrice": {
