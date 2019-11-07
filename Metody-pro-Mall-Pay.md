@@ -4,7 +4,7 @@ Platební metoda Mall Pay používá API metody `mallpay/init` pro založení tr
 
 Zpracování Mall Pay platby probíhá na platební bráně Mall Pay, tj. zákazník je z e-shopu přesměrován na Mall Pay. Parametry pro přesměrování jsou výsledkem volání mallpay/init. Pokud Mall Pay zákazníka již zná a ví, že pro konkrétní nákup není platba Mall Pay možná, bude volání mallpay/init zamítnuto, zákazník není obtěžován přesměrováním na Mall Pay bránu a obchodník může nabídnout alternativní způsoby platby.
 
-|metoda| popis
+|Metoda| Popis
 |---|---
 |[mallpay/init](Metody-pro-Mall-Pay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop
 |[mallpay/logistics](Metody-pro-Mall-Pay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
@@ -34,14 +34,14 @@ Z těchto částí se pro operaci `mallpay/init` seskládají složitější dat
 - [customer](Metody-pro-Mall-Pay#customer) (Údaje o zákazníkovi)
 - [order](Metody-pro-Mall-Pay#order) (Údaje o objednávce)
 
-Kromě toho se v rámci operaci `mallpay/logistics` a `mallpay/refund` odkazuje na položky objednávky pomocí datových struktur:
+Kromě toho se v rámci operací `mallpay/logistics` a `mallpay/refund` odkazuje na položky objednávky pomocí datových struktur:
 
 - [item reference](Metody-pro-Mall-Pay#item-reference) (Reference na položku objednávky)
 - [order reference](Metody-pro-Mall-Pay#order-reference) (Reference objednávky)
 
 V následující části je uveden přehled výše zmíněných **základních datových struktur** a jejich parametrů včetně příkladu plnění:
 
-**Tučně** uvedené parametry jsou pro volání povinné
+**Tučně** uvedené parametry jsou pro volání povinné.
 
 -----
 >#### **Datová struktura address (Adresa)** <a name="address">&nbsp;</a>
@@ -51,10 +51,10 @@ V následující části je uveden přehled výše zmíněných **základních d
 |name|*String*|Jméno
 |**country**|*String*|Stát
 |**city**|*String*|Město
-|**streetAddress**|*String*|Ulice (část města).
-|streetNumber|*String*|Čislo popisné
+|**streetAddress**|*String*|Ulice (část města)
+|streetNumber|*String*|Číslo popisné
 |**zip**|*String*|Poštovní směrovací číslo
-|**addressType**|*String*|Typ adresy. Adresy se vyplňují u objednávky, povolené hodnoty:<br/>`DELIVERY` (adresa pro doručení)<br/>`BILLING` (fakturační adresa)
+|**addressType**|*String*|Typ adresy; adresy se vyplňují u objednávky, povolené hodnoty:<br/>`DELIVERY` (adresa pro doručení)<br/>`BILLING` (fakturační adresa)
 
 ***Příklad vyplnění fakturační adresy***
 ```JSON
@@ -73,7 +73,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |**amount**|*Number*|Částka v setinách základní měny (např. `12590` odpovídá 125,90 Kč)
-|**currency**|*String*|Měna dle formátu ISO 4217. Pro Mall Pay platební metodu povolena pouze `CZK`
+|**currency**|*String*|Měna dle formátu ISO 4217; pro Mall Pay platební metodu povolena pouze `CZK`
 
 ***Příklad vyplnění částky 125,90 Kč***
 ```JSON
@@ -89,7 +89,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |**amount**|*Number*|Částka daně v setinách základní měny (např. `5000` odpovídá 50,00 Kč)
-|**currency**|*String*|Měna dle formátu ISO 4217. Pro Mall Pay platební metodu povolena pouze `CZK`
+|**currency**|*String*|Měna dle formátu ISO 4217; pro Mall Pay platební metodu povolena pouze `CZK`
 |**vatRate**|*Number*|Daňová sazba jako celé číslo (hodnota `15` odpovídá 15% sazbě)
 
 
@@ -108,9 +108,9 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |**code**|*String*|Kód položky (interní pro e-shop). Slouží pro lepší identifikaci položky v případě provádění následných operací (`mallpay/logistics`, `mallpay/refund`). Platební brána ani Mall Pay tento kód nevaliduje.
-|ean|*String*|Kód EAN
-|**name**|*String*|Název položky
-|type|*String*|Typ položky, povolené hodnoty:<br/>`PHYSICAL` pro fyzické zboží, které zákazníkovi obchodník doručuje, nebo si jej zákazník vyzvedává <br/>`DISCOUNT` použijte pokud uvádíte slevu jako samostatnou položku na faktuře <br/>`DIGITAL` použijte pro digitální položky, například elektronické licence, nebo média <br/>`GIFT_CARD` použijte při prodeji dárkových karet <br/>`STORE_CREDIT` použijte pokud zákazníkovi prodáváte, nebo dáváte dárkovou kartu použitelnou pouze ve vašem obchodě <br/> `SALES_TAX` použijte pokud uvádíte daně (např. DPH) jako samostatnou položku na faktuře (v českém prostředí se typicky nepoužije) <br/>`SHIPPING_FEE` použijte pro dopravné <br/>`INSURANCE` použijte pokud uvádíte pojištění jako samostatnou položku na faktuře <br/>`FEE` použijte pro ostatní poplatky
+|ean|*String*|Kód EAN.
+|**name**|*String*|Název položky.
+|type|*String*|Typ položky. Povolené hodnoty:<br/>`PHYSICAL` pro fyzické zboží, které zákazníkovi obchodník doručuje nebo si jej zákazník vyzvedává; <br/>`DISCOUNT` použijte, pokud uvádíte slevu jako samostatnou položku na faktuře; <br/>`DIGITAL` použijte pro digitální položky, například elektronické licence nebo média; <br/>`GIFT_CARD` použijte při prodeji dárkových karet; <br/>`STORE_CREDIT` použijte, pokud zákazníkovi prodáváte nebo dáváte dárkovou kartu použitelnou pouze ve vašem obchodě; <br/> `SALES_TAX` použijte, pokud uvádíte daně (např. DPH) jako samostatnou položku na faktuře (v českém prostředí se typicky nepoužije); <br/>`SHIPPING_FEE` použijte pro dopravné; <br/>`INSURANCE` použijte, pokud uvádíte pojištění jako samostatnou položku na faktuře; <br/>`FEE` použijte pro ostatní poplatky.
 |quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1
 |variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti...) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Mall Pay nikde nezobrazuje)
 |description|*String*|Krátký popisek produktu
