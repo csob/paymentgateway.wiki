@@ -1,6 +1,6 @@
 ### Stručný přehled
 
-|metoda| popis
+|Metoda| Popis
 |---|---
 |[oneclick/echo](Metody-pro-OneClick#oneclick-echo-operation)|Ověření stavu šablony pro platby na klik
 |[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|Založení platby na klik na platební bráně
