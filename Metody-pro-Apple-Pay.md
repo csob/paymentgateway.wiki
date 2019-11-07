@@ -1,6 +1,6 @@
 ### Stručný přehled metod pro Apple Pay (applepay@shop)
 
-|metoda| popis
+|Metoda| Popis
 |---|---
 |[applepay/init](Metody-pro-Apple-Pay#applepay-init-operation)|Založení Apple Pay transakce pro applepay@shop
 |[applepay/start](Metody-pro-Apple-Pay#applepay-start-operation)|Spuštění autorizace Apple Pay platby
