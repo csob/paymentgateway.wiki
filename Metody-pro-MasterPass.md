@@ -1,6 +1,6 @@
 ### Stručný přehled metod pro MasterPass (mpass@shop)
 
-|metoda| popis
+|Metoda| Popis
 |---|---
 |[masterpass/init](Metody-pro-MasterPass#masterpass-init-operation)|Založení MasterPass transakce pro mpass@shop
 |[masterpass/basic/checkout](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
