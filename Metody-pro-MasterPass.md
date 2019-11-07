@@ -3,13 +3,13 @@
 |Metoda| Popis
 |---|---
 |[masterpass/init](Metody-pro-MasterPass#masterpass-init-operation)|Založení MasterPass transakce pro mpass@shop
-|[masterpass/basic/checkout](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
-|[masterpass/basic/finish](Metody-pro-MasterPass#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
-|[masterpass/standard/checkout](Metody-pro-MasterPass#masterpass-standard-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `standard`
-|[masterpass/standard/extract](Metody-pro-MasterPass#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
-|[masterpass/standard/finish](Metody-pro-MasterPass#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
+|[masterpass/basic/checkout](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|Získání parametrů pro volání MasterPass wallet pro scénář `basic`
+|[masterpass/basic/finish](Metody-pro-MasterPass#masterpass-basic-finish-operation)|Dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
+|[masterpass/standard/checkout](Metody-pro-MasterPass#masterpass-standard-checkout-operation)|Získání parametrů pro volání MasterPass wallet pro scénář `standard`
+|[masterpass/standard/extract](Metody-pro-MasterPass#masterpass-standard-extract-operation)|Dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
+|[masterpass/standard/finish](Metody-pro-MasterPass#masterpass-standard-finish-operation)|Spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
 
-**Tučně** uvedené parametry jsou pro volání povinné
+**Tučně** uvedené parametry jsou pro volání povinné.
 
 --------
 ### <i class="icon-refresh"></i>Metoda `masterpass/init` <a name="masterpass-init-operation">&nbsp;</a>
@@ -22,16 +22,16 @@ Založení MasterPass platby (mpass@shop)
 
 | Položka | Typ | Popis
 |---|---|---
-|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
+|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou.
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
-|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**clientIp**|String|IP adresa zákazníka (jeho browseru) přistupující na eshop obchodníka, formát ipv4 nebo ipv6.
+|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS.
+|**clientIp**|String|IP adresa zákazníka (jeho prohlížeče) přistupující na e-shop obchodníka, formát ipv4 nebo ipv6.
 |**totalAmount**|*Number*|Celková cena v setinách základní měny.
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
-|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
-|ttlSec	|*Number*|Nastavení životnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min)
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např. pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
+|ttlSec	|*Number*|Nastavení životnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min).
+|**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 ***Příklad požadavku:***
 ```JSON
@@ -52,12 +52,12 @@ Založení MasterPass platby (mpass@shop)
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle)
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou, obsahuje 15ti znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle).
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 ------
 
@@ -93,7 +93,7 @@ Založení MasterPass platby (mpass@shop)
 
 ------
 
-Voláním operace je provedena inicializace masterpass session (získání request tokenu a inicializace masterpass košíku). Výsledkem jsou parametry pro javascriptové volání pro otevření lighboxu v eshopu obchodníka.
+Voláním operace je provedena inicializace masterpass session (získání request tokenu a inicializace masterpass košíku). Výsledkem jsou parametry pro javascriptové volání pro otevření lighboxu v e-shopu obchodníka.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -120,7 +120,7 @@ Voláním operace je provedena inicializace masterpass session (získání reque
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
@@ -134,7 +134,7 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
 |---|---|---
 |**requestToken**|*String*|Session ID pro MasterPass wallet
 |**callbackUrl**|*String*|Callback URL obchodníka předaná v parametrech požadavku
-|**merchantCheckoutId**|*String*|Identifikace obchodníka, registrovaného v MasterPass
+|**merchantCheckoutId**|*String*|Identifikace obchodníka registrovaného v MasterPass
 |**allowedCardTypes**|*String*|Povolené typy karet, které se zákazníkovi zobrazí v MasterPass wallet, vyplněno platební bránou v souladu s nastavením obchodníka
 |**suppressShippingAddressEnable**|*String*|Povolení/zakázání výběru adresy v MasterPass wallet. Pro scénář `basic` (pouze platba) bude vždy vyplněno na hodnotu `true` (= výběr adresy je zakázán)
 |**loyaltyEnabled**|*String*|Povolení/zakázání výběru věrnostního programu. wallet. Pro scénář `basic` (pouze platba) bude vždy vyplněno na hodnotu `false` (= výběr věrnostního programu je zakázán)
