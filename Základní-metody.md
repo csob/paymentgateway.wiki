@@ -1,6 +1,6 @@
 ### Stručný přehled
 
-|metoda|popis
+|Metoda|Popis
 |---|---
 |[payment/init](Základní-metody#payment-init-operation)|Založení platby na platební bráně
 |[payment/status](Základní-metody#payment-status-operation)|Zjištění stavu platby
