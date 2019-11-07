@@ -225,7 +225,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 }
 ```
 
-***Příklad vyplnění objednávky (dvě položky, každá v jiné daňové sazbě, uvedena povinná fakturační adresa)***
+***Příklad vyplnění objednávky (dvě položky, každá v jiné daňové sazbě, uvedena povinná fakturační adresa):***
 ```JSON
 {
   "totalPrice": {
@@ -285,17 +285,17 @@ V následující části je uveden přehled výše zmíněných **datových stru
 >#### **Datová struktura item referece (Reference na položku objednávky)** <a name="item-reference">&nbsp;</a>
 
 Tato datová struktura se použije pro předání reference na doručené, odeslané nebo zrušené položky objednávky v rámci volání `mallpay/logistics` anebo pro předání reference na vrácené položky objednávky v rámci volání `mallpay/refund`.
-Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejné parametry položky (`code`, `ean`, `name`, `type`), jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. Pokud nebudou stejné, neprojdou v systému Mall Pay validace. 
+Pozor! Do datové struktury reference na položku objednávky je nutné uvádět stejné parametry položky (`code`, `ean`, `name`, `type`) jako při zakládání objednávky v datové struktuře `OrderItem` ve volání `mallpay/init`. Pokud nebudou stejné, neprojdou v systému Mall Pay validace. 
 
 | Položka | Typ | Popis
 |---|---|---
 |**code**|*String*|Kód položky (interní pro e-shop). Slouží pro identifikaci položky objednávky.
-|ean|*String*|Kód EAN 
-|**name**|*String*|Název položky
-|type|*String*|Typ položky, povolené hodnoty:<br/>`PHYSICAL`<br/>`DISCOUNT`<br/>`SHIPPING_FEE`<br/>`SALES_TAX`<br/>`DIGITAL`<br/>`GIFT_CARD`<br/>`STORE_CREDIT`<br/>`FEE`<br/>`INSURANCE`
-|quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1
+|ean|*String*|Kód EAN. 
+|**name**|*String*|Název položky.
+|type|*String*|Typ položky, povolené hodnoty:<br/>`PHYSICAL`<br/>`DISCOUNT`<br/>`SHIPPING_FEE`<br/>`SALES_TAX`<br/>`DIGITAL`<br/>`GIFT_CARD`<br/>`STORE_CREDIT`<br/>`FEE`<br/>`INSURANCE`.
+|quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1.
 
-***Příklad vyplnění reference na položku objednávky***
+***Příklad vyplnění reference na položku objednávky:***
 ```JSON
 {
   "code":"X123",
@@ -314,7 +314,7 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 |**totalVat**|*Array*|Daňová sazba, popis [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
 |**items**|*Array*|Pole objektů typu "reference na položku objednávky", kterými obchodník odkazuje na položky objednávky, popis [viz datová struktura item reference](Metody-pro-Mall-Pay#item-reference)
 
-***Příklad vyplnění reference objednávky***
+***Příklad vyplnění reference objednávky:***
 ```JSON
 {
   "totalPrice": {
@@ -338,22 +338,22 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.8/mallpay/init```
 
-Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá platební brána údaje o zákazníkovi a objednávce. Mall Pay provede prvotní ověření zákazníka (tzv. pre-check) a pokud je platba pro daného zákazníka možná, je výsledkem této operace zejména URL pro přesměrování do Mall Pay.
+Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá platební brána údaje o zákazníkovi a objednávce. Mall Pay provede prvotní ověření zákazníka (tzv. pre-check), a pokud je platba pro daného zákazníka možná, je výsledkem této operace zejména URL pro přesměrování do Mall Pay.
 
 | Položka | Typ | Popis
 |---|---|---
-|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
+|**merchantId**	|*String*|ID obchodníka přiřazené platební bránou.
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
-|**customer**|*Object*	|Údaje o zákazníkovi, které budou použity pro vyřízení Odložené platby u Mall Pay. Popis parametrů [viz datová struktura customer](Metody-pro-Mall-Pay#customer)
-|**order**|*Object*	|Údaje o objednávce, které budou použity pro vyřízení Odložené platby u Mall Pay. Popis parametrů [viz datová struktura order](Metody-pro-Mall-Pay#order)
+|**customer**|*Object*	|Údaje o zákazníkovi, které budou použity pro vyřízení Odložené platby u Mall Pay. Popis parametrů [viz datová struktura customer](Metody-pro-Mall-Pay#customer).
+|**order**|*Object*	|Údaje o objednávce, které budou použity pro vyřízení Odložené platby u Mall Pay. Popis parametrů [viz datová struktura order](Metody-pro-Mall-Pay#order).
 |**agreeTC**|*Boolean*|Souhlas zákazníka s obchodními podmínkami Mall Pay. Povolené hodnoty: `true`, `false`. Podmínky není nutné na e-shopu zobrazovat - v takovém případě pošlete prosím `false` a odsouhlasení podmínek si zajistí systém Mall Pay. Pokud budete podmínky zobrazovat, není nutný souhlas ve smyslu zaškrtnutí checkboxu. Jedná se o informovaný souhlas, který stačí zobrazit.
-|**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`
-|**clientIp**|String|IP adresa zákazníka (jeho browseru) přistupující na eshop obchodníka, formát ipv4 nebo ipv6.
+|**dttm**|String|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`.
+|**clientIp**|String|IP adresa zákazníka (jeho prohlížeče) přistupujícího na e-shop obchodníka, formát ipv4 nebo ipv6.
 |**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu v případě zrušení platby zákazníkem. Maximální délka 300 znaků.
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
-|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
-|ttlSec	|*Number*|Nastavení životnosti transakce, v sekundách, min. povolená hodnota 600, max. povolená hodnota 43200 (10 min - 12 hodin)
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např. pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
+|ttlSec	|*Number*|Nastavení životnosti transakce, v sekundách, min. povolená hodnota 600, max. povolená hodnota 43200 (10 min - 12 hodin).
+|**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 
 ------
@@ -419,7 +419,7 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá 
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
 |**dttm**|*String*|Datum a čas odpovědi ve formátu `YYYYMMDDHHMMSS`
 |**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
 |**resultMessage**|*String*|Textový popis výsledku operace
@@ -464,11 +464,11 @@ Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dl
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|payID transakce
+|**payId**		|*String*|PayID transakce
 |**event**		|*String*|Způsob předání zboží, povolené hodnoty: `delivered`, `sent`
 |**date**		|*String*|Datum doručení nebo odeslání zboží, formát `YYYYMMDD`
-|**fulfilled** 	|*Object*|údaje o doručených/odeslaných položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-Mall-Pay#order-reference)
-|cancelled      |*Object*|údaje o zrušených položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-Mall-Pay#order-reference), vyplněno v případě zrušených položek objednávky u Mall Pay.
+|**fulfilled** 	|*Object*|Údaje o doručených/odeslaných položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-Mall-Pay#order-reference)
+|cancelled      |*Object*|Údaje o zrušených položkách objednávky včetně celkové částky a rozpadu daňových sazeb, popis [viz datová struktura order reference](Metody-pro-Mall-Pay#order-reference), vyplněno v případě zrušených položek objednávky u Mall Pay
 |deliveryTrackingNumber|*String*|Sledovací číslo u dopravce
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu `YYYYMMDDHHMMSS`
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
@@ -503,7 +503,7 @@ Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dl
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](Základní-metody#payment-init-return-values).
 
-***Příklad návratových hodnot pro mallpay/logistics***
+***Příklad návratových hodnot pro mallpay/logistics:***
 
 ```JSON
 {
@@ -527,8 +527,8 @@ Pomocí této operace provede obchodník zrušení Odložené platby, ve vstupn�
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId** |*String*|ID obchodníka přiřazené platební bránou
-|**payId**    |*String*|payID transakce
-|**reason**   |*String*|Důvod zrušení platby obchodníkem, povolené hodnoty:<br/> `aborted` pro zrušenou objednávku zákazníkem<br/>`other_payment` pro situaci, kdy se zákazník rozhodl změnit způsob platby<br/>`undeliverable` pro případ, že objednávka byla zrušena z důvodu nedoručitelnosti (např. nevyzvednutý balík)<br/>`unavailable` pro případ zrušení objednávky z důvodu nedostupnosti zboží<br/> `abandoned` pro případ nedokončení objednávky zákazníkem (pouze pokud e-shop vyžaduje další kroky k dokončení objednávky po potvrzení Mall Pay platby)<br/>`changed` pro případ, že zákazník změnil objednávku a ta z toho důvodu zanikla<br/>`unprocessed` pro ostatní důvody na straně e-shopu, které vedly k nemožnosti dokončit/naplnit objednávku
+|**payId**    |*String*|PayID transakce
+|**reason**   |*String*|Důvod zrušení platby obchodníkem, povolené hodnoty:<br/> `aborted` pro zrušenou objednávku zákazníkem; <br/>`other_payment` pro situaci, kdy se zákazník rozhodl změnit způsob platby; <br/>`undeliverable` pro případ, že objednávka byla zrušena z důvodu nedoručitelnosti (např. nevyzvednutý balík); <br/>`unavailable` pro případ zrušení objednávky z důvodu nedostupnosti zboží; <br/> `abandoned` pro případ nedokončení objednávky zákazníkem (pouze pokud e-shop vyžaduje další kroky k dokončení objednávky po potvrzení Mall Pay platby); <br/>`changed` pro případ, že zákazník změnil objednávku a ta z toho důvodu zanikla; <br/>`unprocessed` pro ostatní důvody na straně e-shopu, které vedly k nemožnosti dokončit/naplnit objednávku
 |**dttm**   |*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**  |*String*|Podpis požadavku, kódováno v BASE64
 
@@ -549,7 +549,7 @@ Pomocí této operace provede obchodník zrušení Odložené platby, ve vstupn�
 
 Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](Základní-metody#payment-init-return-values).
 
-***Příklad návratových hodnot pro mallpay/cancel***
+***Příklad návratových hodnot pro mallpay/cancel:***
 
 ```JSON
 {
@@ -575,8 +575,8 @@ Voláním operace je zažádáno o návrat prostředků nazpět plátci. Aplikuj
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|amount		|*Number*|Požadovaná částka pro částečnou vratku v setinách základní měny. Pro úplnou vratku nepovinné.
-|**refundedItems**|*Array*|údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-Mall-Pay#item-reference). Povinné pro částečnou i úplnou vratku. Suma cen vracených položek musí odpovídat parametru `amount`.
+|amount		|*Number*|Požadovaná částka pro částečnou vratku v setinách základní měny; pro úplnou vratku nepovinné
+|**refundedItems**|*Array*|Údaje o vrácených položkách objednávky, popis [viz datová struktura item reference](Metody-pro-Mall-Pay#item-reference); povinné pro částečnou i úplnou vratku. Suma cen vracených položek musí odpovídat parametru `amount`
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 ------
