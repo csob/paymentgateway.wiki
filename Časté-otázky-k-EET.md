@@ -1,4 +1,4 @@
-# Tématické bloky
+# Tematické bloky
 
 1. [Obecně k EET v e-shopech](Časté-otázky-k-EET#obecně-k-eet-v-e-shopech)
 1. [Obecně k řešení na platební bráně ČSOB](Časté-otázky-k-EET#obecně-k-řešen%C3%AD-na-platebn%C3%AD-bráně-Čsob)
@@ -19,10 +19,10 @@ V současné době není povinné hlášení tržby, uhrazené žádnou platebn�
 
 ## Kdy platební brána hlásí tržbu Finanční správě?
 
-K hlášení tržby dochází bezprostředně před zařazením transakce do zúčtování. Podmínkou pro nahlášení tržby je úspěšná autorizace transakce a žádost obchodníka o zařazení transakce do zúčtování podaná během sedmi dnů od autorizace. Pokud obchodník nepodá žádost o zařazení transakce do zúčtování během sedmi dnů, platební transakce zaniká a nelze ji zúčtovat (toto pravidlo platí na bráně obecně a je dáno lhůtami karetních asociací, EET na něj nemá vliv).
+K hlášení tržby dochází bezprostředně před zařazením transakce do zúčtování. Podmínkou pro nahlášení tržby je úspěšná autorizace transakce a žádost obchodníka o zařazení transakce do zúčtování podaná během 7 dnů od autorizace. Pokud obchodník nepodá žádost o zařazení transakce do zúčtování během 7 dnů, platební transakce zaniká a nelze ji zúčtovat (toto pravidlo platí na bráně obecně a je dáno lhůtami karetních asociací, EET na něj nemá vliv).
 
 Při zakládání transakce na platební bráně (operace `payment/init`) si může obchodník zvolit mezi automatickým a "manuálním" zařazením do zúčtování. Při automatickém zařazení transakce do zúčtování proběhe autorizace, nahlášení tržby do EET a zařazení transakce do zúčtování jako 3 akce bezprostředně za sebou, v rámci volání operace `payment/process`. 
-Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, může během sedmi dnů ovlivnit jak okamžik podání žádosti o zařazení transakce do zúčtování, tak její částku (tyto možnosti vystihnují princip "převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce"). Při expedici zboží, nebo po dopočtení konečné ceny nákupu může obchodník zažádat o zařazení transakce do zúčtování na autorizovanou, nebo nižší částku (technická realizace voláním operace payment/close). V ten moment provede platební brána hlášení tržby a je-li toto hlášení úspěšné, zařadí transakci do zúčtování.
+Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, může během 7 dnů ovlivnit jak okamžik podání žádosti o zařazení transakce do zúčtování, tak její částku (tyto možnosti vystihují princip "převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce"). Při expedici zboží nebo po dopočtení konečné ceny nákupu může obchodník zažádat o zařazení transakce do zúčtování na autorizovanou nebo nižší částku (technická realizace voláním operace payment/close). V ten moment provede platební brána hlášení tržby, a je-li toto hlášení úspěšné, zařadí transakci do zúčtování.
 
 Tento postup zajistí hlášení tržby vždy dříve, než je limit stanovený [Stanoviskem](http://www.etrzby.cz/cs/novinky_Stanovisko-GFR-k-online-platbam) Generálního Finančního ředitelství jako "nejpozději v okamžiku, kdy se (poplatník) dozví o tom, že došlo k odepsání platby z účtu plátce (zákazníka) a jejímu odeslání poplatníkovi".
 
