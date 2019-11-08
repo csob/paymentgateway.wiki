@@ -48,8 +48,8 @@ Při zpracování požadavku jsou nejprve kontrolovány základní parametry a o
 |180	| **Operation not allowed** (nepovolená operace)
 |190	| **Payment method error** (chyba ve zpracování u poskytovatele metody)
 |230	| **Merchant not onboarded for MasterPass** (obchodník není registrovaný v MasterPass)
-|240	| **MasterPass request token already initialized**
-|250	| **MasterPass request token does not exist**
+|240	| **MasterPass request token already initialized** (MasterPass token byl již inicializován)
+|250	| **MasterPass request token does not exist** (nenalezen MasterPass token, nelze dokončit platbu pomocí MasterPass)
 |270    | **MasterPass canceled by user** (zákazník nedokončil výběr karty/adresy v MasterPass wallet)
 |500    | **EET Rejected** (EET hlášení bylo odmítnuto FS)
 |600    | **MALL Pay payment declined in precheck** (operaci `mallpay/init` nelze dokončit z důvodu zamítnutí žádosti v systému MALL Pay)
