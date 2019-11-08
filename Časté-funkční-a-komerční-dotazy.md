@@ -1,18 +1,18 @@
-### Můžeme přijímat platby v EURech?
+### Můžeme přijímat platby v eurech?
 
-Ano, příchozí platby budou připisovány na váš eurový účet, nebo konvertovány do korun a připisovány na běžný korunový účet. Vše dle vašeho rozhodnutí. 
+Ano, příchozí platby budou připisovány na váš eurový účet nebo konvertovány do korun a připisovány na běžný korunový účet. Vše dle vašeho rozhodnutí. 
 
 ### V jakých měnách je možné přijímat platby?
 
-Na platební bráně můžete momentálně přijímat platby v Českých korunách (CZK), Eurech (EUR), Amerických Dolarech (USD), Britských Librách (GBP), Forintech (HUF), Polských zlotých (PLN), Chorvatských kunách (HRK), Rumunských nových lei (RON), Norských korunách (NOK) a Švédských korunách (SEK).
+Na platební bráně můžete momentálně přijímat platby v českých korunách (CZK), eurech (EUR), amerických dolarech (USD), britských librách (GBP), forintech (HUF), polských zlotých (PLN), chorvatských kunách (HRK), rumunských nových lei (RON), norských korunách (NOK) a švédských korunách (SEK).
 
 ### Jak jsou online platby zabezpečeny?
 
-Komunikace platební brány s klienty je zabezpečena protokolem https. Komunikace s obchodníky je podepisována pomocí elektronických klíčů, které zabezpečují důvěryhodnost komunikace. Platební brána si tak je jista, že komunikuje s obchodníkem a současně obchodník dostává potvrzení transakcí podepsané bankou. Samotné transakce kartou online jsou zabezpečeny technologií 3D-Secure. 
+Komunikace platební brány s klienty je zabezpečena protokolem https. Komunikace s obchodníky je podepisována pomocí elektronických klíčů, které zabezpečují důvěryhodnost komunikace. Platební brána si tak je jista, že komunikuje s obchodníkem, a současně obchodník dostává potvrzení transakcí podepsané bankou. Samotné transakce kartou online jsou zabezpečeny technologií 3D-Secure. 
 
 ### Co je 3D-Secure?
 
-3D-Secure je systém zabezpečení karetních transakcí online. Citlivá platební data zpracovává pouze banka a současně klient musí potvrdit transakci např. Pomocí SMS kódu. Technologie je známa také pod komerčními názvy MasterCard SecureCode a Verified by Visa.  
+3D-Secure je systém zabezpečení karetních transakcí online. Citlivá platební data zpracovává pouze banka a současně klient musí potvrdit transakci např. pomocí SMS kódu. Technologie je známa také pod komerčními názvy MasterCard SecureCode a Verified by Visa.  
 
 ### Jak můžeme prohlížet transakce uskutečněné na našem e-shopu? 
 
@@ -28,15 +28,15 @@ Ano, podmínkou poskytování služeb akceptace karet online je vedení běžné
 
 ### Funguje platební brána na tabletech a smartphonech?
 
-Samozřejmě. Jako obchodník nemusíte technicky nic řešit, brána se automaticky přizpůsobí zařízení klienta, ať se jedná o telefon, tablet, či počítač. 
+Samozřejmě. Jako obchodník nemusíte technicky nic řešit, brána se automaticky přizpůsobí zařízení klienta, ať se jedná o telefon, tablet či počítač. 
 
 ### Kdy budou na můj účet připsány karetní platby?
 
 Platby českými kartami jsou ve většině případů připsány na účet obchodníka následující pracovní den po provedení platby na platební bráně.
 
-### Je třeba měnit technickou implementaci když banka zprovozní vylepšenou verzi brány s novými službami?
+### Je třeba měnit technickou implementaci, když banka zprovozní vylepšenou verzi brány s novými službami?
 
-Rozhraní platební brány je verzované a proto není nutné okamžitě přecházet na novou verzi. V dlouhodobém horizontu mohou nicméně zastaralé služby a funkce být odstavovány. V takovém případě budete včas informováni o nutnosti přejít na novější verzi rozhraní platební brány. 
+Rozhraní platební brány je verzované, a proto není nutné okamžitě přecházet na novou verzi. V dlouhodobém horizontu mohou nicméně zastaralé služby a funkce být odstavovány. V takovém případě budete včas informováni o nutnosti přejít na novější verzi rozhraní platební brány. 
 
 ### Je možné výpisy karetních transakcí propojit do účetnictví?
 
@@ -50,7 +50,7 @@ Jistě. U každé transakce můžete nastavit, zda se má transakce poslat do z�
 
 Transakce platebním tlačítkem má jedno specifikum v životním cyklu - autorizovaná transakce se okamžitě dostane do stavu 8. Je možné, že váš e-shop vyhodnocuje jako "zaplaceno" pouze stavy 4 a 7. Je tedy nutné provést drobný zásah do integrace v e-shopu.
 
-### Klient si stěžuje, že nemůže zaplatit kartou - jak můžeme zjistit kde je problém?
+### Klient si stěžuje, že nemůže zaplatit kartou - jak můžeme zjistit, kde je problém?
 
 Ve většině případů je problémem nepovolení internetových transakcí na kartě klienta. V takovém případě se musí klient obrátit na svoji banku a nechat online platby povolit. 
 
