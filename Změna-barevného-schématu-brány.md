@@ -3,23 +3,23 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 <a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png" height="428"/></a>
 <a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png" height="428"></a>
 
-**Barva #1** = Barva textu kontaktních údajů, košíku a textu tlačítka zrušení transakce
+**Barva #1** = barva textu kontaktních údajů, košíku a textu tlačítka zrušení transakce
 
-**Barva #2** = Barva pozadí sloupce / Barva košíku a kontaktních údajů obchodníka na mobilu
+**Barva #2** = barva pozadí sloupce / barva košíku a kontaktních údajů obchodníka na mobilu
 
-**Barva #3** = Barva linky oddělující položky košíku
+**Barva #3** = barva linky oddělující položky košíku
 
-**Barva #4** = Barva pozadí celkové částky
+**Barva #4** = barva pozadí celkové částky
 
-**Barva #5** = Barva šipky rozbalující košík v mobilní verzi
+**Barva #5** = barva šipky rozbalující košík v mobilní verzi
 
-**Barva #6** = Barva pozadí tlačítka zrušení transakce
+**Barva #6** = barva pozadí tlačítka zrušení transakce
 
-### Dejte si, prosím, pozor na tyto souvislosti:
+### Dejte si prosím pozor na tyto souvislosti:
 
-1. Barevné schéma vždy testujte jak na počítači, tak na smartphonu. Řešení responsivity přebarvuje prvky v obou rozhraních jinak (viz např. následující bod 2)
+1. Barevné schéma vždy testujte jak na počítači, tak na smartphonu. Řešení responsivity přebarvuje prvky v obou rozhraních jinak (viz např. následující bod 2).
 
-2. Barvy #4 a #5 nesmí být stejné. V opačném případě nebude vidět tlačítko rozbalení košíku na mobilu. Barvu #5 doporučujeme nastavit stejnout jako barvu #6 (protože pozadí částky je vždy tmavé a barva #6 by měla být ze všech použitých barev nejsvětlejší)
+2. Barvy #4 a #5 nesmí být stejné. V opačném případě nebude vidět tlačítko rozbalení košíku na mobilu. Barvu #5 doporučujeme nastavit stejnou jako barvu #6 (protože pozadí částky je vždy tmavé a barva #6 by měla být ze všech použitých barev nejsvětlejší).
 
 3. Text celkové částky je vždy bílý. Volbou barvy pozadí (barva #4) zajistěte čitelnost textu.
 
@@ -27,7 +27,7 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 5. Barva textu #1 nastavuje i barvu písma v košíku, jehož pozadí je na desktopu vždy bílé. Současně na mobilu odpovídá barva pozadí košíku barvě #2. 
 
-6. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu. Současně nevolte barvu textu #1 příliš světlou a barvu pozadí #2 příliš tmavou tak, aby byl text v košíku čitelný jako na neměnném bílém pozadí na desktopu, tak na barevném pozadí (#2) na mobilu. 
+6. Kombinací barvy textu (#1) a pozadí (#2) zajistěte čitelnost textu. Současně nevolte barvu textu #1 příliš světlou a barvu pozadí #2 příliš tmavou tak, aby byl text v košíku čitelný jak na neměnném bílém pozadí na desktopu, tak na barevném pozadí (#2) na mobilu. 
 
 7. Kombinací barvy pozadí (#2) a tlačítka zrušení transakce (#6) zajistěte zřetelnou viditelnost tlačítka pro zrušení transakce.
 
@@ -35,24 +35,24 @@ Na platební bráně můžete změnit barevnost levého sloupce, který obsahuje
 
 Doporučujeme vyzkoušet kombinaci barev v testovacím prostředí (volaném na https://iapi.iplatebnibrana.csob.cz) a odladit si jeho vzhled před nasazením do produkčního systému. Schémata na testovacím prostředí nepodléhají schválení bankou, můžete si proto rychle otestovat různé varianty a odladit kombinaci. Znovu připomínáme nutnost otestovat schéma jak na desktopu, tak na smartphonu.
 
-1. Přihlaste se do systému [ČSOB POS Merchant - Testovací prostředí](https://iposman.iplatebnibrana.csob.cz/posmerchant) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata"
+1. Přihlaste se do systému [ČSOB POS Merchant - Testovací prostředí](https://iposman.iplatebnibrana.csob.cz/posmerchant) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata".
 2. Nastavte všech šest barev schématu a uložte schéma. Systém automaticky schémata pojmenovává verzemi. 
-3. V seznamu schémat se zobrazí nově nadefinované schéma, včetně náhledu barev
-4. Aktivujte zobrazení schématu 
-5. Schéma se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 4
+3. V seznamu schémat se zobrazí nově nadefinované schéma včetně náhledu barev.
+4. Aktivujte zobrazení schématu. 
+5. Schéma se začne na platební bráně zobrazovat nejpozději do 5 minut od aktivace v kroku 4.
 
 ## Postup nahrání a aktivace barevného schématu v produkčním prostředí
 
-1. Přihlaste se do systému [ČSOB POS Merchant](https://posman.csob.cz) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata"
-2. Nastavte všech šest barev schématu a uložte schéma. Doporučujeme kopírovat kódy barev z nastavením testovacím prostředí. Systém automaticky schémata pojmenovává verzemi. 
-3. V seznamu schémat se zobrazí nově nadefinované schéma, včetně náhledu barev
-4. Vyčkejte na schválení barevného schématu bankou
-5. Aktivujte zobrazení schématu 
-6. Schéma se začne na platební bráně zobrazovat nejpozději do 5ti minut od aktivace v kroku 5
+1. Přihlaste se do systému [ČSOB POS Merchant](https://posman.csob.cz) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "barevná schémata".
+2. Nastavte všech šest barev schématu a uložte schéma. Doporučujeme kopírovat kódy barev s nastaveným testovacím prostředím. Systém automaticky schémata pojmenovává verzemi. 
+3. V seznamu schémat se zobrazí nově nadefinované schéma včetně náhledu barev.
+4. Vyčkejte na schválení barevného schématu bankou.
+5. Aktivujte zobrazení schématu. 
+6. Schéma se začne na platební bráně zobrazovat nejpozději do 5 minut od aktivace v kroku 5.
 
 ### Schválení barevného schématu
 
-Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta schémata, které nezajišťují dostatečnou čitelnost textů celkové částky, tlačítka zrušení transakce a kontaktních údajů obchodníka.
+Barevné schéma podléhá schválení banky. Zamítnuta budou zejména ta schémata, která nezajišťují dostatečnou čitelnost textů celkové částky, tlačítka zrušení transakce a kontaktních údajů obchodníka.
 
 ### Multibranding - podpora více barevných schémat pro jednoho obchodníka 
 
