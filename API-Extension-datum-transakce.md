@@ -68,6 +68,6 @@ Příklad doplněného response pro `payment/status` o rozšíření `trxDates`
 trxDates|20151119113916|2016-04-12T12:06:20.848Z|160412100635|20160412
 ```
 
-Poznámka: Podpis původních parametrů je nezměněn, položka `entensions` obsahující seznam jednotlivých posílaných rozšíření nijak nezasahuje do výpočtu původního podpisu zprávy, každé rozšíření má svůj vlastní podpis. 
+Poznámka: Podpis původních parametrů je nezměněn, položka `extensions` obsahující seznam jednotlivých posílaných rozšíření nijak nezasahuje do výpočtu původního podpisu zprávy, každé rozšíření má svůj vlastní podpis. 
 
 **Pro podepisování / ověření podpisu rozšíření je použit stejný algoritmus (SHA1withRSA pro eAPI 1.7 a nižší, nově pak SHA256withRSA pro eAPI 1.8 a vyšší).**
