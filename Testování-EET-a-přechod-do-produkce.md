@@ -14,11 +14,11 @@ Platební brána umožňuje *na integračním prostředí iBrána* otestovat jed
 
 | cashRegisterId | Simulovaný stav | Poznámka
 |:-:|:-:|---
-|**E4** | E4 - Tržba evidována offline |Simulace offline zpracování, platební brána se pokouší o EET nahlášení v hodinových intervalech následujících 48 hodin, v případě simulátoru druhý pokus projde a EET stav se změní na E6
-|**E5** | E5 - Finanční správa odmítla hlášení tržby|Simulace stavu, kdy nahlášení neproběhlo, u autorizované transakce se provádí okamžitý reversal
-|**E6** | E6 - Tržba evidována offline a odeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a přijetí serverem FS, viz popis u stavu E4 (pro simulaci tohoto stavu je potřeba nastavit cashRegisterId na hodnotu E4 a vyčkat na provedení opakovaného nahlášení, pak se stav změní na E6)
-|**E7** | E7 - Tržba evidována offline a NEodeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a NEpřijetí serverem FS (podobné chování jako u E5, transakce je zamítnuta)
-|**xxx**| E3 - Tržba nahlášena online | Jakákoli hodnota mimo výše uvedené simuluje úspěšné online nahlášení
+|**E4** | E4 - Tržba evidována offline |Simulace offline zpracování, platební brána se pokouší o EET nahlášení v hodinových intervalech následujících 48 hodin, v případě simulátoru druhý pokus projde a EET stav se změní na E6.
+|**E5** | E5 - Finanční správa odmítla hlášení tržby|Simulace stavu, kdy nahlášení neproběhlo; u autorizované transakce se provádí okamžitý reversal.
+|**E6** | E6 - Tržba evidována offline a odeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a přijetí serverem FS, viz popis u stavu E4 (pro simulaci tohoto stavu je potřeba nastavit cashRegisterId na hodnotu E4 a vyčkat na provedení opakovaného nahlášení, pak se stav změní na E6).
+|**E7** | E7 - Tržba evidována offline a NEodeslána online během 48 hodin|Simulace dodatečného odeslání hlášení a NEpřijetí serverem FS (podobné chování jako u E5, transakce je zamítnuta).
+|**xxx**| E3 - Tržba nahlášena online | Jakákoli hodnota mimo výše uvedené simuluje úspěšné online nahlášení.
 
 Simulace odhlášení je na platební bráně na integračním prostředí zjednodušena na stav *E9 - Tržba odhlášena online*.
 
@@ -26,13 +26,13 @@ Simulace odhlášení je na platební bráně na integračním prostředí zjedn
 
 1. požádat ČSOB o povolení EET rozšíření pro daného obchodníka
 1. v aplikaci POSMerchant na [integračním prostředí](https://iposman.iplatebnibrana.csob.cz/) provést v části "Nastavení obchodníka" nahrání EET certifikátu, dále v části "Platební brány" aktivaci certifikátu pro zadané provozovny a nakonec v "Nastavení platební brány" provést konfiguraci povolených platebních metod
-1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením, provést autorizaci transakce a případné zařazení do zučtování (pokud není nastaveno automatické zařazení do zúčtování)
+1. pomocí eAPI 1.6 nebo vyšší provést operaci `payment/init` s vyplněným EET rozšířením, provést autorizaci transakce a případné zařazení do zúčtování (pokud není nastaveno automatické zařazení do zúčtování)
 1. ověřit pomocí operace `payment/status` výsledek EET nahlášení 
 1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
 1. ověřit pomocí operace `payment/status` výsledek EET odhlášení
 
 
-Pozn. EET rozšíření bude automaticky povolené na obou prostředích - integračním i produkčním.
+Pozn.: EET rozšíření bude automaticky povolené na obou prostředích - integračním i produkčním.
 
 ## Přechod do produkčního prostředí po otestování na iBráně 
 
@@ -42,4 +42,4 @@ Pozn. EET rozšíření bude automaticky povolené na obou prostředích - integ
 1. provést reversal transakce pomocí operace `payment/reverse` (EET odhlášení se v tomto případě provede automaticky)
 1. ověřit pomocí operace `payment/status` výsledek EET odhlášení
 
-Pozn. po ověření funkčnosti je potřeba v ostrém provozu nastavit parametr `verificationMode` na hodnotu `false`.
+Pozn.: po ověření funkčnosti je potřeba v ostrém provozu nastavit parametr `verificationMode` na hodnotu `false`.
