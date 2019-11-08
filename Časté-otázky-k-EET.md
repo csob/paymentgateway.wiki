@@ -24,13 +24,13 @@ K hlášení tržby dochází bezprostředně před zařazením transakce do zú
 Při zakládání transakce na platební bráně (operace `payment/init`) si může obchodník zvolit mezi automatickým a "manuálním" zařazením do zúčtování. Při automatickém zařazení transakce do zúčtování proběhe autorizace, nahlášení tržby do EET a zařazení transakce do zúčtování jako 3 akce bezprostředně za sebou, v rámci volání operace `payment/process`. 
 Pokud obchodník zvolí "manuální" zařazení transakce do zúčtování, může během 7 dnů ovlivnit jak okamžik podání žádosti o zařazení transakce do zúčtování, tak její částku (tyto možnosti vystihují princip "převodu peněžních prostředků, k němuž dává příkaz plátce prostřednictvím příjemce"). Při expedici zboží nebo po dopočtení konečné ceny nákupu může obchodník zažádat o zařazení transakce do zúčtování na autorizovanou nebo nižší částku (technická realizace voláním operace payment/close). V ten moment provede platební brána hlášení tržby, a je-li toto hlášení úspěšné, zařadí transakci do zúčtování.
 
-Tento postup zajistí hlášení tržby vždy dříve, než je limit stanovený [Stanoviskem](http://www.etrzby.cz/cs/novinky_Stanovisko-GFR-k-online-platbam) Generálního Finančního ředitelství jako "nejpozději v okamžiku, kdy se (poplatník) dozví o tom, že došlo k odepsání platby z účtu plátce (zákazníka) a jejímu odeslání poplatníkovi".
+Tento postup zajistí hlášení tržby vždy dříve, než je limit stanovený [Stanoviskem](http://www.etrzby.cz/cs/novinky_Stanovisko-GFR-k-online-platbam) Generálního finančního ředitelství jako "nejpozději v okamžiku, kdy se (poplatník) dozví o tom, že došlo k odepsání platby z účtu plátce (zákazníka) a jejímu odeslání poplatníkovi".
 
 ## Co se stane, když EET vypadne, nebo se nepodaří komunikovat s EET?
 
 V takovém případě za vás brána vygeneruje kódy BKP a FIK, které vám vrátí. Zákazníkovi pak předáte účtenku s těmito kódy. Následně se brána bude pokoušet po dobu dalších 48 hodin tržbu nahlásit. O tyto opakované pokusy se váš e-shop nemusí nijak starat. Jakmile se hlášení povede, brána získá a uloží FIK. Aktuální stav můžete kdykoli zjistit voláním `payment/status`. Zavoláte-li status po úspěšném nahlášení online, vrátí se vám i FIK. Další účtenku již vystavovat podle metodiky nemusíte, FIK v této situaci slouží pouze pro vaši evidenci.
 
-Jen pozor na to, že výpadek komunikace nebo EET je něco jiného, než zamítnuté hlášení tržby. Zamítne-li Finanční správa hlášení tržby, pak vám platbu zamítneme.
+Jen pozor na to, že výpadek komunikace nebo EET je něco jiného než zamítnuté hlášení tržby. Zamítne-li Finanční správa hlášení tržby, pak vám platbu zamítneme.
 
 # Obecně k řešení na platební bráně ČSOB
 
@@ -38,18 +38,18 @@ Jaké jsou hlavní výhody řešení EET přes platební bránu ČSOB?
 * EET nijak neomezuje existující platební funkce brány
 * není nutné z e-shopu komunikovat přímo s Finanční správou 
 * flexibilní řešení, které umožní předávat do systému Finanční správy všechny aktuálně platné parametry v EET hlášení
-* připravenost na postupný náběh EET v různých segmentech maloobchodu a velkoobchodu - částka hlášené tržby není vázána na částku transakce, tj. je možné provádět platby, ze kterých pouze část podléhá hlášení do EET
+* připravenost na postupné zavedení EET do různých segmentů maloobchodu a velkoobchodu - částka hlášené tržby není vázána na částku transakce, tj. je možné provádět platby, ze kterých pouze část podléhá hlášení do EET
 * platební brána vyřeší všechny situace, které mohou v EET nastat, včetně generování kódů na účtenky při výpadku komunikace nebo systému EET, následného nahlášení během lhůty 48 hodin atd. 
-* při vracení plateb přes platební bránu (např. z důvodu neodebrání, nebo vratky zboží) zajistí brána i odhlášení celé tržby, nebo její části
-* v obchodnickém portálu má obchodník přehled o hlášeních EET, včetně možnosti vyexportovat si přehled v několika běžných datových formátech
+* při vracení plateb přes platební bránu (např. z důvodu neodebrání, nebo vratky zboží) zajistí brána i odhlášení celé tržby nebo její části
+* v obchodnickém portálu má obchodník přehled o hlášeních EET včetně možnosti vyexportovat si přehled v několika běžných datových formátech
 
 ## Jak probíhá hlášení tržby skrze platební bránu?
 
-Při žádosti o zpracování platby obchodník připojí data pro hlášení tržby. Je to zejména rozpad tržby do daňových sazeb, protože touto informací brána dnes standardně nedisponuje. Platební brána ohlásí tržbu ihned po schválení platby, například vydavatelem karty. Obchodník tedy od banky dostane FIK jako součást potvrzení o schválení platby. 
+Při žádosti o zpracování platby obchodník připojí data pro hlášení tržby. Jde zejména o rozpad tržby do daňových sazeb, protože touto informací brána dnes standardně nedisponuje. Platební brána ohlásí tržbu ihned po schválení platby například vydavatelem karty. Obchodník tedy od banky dostane FIK jako součást potvrzení o schválení platby. 
 
 ## Kdo doručí klientovi účtenku při platbě v e-shopu?
 
-Účtenku vytvoří a klientovi “předá” obchodník. Platební brána mu pro to poskytne všechny potřebné údaje. Účtenka může být jak papírová, tak elektronická a zákon způsob jejího předání neupravuje. Pokud tedy klient platí např. film v online video půjčovně, obchodník mu účtenku zašle nejspíše e-mailem (nebo jiným způsobem, v závislosti na tom, jak obchodník a klient komunikují). Je-li placena klasická objednávka zboží v e-shopu, obchodník může účtenku zaslat klasicky jako fakturu v krabici se zbožím. 
+Účtenku vytvoří a klientovi “předá” obchodník. Platební brána mu pro to poskytne všechny potřebné údaje. Účtenka může být jak papírová, tak elektronická a zákon způsob jejího předání neupravuje. Pokud tedy klient platí např. film v online video půjčovně, obchodník mu účtenku zašle nejspíše e-mailem (nebo jiným způsobem v závislosti na tom, jak obchodník a klient komunikují). Je-li placena klasická objednávka zboží v e-shopu, obchodník může účtenku zaslat klasicky jako fakturu v krabici se zbožím. 
 
 ## Prodávám v cízí měně a na bráně používám službu multicurrency. Jak nahlásím tržbu?
 
@@ -57,13 +57,13 @@ Do EET se musí vše hlásit v korunách. Bez ohledu na měnu platební transakc
 
 ## Co EET na platební bráně neumí?
 
-EET na platební bráně není univerzální EET kanál, ale slouží pouze pro hlášení tržeb souvisejících s platebními transakcemi, procesovanými platební branou. Hotovostní tržbu na prodejně tedy přes bránu nenahlásíte. Platební brána také hlásí všechny platby v bežném režimu, nepodporuje hlášení ve zjednodušeném režimu. 
+EET na platební bráně není univerzální EET kanál, ale slouží pouze pro hlášení tržeb souvisejících s platebními transakcemi procesovanými platební bránou. Hotovostní tržbu na prodejně tedy přes bránu nenahlásíte. Platební brána také hlásí všechny platby v bežném režimu, nepodporuje hlášení ve zjednodušeném režimu. 
 
 ## Mohu si EET na platební bráně nějak vyzkoušet?
 
-Ano, eAPI rozšíření pro EET je dostupné i na iBráně. V odpovědi dostanete smyšlená data, protože naše iBrána není propojena s Finanční správou a stejně jako u testování plateb na iBráně vše končí na simulátoru. Jakmile budeme mít na straně e-shopu technicky funkční implementaci, můžete si EET vyzkoušet v produkčním prostředí (tj. již s použitím vašich autentizačních údajů pro EET, označení provozovny, pokladny atd.). V ověřovacích transakcích na produkčním prostředí nezapomeňte vyplnit "Příznak ověřovacího módu odesílání".
+Ano, eAPI rozšíření pro EET je dostupné i na iBráně. V odpovědi dostanete smyšlená data, protože naše iBrána není propojena s Finanční správou a stejně jako u testování plateb na iBráně vše končí na simulátoru. Jakmile budeme mít na straně e-shopu technicky funkční implementaci, můžete si EET vyzkoušet v produkčním prostředí (tj. již s použitím vašich autentizačních údajů pro EET, označením provozovny, pokladny atd.). V ověřovacích transakcích na produkčním prostředí nezapomeňte vyplnit "Příznak ověřovacího módu odesílání".
 
-EET extension není zpřístupněna pro anonymní merchant id. Pro otestování extension je potřeba mít uzavřenou smlouvu s bankou a přidělené Merchant ID ve tvaru M1xxxxxxxx.
+EET extension není zpřístupněna pro anonymní merchant ID. Pro otestování extension je potřeba mít uzavřenou smlouvu s bankou a přidělené Merchant ID ve tvaru M1xxxxxxxx.
 
 ## Co musí obchodník udělat pro používání služby EET na platební bráně?
 
@@ -71,47 +71,47 @@ V první řadě se musí obchodník registrovat na Finanční správě a získat
 
 # Transakční scénáře
 
-## Co za mě EET na platební bráně vyřeší?
+## Co za mě s ohledem na EET vyřeší platební brána?
 
 Platební brána řeší technickou integraci s Finanční správou, nahlášení všech autorizovaných platebních transakcí do EET a odhlašování tržeb v případě vratek plateb. V případě výpadku spojení zajistí generování kódů BKP, PKP a dodatečné nahlášení tržby online. Klíčovou vlastností systému je, že při standardním online hlášení tržby obdrží obchodník kód FIK společně s informací o autorizaci platební transakce.
 
 ## Co naopak musím udělat sám?
 
-Prvotně se musíte zaregistrovat k EET, získat autentizační údaje. U Finanční správy si musíte v nastavení EET vytvořit provozovnu(y) a pokladnu(y). V běžném provozu musíte zejména vědět co všechno ve vašem podnikání podléhá EET a jak vyplnit hlášení. Platební brána poskytuje na svém API všechna pole, která je možné odeslat do systému Finanční správy, ale validuje jen vyplnění povinných polí. Do rozdělení DPH a dalších dat, k jejichž vyplnění je nutná znalost přesného kontextu transakce, platební brána nevidí. Musíte tedy vědět, jak a co do hlášení tržby vyplnit. Totéž samozřejmě platí i pro odhlašování transakcí, zejména při vracení plateb.
+Prvotně se musíte zaregistrovat k EET, získat autentizační údaje. U Finanční správy si musíte v nastavení EET vytvořit provozovnu(y) a pokladnu(y). V běžném provozu musíte zejména vědět, co všechno ve vašem podnikání podléhá EET a jak vyplnit hlášení. Platební brána poskytuje na svém API všechna pole, která je možné odeslat do systému Finanční správy, ale validuje jen vyplnění povinných polí. Platební brána nevidí do rozdělení DPH a dalších dat, k jejichž vyplnění je nutná znalost přesného kontextu transakce. Musíte tedy vědět, jak a co do hlášení tržby vyplnit. Totéž samozřejmě platí i pro odhlašování transakcí zejména při vracení plateb.
 
 ## Jak probíhá hlášení tržby skrze platební bránu?
 
-Při žádosti o zpracování platby obchodník připojí data pro hlášení tržby. Je to zejména rozpad tržby do daňových sazeb, protože touto informací brána dnes standardně nedisponuje. Platební brána ohlásí tržbu ihned po schválení platby, například vydavatelem karty. Obchodník tedy od banky dostane FIK jako součást potvrzení o schválení platby. 
+Při žádosti o zpracování platby obchodník připojí data pro hlášení tržby. Je to zejména rozpad tržby do daňových sazeb, protože touto informací brána dnes standardně nedisponuje. Platební brána ohlásí tržbu ihned po schválení platby například vydavatelem karty. Obchodník tedy od banky dostane FIK jako součást potvrzení o schválení platby. 
 
 ## Kdo doručí klientovi účtenku při platbě v e-shopu?
 
 Účtenku vytvoří a klientovi “předá” obchodník. Platební brána mu pro to poskytne všechny potřebné údaje. Účtenka může být jak papírová, tak elektronická a zákon způsob jejího předání neupravuje. Pokud tedy klient platí např. film v online video půjčovně, obchodník mu účtenku zašle nejspíše e-mailem (nebo jiným způsobem, v závislosti na tom, jak obchodník a klient komunikují). Je-li placena klasická objednávka zboží v e-shopu, obchodník může účtenku zaslat klasicky jako fakturu v krabici se zbožím. 
 
-## Co když zákazník zboží neodebere, nebo vrátí?
+## Co když zákazník zboží neodebere nebo vrátí?
 
 V takovém případě platební brána pro obchodníka zpracuje jak vratku samotné finanční transakce, tak odhlášení tržby z EET. Brána i při vratkách samozřejmě řeší i situaci, ve které se různě kombinují částky podléhající a nepodléhající EET. Více informací najdete v [popisu životního cyklu tržby](Životní-cyklus-tržby).
 
-## Přijal jsem platbu kartou, zákazník vrátil zboží a dostal vratku hotově, nebo na účet. Jak platbu odhlásím? 
+## Přijal jsem platbu kartou, zákazník vrátil zboží a dostal vratku hotově nebo na účet. Jak platbu odhlásím? 
 
-V takovém případě musíte platbu odhlásit jinak. Platební brána vám umožní odhlásit tržbu pouze při použití API funkce `payment/reverse` nebo `payment/refund`, případně ručně v aplikaci POS Merchant. Vratkou jinak než na kartu jste porušili obchodní podmínky akceptace platebních karet, které vyžadují vratku výhradně na kartu, ze které bylo placeno. Zbytečně se vystavujete reklamačním rizikům karetních transakcí a příště použijte pro vracení funkci `payment/refund`, nebo zadejte vratku ručně v systému POS Merchant.
+V takovém případě musíte platbu odhlásit jinak. Platební brána vám umožní odhlásit tržbu pouze při použití API funkce `payment/reverse` nebo `payment/refund`, případně ručně v aplikaci POS Merchant. Vratkou jinak než na kartu jste porušili obchodní podmínky akceptace platebních karet, které vyžadují vratku výhradně na kartu, ze které bylo placeno. Zbytečně se vystavujete reklamačním rizikům karetních transakcí a příště použijte pro vracení funkci `payment/refund` nebo zadejte vratku ručně v systému POS Merchant.
 
-## Co se děje když obchodník nahlásí tržbu špatně?
+## Co se děje, když obchodník nahlásí tržbu špatně?
 
 Pokud Finanční správa odmítne hlášení tržby (například proto, že obchodník uvede špatné identifikační údaje provozovny), platební brána okamžitě platbu stornuje a obchodník se dozví o důvodech zamítnutí hlášení tržby. Protože platba byla až do tohoto momentu zpracovávána v mezibankovních systémech a obchodníkovi nebyla bankou platba garantována, z pohledu obchodníka tržba neexistuje a obchodník není vystaven rizikům spojeným s realizací tržby bez nahlášení. 
 
 # Nastavení služby a specifické situace v EET
 
-## Co znamená provozovna a pokladna v EET? Jak nastavit při použití platební brány? 
+## Co znamená provozovna a pokladna v EET? Jak nastavit provozovnu a pokladnu při použití platební brány? 
 
-Pro EET je principiálně nutné mít alespoň jednu provozovnu a jednu pokladnu. Číslo provozovny přiděluje Finanční správa, označení pokladny je na obchodníkovi. Řešení na platební bráně je z tohoto pohledu flexibilní. V každé transakci obchodník říká, pro jakou provozovnu a pokladnu chce tržbu nahlásit. Není tedy nutné bance žádné tyto údaje sdělovat a nechat nastavovat předem. Provozovnou ve významu pro Zákon o evidenci tržeb je URL e-shopu. Provozujete-li s jedním bankovním Merchant ID platební bránu pro více e-shopů (např. cz, sk a eu domény pro stejnou firmu, stejné IČO a stejné Merchant ID), můžete posílat s každou transakcí na platební bránu jiné ID provozovny.
+Pro EET je principiálně nutné mít alespoň jednu provozovnu a jednu pokladnu. Číslo provozovny přiděluje Finanční správa, označení pokladny je na obchodníkovi. Řešení na platební bráně je z tohoto pohledu flexibilní. V každé transakci obchodník říká, pro jakou provozovnu a pokladnu chce tržbu nahlásit. Není tedy nutné bance žádné z těchto údajů sdělovat a nechat nastavovat předem. Provozovnou ve významu pro Zákon o evidenci tržeb je URL e-shopu. Provozujete-li s jedním bankovním Merchant ID platební bránu pro více e-shopů (např. cz, sk a eu domény pro stejnou firmu, stejné IČO a stejné Merchant ID), můžete posílat s každou transakcí na platební bránu jiné ID provozovny.
 
 ## Jak nastavím provozovnu a pokladnu? 
 
-Provozovnu a pokladnu můžete nastavovat pro každou transakci přes eAPI. Transakce na platební bráně tak nemusí být přiřazovány jen jedné provozovně, nebo jedné pokladně. Tuto funkci využijete např. v situaci, kdy jeden centrální systém inicializuje transakce, které jsou ve skutečnosti realizovány např. mobilními pokladnami. Jen si dejte pozor, že všechny provozovny mají platné ID, přidělené Finanční správou.
+Provozovnu a pokladnu můžete nastavovat pro každou transakci přes eAPI. Transakce na platební bráně tak nemusí být přiřazovány jen jedné provozovně nebo jedné pokladně. Tuto funkci využijete např. v situaci, kdy jeden centrální systém inicializuje transakce, které jsou ve skutečnosti realizovány např. mobilními pokladnami. Jen si dejte pozor, že všechny provozovny mají platné ID přidělené Finanční správou.
 
 ## Jaké brána používá číslo účtenky? Nevidím možnost jej nastavit přes API. 
 
-Pořadové číslo účtenky přiděluje platební brána. Jedná se o sekvenční ID, které je jedinečné pro konkrétní ID obchodníka (Merchant ID), bez rozlišení číselných řad pro provozovny a pokladny. Pro přehlednost a následnou lidskou srozumitelnost se číslo účtenky sestává z roku, měsíce, příznaku zda je o hlášení nebo odhlášení a samotného sekvenčního ID.
+Pořadové číslo účtenky přiděluje platební brána. Jedná se o sekvenční ID, které je jedinečné pro konkrétní ID obchodníka (Merchant ID) bez rozlišení číselných řad pro provozovny a pokladny. Pro přehlednost a následnou lidskou srozumitelnost číslo účtenky sestává z roku, měsíce,  příznaku, zda jde o hlášení nebo odhlášení, a samotného sekvenčního ID.
 
 ## Co je při platbě kartou datum a čas přijetí tržby?
 
