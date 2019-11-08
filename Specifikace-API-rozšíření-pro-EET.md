@@ -3,9 +3,9 @@ eAPI extension - EET v3
 
 Pomocí tohoto [rozšíření (extension)](koncept-API-rozšíření) předává obchodník platební bráně parametry pro nahlášení nebo odhlášení platby v rámci EET a zjišťuje stav EET hlášení.
 
-Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro aktivaci, prosím, kontaktujte svého bankéře nebo obchodního zástupce.
+Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro aktivaci prosím kontaktujte svého bankéře nebo obchodního zástupce.
 
-Změny dokumentu od vydání (bez funkčního dopadu)
+Změny dokumentu od vydání (bez funkčního dopadu):
 ---
 
 - [1.2.2017] položky `receiptNumber`, `receiptTime`, `evidenceMode`, `uuid`, `sendTime` v EET rozšíření v `payment/status` změněny na nepovinné
@@ -15,7 +15,7 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro příjem datových zpráv evidovaných tržeb v3](http://www.etrzby.cz/assets/cs/prilohy/EET_popis_rozhrani_v3.1.1.pdf). Pojmenování EET parametrů pro potřeby tohoto rozšíření je popsáno v následujícím přehledu:
 
-| XML jméno (dokumentace EET) | Popis | Parametr v EET rozíření
+| XML jméno (dokumentace EET) | Popis | Parametr v EET rozšíření
 |---|---|---
 |overeni|Příznak ověřovacího módu|verificationMode
 |dic_popl|DIČ poplatníka|vatId
@@ -28,8 +28,8 @@ Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro pří
 |zakl_nepodl_dph|Celková částka plnění osvobozených od DPH, ostatních plnění|priceZeroVat  
 |zakl_dan1|Základ daně se základní sazbou DPH|priceStandardVat  
 |dan1|DPH se základní sazbou|vatStandard
-|zakl_dan2|Základ daně s první zníženou sazbou|priceFirstReducedVat  
-|dan2|DPH s první sníženou saznou|vatFirstReduced
+|zakl_dan2|Základ daně s první sníženou sazbou|priceFirstReducedVat  
+|dan2|DPH s první sníženou sazbou|vatFirstReduced
 |zakl_dan3|Základ daně s druhou sníženou sazbou|priceSecondReducedVat
 |dan3|DPH s druhou sníženou sazbou|vatSecondReduced  
 |cest_sluz|Celková částka v režimu DPH pro cestovní službu|priceTravelService  
@@ -37,7 +37,7 @@ Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro pří
 |pouzit_zboz2|Celková částka v režimu DPH pro prodej použitého zboží s první sníženou sazbou|priceUsedGoodsFirstReduced  
 |pouzit_zboz3|Celková částka v režimu DPH pro prodej použitého zboží s druhou sníženou sazbou|priceUsedGoodsSecondReduced
 |urceno_cerp_zuct|Částka plateb určená k následnému čerpání nebo zúčtování|priceSubsequentSettlement
-|cerp_zuct|Částka plateb které jsou následným čerpáním nebo zúčtováním|priceUsedSubsequentSettlement
+|cerp_zuct|Částka plateb, které jsou následným čerpáním nebo zúčtováním|priceUsedSubsequentSettlement
 |rezim|Režim tržby|evidenceMode
 |uuid_zpravy|UUID zprávy|uuid
 |dat_odesl|Datum odeslání z platební brány na FS|sendTime
