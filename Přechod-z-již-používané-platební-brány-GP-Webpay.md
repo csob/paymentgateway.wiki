@@ -43,4 +43,4 @@ Generátor klíčů [https://iplatebnibrana.csob.cz/keygen/](https://iplatebnibr
 
 [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) - vygenerovaný veřejný klíč je po odeslání do banky automaticky schválen. Nemusíte tedy nic potvrzovat.
 
-Adresa platební brány `https://iplatebnibrana.csob.cz/pay/entry/merchant`
+Adresa platební brány: `https://iplatebnibrana.csob.cz/pay/entry/merchant`.
