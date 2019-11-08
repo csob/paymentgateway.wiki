@@ -1,8 +1,8 @@
-Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat ze dvou způsobů přechodu na novou bránu. Zde popsaný migrační scénář je jednodušší - pro většinu obchodníků neznamená žádný vývoj, ale jen parametrizaci existující integrace platební brány v e-shopu. Mějte však, prosím, na paměti, že nové funkce již nebudou na tomto rozhraní platební brány podporovány. Pokud by ve Vašem e-shopu i zde popsaný scénář znamenal větší vývoj, doporučujeme přejít rovnou na nové eAPI platební brány, které je nyní [dostupné již ve verzi v1.8](https://github.com/csob/paymentgateway/wiki) a podporuje nejen platby kartou, ale i platby pomocí MasterPass, ApplePay, Mall Pay a platební tlačítka ČSOB a Poštovní spořitelny.
+Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat ze dvou způsobů přechodu na novou bránu. Zde popsaný migrační scénář je jednodušší - pro většinu obchodníků neznamená žádný vývoj, ale jen parametrizaci existující integrace platební brány v e-shopu. Mějte však na paměti, že nové funkce již nebudou na tomto rozhraní platební brány podporovány. Pokud by ve vašem e-shopu i zde popsaný scénář znamenal větší vývoj, doporučujeme přejít rovnou na nové eAPI platební brány, které je nyní [dostupné již ve verzi v1.8](https://github.com/csob/paymentgateway/wiki) a podporuje nejen platby kartou, ale i platby pomocí MasterPass, ApplePay, Mall Pay a platební tlačítka ČSOB a Poštovní spořitelny.
 
-Oba migrační přístupy můžete samozřejmě kombinovat. Přejít na novou platební bránu změnou parametrů můžete ihned dle tohoto návodu. Následně můžete vyvinout integraci [nového eAPI](https://github.com/csob/paymentgateway/wiki) a po otestování přejít na nové rozhraní, které i pro Vás bude základem pro nové, pohodlnější, způsoby placení pro Vaše klienty.
+Oba migrační přístupy můžete samozřejmě kombinovat. Přejít na novou platební bránu změnou parametrů můžete ihned dle tohoto návodu. Následně můžete vyvinout integraci [nového eAPI](https://github.com/csob/paymentgateway/wiki) a po otestování přejít na nové rozhraní, které i pro vás bude základem pro nové, pohodlnější způsoby placení pro vaše klienty.
 
-Pokud ve Vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte, prosím, rovnou nové eAPI, protože Legacy API tuto funkci nemá.
+Pokud ve vašem e-shopu používáte SOAP rozhraní původní platební brány GP Webpay pro zjišťování stavů objednávek, implementujte prosím rovnou nové eAPI, protože Legacy API tuto funkci nemá.
 
 Přechod z brány GP Webpay je velice jednoduchý. Stačí následovat tyto tři kroky:
 
@@ -14,7 +14,7 @@ Svou vlastní dvojici klíčů si vygenerujte na [https://platebnibrana.csob.cz/
 
 ### 2. Změňte nastavení volání platební brány (endpoint) a ID obchodníka
 
-Platební bránu nově volejte na `https://platebnibrana.csob.cz/pay/entry/merchant`
+Platební bránu nově volejte na `https://platebnibrana.csob.cz/pay/entry/merchant`.
 
 *Poznámka: platební brána podporuje zpracování požadavků jak pomocí metody GET, tak pomocí POST. V případě, že je použita metoda GET, do výsledné URL se doplní parametry, např.* 
 
@@ -26,7 +26,7 @@ https://platebnibrana.csob.cz/pay/entry/merchant?AMOUNT=12300&MERCHANTNUMBER=...
 
 ID obchodníka (Merchant ID) nahraďte za ID, které jste používali již při generování klíčů (začíná vždy M1E3CB a následují 4 číslice). Pozor! Se starým číslem obchodníka nebudou platby fungovat!
 
-Pokud jsou tyto nastavení ve vašem systému parametrizovatelné, nebudete muset nic programovat.
+Pokud jsou tato nastavení ve vašem systému parametrizovatelná, nebudete muset nic programovat.
 
 ### 3. Nahrajte do nové platební brány logo vašeho e-shopu nebo aplikace 
 
@@ -36,7 +36,7 @@ Pokud vlastní logo nenahrajete, bude brána při transakcích zobrazovat výcho
 
 Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](Logo-obchodn%C3%ADka). Logo podléhá schválení bankou, které zpravidla proběhne do následujícího pracovního dne. Doporučujeme proto logo vložit do systému co nejdříve. 
 
-_A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se, prosím, do [technických FAQ](Časté-technické-dotazy)._
+_A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se prosím do [technických FAQ](Časté-technické-dotazy)._
 
 ### 4. Testovací prostředí - vyzkoušejte si vše nanečisto
 Generátor klíčů [https://iplatebnibrana.csob.cz/keygen/](https://iplatebnibrana.csob.cz/keygen/).
