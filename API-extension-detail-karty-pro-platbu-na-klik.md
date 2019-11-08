@@ -20,11 +20,11 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 | Položka | Typ | Popis
 |---|---|---
 |**extension**|*String*|ID rozšíření (přidělené na základě konfigurace platební bránou). Pro maskované číslo karty a expiraci u prvotní platby bude vždy nastaveno na konstantu `maskClnRP`.
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**maskedCln**|*String*|Maskované číslo platební karty ve formátu `****XXXX`, kde `XXXX` jsou poslední 4 číslice z čísla platební karty
-|**expiration**|*String*|Expirace platební karty ve formátu `MM/YY`
-|**longMaskedCln**|*String*|Plné maskované číslo platební karty ve formátu `PPPPPP****XXXX`, kde `PPPPPP` je prvních 6 číslic, `XXXX` jsou poslední 4 číslice z čísla platební karty
-|**signature**|*String*|Podpis rozšíření, kódováno v BASE64
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**maskedCln**|*String*|Maskované číslo platební karty ve formátu `****XXXX`, kde `XXXX` jsou poslední 4 číslice z čísla platební karty.
+|**expiration**|*String*|Expirace platební karty ve formátu `MM/YY`.
+|**longMaskedCln**|*String*|Plné maskované číslo platební karty ve formátu `PPPPPP****XXXX`, kde `PPPPPP` je prvních 6 číslic, `XXXX` jsou poslední 4 číslice z čísla platební karty.
+|**signature**|*String*|Podpis rozšíření, kódováno v BASE64.
 
 Příklad doplněného response pro `payment/status` o rozšíření `maskClnRP`
 
