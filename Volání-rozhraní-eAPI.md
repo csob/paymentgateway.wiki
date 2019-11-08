@@ -6,9 +6,9 @@ Migraci na produkční prostředí (po odsouhlasení řešení ze strany banky) 
 > 
 > Aby nedošlo k nechtěné záměně integračního a produkčního prostředí, je v integračním prostředí omezena úspěšná autorizace plateb pouze na [testovací karty](Testovací-karty). V integračním prostředí je autorizace plateb prováděna oproti simulátoru, nelze použít opravdové "živé" platební karty. Simulace zamítnutí platby v autorizaci podle CVC kódu zůstává nezměněna.
 > 
-> Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém eshopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
+> Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém e-shopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
 
-eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jsou posílaná v JSON formátu. Jednotlivé operace jsou implementované pomocí následujících HTTP metod:
+eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jsou posílána v JSON formátu. Jednotlivé operace jsou implementované pomocí následujících HTTP metod:
 
 | Metoda volání | Popis 
 |:-:|---
@@ -22,8 +22,8 @@ V odpovědích na volání operací eAPI jsou použity následující HTTP statu
 |:-:|:--|---
 |`200`|OK|Požadavek byl úspěšný. Standardní odpověď.
 |`400`|Bad Request|Požadavek nemůže být vyřízen. Chyba syntaxe zápisu nebo adresy.
-|`403`|Forbidden|Přístup odepřen
-|`404`|Not Found|Zdroj nebyl nalezen
+|`403`|Forbidden|Přístup odepřen.
+|`404`|Not Found|Zdroj nebyl nalezen.
 |`405`|Method Not Allowed|Požadovaná metoda není podporována.
 |`429`|Too Many Requests|Příliš mnoho požadavků.
 |`503`|Service Unavailable|Služba je dočasně mimo provoz.
