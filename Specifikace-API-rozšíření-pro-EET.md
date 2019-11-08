@@ -328,17 +328,17 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 | Položka | Typ | Popis
 |---|---|---
 |**extension**|*String*|ID rozšíření (přidělené na základě konfigurace platební bránou). Pro EET rozšíření bude nastaveno na hodnotu `eetV3`.
-|**dttm**|*String*|Datum a čas požadavku/odpovědi ve formátu YYYYMMDDHHMMSS
-|report|*Object*|Struktura obsahující výsledek nahlášení platby
-|cancel|*List*|Seznam objektů obsahujících výsledek jednoho nebo více odhlášení platby
-|**signature**|*String*|Podpis rozšíření, kódováno v BASE64
+|**dttm**|*String*|Datum a čas požadavku/odpovědi ve formátu YYYYMMDDHHMMSS.
+|report|*Object*|Struktura obsahující výsledek nahlášení platby.
+|cancel|*List*|Seznam objektů obsahujících výsledek jednoho nebo více odhlášení platby.
+|**signature**|*String*|Podpis rozšíření, kódováno v BASE64.
 
 ---
 **Struktura objektu `report`**
 
 | Položka | Typ | Popis
 |---|---|---
-|**eetStatus**|*Number*|stav nahlášení platby, viz [životní cyklus tržby](Životní-cyklus-tržby)
+|**eetStatus**|*Number*|Stav nahlášení platby, viz [životní cyklus tržby](Životní-cyklus-tržby)
 |**data**|*Object*|Parametry pro nahlášení platby zadané obchodníkem, viz výše popis struktury `data`
 |**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
@@ -352,7 +352,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 |pkp|*String*|Podpisový kód poplatníka
 |fik|*String*|Fiskální identifikační kód
 |rejectTime|*String*|Datum a čas odmítnutí zprávy na FS
-|error|*Object*|error zpracování na FS, viz popis objektu `error`
+|error|*Object*|Error zpracování na FS, viz popis objektu `error`
 |warning|*List*|Seznam případných varování z FS, viz popis objektu `warning`
 
 ---
@@ -360,7 +360,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 
 | Položka | Typ | Popis
 |---|---|---
-|**eetStatus**|*Number*|stav odhlášení platby, viz [životní cyklus](Životní-cyklus-tržby)
+|**eetStatus**|*Number*|Stav odhlášení platby, viz [životní cyklus](Životní-cyklus-tržby)
 |**data**|*Object*|Parametry pro odhlášení platby zadané obchodníkem, viz výše popis struktury `data`
 |**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
@@ -374,7 +374,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 |pkp|*String*|Podpisový kód poplatníka
 |fik|*String*|Fiskální identifikační kód
 |rejectTime|*String*|Datum a čas odmítnutí zprávy na FS
-|error|*Object*|error zpracování na FS, viz popis objektu `error`
+|error|*Object*|Error zpracování na FS, viz popis objektu `error`
 |warning|*List*|Seznam případných varování z FS, viz popis objektu `warning`
 
 ---
@@ -657,4 +657,4 @@ eetV3|20170119113916|3|181|00/2535/CN58|17896.00|false|CZ72080043|201701R0000000
 }
 ```
 
-Poznámka: Podpis původních parametrů operace `payment/status` je nezměněn, položka `extensions` obsahující seznam jednotlivých posílaných rozšíření nijak nezasahuje do výpočtu původního podpisu zprávy, každé rozšíření má svůj vlastní podpis. Pro podepisování / ověření podpisu rozšíření je použit stejný algoritmus (SHA1withRSA).
+Poznámka: Podpis původních parametrů operace `payment/status` je nezměněn. Položka `extensions` obsahující seznam jednotlivých posílaných rozšíření nijak nezasahuje do výpočtu původního podpisu zprávy. Každé rozšíření má svůj vlastní podpis. Pro podepisování / ověření podpisu rozšíření je použit stejný algoritmus (SHA1withRSA).
