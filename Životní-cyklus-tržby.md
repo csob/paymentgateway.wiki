@@ -49,4 +49,4 @@ Pro vaši implementaci jsou důležité zejména následující souvislosti:
 
 1. Nepoužíváte-li automatické zařazování transakcí do zúčtování a transakce zůstane nepotvrzená déle než 7 dní, platební brána zruší platební transakci. K hlášení tržby nedojde.
 
-1. Nepodaří-li se bráně nahlásit tržbu ani během 48 hodin od vygenerování offline kódů BKP a PKP, musí situaci řešit obchodník sám. Tato situace může nastat z důvodu extrémního výpadku systému Finanční správy, síťové infrastruktury apod. 
+1. Nepodaří-li se bráně nahlásit tržbu ani během 48 hodin od vygenerování offline kódů BKP a PKP, musí situaci řešit obchodník sám. Tato situace může nastat z důvodu extrémního výpadku systému Finanční správy (dále jen FS), síťové infrastruktury apod. 
