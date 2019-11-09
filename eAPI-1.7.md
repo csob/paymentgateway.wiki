@@ -104,66 +104,66 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
  - [4) Platba potvrzena](eAPI-1.7#payment-confirmed-state) - platba byla provedena a čeká, až ji obchodník zařadí do zúčtování. Do tohoto stavu se úspěšná platba dostane, pokud je automatické zařazení do zúčtování vypnuto.
  - [7) Čekání na zúčtování](eAPI-1.7#waiting-for-settlement-state) - platba byla provedena a automaticky zařazena do zúčtování
 
-**3) Platba zrušena** <a name="payment-cancelled-state">&nbsp;</a> Tento stav nastane, pokud plátce na stránce platební brány klikne na tlačítko zrušit. Plátce se vrací automaticky do e-shopu (platební brána jej přesměruje) a z pohledu životního cyklu transakce je tento stav koncový. Chce-li plátce znovu tu samou objednávku v e-shopu zaplatit opět kartou, e-shop musí vygenerovat zcela nový platební požadavek.
+**3) Platba zrušena:** <a name="payment-cancelled-state">&nbsp;</a> Tento stav nastane, pokud plátce na stránce platební brány klikne na tlačítko zrušit. Plátce se vrací automaticky do e-shopu (platební brána jej přesměruje) a z pohledu životního cyklu transakce je tento stav koncový. Chce-li plátce znovu tu samou objednávku v e-shopu zaplatit opět kartou, e-shop musí vygenerovat zcela nový platební požadavek.
 
-**4) Platba potvrzena** <a name="payment-confirmed-state">&nbsp;</a> Tento stav nastane po úspěšném provedení transakce v případě, že je automatické zařazení do zúčtování vypnuto. Již v založení platby říkáme, zda chceme transakci ihned po potvrzení automaticky poslat do zúčtování a převést tak peníze na účet obchodníka, nebo zda necháme autorizovanou transakci čekat např. až připravíme zboží a teprve po odeslání zboží pošleme transakci do zúčtování. 
+**4) Platba potvrzena:** <a name="payment-confirmed-state">&nbsp;</a> Tento stav nastane po úspěšném provedení transakce v případě, že je automatické zařazení do zúčtování vypnuto. Již v založení platby říkáme, zda chceme transakci ihned po potvrzení automaticky poslat do zúčtování a převést tak peníze na účet obchodníka, nebo zda necháme autorizovanou transakci čekat, např. až připravíme zboží a teprve po odeslání zboží pošleme transakci do zúčtování. 
 
-V tomto stavu je možné ponechat platbu maximálně po dobu sedmi dní, kdy je platba ze strany banky garantována a na kartě plátce jsou prostředky blokovány. POZOR! Po uplynutí této doby již není možné transakci zařadit do zúčtování! (platba je odvolána, prostředky na kartě plátce jsou systémem automaticky odblokovány a banka platbu již negarantuje).
+V tomto stavu je možné ponechat platbu maximálně po dobu 7 dnů, kdy je platba ze strany banky garantována a na kartě plátce jsou prostředky blokovány. POZOR! Po uplynutí této doby již není možné transakci zařadit do zúčtování (platba je odvolána, prostředky na kartě plátce jsou systémem automaticky odblokovány a banka platbu již negarantuje)!
 
-**5) Platba odvolána** Dokud neprojde potvrzená platba zúčtováním, lze ji odvolat. To znamená, že nebude vůbec držiteli karty účtována, blokované prostředky na kartě se uvolní a neplatí se žádný poplatek. Tento stav je koncový a nelze jej vrátit. Počet odvolaných plateb obchodníkem je bankou monitorován.
+**5) Platba odvolána:** Dokud neprojde potvrzená platba zúčtováním, lze ji odvolat. To znamená, že nebude vůbec držiteli karty účtována, blokované prostředky na kartě se uvolní a neplatí se žádný poplatek. Tento stav je koncový a nelze jej vrátit. Počet odvolaných plateb obchodníkem je bankou monitorován.
 
-Spoléhat na možnost odvolání platby lze pouze u transakcí, které dosud nebyly zúčtovány. Odvolat platbu lze u transakcí ve stavu „Platba potvrzena“ (4) do té doby dokud nebude zařazena do zúčtování a neproběhne samotné zúčtování. U transakcí ve stavu „Čekání na zúčtování“ (7) lze odvolat platbu maximálně do půlnoci daného dne, po této době se provádí zúčtování transakcí, u zúčtovanou platby lze již jen provést operaci **vrácení prostředků**. 
+Spoléhat na možnost odvolání platby lze pouze u transakcí, které dosud nebyly zúčtovány. Odvolat platbu lze u transakcí ve stavu „Platba potvrzena“ (4) až do chvíle, dokud nebude zařazena do zúčtování a neproběhne samotné zúčtování. U transakcí ve stavu „Čekání na zúčtování“ (7) lze odvolat platbu maximálně do půlnoci daného dne, po této době se provádí zúčtování transakcí. U zúčtované platby lze již jen provést operaci **vrácení prostředků**. 
 
-**6) Platba zamítnuta** <a name="payment-denied-state">&nbsp;</a> Tento stav byl již popsán výše, důvodů zamítnutí platby je více a jsou detailně rozlišeny v [návratovém kódu operace](eAPI-1.7#operation-return-code). Principielně je lze řadit do několika skupin:
+**6) Platba zamítnuta:** <a name="payment-denied-state">&nbsp;</a> Tento stav byl již popsán výše, důvodů zamítnutí platby je více a jsou detailně rozlišeny v [návratovém kódu operace](eAPI-1.7#operation-return-code). Principiálně je lze řadit do několika skupin:
 
- - Inicializace platby obsahovala chybná data
- - Obchodník nemá povolenu platební operaci
- - Plátce neprovedl správně 3D ověření
- - Banka plátce (vydavatel karty) nepovolila platbu kartou
- - Plátce zavřel prohlížeč a transakce vypršela
+ - inicializace platby obsahovala chybná data
+ - obchodník nemá povolenu platební operaci
+ - plátce neprovedl správně 3D ověření
+ - banka plátce (vydavatel karty) nepovolila platbu kartou
+ - plátce zavřel prohlížeč a transakce vypršela
 
 Specifickým stavem je zamítnutí platby ze strany banky. Teprve návratový kód upřesňuje, z jakého důvodu banka vydavatele karty transakci zamítla. Z pohledu obchodníka jde však o neúspěšnou platbu a tento detail je pouze informativní.
 
->Platební brána v případě neúspěchu platby kartou plátce ihned neodsoudí k neúspěchu, ale sama mu znovu nabídne možnost **platit jinou kartou**. Tím se sníží skupina plátců, které neúspěch a návrat do e-shopu odradí. Z pohledu obchodníka je takováto "transakce napodruhé"  po celou dobu ve stavu **Platba probíhá** a až výsledný úspěch či neúspěch ji přesune do příslušného stavu.
+>Platební brána v případě neúspěchu platby kartou plátce ihned neodsoudí k neúspěchu, ale sama mu znovu nabídne možnost **platit jinou kartou**. Tím se sníží počet plátců, které neúspěch a návrat do e-shopu odradí. Z pohledu obchodníka je takováto "transakce napodruhé" po celou dobu ve stavu **Platba probíhá** a až výsledný úspěch či neúspěch ji přesune do příslušného stavu.
 
 **7) Čekání na zúčtování** <a name="waiting-for-settlement-state">&nbsp;</a> je stav, kdy jsou transakce již řazeny do fronty a dle nastavení zúčtovacích pravidel banky zpracovávány. Dokud transakce není zúčtována, lze ji stále odvolat. Tento postup již byl popsán výše.
 
-**8) Platba zúčtována** je pro obchodníka ten správný koncový stav. Vše proběhlo, transakce byla zařazena do zúčtování, toto provedeno a peníze budou na cestě. Tento stav je sice koncový, nicméně pokud se obchodník rozhodne transakci zrušit (např. zákazník objednávku zruší, nebo zboží vrátí v zákonné lhůtě)  může na nad touto transakcí vyvolat operací **vrácení prostředků**.
+**8) Platba zúčtována** je pro obchodníka ten správný koncový stav. Vše proběhlo, transakce byla zařazena do zúčtování, toto provedeno a peníze budou na cestě. Tento stav je sice koncový, nicméně pokud se obchodník rozhodne transakci zrušit (např. zákazník objednávku zruší nebo zboží vrátí v zákonné lhůtě), může nad touto transakcí vyvolat operaci **vrácení prostředků**.
 **POZOR!** Při platbě platebním tlačítkem ČSOB / Poštovní spořitelna se autorizovaná transakce dostane ze stavu 2 přímo do stavu 8. Je proto nutné, aby e-shop vyhodnocoval i stav 8 jako zaplaceno.
 
-**9) Zpracování vrácení** Pokud obchodník přesto zažádá o zpracování transakce vrácení prostředků, přesune se existující transakce do tohoto stavu a operace probíhá. Zpracování vrácení je v bance schvalováno na základě podkladů dodaných obchodníkem bance, proto může tento stav trvat i několik dní.
+**9) Zpracování vrácení:** Pokud obchodník přesto zažádá o zpracování transakce vrácení prostředků, přesune se existující transakce do tohoto stavu a operace probíhá. Zpracování vrácení je v bance schvalováno na základě podkladů dodaných obchodníkem bance, proto může tento stav trvat i několik dní.
 
-**10) Platba vrácena** Sem se dostává životní cyklus transakce po schválení jejího vrácení a reálném provedení transakce opačným směrem k původnímu plátci.
+**10) Platba vrácena:** Sem se dostává životní cyklus transakce po schválení jejího vrácení a reálném provedení transakce opačným směrem k původnímu plátci.
 
 Jednotlivé kroky platebního procesu
 ---
 **Založení platby** *[payment/init](eAPI-1.7#payment-init-operation)*
-V okamžiku, kdy je na e-shopu iniciována koncová fáze nákupu, přechází se k platbě a je vybrána metoda platby kartou, e-shop zakládá platbu na platební bráně. Kromě standardních údajů, jako je vlastní identifikace obchodníka, částka a *referenční číslo objednávky*, může e-shop zaslat do platební brány také detail nákupu včetně položek košíku. Tím se výrazně zpřehlední platební proces a zvýší důvěra zákazníka v korektní průběh operací na e-shopu a platební bráně.
+V okamžiku, kdy je na e-shopu iniciována koncová fáze nákupu, přechází se k platbě a je vybrána metoda platby kartou, e-shop zakládá platbu na platební bráně. Kromě standardních údajů, jako je vlastní identifikace obchodníka, částka a *referenční číslo objednávky*, může e-shop zaslat do platební brány také detail nákupu včetně položek košíku. Tím se výrazně zpřehlední platební proces a zvýší důvěra zákazníka v korektní průběh operací na e-shopu a platební bránu.
 
 *Referenční číslo objednávky* přiděluje e-shop obchodníka. Ve výsledku se referenční číslo objednávky objeví na výpisu transakcí z banky. Použije se tedy v systému obchodníka (účetnictví) pro párování plateb e-shopu proti bankovnímu účtu a musí tedy splňovat podmínku variabilního symbolu - numerickou hodnotu o maximálně deseti místech. V aplikaci POSMerchant je referenční číslo objednávky zobrazeno ve sloupci *Variabilní symbol*.
 
-Po založení platby přiřadí platební brána každé transakci *jednoznačné ID platby* `payId`. Tento identifikátor se vrací v odpovědi na `payment/init` a nese se s celou platební transakcí ve všech stavech. 
+Po založení platby přiřadí platební brána každé transakci *jednoznačné ID platby* `payId`. Tento identifikátor se vrací v odpovědi na `payment/init` a nese se celou platební transakcí ve všech stavech. 
 
-> Číslo objednávky, které obchodník předává platební bráně při založení platby, musí být v rámci jeho e-shopu unikátní. V případě, že obchodník založí na platební bráně dvě transakce se stejným číslem objednávky, mají tyto transakce sice odlišné `payId`, ale na výpise z banky se objeví jako dvě platby se stejným variabilním symbolem. 
+> Číslo objednávky, které obchodník předává platební bráně při založení platby, musí být v rámci jeho e-shopu unikátní. V případě, že obchodník založí na platební bráně dvě transakce se stejným číslem objednávky, mají tyto transakce sice odlišné `payId`, ale na výpisu z banky se objeví jako dvě platby se stejným variabilním symbolem. 
 
 Pokud je zákazník na e-shopu přihlášen a jeho identita je známá, je možné předat také jednoznačný identifikátor zákazníka. To umožní, aby si zákazník na bráně svou platební kartu bezpečně uložil a při následných návštěvách tohoto e-shopu ji mohl znovu použít bez opisování dlouhého čísla karty.
 
 **Přesměrování na bránu** *[payment/process](eAPI-1.7#payment-process-operation)*
-Pokud je platba na bráně úspěšně založena, může v následných krocích e-shop přesměrovat plátce na bránu. V odkaze předává pouze svůj jednoznačný identifikátor této platby, všechna ostatní data platební operace, stejně jako obsah košíku a identita obchodníka, jsou již na bráně připraveny během kroku Založení platby.
+Pokud je platba na bráně úspěšně založena, může v následných krocích e-shop přesměrovat plátce na bránu. V odkazu předává pouze svůj jednoznačný identifikátor této platby, všechna ostatní data platební operace stejně jako obsah košíku a identita obchodníka jsou již na bráně připraveny během kroku Založení platby.
 
 > Operaci *přesměrování na bránu* je potřeba použít v případě, že zákazník opakovaně přechází tam a zpět mezi e-shopem a platební bránou (např. pomocí navigace v prohlížeči). Pro jednou založenou platbu s již nastaveným *číslem objednávky*, kdy tato platba má na platební bráně přidělené unikátní `payId` nelze volat znovu operaci *založení platby* se stejným číslem objednávky -- vznikla by nová platba s duplicitním *číslem objednávky*.
 
 **Zjištění stavu platby** *[payment/status](eAPI-1.7#payment-status-operation)*
-Systém e-shopu může kdykoli zjistit stav kterékoli své platby na platební bráně. Zavoláním této metody dostává zpět informaci, zda platba probíhá, případně ve kterém kroku se nachází a po dokončení platby pak informaci s jakým výsledkem byla platba dokončena. 
+Systém e-shopu může kdykoli zjistit stav kterékoli své platby na platební bráně. Zavoláním této metody dostává zpět informaci, zda platba probíhá, případně ve kterém kroku se nachází, a po dokončení platby pak dostane informaci, s jakým výsledkem byla platba dokončena. 
 
 Toto volání je nepovinné, u jednodušších implementací e-shopu nemusí být použito a čeká se pouze na návrat plátce zpět jeho přesměrováním na návratovou URL e-shopu.
 
 ----------
 Správa stavu transakce <a name="transaction-status-management">&nbsp;</a>
 ---
-Jak jsme si výše řekli, stav transakce může e-shop ověřit po jejím skončení. Transakce je držena v aktivní části brány následujících 48 hodin po jejím provedení. Pokud plátce, třeba omylem, vyvolá z historie prohlížeče opět platební bránu, nedojde k žádným komplikacím. bude mu zobrazena korektní potvrzovací stránka platební brány s informací, jak tato platba dopadla. 
+Jak bylo uvedeno výše, stav transakce může e-shop ověřit po jejím skončení. Transakce je držena v aktivní části brány následujících 48 hodin po jejím provedení. Pokud plátce, kupříkladu omylem, vyvolá z historie prohlížeče opět platební bránu, nedojde k žádným komplikacím. Bude mu zobrazena korektní potvrzovací stránka platební brány s informací o tom, jak tato platba dopadla. 
 
-Jak vyplývá z výše popsaného [životního cyklu transakce](eAPI-1.7#trx-life-cycle), po jejím úspěšném dokončení je ještě několik kroků, kterými může obchodník řídit její stav:
+Jak vyplývá z výše popsaného [životního cyklu transakce](eAPI-1.7#trx-life-cycle), po úspěšném dokončení transakce je ještě několik kroků, kterými může obchodník řídit její stav:
 
 **Odvolání transakce** *[payment/reverse](eAPI-1.7#payment-reverse-operation)*
 Metoda odvolá úspěšně autorizovanou transakci a vyřadí ji ze systému, transakce nebude provedena a prostředky na kartě plátce se uvolní. Metodu lze použít pouze pro nezaúčtované transakce. Je nutno počítat s tím, že při volání metody ve stavu [7) Čekání na zúčtování](eAPI-1.7#waiting-for-settlement-state) může dojít ke zpracování zúčtování transakce, metoda vrátí chybu a transakce již bude proplacena.
@@ -172,7 +172,7 @@ Metoda odvolá úspěšně autorizovanou transakci a vyřadí ji ze systému, tr
 Tuto operaci voláme pouze v případě, že v založení platby máme vypnuto její automatické zařazení do zúčtování. Volání této funkce zařadí transakci do zúčtování a může být v e-shopu například spojena s okamžikem odeslání zboží.
 
 **Žádost o vrácení transakce** *[payment/refund](eAPI-1.7#payment-refund-operation)*
-Tuto operaci voláme v případě, že je třeba vrátit prostředky zpět plátci. Příkladem je třeba reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. Nově od eAPI v1.5 lze provést tzv. částečný refund, vrácená částka je menší než původní autorizovaná částka.
+Tuto operaci voláme v případě, že je potřeba vrátit prostředky zpět plátci. Příkladem je např. reklamace zboží, zrušení objednávky nebo odstoupení od koupě na e-shopu v zákonné lhůtě. Nově od eAPI v1.5 lze provést tzv. částečný refund, vrácená částka je menší než původní autorizovaná částka.
 
 
 ----------
@@ -188,55 +188,55 @@ Pokud je plátce na e-shopu přihlášen a jeho identita je známá, může si p
 
 ------------
 
-Postup integrace, klíče a kde je vzít
+Postup integrace; klíče a kde je vzít
 ---
 **eCommerce** se pohybuje ve světě otevřeného internetu, proto je nutné data putující mezi systémy e-shopu a platební bránou zabezpečit proti útokům zvenčí. Komunikační kanál je zabezpečen protokolem SSL, pro ověření autenticity obchodníka jsou však navíc všechny požadavky odesílané na platební bránu podepsané jeho *privátním klíčem*.
 
-Platební brána má k dispozici *veřejnou část klíče*, pomocí které může ověřit, že požadavek vygeneroval právě tento obchodník. Pro správnou funkčnost je tedy třeba vygenerovat tento pár *privátní klíč + veřejný klíč*, privátní část si předat do systému obchodníka (e-shopu, backoffice apod.) a veřejnou část předat platební bráně, tedy bance. Tento proces je součástí integrace obchodníka a platební brány.
+Platební brána má k dispozici *veřejnou část klíče*, pomocí které může ověřit, že požadavek vygeneroval právě tento obchodník. Pro správnou funkčnost je tedy potřeba vygenerovat tento pár *privátní klíč + veřejný klíč*, privátní část si předat do systému obchodníka (e-shopu, backoffice apod.) a veřejnou část předat platební bráně, tedy bance. Tento proces je součástí integrace obchodníka a platební brány.
 
-**První fáze** integrace následuje po sjednání poskytování služeb eCommerce v bance, kde obdržel obchodník své *MerchantID* a uvedl, ze které emailové adresy bude s bankou komunikovat. V tomto okamžiku již jeho identita v systému platební brány existuje a vyčkává na další kroky takto:
+**První fáze** integrace následuje po sjednání poskytování služeb eCommerce v bance, kde obdržel obchodník své *MerchantID* a uvedl, ze které e-mailové adresy bude s bankou komunikovat. V tomto okamžiku již jeho identita v systému platební brány existuje a vyčkává na další kroky takto:
 
 [[img/cz/keys-concept-cz.png | height=720px]]
 
 
 **Generování testovacích klíčů** Prostředky pro generování testovacích klíčů jsou dostupné na [stránkách banky](https://iplatebnibrana.csob.cz/keygen). Generátor pracuje tak, že přímo na stránce se do počítače obchodníka stáhne JavaScriptová aplikace obsahující generátor klíčů. Průvodce tohoto generátoru pak provede následující kroky:
 
- 1. Vyžádá od plátce jeho MerchantID a registrovanou eMailovou adresu
- 2. Zkontroluje na platební bráně, zda je obchodník registrován a v jaké fázi se nachází
- 3. Nabídne pouze možnost generování testovacích klíčů
- 4. Lokálně vygeneruje testovací pár klíčů *private key/public key*
- 5. Privátní část *private key* uloží do souboru v počítači obchodníka
- 6. Veřejnou část odešle zabezpečeným kanálem na platební bránu
+ 1. Vyžádá od plátce jeho MerchantID a registrovanou eMailovou adresu.
+ 2. Zkontroluje na platební bráně, zda je obchodník registrován a v jaké fázi se nachází.
+ 3. Nabídne pouze možnost generování testovacích klíčů.
+ 4. Lokálně vygeneruje testovací pár klíčů *private key/public key*.
+ 5. Privátní část *private key* uloží do souboru v počítači obchodníka.
+ 6. Veřejnou část odešle zabezpečeným kanálem na platební bránu.
 
-**Integrace** V tomto okamžiku může obchodník spustit integraci svého řešení (e-shopu) s platební bránou. Privátní klíč předá vývoji, který může vyvíjet a testovat proti veřejné iBráně. Jeho klíč je tam automaticky zaveden ihned po vygenerování.
+**Integrace:** V tomto okamžiku může obchodník spustit integraci svého řešení (e-shopu) s platební bránou. Privátní klíč předá vývoji, který může vyvíjet a testovat proti veřejné iBráně. Jeho klíč je tam automaticky zaveden ihned po vygenerování.
 
 > **Integrační prostředí (iBrána)**
 > 
-> Pro integraci a otestování napojení eshopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese https://iapi.iplatebnibrana.csob.cz. 
+> Pro integraci a otestování napojení e-shopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) fungující na adrese https://iapi.iplatebnibrana.csob.cz. 
 > 
-> V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru, nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Obchodník tak může otestovat nejenom vlastní přechod z eshopu na platební bránu a zpět (předávání parametrů) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu.
+> V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru, nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Obchodník tak může otestovat nejenom vlastní přechod z e-shopu na platební bránu a zpět (předávání parametrů), ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu.
 
-**Schválení** Jakmile je integrace dokončena, obchodník o této skutečnosti informuje banku a provede sérii [předepsaných testů](https://github.com/csob/paymentgateway/wiki/P%C5%99echod-do-produk%C4%8Dn%C3%ADho-prost%C5%99ed%C3%AD). Banka ověří jejich výsledky oproti záznamům testovací iBrány a v pozitivním případě obchodníka aktivuje.
+**Schválení:** Jakmile je integrace dokončena, obchodník o této skutečnosti informuje banku a provede sérii [předepsaných testů](https://github.com/csob/paymentgateway/wiki/P%C5%99echod-do-produk%C4%8Dn%C3%ADho-prost%C5%99ed%C3%AD). Banka ověří jejich výsledky oproti záznamům testovací iBrány a v pozitivním případě obchodníka aktivuje.
 
-**Generování ostrých klíčů** V tomto okamžiku může obchodník vygenerovat nové, ostré klíče, které použije pro provozní prostředí. Použije generátor produkčních klíčů dostupný na [stránkách banky](https://platebnibrana.csob.cz/keygen) , který bude pracovat následovně:
+**Generování ostrých klíčů:** V tomto okamžiku může obchodník vygenerovat nové, ostré klíče, které použije pro provozní prostředí. Použije generátor produkčních klíčů dostupný na [stránkách banky](https://platebnibrana.csob.cz/keygen), který bude pracovat následovně:
 
- 1. Vyžádá od plátce jeho MerchantID a registrovanou eMailovou adresu
- 2. Zkontroluje na platební bráně, zda je obchodník registrován a v jaké fázi se nachází
- 3. Zjistí, že obchodník je aktivován a má splněny integrační testy
- 4. Lokálně vygeneruje ostrý pár klíčů *private key/public key*
- 5. Privátní část *private key* uloží do souboru v počítači obchodníka
- 6. Veřejnou část odešle zabezpečeným kanálem kanálem na platební bránu
- 7. Platební brána odešle na registrovanou adresu obchodníka aktivační kód
+ 1. Vyžádá od plátce jeho MerchantID a registrovanou e-mailovou adresu.
+ 2. Zkontroluje na platební bráně, zda je obchodník registrován a v jaké fázi se nachází.
+ 3. Zjistí, že obchodník je aktivován a má splněny integrační testy.
+ 4. Lokálně vygeneruje ostrý pár klíčů *private key/public key*.
+ 5. Privátní část *private key* uloží do souboru v počítači obchodníka.
+ 6. Veřejnou část odešle zabezpečeným kanálem na platební bránu.
+ 7. Platební brána odešle na registrovanou adresu obchodníka aktivační kód.
 
 **Potvrzení ostrého klíče obchodníkem** Pro vyšší bezpečnost, ale také pro případ, kdy za běhu systému potřebuje obchodník svůj klíč vyměnit, je zde ještě jeden krok oproti testovacímu prostředí: 
 
-Obchodník má přístup do systému PosMerchant, kde se mu jeho nově vygenerovaný klíč objeví v částí eCommerce. Teprve zde jej potvrdí a zaktivuje. K této operaci je třeba jednorázový aktivační kód, který při převzetí veřejné části klíče odeslala brána na email obchodníka. Okamžikem této aktivace se klíč přenese na platební pránu a ta jej ihned začne používat. Tímto krokem je jednak dvojitě zabezpečeno předání klíče a současně obchodník sám určuje okamžik jeho zavedení na platební bránu.
+Obchodník má přístup do systému PosMerchant, kde se mu jeho nově vygenerovaný klíč objeví v části eCommerce. Teprve zde jej potvrdí a zaktivuje. K této operaci je třeba jednorázový aktivační kód, který při převzetí veřejné části klíče odeslala brána na e-mail obchodníka. Okamžikem této aktivace se klíč přenese na platební bránu a ta jej ihned začne používat. Tímto krokem je dvojitě zabezpečeno předání klíče a současně obchodník sám určuje okamžik jeho zavedení na platební bránu.
 
 > **Pískoviště**
 > 
-> Systém umožňuje implementaci API rozhraní a přípravu na integraci e-shopu ještě před návštěvou banky a bez jakýchkoli závazků. Tomuto postupu říkáme nultá fáze, pískoviště - na kterém si můžete s bránou hrát (a nezlobit). Lze tedy nejdříve zapojit vývoj, ověřit funkčnost napojení a teprve pak přejít do první fáze, navštívit banku a s obdrženým merchantID se napojit na testovací prostředí. 
+> Systém umožňuje implementaci API rozhraní a přípravu na integraci e-shopu ještě před návštěvou banky a bez jakýchkoli závazků. Tomuto postupu říkáme nultá fáze - pískoviště, na kterém si můžete s bránou hrát (a nezlobit). Lze tedy nejdříve zapojit vývoj, ověřit funkčnost napojení a teprve pak přejít do první fáze, navštívit banku a s obdrženým merchantID se napojit na testovací prostředí. 
 > 
-> Ve skutečnosti ale probíhá stejně, jako první fáze. V průvodci generováním klíčů na adrese [https://iplatebnibrana.csob.cz/keygen](https://iplatebnibrana.csob.cz/keygen) se však vybere možnost *Anonymní vývoj*  (nevyplňuje se merchantID ani email) a průvodce následně zažádá platební bránu o přidělení vývojového merchantID. K tomuto merchantID pak obchodník vygeneruje na svém lokálním počítači klíče, veřejnou část přenese na platební bránu a privátní uloží do souboru.
+> Ve skutečnosti ale probíhá stejně jako první fáze. V průvodci generováním klíčů na adrese [https://iplatebnibrana.csob.cz/keygen](https://iplatebnibrana.csob.cz/keygen) se však vybere možnost *Anonymní vývoj* (nevyplňuje se merchantID ani e-mail) a průvodce následně zažádá platební bránu o přidělení vývojového merchantID. K tomuto merchantID pak obchodník vygeneruje na svém lokálním počítači klíče, veřejnou část přenese na platební bránu a privátní uloží do souboru.
 > 
 > Testovací přístup pro anonymní vývoj je platný jeden měsíc, stejně jako testovací klíče. Přístupy jeho prostřednictvím jsou monitorovány a v případě zatížení neúměrného vývoji a testování mohou být služby pro toto merchantID omezeny.
 
@@ -249,7 +249,7 @@ Platbou na klik rozumíme možnost automatizovaně provést platbu bez přesměr
 Celý proces obsahuje nejprve zpracování klasické platby:
 
 - obchodník pošle při založení platby v rámci operace `payment/init` v parametru `payOperation` hodnotu `oneclickPayment` (platba je na bráně označena jako *šablona pro platby*)
-- platba dále probíhá klasickým způsobem, tzn. plátce je z eshopu obchodníka přesměrován na platební bránu pomocí operace `payment/process`, na platební bráně zadá potřebné údaje pro vlastní platbu (číslo karty, expiraci a CVC kód), po dokončení autorizace  je plátce přesměrován z platební brány zpět na eshop.
+- platba dále probíhá klasickým způsobem, tzn. plátce je z e-shopu obchodníka přesměrován na platební bránu pomocí operace `payment/process`, na platební bráně zadá potřebné údaje pro vlastní platbu (číslo karty, expiraci a CVC kód), po dokončení autorizace  je plátce přesměrován z platební brány zpět na e-shop.
 
 Platbu na klik provede obchodník následovně:
 
@@ -260,7 +260,7 @@ Platbu na klik provede obchodník následovně:
 - výsledek autorizace obchodník ověří pomocí volání `payment/status`
 <!-- /newV1.6 -->
 
-Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik), ve kterém se dočtete o pravidlech (banky a karetních asociací), které je třeba dodržet. Připravili jsme pro vás i několik doporučení jak platbu na klik nejlépe implementovat.
+Přečtěte si prosím také [obecný článek](https://github.com/csob/paymentgateway/wiki/Platba-Na-klik), ve kterém se dočtete o pravidlech (banky a karetních asociací), které je nutné dodržet. Připravili jsme pro vás i několik doporučení, jak platbu na klik nejlépe implementovat.
  
 > Upozornění: vzhledem k charakteru platby na klik se vlastní zpracování následných plateb provádí bez interakce s plátcem / držitelem karty, tzn. probíhá bez zadávání CVC kódu a bez 3DS ověření. 
 
@@ -269,9 +269,9 @@ Přečtěte si, prosím, také [obecný článek](https://github.com/csob/paymen
 Zaúčtování na menší částku <a name="payment-close-desc">&nbsp;</a>
 ---
 
-Od eAPI v1.5 byla přidána možnost uzavřít transakci na menší částku než na jakou byla původně autorizovaná.
+Od eAPI v1.5 byla přidána možnost uzavřít transakci na menší částku, než na jakou byla původně autorizovaná.
 
-Z pohledu business procesu nově tedy eAPI umožňuje autorizovat a následně uzavřít na menší částku. Ať už z důvodu, že obchodník nemůže část zboží dodat, nebo že konečná cena nákupu vzniká až poté, co zákazník opustil e-shop. Obchodník nicméně tento okamžik umí předvídat - nezavře při inicializaci transakce automaticky pomocí `"closePayment": true`, je nicméně schopen uzavřít transakci později na jeden pokus.
+Z pohledu business procesu nově tedy eAPI umožňuje autorizovat a následně uzavřít na menší částku. Ať už z důvodu, že obchodník nemůže část zboží dodat, nebo že konečná cena nákupu vzniká až poté, co zákazník opustil e-shop. Nicméně obchodník tento okamžik umí předvídat - nezavře při inicializaci transakce automaticky pomocí `"closePayment": true`, je ale schopen uzavřít transakci později na jeden pokus.
 
 <!-- newV1.7 -->
 Platba pomocí MasterPass <a name="payment-masterpass-desc">&nbsp;</a>
@@ -289,8 +289,7 @@ při založení transakce v rámci volání `payment/init`.
 Pomocí scénáře *standard* lze realizovat z pohledu obchodníka o něco málo složitější průběh transakce, a to předání údajů klienta, dopočítání finální ceny a následnou platbu.  
 Po kliknutí na platební tlačítko je zákazníkovi zobrazena nejprve MasterPass peněženka. Zákazník provede přihlášení a kromě karty vybírá doručovací adresu, případně věrnostní program pro uplatnění slevy u obchodníka. 
 
-Potřebné údaje pro autorizaci, adresa a údaje o věrnostním programu se po zavření MasterPass peněženky předají na platební bránu, obchodník dostává maskované číslo karty a expiraci, vybranou doručovací adresu a věrnostní program
-a na základě techto údajů přepočítá finální cenu objednávky a zobrazí v e-shopu tuto informaci zákazníkovi. Po odsouhlasení zákazníkem předá obchodník platební bráně finální cenu a dává pokyn ke spuštění autorizace.
+Potřebné údaje pro autorizaci, adresa a údaje o věrnostním programu se po zavření MasterPass peněženky předají na platební bránu, obchodník dostává maskované číslo karty a expiraci, vybranou doručovací adresu a věrnostní program. Na základě těchto údajů přepočítá finální cenu objednávky a zobrazí v e-shopu tuto informaci zákazníkovi. Po odsouhlasení zákazníkem předá obchodník platební bráně finální cenu a dává pokyn ke spuštění autorizace.
 
 [[img/cz/masterpass/mpass-shop-standard-cz.png]]
 
@@ -298,7 +297,7 @@ Obecnější informace o MasterPass platbě jsou popsány [v samostatném člán
 
 Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny do eAPI v1.7 následující operace:
 
-|operace| popis
+|Operace| Popis
 |---|---
 |[/masterpass/basic/checkout](eAPI-1.7#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
 |[/masterpass/basic/finish](eAPI-1.7#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
@@ -306,7 +305,7 @@ Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny 
 |[/masterpass/standard/extract](eAPI-1.7#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
 |[/masterpass/standard/finish](eAPI-1.7#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
 
-### Integrace javascript volání do eshopu
+### Integrace javascript volání do e-shopu
 
 jednotlivé kroky potřebné pro integraci MasterPass platby do e-shopu:
 
@@ -326,7 +325,7 @@ Výše uvedený odkaz je určen pro produkční prostředí, pro testy na integr
 
 #### Vložení js funkce pro obsloužení MasterPass tlačítka
 
-Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu) anebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá buď `successCallback`, `cancelCallback` nebo `failureCallback`, v příkladu níže obsluha navázána na jednotný mpassCallback, který pomocí AJAX volání na server e-shopu ( v příkladu `/my-eshop/mpass-finish-handler`) předá parametry pro dokončení .
+Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutí na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu), nebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá `successCallback`, `cancelCallback` nebo `failureCallback`, v příkladu níže obsluha navázána na jednotný mpassCallback, který pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-finish-handler`) předá parametry pro dokončení .
 
 ```
 <script>
@@ -360,7 +359,7 @@ function handleBuyWithMasterPass() {
 
 #### Vložení MasterPass tlačítka
 
-Dále je potřeba vložit do příslušné části html stránky vlastní MasterPass tlačítko. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech 147x34px. Podrobnější popis je uveden na [samostatné stránce](MasterPass-logo-a-tlačítko).
+Dále je potřeba vložit do příslušné části html stránky vlastní MasterPass tlačítko. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech 147 x 34 px. Podrobnější popis je uveden na [samostatné stránce](MasterPass-logo-a-tlačítko).
 
 ```
 <a href="#" onClick="handleBuyWithMasterPass()">
@@ -379,7 +378,7 @@ Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` 
 Jako další krok je potřeba v e-shopu implementovat non-js obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
 Obchodník na tomto endpointu přijme GET parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
 
-Výsledkem je e-shopem vygenerovaná html stránka s aktuálním stavem objednávky, přičemž obchodník pomocí následných AJAX volání na server e-shopu pokračuje ve zjišťování stavu (v případě *basic* provolá `payment/status` na platební bráně a zjišťuje stav autorizace požadavku), v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá na platební bráně `masterpass/standard/finish` a následně volá `payment/status` pro zjištění stavu autorizace.
+Výsledkem je e-shopem vygenerovaná html stránka s aktuálním stavem objednávky, přičemž obchodník pomocí následných AJAX volání na server e-shopu pokračuje ve zjišťování stavu (v případě *basic* provolá `payment/status` na platební bráně a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky), po potvrzení zákazníkem volá na platební bráně `masterpass/standard/finish` a následně volá `payment/status` pro zjištění stavu autorizace.
 
 #### Endpoint pro AJAX volání pro dokončení MasterPass transakce
 
