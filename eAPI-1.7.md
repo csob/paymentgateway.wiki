@@ -382,7 +382,7 @@ Výsledkem je e-shopem vygenerovaná html stránka s aktuálním stavem objedná
 
 #### Endpoint pro AJAX volání pro dokončení MasterPass transakce
 
-Poslední krok spočívá v implementaci obsloužení AJAX volání pro dokončení MasterPass transakce, ve výše uvedeném příkladu je to endpoint pro `/my-eshop/mpass-finish-handler`. Vstupem jsou JSON data obsahující parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier`.
+Poslední krok spočívá v implementaci obsloužení AJAX volání pro dokončení MasterPass transakce. Ve výše uvedeném příkladu je to endpoint pro `/my-eshop/mpass-finish-handler`. Vstupem jsou JSON data obsahující parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier`.
 
 Podobně jako u obsluhy endpointu pro callbackURL i zde obchodník předá přijaté vstupní parametry platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
 
@@ -394,18 +394,18 @@ Další proces je podobný - obchodník pomocí následných AJAX volání na se
 Platba pomocí platebního tlačítka ČSOB / Poštovní spořitelny <a name="payment-button-desc">&nbsp;</a>
 ---
 
-Platbu pomocí platebního tlačítka ČSOB / Poštovní spořitelny přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
+Platbu pomocí platebního tlačítka ČSOB / Poštovní spořitelny přímo z e-shopu bez přesměrování na bránu označujeme dále jako `pt@shop`. 
 Obecnější informace o platbě platebním tlačítkem jsou popsány [v samostatném článku](Platební tlačítko ČSOB a Poštovní spořitelny).
 
 Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořitelny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
 
 [[img/cz/paymentbutton/pt-shop-cz.png]]
 
-Pro mobilní zařízení je výše popsané chování trochu odlišné: zákazník je po kliknutí na platební tlačítko přesměrován nejprve na rozcestník na platební bráně, kde má možnost zvolit, zda chce pro provedení platby použít Internetové bankovnictví ČSOB / Poštovní spořitelny anebo zda se má otevřít Smartbanking mobilní aplikace dané banky.
+Pro mobilní zařízení je výše popsané chování trochu odlišné: zákazník je po kliknutí na platební tlačítko přesměrován nejprve na rozcestník na platební bráně, kde má možnost zvolit, zda chce pro provedení platby použít Internetové bankovnictví ČSOB / Poštovní spořitelny, nebo zda se má otevřít Smartbanking mobilní aplikace dané banky.
 
 Pro pt@shop je doplněna do eAPI v1.7 následující operace:
 
-|operace| popis
+|Operace| Popis
 |---|---
 |[/payment/button](eAPI-1.7#payment-button-operation)|získání parametrů pro přesměrování na IB ČSOB / Poštovní spořitelny nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / Poštovní spořitelny
 
@@ -413,7 +413,7 @@ Upozornění: autorizované transakce platebním tlačítkem jsou automaticky za
 
 #### Vložení platebního tlačítka ČSOB / Poštovní spořitelny
 
-Do příslušné části html stránky eshopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedené příklady ukazují linkování české verze tlačítka ČSOB v rozměrech 160x36 a anglické verze tlačítka Poštovní spořitelny ve velikosti 290x64. Podrobnější popis je uveden v [článku věnovaném brandingu platebních metod](Loga platebních metod, karetních asociací a 3D Secure).
+Do příslušné části html stránky e-shopu je potřeba vložit odkazy na platební tlačítka ČSOB / Poštovní spořitelny. Níže uvedené příklady ukazují linkování české verze tlačítka ČSOB v rozměrech 160x36 a anglické verze tlačítka Poštovní spořitelny ve velikosti 290x64. Podrobnější popis je uveden v [článku věnovaném brandingu platebních metod](Loga platebních metod, karetních asociací a 3D Secure).
 
 ```
 <a href="/my-eshop/payment-button-handler-csob">
@@ -437,13 +437,13 @@ Obchodník zavolá na e-shop serveru "voláním zadem" operaci `payment/button` 
 ----------
 Volání rozhraní eAPI
 ---
-Pro vývoj a integraci řešení je testovací platební brána pro obchodníky dostupná na adrese https://iapi.iplatebnibrana.csob.cz/. Migraci na produkční prostředí pak, po odsouhlasení řešení ze strany banky, lze provést výměnou testovacích klíčů za produkční a přesměrováním api na https://api.platebnibrana.csob.cz/.
+Pro vývoj a integraci řešení je testovací platební brána pro obchodníky dostupná na adrese https://iapi.iplatebnibrana.csob.cz/. Migraci na produkční prostředí po odsouhlasení řešení ze strany banky lze provést výměnou testovacích klíčů za produkční a přesměrováním api na https://api.platebnibrana.csob.cz/.
 
 > **Omezení autorizace v integračním prostředí**
 > 
 > Aby nedošlo k nechtěné záměně integračního a produkčního prostředí, je v integračním prostředí omezena úspěšná autorizace plateb pouze na [testovací karty](https://github.com/csob/paymentgateway/wiki/Testovac%C3%AD-karty). V integračním prostředí je autorizace plateb prováděna oproti simulátoru, nelze použít opravdové "živé" platební karty. Simulace zamítnutí platby v autorizaci podle CVC kódu zůstává nezměněna.
 > 
-> Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém eshopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
+> Toto omezení minimalizuje způsobené škody v případě, kdy se na "živém e-shopu" nechtěně přepne z produkčního prostředí zpět na integraci. 
 
 eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jsou posílaná v JSON formátu.  Jednotlivé operace jsou implementované pomocí následujících HTTP metod:
 
@@ -459,17 +459,17 @@ V odpovědích na volání operací eAPI jsou použity následující HTTP statu
 |:-:|:--|---
 |`200`|OK|Požadavek byl úspěšný. Standardní odpověď.
 |`400`|Bad Request|Požadavek nemůže být vyřízen. Chyba syntaxe zápisu nebo adresy.
-|`403`|Forbidden|Přístup odepřen
-|`404`|Not Found|Zdroj nebyl nalezen
+|`403`|Forbidden|Přístup byl odepřen.
+|`404`|Not Found|Zdroj nebyl nalezen.
 |`405`|Method Not Allowed|Požadovaná metoda není podporována.
 |`429`|Too Many Requests|Příliš mnoho požadavků.
 |`503`|Service Unavailable|Služba je dočasně mimo provoz.
 
-Při zpracování požadavku jsou nejprve kontrolovány základní parametry a ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověd z hlediska bezpečnosti pouze obecný HTTP status kód (např. `400 Bad Request` nebo  `403 Forbidden`).  
+Při zpracování požadavku jsou nejprve kontrolovány základní parametry a ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověď z hlediska bezpečnosti pouze obecný HTTP status kód (např. `400 Bad Request` nebo  `403 Forbidden`).  
 
 Popis parametrů jednotlivých metod
 ---
-**Tučně** uvedené parametry jsou pro volání povinné
+**Tučně** uvedené parametry jsou pro volání povinné.
 
 --------
 #### <i class="icon-refresh"></i> `POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/init <a name="payment-init-operation">&nbsp;</a>
@@ -478,23 +478,23 @@ Popis parametrů jednotlivých metod
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**orderNo**	|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic.
-|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->
+|**dttm**|String|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS.
+|**payOperation**|*String*|Typ platební operace. Povolené hodnoty: `payment`, <!-- newV1.6 -->`oneclickPayment`<!-- /newV1.6 -->.
 |**payMethod**	|*String*|Typ implicitní platební metody, která bude nabídnuta zákazníkovi. Povolené hodnoty:  `card`.
-|**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení
-|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`
+|**totalAmount**|*Number*|Celková cena v setinách základní měny. Tato hodnota bude zobrazena na platební bráně jako celková částka k zaplacení.
+|**currency**	|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
 |**closePayment**|*Boolean*|Indikuje, zda má být platba automaticky zahrnuta do uzávěrky a proplacena. Povolené hodnoty: `true` / `false`.
-|**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-1.7#return-params)
+|**returnUrl**	|*String*|URL adresa, na kterou bude klient přesměrován zpět do e-shopu po dokončení platby. Maximální délka 300 znaků. Níže je uveden [obsah předávaných parametrů v přesměrování](eAPI-1.7#return-params).
 |**returnMethod**	|*String*|Metoda návratu na URL adresu e-shopu. Povolené hodnoty `POST`, `GET`. Doporučená metoda je `POST`.
-|**cart**			|*Object*	|Seznam položek nákupu, který bude zobrazen na platební bráně. Obsahuje položky *Item*, popis položky [viz níže](eAPI-1.7#cart-items)
+|**cart**			|*Object*	|Seznam položek nákupu, který bude zobrazen na platební bráně. Obsahuje položky *Item*, popis položky [viz níže](eAPI-1.7#cart-items).
 |**description**	|*String*|Stručný popis nákupu pro 3DS stránku: V případě ověření klienta na straně vydavatelské banky nelze zobrazit detail košíku jako na platební bráně. Do banky se proto posílá tento stručný popis nákupu. Maximální délka 255 znaků.
-|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
-|customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu
-|**language**	|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. <!-- newV1.6 -->Od verze 1.6 povinný parametr. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`. Stejnou jazykovou sadu lze použít i v eAPI v1, v1.5 a V1.6<!-- /newV1.6 -->
-|ttlSec	|*Number*|<!-- newV1.6 -->Nastavení žívotnosti transakce, v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min)<!-- /newV1.6 -->
-|logoVersion	|*Number*|<!-- newV1.6 -->Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka, pokud není, defaultní logo platební brány<!-- /newV1.6 -->
-|colorSchemeVersion	|*Number*|<!-- newV1.6 -->Verze schváleného barevného schématu obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené barevné schéma, zobrazí se aktivní barevné schéma obchodníka, pokud není, zobrazí se defaultní barevné schéma platební brány<!-- /newV1.6 -->
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|merchantData	|*String*|Libovolná pomocná data, která budou vrácena ve zpětném redirectu z platební brány na stránku obchodníka. Mohou sloužit např. pro udržení kontinuity procesu na e-shopu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
+|customerId		|*String*|Jednoznačné ID zákazníka, který přiděluje e-shop. Maximální délka 50 znaků. Používá se při uložení karty a jejím následném použití při další návštěvě tohoto e-shopu.
+|**language**	|*String*|Preferovaná jazyková mutace, která se zobrazí zákazníkovi na platební bráně. <!-- newV1.6 -->Od verze 1.6 povinný parametr. Povolené hodnoty: `CZ`, `EN`, `DE`, `FR`, `HU`, `IT`, `JP`, `PL`, `PT`, `RO`, `RU`, `SK`, `ES`, `TR`, `VN`, `HR`, `SI`. Stejnou jazykovou sadu lze použít i v eAPI v1, v1.5 a V1.6<!-- /newV1.6 -->.
+|ttlSec	|*Number*|<!-- newV1.6 -->Nastavení životnosti transakce v sekundách, min. povolená hodnota 300, max. povolená hodnota 1800 (5-30 min)<!-- /newV1.6 -->.
+|logoVersion	|*Number*|<!-- newV1.6 -->Verze schváleného loga obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené logo, použije se aktivní logo obchodníka. Pokud není, použije se defaultní logo platební brány<!-- /newV1.6 -->.
+|colorSchemeVersion	|*Number*|<!-- newV1.6 -->Verze schváleného barevného schématu obchodníka, které se pro danou transakci zobrazí. Pokud se bude jednat o dosud neschválené barevné schéma, zobrazí se aktivní barevné schéma obchodníka. Pokud není, zobrazí se defaultní barevné schéma platební brány.<!-- /newV1.6 -->
+|**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 <!-- newV1.6 -->
 > Upozornění: pokud je `payOperation` nastavena na `oneclickPayment`, ignoruje se předávaný parametr `customerId`. Při zpracování *šablony pro platbu* tedy lze zadat v rozhraní platební brány pouze novou kartu, nelze platit dříve uloženou kartou.
@@ -506,12 +506,12 @@ Popis parametrů jednotlivých metod
 
 | Položka | Typ | Popis
 |---|---|---
-|**name**|*String*|Název zboží, maximální délka 20 znaků
-|**quantity**|*Number*|Množství, musí být >=1, celé číslo
-|**amount**|*Number*|Celková cena za uvedené množství položek v setinách měny. Měna bude automaticky převzata z položky *currency* celého požadavku
-|description|*String*|Popis položky košíku, maximální délka 40 znaků
+|**name**|*String*|Název zboží, maximální délka je 20 znaků.
+|**quantity**|*Number*|Množství, musí být >=1, celé číslo.
+|**amount**|*Number*|Celková cena za uvedené množství položek v setinách měny. Měna bude automaticky převzata z položky *currency* celého požadavku.
+|description|*String*|Popis položky košíku, maximální délka 40 znaků.
 
-***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA*
+***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA.*
 
 <!-- newV1.6 -->
 **POZOR:** Od verze v1 musí být v košíku nejméně jedna (například "dobití kreditu"), nejvýše dvě položky, například "nákup na mujobchod" a "poštovné"). Omezení je dáno grafickou úpravou platební brány a v další verzi bude limit položek výrazně posunut.
@@ -562,13 +562,13 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8).
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 
 ------
@@ -633,10 +633,10 @@ V případě korektního zpracování se zobrazí stránka platební brány pro 
 #### **Return URL** - návrat do e-shopu <a name="return-params">&nbsp;</a>
 V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrování z platební brány zpět na e-shop. 
 
-Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
+Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](eAPI-1.7#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`), a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
 
 <!-- newV1.6 -->
-Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provadí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
+Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provádí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- ale vždy provede redirect pomocí `GET` metody).
 <!-- /newV1.6 -->
 
 ***Příklad návratových hodnot při přesměrování z platební brány na e-shop pomocí metody POST:***
@@ -647,7 +647,7 @@ Payload:
 payId=d165e3c4b624fBD&dttm=20140425131559&resultCode=0&resultMessage=OK&paymentStatus=4
 &authCode=F7A23E&merchantData=base64-encoded-merchant-data&signature=base64-encoded-response-signature
 ```
-Poznámka: parametry jsou předávané jako Form URL Encoded data posílané v těle POST požadavku
+Poznámka: parametry jsou předávané jako Form URL Encoded data posílané v těle POST požadavku.
 
 ***Příklad návratových hodnot při přesměrování z platební brány na e-shop pomocí metody GET:***
 ```
