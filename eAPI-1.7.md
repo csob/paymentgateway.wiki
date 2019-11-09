@@ -1,6 +1,6 @@
 ***
 
-## Tato verze eAPI je stále podporována, nicméně doporučujeme používat nejnovější verzi
+## Tato verze eAPI je stále podporována, doporučujeme ale používat nejnovější verzi
 
 ⚠️ **Verzi eAPI 1.6 platební brána stále podporuje, nicméně doporučujeme používat [nejnovější verzi 1.8](Základní-metody). Přehled funkcí v jednotlivých verzích eAPI platební brány najdete v [přehledné tabulce](https://github.com/csob/paymentgateway/wiki#podporovan%C3%A9-verze-eapi).**
 
@@ -28,9 +28,9 @@ Změny dokumentu od vydání (bez funkčního dopadu)
 
 Slovníček nejdůležitějších pojmů
 ---
-**3D Secure** - standard asociací Visa a MasterCard, vystupující pod komerčními názvy MasterCard SecureCode a Verified by Visa. Zajišťuje vyšší bezpečnost online plateb kartami. 
+**3D Secure** - standard asociací Visa a MasterCard vystupující pod komerčními názvy MasterCard SecureCode a Verified by Visa. Zajišťuje vyšší bezpečnost online plateb kartami. 
 
-**3D Secure na straně vydavatele karty** - ověření platby u vydavatele karty, probíhá po přesměrování z platební brány na webové stránky vydavatele karty. Samotné ověření probíhá v prostředí České republiky nejčastěji formou zadání SMS kódu, zaslaného na kontaktní telefon držitele karty. Může nicméně probíhat i jinými způsoby. Ne všechny karty podporují 3D Secure na straně vydavatele - rozdíly nicméně obchodníkovi plně řeší platební brána a zpracování platby je z pohledu obchodníka shodné. 
+**3D Secure na straně vydavatele karty** - ověření platby u vydavatele karty, které probíhá po přesměrování z platební brány na webové stránky vydavatele karty. Samotné ověření probíhá v prostředí České republiky nejčastěji formou zadání SMS kódu, zaslaného na kontaktní telefon držitele karty. Může nicméně probíhat i jinými způsoby. Ne všechny karty podporují 3D Secure na straně vydavatele. Nicméně rozdíly obchodníkovi plně řeší platební brána a zpracování platby je z pohledu obchodníka shodné. 
 
 **3D Secure na straně platební brány** - zabezpečení platby v podobě zadávání citlivých platebních údajů držitelem karty nikoli obchodníkovi, ale přímo do webové stránky banky obchodníka. Tímto způsobem zadávání údajů zabraňuje 3D Secure standard zneužití citlivých platebních údajů obchodníkem.
 
@@ -46,15 +46,15 @@ Slovníček nejdůležitějších pojmů
 
 **e-shop** - elektronický obchod provozovaný prostřednictvím WWW stránek nebo mobilní aplikace
 
-**Karta** - platební nástroj používaný plátcem,  souhrnné označení pro kreditní, debetní, předplacené a charge karty 
+**Karta** - platební nástroj používaný plátcem, souhrnné označení pro kreditní, debetní, předplacené a charge karty 
 
 **Košík** - všechny položky nákupu, kde součet cen položek včetně aplikovatelné DPH odpovídá hodnotě transakce 
 
-**MasterPass** - peněženkové řešení asociace MasterCard, umožňující platby kartou (resp. více kartami), zaregistrovanou do peněženky MasterPass, bez zadávání údajů o kartě
+**MasterPass** - peněženkové řešení asociace MasterCard umožňující platby kartou (resp. více kartami) zaregistrovanou do peněženky MasterPass, a to bez zadávání údajů o kartě
 
 **Obchodník** - provozovatel e-shopu, příjemce plateb od plátců
 
-**Objednávka** - objednávka a její interní označení v e-shopu, skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakcí na platební bráně. Objednávka je plně řízena e-shopem, stejně jako přiřazení transakce objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
+**Objednávka** - objednávka a její interní označení v e-shopu skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakce na platební bráně. Objednávka je plně řízena e-shopem stejně jako přiřazení transakce k objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
 
 **PCI DSS** - Payment Card Industry Data Security Standard (více na www.pcistandard.cz)
 
@@ -64,7 +64,7 @@ Slovníček nejdůležitějších pojmů
 
 **POS Merchant** - systém banky pro správu transakcí personálem obchodníka
 
-**Stav transakce** - jednoznačný status transakce v rámci jejího životního cyklu, definovaný platební bránou a v každý okamžik zjistitelný pro obchodníka pomocí API
+**Stav transakce** - jednoznačný status transakce v rámci jejího životního cyklu definovaný platební bránou a kdykoli zjistitelný pro obchodníka pomocí API
 
 **Transakce** - při výběru zaplacení objednávky kartou vzniká přesměrováním plátce na platební bránu. Transakce je jednoznačně identifikována a řízena platební bránou v rámci definovaných stavů. 
 
@@ -86,7 +86,7 @@ Postup platebního procesu
 
 [[img/cz/payment-process-detail-cz.png | height=694px]]
 
-Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde k úspěšnému obchodu a odeslání zboží e-shopem. Pokud dojde ke komplikacím, změnám či zrušení objednávky ze strany plátce či obchodníka, je v dalším procesu k dispozici rozhraní umožňující správu platby a její dodatečně zrušení. To si ale probereme až v dále popsané sekci [správa stavu transakce](eAPI-1.7#transaction-status-management).
+Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde k úspěšnému obchodu a odeslání zboží e-shopem. Pokud dojde ke komplikacím, změnám či zrušení objednávky ze strany plátce či obchodníka, je v dalším procesu k dispozici rozhraní umožňující správu platby a její dodatečné zrušení. To si ale probereme až v dále popsané sekci [správa stavu transakce](eAPI-1.7#transaction-status-management).
 
 ----------
 Životní cyklus transakce <a name="trx-life-cycle">&nbsp;</a>
@@ -97,11 +97,11 @@ Diagram ukazuje provedení platby ze strany plátce a předpokládá, že dojde 
 
 **1) Platba založena** je úvodní stav po volání metody [payment/init](eAPI-1.7#payment-init-operation). Po úspěšném založení se vyčkává na přesměrování plátce z e-shopu na stránku platební brány. Pokud založení transakce nelze provést, například z důvodu chyby ve vstupních datech nebo nepovolené operace daného obchodníka, požadavek spadne do stavu [6) Platba zamítnuta](eAPI-1.7#payment-denied-state).
 
-**2) Platba probíhá** po přesměrování plátce na stránku platební brány se transakce přepne do stavu probíhající platby. Na pozadí probíhající platby se odehrává mnoho kroků od ověření parametrů přes zjištění zda karta patří do 3D ověření, jeho samotný průběh u vydavatelské banky a následné provedení platby kartou. Tyto kroky jsou pro obchodníka skryty za průběhem platby, zajímá ho až samotná výsledek. Ten může být:
+**2) Platba probíhá** po přesměrování plátce na stránku platební brány, kdy se transakce přepne do stavu probíhající platby. Na pozadí probíhající platby se odehrává mnoho kroků od ověření parametrů přes zjištění, zda karta patří do 3D ověření, samotný průběh 3D ověření u vydavatelské banky a následné provedení platby kartou. Tyto kroky jsou pro obchodníka skryty za průběhem platby, zajímá ho až samotný výsledek. Ten může být:
 
  - [3) Platba zrušena](eAPI-1.7#payment-cancelled-state) - platba byla zrušena plátcem na platební bráně
- - [6) Platba zamítnuta](eAPI-1.7#payment-denied-state) - zamítnuto bankou z důvodu nedostatku prostředků, nepotvrzení 3D ověření plátcem či jiného důvodu a nebo byl proces přerušen, např. protože plátce zavřel prohlížeč
- - [4) Platba potvrzena](eAPI-1.7#payment-confirmed-state) - platba byla provedena a čeká až ji obchodník zařadí do zúčtování. Do tohoto stavu se úspěšná platba dostane, pokud je automatické zařazení do zúčtování vypnuto.
+ - [6) Platba zamítnuta](eAPI-1.7#payment-denied-state) - zamítnuto bankou z důvodu nedostatku prostředků, nepotvrzení 3D ověření plátcem či jiného důvodu nebo byl proces přerušen, např. proto, že plátce zavřel prohlížeč
+ - [4) Platba potvrzena](eAPI-1.7#payment-confirmed-state) - platba byla provedena a čeká, až ji obchodník zařadí do zúčtování. Do tohoto stavu se úspěšná platba dostane, pokud je automatické zařazení do zúčtování vypnuto.
  - [7) Čekání na zúčtování](eAPI-1.7#waiting-for-settlement-state) - platba byla provedena a automaticky zařazena do zúčtování
 
 **3) Platba zrušena** <a name="payment-cancelled-state">&nbsp;</a> Tento stav nastane, pokud plátce na stránce platební brány klikne na tlačítko zrušit. Plátce se vrací automaticky do e-shopu (platební brána jej přesměruje) a z pohledu životního cyklu transakce je tento stav koncový. Chce-li plátce znovu tu samou objednávku v e-shopu zaplatit opět kartou, e-shop musí vygenerovat zcela nový platební požadavek.
