@@ -1152,7 +1152,7 @@ Popis parametrů objektu `lightboxParams`, datový typ všech parametrů je zám
 
 #### Ukázka volání MasterPass.client.checkout
 
-Parametry získané ve volání `masterpass/basic/checkout` vyplní obchodník do javascriptového volání
+Parametry získané ve volání `masterpass/basic/checkout` vyplní obchodník do javascriptového volání.
 
 ```
 MasterPass.client.checkout({
@@ -1235,11 +1235,11 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/basic/fi
 | Položka | Typ | Popis
 |---|---|---
 |**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 ------
 
@@ -1436,13 +1436,13 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**checkoutParams**|*Object*|parametry vyčtené z MasterPass wallet po úspěšném výběru karty, doručovací adresy a věrnostního programu, struktura je vyplněna v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|**checkoutParams**|*Object*|Parametry vyčtené z MasterPass wallet po úspěšném výběru karty, doručovací adresy a věrnostního programu, struktura je vyplněna v případě, že `resultCode` je `0`.
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 Struktura objektu `checkoutParams`
 
@@ -1457,9 +1457,9 @@ Struktura objektu `card`
 
 | Položka | Typ | Popis
 |---|---|---
-|**maskedCln**|*String*|Maskované číslo platební karty ve formátu `****XXXX`, kde `XXXX` jsou poslední 4 číslice z čísla platební karty
+|**maskedCln**|*String*|Maskované číslo platební karty ve formátu `****XXXX`, kde `XXXX` jsou poslední 4 číslice z čísla platební karty.
 |**expiration**|*String*|Expirace platební karty ve formátu `MM/YY`.
-|**billingAddress**|*Object*|zákazníkem vybraná fakturační adresa
+|**billingAddress**|*Object*|Zákazníkem vybraná fakturační adresa.
 
 Struktura objektu `billingAddress` obsahující údaje o fakturační adrese zákazníka
 
@@ -1477,8 +1477,8 @@ Struktura objektu `shippingAddress` obsahující údaje o doručovací adrese z�
 
 | Položka | Typ | Popis
 |---|---|---
-|**recipientName**|*String*|Jméno a příjmení zákazníka
-|**recipientPhoneNumber**|*String*|Telefonní číslo zákazníka
+|**recipientName**|*String*|jméno a příjmení zákazníka
+|**recipientPhoneNumber**|*String*|telefonní číslo zákazníka
 |**city**|*String*|doručovací adresa - město
 |**country**|*String*|doručovací adresa - země
 |countrySubdivision|*String*|doručovací adresa - region
@@ -1491,21 +1491,21 @@ Struktura objektu `contact`
 
 | Položka | Typ | Popis
 |---|---|---
-|**firstName**|*String*|Křestní jméno
-|middleName|*String*|Prostřední jméno
-|**lastName**|*String*|Příjmení
+|**firstName**|*String*|křestní jméno
+|middleName|*String*|prostřední jméno
+|**lastName**|*String*|příjmení
 |**country**|*String*|stát
-|**emailAddress**|*String*|email
+|**emailAddress**|*String*|e-mail
 |**phoneNumber**|*String*|tel. číslo
 
 Struktura objektu `rewardProgram`
 
 | Položka | Typ | Popis
 |---|---|---
-|**rewardNumber**|*String*|Číslo věrnostní karty
-|**rewardId**|*String*|Identifikátor věrnostní karty
-|**rewardName**|*String*|Název věrnostního programu
-|**expiration**|*String*|Expirace věrnostní karty ve formátu `MM/YY`.
+|**rewardNumber**|*String*|číslo věrnostní karty
+|**rewardId**|*String*|identifikátor věrnostní karty
+|**rewardName**|*String*|název věrnostního programu
+|**expiration**|*String*|expirace věrnostní karty ve formátu `MM/YY`
 
 ------
 
@@ -1547,7 +1547,7 @@ Struktura objektu `rewardProgram`
 
 ------
 
-Voláním operace předává obchodník platební bráně finální cenu pro autorizaci požadavku, platební brána spuští autorizaci. Získání výsledku autorizace provádí obchodník již standardně pomocí existující operace `payment/status`.
+Voláním operace předává obchodník platební bráně finální cenu pro autorizaci požadavku, platební brána spouští autorizaci. Získání výsledku autorizace provádí obchodník již standardně pomocí existující operace `payment/status`.
 
 | Položka | Typ | Popis
 |---|---|---
@@ -1555,7 +1555,7 @@ Voláním operace předává obchodník platební bráně finální cenu pro aut
 |**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**oauthToken**		|*String*|Verifikační token, hodnota získaná z parametru `oauth_token` předaného z MasterPass obchodníkovi přes `callbackUrl`, potřebné pro správné spárování jednotlivých MasterPass volání na straně platební brány
-|**totalAmount**	|*Number*|Celková cena v setinách základní měny. Finální částka transakce vypočtená obchodníkem na základě parametrů ziskaných po checkoutu v  MasterPass wallet (dodací adresa pro úpravu poštovného, věrnostní program pro aplikování slevy)
+|**totalAmount**	|*Number*|Celková cena v setinách základní měny. Finální částka transakce vypočtená obchodníkem na základě parametrů získaných po checkoutu v  MasterPass wallet (dodací adresa pro úpravu poštovného, věrnostní program pro aplikování slevy)
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
 
@@ -1582,12 +1582,12 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](eAPI-1.7#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 ------
 
@@ -1609,13 +1609,13 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/masterpass/standard
 --------
 #### <i class="icon-refresh"></i>`POST` https://api.platebnibrana.csob.cz/api/v1.7/payment/button <a name="payment-button-operation">&nbsp;</a>
 
-Přípraví parametry pro platbu platebním tlačítkem pro přesměrování uživatele z eshopu na elektronické bankovnictví.
+Přípraví parametry pro platbu platebním tlačítkem pro přesměrování uživatele z e-shopu na elektronické bankovnictví.
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**payId**	|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**brand**	|*String*|platební tlačítko, které zákazník zvolil, povolené hodnoty `csob`, `era`
+|**brand**	|*String*|Platební tlačítko zvolené zákazníkem, povolené hodnoty `csob`, `era`
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64
 
@@ -1639,22 +1639,22 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/button \
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](bet-api-v1.0#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|redirect|*Object*|Struktura obsahující potřebné parametry pro přesměrování na elektronické bankovnictví
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](bet-api-v1.0#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](eAPI-1.7#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|redirect|*Object*|Struktura obsahující potřebné parametry pro přesměrování na elektronické bankovnictví.
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 ---
 >#### **redirect** - parametry pro přesměrování
 
 | Položka | Typ | Popis
 |---|---|---
-|**method**|*String*|Typ HTTP metody, povolené hodnoty jsou `GET`, `POST`
-|**url**|*String*|URL pro přesměrování
-|params|*Map*|Vyplněno pouze v případě přesměrování pomocí `POST`, mapa obsahující key-value hodnoty, do řetězce pro ověření podpisu odpovědi se vkládají pouze "value" hodnoty (bez klíčů) v pořadí v jakém přijdou v odpovědi
+|**method**|*String*|Typ HTTP metody, povolené hodnoty jsou `GET`, `POST`.
+|**url**|*String*|URL pro přesměrování.
+|params|*Map*|Vyplněno pouze v případě přesměrování pomocí `POST`, mapa obsahující key-value hodnoty. Do řetězce pro ověření podpisu odpovědi se vkládají pouze "value" hodnoty (bez klíčů) v tomtéž pořadí, v jakém přijdou v odpovědi.
 
 
 ***Příklad návratových hodnot***
@@ -1704,7 +1704,7 @@ Pro podepisování je potřeba použít algoritmus založený na SHA-1. Napřík
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody POST:***
 
-V operaci pro *založení platby* podepisujeme parametry následujícím způsobem ...
+V operaci pro *založení platby* podepisujeme parametry následujícím způsobem:
 
 ```
 curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.7/payment/init \
@@ -1745,14 +1745,14 @@ RETEZEC_ZPRAVY = "012345|5547|20140425131559|payment|card|1789600|CZK|true|https
 
 signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 ```
-Jak je vidět, nepovinný parametr `customerId` není v požadavku vyplněn, není ani součástí hodnoty `RETEZEC_ZPRAVY`, po hodnotě `merchantData` následuje hodnota parametru `language` -- bez nutnosti vkládat extra odddělovač `|` pro nevyplněný parametr. 
+Jak je vidět, nepovinný parametr `customerId` není v požadavku vyplněn, není ani součástí hodnoty `RETEZEC_ZPRAVY`. Po hodnotě `merchantData` následuje hodnota parametru `language` -- bez nutnosti vkládat extra odddělovač `|` pro nevyplněný parametr. 
 
 Při vytváření hodnoty `RETEZEC_ZPRAVY` nezáleží na pořadí položek v JSON požadavku, určující je pořadí parametrů uvedených v této specifikaci -- viz příklad umístění parametrů `returnUrl` a `returnMethod`.
 
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody PUT:***
 
-V operaci pro *zařazení transakce do zúčtování* podepisujeme parametry `merchantId`, `payId` a `dttm` následujícím způsobem ...
+V operaci pro *zařazení transakce do zúčtování* podepisujeme parametry `merchantId`, `payId` a `dttm` následujícím způsobem:
 ```
 curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.7/payment/close \
 -H "Content-Type:application/json" \
@@ -1771,7 +1771,7 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 
 ***Příklad sestavení podpisu pro požadavek posílaný pomocí metody GET:***
 
-V operaci pro *zjištění informací o uloženém zákazníkovi* podepisujeme parametry `merchantId`, `customerId` a `dttm` následujícím způsobem ...
+V operaci pro *zjištění informací o uloženém zákazníkovi* podepisujeme parametry `merchantId`, `customerId` a `dttm` následujícím způsobem:
 
 Přenášené parametry musí být „URL enkódovány“.
 ```
@@ -1805,7 +1805,7 @@ bude řetězec pro ověření podpisu následující:
 RETEZEC_ZPRAVY = "d165e3c4b624fBD|20140425131559|0|OK|1"
 ```
 
-U transakcí ve stavu `4` nebo `7` (odpověď u operací `payment/status`, `payment/close` apod) se posílá se i autorizační kód, který je také součástí podpisu:
+U transakcí ve stavu `4` nebo `7` (odpověď u operací `payment/status`, `payment/close` apod.) se posílá i autorizační kód, který je také součástí podpisu:
 ```
 {
   "payId":"d165e3c4b624fBD",
@@ -1822,7 +1822,7 @@ U transakcí ve stavu `4` nebo `7` (odpověď u operací `payment/status`, `paym
 RETEZEC_ZPRAVY = "d165e3c4b624fBD|20140425131559|0|OK|4|qwFDF32"
 ```
 
-Při přesměrování z platební brány zpět na e-shop je součástí odpovědi i parametr `merchantData` (pokud byl předán v rámci operace `payment/init`) ...
+Při přesměrování z platební brány zpět na e-shop je součástí odpovědi i parametr `merchantData` (pokud byl předán v rámci operace `payment/init`):
 ```
 {
   "payId":"d165e3c4b624fBD",
@@ -1839,15 +1839,15 @@ Při přesměrování z platební brány zpět na e-shop je součástí odpověd
 ```
 RETEZEC_ZPRAVY = "d165e3c4b624fBD|20140425131559|0|OK|7|qwFDF32|base64-encoded-merchant-data"
 ```
-Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchantData` se přidávají do řetězce pro ověření podpisu jen pokud jsou vyplněné (např. pro transakci ve stavu `3` nebude vyplněn `authCode` ale bude vyplněn parametr `merchantData`, výsledný řetězec pak bude ve formátu `payId|dttm|resultCode|resultMessage|paymentStatus|merchantData`).
+Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchantData` se přidávají do řetězce pro ověření podpisu jen pokud jsou vyplněné (např. pro transakci ve stavu `3` nebude vyplněn `authCode`, ale bude vyplněn parametr `merchantData`, výsledný řetězec pak bude ve formátu `payId|dttm|resultCode|resultMessage|paymentStatus|merchantData`).
 
 Číselník návratových kódů <a name="operation-return-code">&nbsp;</a>
 ---
 
 
-| resultCode | resultMessage
+| ResultCode | ResultMessage
 |---|---
-|0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod)
+|0	|**OK** (operace proběhla korektně, transakce založena, stav aktualizován apod.)
 |100	|**Missing parameter {name}** (chybějící povinný parametr)
 |110	|**Invalid parameter {name}** (chybný formát parametru)
 |120	|**Merchant blocked** (obchodník nemá povoleny platby)
@@ -1863,10 +1863,10 @@ Poznámka: obecně platí, že parametry `paymentStatus`, `authCode` a `merchant
 |270    | <!-- newV1.7 -->**MasterPass canceled by user** (zákazník nedokončil výběr karty/adresy v MasterPass wallet)<!-- /newV1.7 -->
 |400    | <!-- newV1.7 -->**pt@shop (CSOB IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro ČSOB)<!-- /newV1.7 -->
 |410    | <!-- newV1.7 -->**pt@shop (ERA IB) disabled** (obchodník nemá povolenou platební metodu pt@shop pro Poštovní spořitelnu)<!-- /newV1.7 -->
-|420    | <!-- newV1.7 -->**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro CSOB dostupná)<!-- /newV1.7 -->
+|420    | <!-- newV1.7 -->**pt@shop (CSOB IB) unavailable** (platební metoda pt@shop není pro ČSOB dostupná)<!-- /newV1.7 -->
 |430    | <!-- newV1.7 -->**pt@shop (ERA IB) unavailable** (platební metoda pt@shop není pro Poštovní spořitelnu dostupná)<!-- /newV1.7 -->
 |500    | <!-- newV1.7 -->**EET Rejected** (EET hlášení bylo odmítnuto FS)<!-- /newV1.7 -->
 |800	|**Customer not found** (zákazník identifikovaný pomocí `customerId` nenalezen)
-|810	|**Customer found, no saved card(s)**
+|810	|**Customer found, no saved card(s)** 
 |820	|**Customer found, found saved card(s)**
 |900	|**Internal error** (interní chyba ve zpracování požadavku)
