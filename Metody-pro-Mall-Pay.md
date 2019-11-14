@@ -363,7 +363,6 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá 
 {
   "merchantId":"012345",
   "orderNo":"51966",
-  "purchaseId":"ZA0019S51966-1",
   "customer": {
     "firstName": "Adam",
     "lastName": "Malý",
