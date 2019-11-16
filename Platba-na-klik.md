@@ -26,15 +26,17 @@ Následné transakce, které jsou již z pohledu klienta "Na klik" (nemusí zad�
 
 ## Kdy platba Na klik končí nebo je zrušena 
 
-V rámci schématu platby Na klik nemá klient možnost zrušit souhlas s prováděním následných transakcí podáním pokynu na webu obchodníka. Následné transakce již nelze provádět proti kartě, která expirovala. Existují však ještě další případy, kdy zaniká možnost provádět platby Na klik. 
+Zákazník sice nemá možnost zrušit souhlas s prováděním plateb Na klik prostřednictvím vydavatele své karty, nicméně i přesto nastává několik situací, ve kterých již není platba Na klik možná:
 
 1. Registrační transakce nebyla dokončena - pokud není registrační transakce dokončena a neprojde kompletním clearingem, nemůže být považována za registrační transakci k opakované platbě. 
 
-2. Od poslední transakce v řadě uplynulo více než 12 měsíců.
+1. Od poslední transakce Na klik, provedené kartou u obchodníka, uplynulo více než 12 měsíců.
 
-3. Registrační transakce (případně jakákoli transakce z řady) byla zpochybněna klientem nebo jeho vydavatelskou bankou. 
+1. Platnost karty zaregistrované pro platbu Na klik uplynula.
 
-4. Klient podal u vydavatele své karty žádost o znemožnění dalších následných plateb.
+1. Registrační transakce (případně jakákoli transakce z řady) byla zpochybněna klientem nebo jeho vydavatelskou bankou (reklamačním procesem, tzv. chargeback)
+
+1. Klient si u svého vydavatele nechal kartu zrušit, nebo převydat.
 
 ## Platba na klik technicky
 
