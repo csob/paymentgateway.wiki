@@ -40,12 +40,13 @@ Zákazník sice nemá možnost zrušit souhlas s prováděním plateb Na klik pr
 
 ## Platba na klik technicky
 
-Celý proces obsahuje nejprve zpracování klasické platby, kterou je platba na klik založena:
+### První (registrační) transakce
 
 - obchodník pošle při založení platby v rámci operace `payment/init` v parametru `payOperation` hodnotu `oneclickPayment` (platba je na bráně označena jako *šablona pro platby*)
-- platba dále probíhá klasickým způsobem, tzn. plátce je z eshopu obchodníka přesměrován na platební bránu pomocí operace `payment/process`, na platební bráně zadá potřebné údaje pro vlastní platbu (číslo karty, expiraci a CVC kód), po dokončení autorizace  je plátce přesměrován z platební brány zpět na eshop.
+- platba dále probíhá klasickým způsobem, tzn. plátce je z eshopu obchodníka přesměrován na platební bránu pomocí operace `payment/process`, na platební bráně zadá potřebné údaje pro vlastní platbu (číslo karty, expiraci a CVC kód), po dokončení autorizace  je plátce přesměrován z platební brány zpět na eshop
+- vzniklá šablona pro platbu Na klik je připravena k použití
 
-### Provedení platby Na klik
+### Následné platby Na klik
 
 - obchodník volá na eAPI nejprve operaci `oneclick/init`. V parametrech odkazuje na dříve provedenou platbu, která byla označena jako *šablona pro platby*, tato platba musí být úspěšně autorizována.
 - v rámci operace `oneclick/init` se nejprve ověří vstupní parametry, transakci se přidělí unikátní `payId`, které se vrátí v odpovědi zpět obchodníkovi 
