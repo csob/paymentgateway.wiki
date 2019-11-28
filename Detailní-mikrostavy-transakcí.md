@@ -32,7 +32,7 @@ Pro transakce zrušené obchodníkem (poté, co zavolal operaci [`mallpay/cancel
 |`canceled.other_payment#mallpay`|změna způsobu platby a zánik objednávky
 |`canceled.undeliverable#mallpay`|nedoručitelné
 |`canceled.unavailable#mallpay`|zboží nedostupné
-|`canceled.abandoned#mallpay`|opuštěná objednávka zákazníkem
+|`canceled.abandoned#mallpay`|objednávka opuštěna zákazníkem
 |`canceled.changed#mallpay`|objednávka byla změněna a zanikla
 |`canceled.unprocessed#mallpay`|jinak nezpracovaná objednávka
 
