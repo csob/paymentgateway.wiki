@@ -1,8 +1,8 @@
 ### 3D Secure
-Standard asociací Visa a MasterCard, vystupující pod komerčními názvy MasterCard Identity Check a Verified by Visa. Zajištuje vyšší bezpečnost online plateb kartami pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. přepsáním SMS, doručné na mobilní telefon zákazníka.
+Jde o standard asociací Visa a MasterCard vystpující pod komerčními názvy MasterCard Identity Check a Verified by Visa. Zajištuje vyšší bezpečnost online plateb kartami pomocí dvoufaktorového ověření, kdy zákazník na platební bráně zadává číslo karty a vydavatel karty následně ověřuje transakci, např. přepsáním SMS doručené na mobilní telefon zákazníka.
 
 ### API
-Rozhraní mezi platební bránou a e-shopem, specifikované touto dokumentací.
+Rozhraní mezi platební bránou a e-shopem specifikované touto dokumentací.
 
 ### Banka
 Československá obchodní banka, a.s., provozovatel služeb platební brány na [https://platebnibrana.csob.cz](https://platebnibrana.csob.cz).
@@ -23,7 +23,7 @@ Elektronický obchod provozovaný prostřednictvím WWW stránek nebo mobilní a
 Platební prostředek používaný plátcem, souhrnné označení pro kreditní, debetní, předplacené a charge karty.
 
 ### Košík
-Všechny položky nákupu, kde součet cen položek včetně aplikovatelné DPH odpovídá hodnotě transakce 
+Všechny položky nákupu, kde součet cen položek včetně aplikovatelné DPH odpovídá hodnotě transakce. 
 
 ### MasterPass
 Peněženkové řešení asociace MasterCard umožňující platby kartou (resp. více kartami) zaregistrovanou do peněženky MasterPass bez zadávání údajů o kartě.
@@ -32,7 +32,7 @@ Peněženkové řešení asociace MasterCard umožňující platby kartou (resp.
 Provozovatel e-shopu nebo mobilní aplikace, příjemce plateb od plátců.
 
 ### Objednávka
-Objednávka a její interní označení v e-shopu, skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakce na platební bráně. Objednávka je plně řízena e-shopem, stejně jako přiřazení transakce k objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
+Objednávka a její interní označení v e-shopu skládající se z položek košíku. Objednávka vzniká potvrzením košíku ze strany plátce. Jednou z možností, jak může být objednávka plátcem uhrazena, je transakce na platební bráně. Objednávka je plně řízena e-shopem, stejně jako přiřazení transakce k objednávce. Řízením objednávky na straně e-shopu se rozumí i změny stavu objednávky dle stavů transakce na platební bráně.  
 
 ### PCI DSS
 Payment Card Industry Data Security Standard (více na www.pcistandard.cz).
