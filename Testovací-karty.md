@@ -12,7 +12,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | Číslo karty | Popis
 |:-:|---
-|**4125010001000208**|3DS VISA karta, Simulace **úspěšné** autentizace uživatele. Pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
+|**4125010001000208**|3DS VISA karta. Simulace **úspěšné** autentizace uživatele. Pokračuje se do autorizace (odpověnost za případný fraud je na straně vydavatelské banky).
 |4140920001000209|3DS VISA karta. Simulace **neúspěšné** autentizace uživatele. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |4154610001000225|3DS VISA karta. Simulace **neúplné** autentizace uživatele. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
 |4154610001000217|3DS VISA karta. Simulace chyby na straně 3DS serveru vydavatelské banky. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
@@ -63,7 +63,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 | 200|Obecné zamítnutí
 | 300|Nedostatek prostředků
 | 400|Blokovaná karta
-| 500|Simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sec)
+| 500|Simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sekund)
 | xxx|Jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě použití testovacích karet uvedených výše
 
 ### Hodnota expirace karty
