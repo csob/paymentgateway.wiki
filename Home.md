@@ -8,8 +8,8 @@
 
 [[img/assets/apple_pay_mark.png | height=38px]]
 
-Apple Pay je možné používat nejen jako NFC platbu telefonem nebo hodinkami, ale i online. Platební brána umožňuje integrovat Apple Pay přímo do vašeho e-shopu. Zákazník na iPhonu, iPadu, nebo při nákupu z Macu v Safari neopouští při platbě e-shop, celá komunikace s Apple Pay i následně platební bránou se odehraje na pozadí. Apple Pay funguje jak v nativních aplikacích na iOS, tak v browseru.
-Chcete-li zákazníkům Apple Pay nabídnout, přečtěte si, prosím, [detailnější informace o funkci Apple Pay na webu a v aplikacích](Apple-Pay). Nové API funkce pro Apple Pay jsou pak [technicky popsány zde](Metody-pro-Apple-Pay).
+Apple Pay je možné používat nejen jako NFC platbu telefonem nebo hodinkami, ale i online. Platební brána umožňuje integrovat Apple Pay přímo do vašeho e-shopu. Zákazník na iPhonu, iPadu nebo při nákupu z Macu v Safari neopouští při platbě e-shop, celá komunikace s Apple Pay a následně i platební bránou se odehraje na pozadí. Apple Pay funguje jak v nativních aplikacích na iOS, tak v browseru.
+Chcete-li zákazníkům Apple Pay nabídnout, přečtěte si prosím [detailnější informace o funkci Apple Pay na webu a v aplikacích](Apple-Pay). Nové API funkce pro Apple Pay jsou pak [technicky popsány zde](Metody-pro-Apple-Pay).
 
 ***
 
@@ -33,23 +33,23 @@ eAPI v1.8 **nově používá** pro podpis komunikace mezi obchodníkem a platebn
 
 ### Detailní mikrostavy pro platební metodu Mall Pay
 
-Pro novou platební metodu Mall Pay platební brána vrací detailnější stavy transakce, než jsou základní stavy v [životním cyklu transakce](Průběh-platby#Životní-cyklus-transakce-). V následujících API releasech budou tyto mikrostavy rozšířeny i na všechny ostatní platební metody. Mikrostavy lze použít pro získání detailnější informace například o pohybu zákazníka v platebním procesu (u stavu 2 - platba probíhá), nebo zjistit konkrétnější důvod zamítnutí (ve stavu 6 - platba zamítnuta). Seznam a význam aktuálně podporovaných mikrostavů najdete v [přehledu mikrostavů](Detailní-mikrostavy-transakcí).
+Pro novou platební metodu Mall Pay platební brána vrací detailnější stavy transakce, než jsou základní stavy v [životním cyklu transakce](Průběh-platby#Životní-cyklus-transakce-). V následujících API releasech budou tyto mikrostavy rozšířeny i na všechny ostatní platební metody. Mikrostavy lze použít pro získání detailnější informace například o pohybu zákazníka v platebním procesu (u stavu 2 - platba probíhá) nebo o konkrétním důvodu zamítnutí platby (ve stavu 6 - platba zamítnuta). Seznam a význam aktuálně podporovaných mikrostavů najdete v [přehledu mikrostavů](Detailní-mikrostavy-transakcí).
 
 ***
 
 ## Podporované verze eAPI
 
-Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho shopu nebo mobilní aplikace eAPI integrovat, podívejte se, prosím, na kompletní dokumentaci k eAPI mezi e-shopem a bránou, návod jak simulovat různé transakční stavy a jaké používat testovací karty.
+Nové eAPI je současnost a zároveň budoucnost komunikace mezi obchodníkem a platební bránou. Než začnete bránu do vašeho e-shopu nebo mobilní aplikace eAPI integrovat, podívejte se prosím na kompletní dokumentaci k eAPI mezi e-shopem a bránou a návod jak simulovat různé transakční stavy a jaké používat testovací karty.
 
 V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7 a 1.8 (podpora verze 1.0 bude v červnu 2020 ukončena). Novinky ve starších verzích eAPI a archiv dokumentace verzí starších než v1.8 najdete [zde](Přehled-novinek-ve-verzích).
 
 | Verze eAPI | Uvedeno | Nedoporučeno | Ukončeno| Nové funkce a změny
 |:---:|:--:|:---:|:---:|:---
-| [v1.0](eAPI-1.0) | 06/2015 | 10/2018 | 06/2020 |Výchozí verze při spuštění nové platební brány do provozu
-| [v1.5](eAPI-1.5) | 10/2015 | 08/2019 | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce
-| [v1.6](eAPI-1.6) | 04/2016 | 08/2019 | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom Merchant ID (více barevných schémat, logotypů)
+| [v1.0](eAPI-1.0) | 06/2015 | 10/2018 | 06/2020 |Výchozí verze při spuštění nové platební brány do provozu.
+| [v1.5](eAPI-1.5) | 10/2015 | 08/2019 | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce.
+| [v1.6](eAPI-1.6) | 04/2016 | 08/2019 | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom Merchant ID (více barevných schémat, logotypů).
 | [v1.7](eAPI-1.7) | 01/2017 | 08/2019 | n/a |Přidává podporu [MasterPass](masterpass) a [platebních tlačítek ČSOB a ERA](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny) (jako náhradu systému PaySec). Paralelně je spouštěna [podpora EET](Hlášení-tržeb-z-platební-brány), která je dostupná v eAPI 1.6 a vyšším.
-| [v1.8](Přehled-eAPI-metod) | 10/2019 | n/a | n/a |Přidává podporu Apple Pay, Mall Pay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace `payment/init` byl zrušen parametr `description` (mění se tím i výpočet podpisu)
+| [v1.8](Přehled-eAPI-metod) | 10/2019 | n/a | n/a |Přidává podporu Apple Pay, Mall Pay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace `payment/init` byl zrušen parametr `description` (mění se tím i výpočet podpisu).
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API.
 
@@ -86,6 +86,6 @@ _6) od [eAPI 1.8](Základní-metody#echo-operation) byla operace `customer/info`
 
 ## Chcete si jen zkusit, jak brána funguje?
 
-Pro integraci a otestování napojení eshopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese https://iapi.iplatebnibrana.csob.cz. **iBrána není nic jiného než pískoviště otevřené na hraní - bez smlouvy a komplikací.** Dokumentaci i nástroj pro generování šifrovacích klíčů najdete tady na Gitu a můžete si naši platební bránu vyzkoušet ihned. 
+Pro integraci a otestování napojení e-shopu na eAPI platební brány je pro obchodníka k dispozici integrační prostředí (tzv. iBrána) bežící na adrese https://iapi.iplatebnibrana.csob.cz. **iBrána není nic jiného než pískoviště otevřené na hraní - bez smlouvy a komplikací.** Dokumentaci i nástroj pro generování šifrovacích klíčů najdete tady na Gitu a můžete si naši platební bránu vyzkoušet ihned. 
 
-V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru (takže prosím používejte [tyto karty](Testovací-karty)), nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Můžete si tak otestovat nejenom vlastní přechod z eshopu na platební bránu a zpět (předávání parametrů pomocí API) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu.
+V tomto prostředí je 3DS autentizace a vlastní autorizace plateb prováděna oproti simulátoru (takže prosím používejte [tyto karty](Testovací-karty)), nicméně samotná funkcionalita platební brány včetně eAPI a uživatelského rozhraní je identická s produkčním prostředím. Můžete si tak otestovat nejenom vlastní přechod z e-shopu na platební bránu a zpět (předávání parametrů pomocí API) ale i finální vzhled platební brány - zobrazení loga obchodníka a jeho kontaktních údajů, zobrazení košíku a barevného schématu.
