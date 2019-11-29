@@ -8,7 +8,7 @@
 
 ### :moneybag: Platby
 
-1. [Platba na klik](Platba-na-klik)
+1. [Platba Na klik](Platba-na-klik)
 1. [Platba na míru](Platba-na-míru)
 1. [Zaúčtování na menší částku](Zaúčtování-na-menší-částku)
 1. [Apple Pay](Apple-Pay)
