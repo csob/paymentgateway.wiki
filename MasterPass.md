@@ -4,21 +4,21 @@ Do peněženky MasterPass je možné zaregistrovat i jiné karty - např. Visa. 
 
 ## Co všechno platba MasterPass umí? 
 
-MasterPass je obdoba fyzické peněženky. Proto základní funkcí MasterPass je možnost při platbě rychle "vytáhnout kartu". Klient pak nemusí zadávat karetní údaje (číslo, platnost, CVC). Do peněženky je ale možné zadat i doručovací adresu a různé loajalitní karty. Vždy záleží na řešení konkrétní MasterPass peněženky a jejích funkcích.
+MasterPass je obdoba fyzické peněženky. Proto základní funkcí MasterPass je možnost při platbě rychle "vytáhnout kartu". Klient pak nemusí zadávat karetní údaje (číslo, platnost, CVC). Do peněženky je možné zadat i doručovací adresu a různé loajalitní karty. Vždy záleží na řešení konkrétní MasterPass peněženky a jejích funkcích.
 
 ## Co musím udělat pro akceptaci MasterPassu v mém e-shopu?
 
 V základní variantě se platební brána MasterPass nabízí všem obchodníkům - bez nutnosti cokoli měnit nebo implementovat. Po přesměrování na platební bránu je klientovi jako jedna z možností platby nabídnuta právě peneženka MasterPass.
 
-Chcete-li nabídnout Vašim klientům platbu MasterPassem přímo v e-shopu, bez přesměrování na bránu, budete muset implementovat novou API funkci pro obsluhu MasterPassu. Implementace tohoto způsobu platby není složitá - veškerá komunikace mezi e-shopem a platební bránou nadále probíhá přes eAPI (MasterPass je podporován od verze 1.7), jako obchodník nemusíte nijak komunikovat s MasterPassem. Platební brána veškerou komunikaci zajistí, po provedení transakce vám oznámí její výsledek a váš e-shop dokončí obsluhu klienta. Samotné zúčtování transakcí probíhá stejným způsobem jako u platebních karet.
+Chcete-li nabídnout vašim klientům platbu MasterPassem přímo v e-shopu bez přesměrování na bránu, budete muset implementovat novou API funkci pro obsluhu MasterPassu. Implementace tohoto způsobu platby není složitá - veškerá komunikace mezi e-shopem a platební bránou nadále probíhá přes eAPI (MasterPass je podporován od verze 1.7). Jako obchodník nemusíte s MasterPassem nijak komunikovat. Platební brána veškerou komunikaci zajistí, po provedení transakce vám oznámí její výsledek a váš e-shop dokončí obsluhu klienta. Samotné zúčtování transakcí probíhá stejným způsobem jako u platebních karet.
 
 ## Jaké jsou výhody implementace MasterPass přímo do e-shopu?
 
-Nabídnete-li vašim klientům přímo v e-shopu tlačítko MasterPass, bude platba ještě rychlejší. Neproběhne totiž přesměrování na bránu, ale přímo nad oknem Vašeho e-shopu se otevře okno (lightbox), ve kterém proběhne MasterPass platba.
+Nabídnete-li vašim klientům přímo v e-shopu tlačítko MasterPass, bude platba ještě rychlejší. Neproběhne totiž přesměrování na bránu, ale přímo nad oknem vašeho e-shopu se otevře okno (lightbox), ve kterém proběhne MasterPass platba.
 
 ## Jak mohu využít doručovací adresu klienta z peněženky MasterPass?
 
-Máte-li naimplementován MasterPass přímo ve vašem e-shopu, můžete během platby získat i adresu klienta a "otočit" tak proces dokončování objednávky - klient pak nemusí zadávat ani platební, ani doručovací údaje. 
+Máte-li naimplementován MasterPass přímo ve vašem e-shopu, můžete během platby získat i adresu klienta, a "otočit" tak proces dokončování objednávky - klient pak nemusí zadávat ani platební, ani doručovací údaje. 
 
 Na platební bráně ČSOB jsou aktuálně podporovány dva způsoby MasterPass platby:
 
@@ -33,11 +33,11 @@ Další dva způsoby odbavení klienta - MasterPass Connected Checkout a MasterP
 
 ## Kolik MasterPass stojí?
 
-MasterPass je nyní součástí platební brány ČSOB a jeho používání ve Vašem e-shopu není spojeno s žádnými dodatečnými náklady. Transakční poplatky jsou ve stejné výši jako pro platební karty. 
+MasterPass je nyní součástí platební brány ČSOB a jeho používání ve vašem e-shopu není spojeno s žádnými dodatečnými náklady. Transakční poplatky jsou ve stejné výši jako pro platební karty. 
 
-## Chci umístit do mého e-shopu tlačítko na MasterPass platbu - kde jej vezmu?
+## Chci umístit do svého e-shopu tlačítko na MasterPass platbu - kde jej vezmu?
 
-Tlačítka pro platbu MasterPass hostuje přímo MasterCard a obchodníci na ně pouze odkazují. Více informací najdete [na stránce a aktuálními odkazy a pravidly použití](Loga-platebních-metod,-karetních-asociací-a-3D-Secure). 
+Tlačítka pro platbu MasterPass hostuje přímo MasterCard a obchodníci na ně pouze odkazují. Více informací najdete [na stránce s aktuálními odkazy a pravidly použití](Loga-platebních-metod,-karetních-asociací-a-3D-Secure). 
 
 ## Co musím udělat při integraci platební brány do mobilní aplikace?
 
@@ -91,7 +91,7 @@ Potřebné údaje pro autorizaci, adresa a údaje o věrnostním programu se po 
 
 Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny do eAPI v1.8 následující operace:
 
-|operace| popis
+|Operace| Popis
 |---|---
 |[`masterpass/basic/checkout`](Metody-pro-MasterPass#masterpass-basic-checkout-operation)|získání parametrů pro volání MasterPass wallet pro scénář `basic`
 |[`masterpass/basic/finish`](Metody-pro-MasterPass#masterpass-basic-finish-operation)|dokončení checkoutu a spuštění autorizace platby pro scénář `basic`
@@ -99,9 +99,9 @@ Pro obsloužení scénářů *basic* a *standard* pro mpass@shop jsou doplněny 
 |[`masterpass/standard/extract`](Metody-pro-MasterPass#masterpass-standard-extract-operation)|dokončení checkoutu, získání potřebných parametrů pro dopočítání ceny pro scénář `standard`
 |[`masterpass/standard/finish`](Metody-pro-MasterPass#masterpass-standard-finish-operation)|spuštění autorizace platby s dopočítanou finální cenou pro scénář `standard`
 
-### Integrace javascript volání do eshopu
+### Integrace javascript volání do e-shopu
 
-jednotlivé kroky potřebné pro integraci MasterPass platby do e-shopu:
+Jednotlivé kroky potřebné pro integraci MasterPass platby do e-shopu:
 
 #### Vložení odkazu na externí MasterPass.client.js
 
@@ -119,7 +119,7 @@ Výše uvedený odkaz je určen pro produkční prostředí, pro testy na integr
 
 #### Vložení js funkce pro obsloužení MasterPass tlačítka
 
-Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutím na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu) anebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá `successCallback`, `cancelCallback` nebo `failureCallback`. V příkladu níže obsluha je navázaná na jednotný `mpassCallback`, který provede redirect na callbackUrl včetně předání příslušných parametrů).
+Dále je potřeba vložit do hlavičky html stránky javascript funkci obsluhující událost kliknutím na MasterPass tlačítko. V této funkci se pomocí AJAX volání na server e-shopu (v příkladu `/my-eshop/mpass-checkout-handler`) získají parametry pro vlastní obsloužení MasterPass tlačítka pomocí funkce `MasterPass.client.checkout`. Po návratu z MasterPass se volá buď `callbackUrl` (v případě, že je wallet otevřený ve fullscreen módu), nebo je řízení předáno pomocí volání callback funkce (podle výsledku zpracování se volá `successCallback`, `cancelCallback` nebo `failureCallback`). V příkladu níže je obsluha navázaná na jednotný `mpassCallback`, který provede redirect na callbackUrl včetně předání příslušných parametrů.
 
 ```
 <script>
@@ -153,7 +153,7 @@ function handleBuyWithMasterPass() {
 Vložení MasterPass tlačítka
 --- 
 
-Dále je potřeba vložit do příslušné části html stránky vlastní MasterPass tlačítko. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech 147x34px. 
+Dále je potřeba vložit do příslušné části html stránky vlastní MasterPass tlačítko. Níže uvedený příklad odkazuje na verzi tlačítka o rozměrech 147 x 34 px. 
 
 ```
 <a href="#" onClick="handleBuyWithMasterPass()">
@@ -165,17 +165,17 @@ Dále je potřeba vložit do příslušné části html stránky vlastní Master
 
 Jako další krok je potřeba v e-shopu implementovat obsloužení AJAX volání, ve výše uvedeném příkladu je to endpoint pro `GET /my-eshop/mpass-checkout-handler`.
 
-Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` anebo `masterpass/standard/checkout`, je odpovědný za seskládání potřebných parametrů, podpis požadavku a poslání požadavku na platební bránu, následné přijetí odpovědi, ověření podpisu a vrácení návratových parametrů ve formátu JSON.
+Handler podle zvoleného scénáře zavolá operaci `masterpass/basic/checkout` anebo `masterpass/standard/checkout`. Dále je odpovědný za seskládání potřebných parametrů, podpis požadavku a poslání požadavku na platební bránu, následné přijetí odpovědi, ověření podpisu a vrácení návratových parametrů ve formátu JSON.
 
 #### Endpoint pro callbackUrl
 
 Jako poslední krok je potřeba v e-shopu implementovat obsloužení návratu z MasterPass peněženky, jedná se o `GET` endpoint definovaný pomocí parametru `callbackUrl`, který obchodník nastavuje v rámci `masterpass/*/checkout` operace.
-Obchodník na tomto endpointu přijme GET parametry `mpstatus`  a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
+Obchodník na tomto endpointu přijme GET parametry `mpstatus` a nepovinné `oauth_token`, `checkout_resource_url` a `oauth_verifier` a předá je platební bráně podle zvoleného scénáře pomocí `masterpass/basic/finish` anebo `masterpass/standard/extract`. 
 Dále pokračuje ve volání dalších operací (v případě *basic* volá `payment/status` a zjišťuje stav autorizace požadavku, v případě *standard* dopočítá finální cenu objednávky, po potvrzení zákazníkem volá `masterpass/standard/finish` a následně volá `payment/status`).
 
 #### Nastavení otevření MasterPass lightboxu bez přesměrování na MasterPass v top location 
 
-Hlavní výhodou integrace mpass@shop je otevření MasterPass platby v lightboxu "nad e-shopem", tj. klient platí s dojmem neopuštění e-shopu. Při aktivaci metody mpass@shop od vás proto banka bude potřebovat URL e-shopu, ze které bude MasterPass platební okno otevíráno. Bez registrace této URL ve službě MasterPass nebude otevření v lightboxu funkční a platba bude přesměrovávána na platební stránku v top location browseru. Pozorujete-li na své produkční implementaci toto chování, prosím kontaktujte nás a ověřte si nastavení `originUrl` pro mpass@shop.
+Hlavní výhodou integrace mpass@shop je otevření MasterPass platby v lightboxu "nad e-shopem", tj. klient platí s dojmem neopuštění e-shopu. Při aktivaci metody mpass@shop od vás proto banka bude potřebovat URL e-shopu, ze které bude MasterPass platební okno otevíráno. Bez registrace této URL ve službě MasterPass nebude otevření v lightboxu funkční a platba bude přesměrovávána na platební stránku v top location browseru. Pozorujete-li na své produkční implementaci toto chování, kontaktujte nás a ověřte si prosím nastavení `originUrl` pro mpass@shop.
 
 ## Přijímání údajů zákazníků z peněženky MasterPass
 
