@@ -105,11 +105,11 @@ https://www.mastercard.com/mc_us/wallet/learnmore/de/DE/
 
 # Platební tlačítka ČSOB a Poštovní spořitelny
 
-Logo platebních metod ČSOB a Poštovní spořitelna okamžitá platba jsou taktéž hostovaná, tentokrát však na platební bráně. Logo využijte na informování klientů, že akceptujete platbu platebním tlačítkem ČSOB a/nebo Poštovní spořitelny. Platební tlačítko slouží pro inicializaci transakce s přímým přesměrováním z e-shopu do internetového bankovnictví, resp. na mobilní rozcestník ([viz specifikace eAPI v1.8](Platebn%C3%AD-tla%C4%8D%C3%ADtko-%C4%8CSOB-a-Po%C5%A1tovn%C3%AD-spo%C5%99itelny))
+Logo platebních metod ČSOB a Poštovní spořitelna okamžitá platba jsou taktéž hostovaná, tentokrát však na platební bráně. Logo využijte pro informování klientů o tom, že akceptujete platbu platebním tlačítkem ČSOB a/nebo Poštovní spořitelny. Platební tlačítko slouží pro inicializaci transakce s přímým přesměrováním z e-shopu do internetového bankovnictví, resp. na mobilní rozcestník ([viz specifikace eAPI v1.8](Platebn%C3%AD-tla%C4%8D%C3%ADtko-%C4%8CSOB-a-Po%C5%A1tovn%C3%AD-spo%C5%99itelny))
 
 ## Logo 
 
-Při vkládání loga do eshopu dodržujte tato pravidla:
+Při vkládání loga do e-shopu dodržujte tato pravidla:
 
 1. minimální šířka je 34 px
 1. ochranná zóna je 1/4 výšky loga
@@ -156,7 +156,7 @@ https://platebnibrana.csob.cz/images/brand-pay-era-en-360x232.png
 
 ## Platební tlačítka
 
-Při vkládání platebních tlačítek do eshopu dodržujte tato pravidla:
+Při vkládání platebních tlačítek do e-shopu dodržujte tato pravidla:
 
 1. minimální šířka je 60 px
 1. ochranná zóna je 1/4 výšky tlačítka
