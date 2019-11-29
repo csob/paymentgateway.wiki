@@ -68,47 +68,47 @@ Kromě samotné integrace s platební bránou je nutné registrovat se jako obch
 1. u vybrané platební brány kliknout na ikonku "Apple Pay certifikáty", vyhledat v seznamu certifikátů příslušný záznam a provést nahrání souboru s příponou `.CER` z předchozí části
 1. provést aktivaci vybraného certifikátu v [ČSOB POS Merchant](https://posman.csob.cz/) (vždy může být aktivní pouze jeden certifikát, aktivní certifikát musí odpovídat platnému "aktivnímu" certifikátu evidovanému v rámci https://developer.apple.com/) 
 
-Výše uvedený postup zaručí bezpečné vygenerování klíče, který bude použit na straně platební brány k dešifrování *payloadu* obsahujícícho údaje pro autorizaci Apple Pay transakce. Pouze platební brána jako vlastník klíče bude moct payload dešifrovat a provést autorizaci.
+Výše uvedený postup zaručí bezpečné vygenerování klíče, který bude použit na straně platební brány k dešifrování *payloadu* obsahujícího údaje pro autorizaci Apple Pay transakce. Pouze platební brána jako vlastník klíče bude moci payload dešifrovat a provést autorizaci.
 
 **Upozornění:** Certifikát má dobu platnosti 25 měsíců, bude jej tedy potřeba před uplynutím doby platnosti nahradit novějším.
 
 #### Ověření domény (integrace Apple Pay na eshopu obchodníka)
 
-1. U merchant ID vytvořeného v rámci https://developer.apple.com/ zvolit možnost "Add domain" v části "Apple Pay Payment Processing on the Web"
-1. Zadat doménu odpovídající eshopu obchodníka
-1. Provést download souboru `apple-developer-merchantid-domain-association.txt` a umístit jej do odpovídajícího adresáře `.well-known` v rootu webserveru
-1. Provést verifikaci https://developer.apple.com/ (Apple ověří, že na zadané doméně je přístupný `apple-developer-merchantid-domain-association.txt` soubor a provede ověření jeho konzistence)
+1. u merchant ID vytvořeného v rámci https://developer.apple.com/ zvolit možnost "Add domain" v části "Apple Pay Payment Processing on the Web"
+1. zadat doménu odpovídající e-shopu obchodníka
+1. provést download souboru `apple-developer-merchantid-domain-association.txt` a umístit jej do odpovídajícího adresáře `.well-known` v rootu webserveru
+1. provést verifikaci https://developer.apple.com/ (Apple ověří, že na zadané doméně je přístupný `apple-developer-merchantid-domain-association.txt` soubor a provede ověření jeho konzistence)
 
-**Upozornění:** výše popsané ověření domény, ze které lze platit pomocí Apple Pay bude nutné periodicky obnovovat, má omezenou platnost.
+**Upozornění:** výše popsané ověření domény, ze které lze platit pomocí Apple Pay, bude nutné periodicky obnovovat, má omezenou platnost.
 
 #### Vytvoření "Apple Pay Merchant Identity Certificate"
 
 Níže uvedený postup zaručí bezpečné vygenerování klíče a vystavení klienstkého certifikátu (Apple Pay Merchant Identity Certificate), který bude použit na straně obchodníka k navázání https spojení na servery Apple pro získání Apple Pay Session.
 
-1. Obchodník si vygeneruje certificate request, např. pomocí příkazu
+1. obchodník si vygeneruje certificate request, např. pomocí příkazu
 ```
  openssl req -new -newkey rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
 ``` 
-2. U merchant ID vytvořeného v předchozí části zvolit možnost "Create Certificate" v části "Apple Pay Merchant Identity Certificate"
-1. Provést upload souboru `merchant_identity.csr` vytvořeného v prvním kroku
-1. Provést download vygenerovaného "Apple Pay Merchant Identity Certificate" (soubor s příponou `.CER`, v dalším popisu je používán název `merchant_identity.cer`)
-1. Soubory `merchant_identity.key` a `merchant_identity.cer` nastaví obchodník v konfiguraci eshopu tak, aby pomocí nich bylo možné provést https spojení pomocí klientského certifikátu na servery Apple pro získání *Apple Pay Session*, viz dále.
+2. u merchant ID vytvořeného v předchozí části zvolit možnost "Create Certificate" v části "Apple Pay Merchant Identity Certificate"
+1. provést upload souboru `merchant_identity.csr` vytvořeného v prvním kroku
+1. provést download vygenerovaného "Apple Pay Merchant Identity Certificate" (soubor s příponou `.CER`, v dalším popisu je používán název `merchant_identity.cer`)
+1. soubory `merchant_identity.key` a `merchant_identity.cer` nastaví obchodník v konfiguraci e-shopu tak, aby pomocí nich bylo možné provést https spojení pomocí klientského certifikátu na servery Apple pro získání *Apple Pay Session*, viz dále.
 
 **Upozornění:** Certifikát má dobu platnosti 25 měsíců, bude jej tedy potřeba před uplynutím doby platnosti měnit. "Apple Pay Merchant Identity Certificate" je použitý jen na straně obchodníka, platební brána jej pro *applepay@shop* nepotřebuje a nijak s ním nepracuje.
 
-#### Integrace Apple Pay do eshopu obchodníka
+#### Integrace Apple Pay do e-shopu obchodníka
 
-Apple umožňuje integrovat Apple Pay do eshopu obchodníka buď pomocí **Payment Request API** (určeno pro iOS 11.3 a vyšší) nebo pomocí **Apple Pay JS** (pro iOS 10 a vyšší), volba konkrétního frameworku je na obchodníkovi, v případě *Payment Request API* se doporučuje implementovat *Apple Pay JS* jako fallback scénář. Viz [detailní informace](https://developer.apple.com/documentation/apple_pay_on_the_web/choosing_an_api_for_implementing_apple_pay_on_your_website).
+Apple umožňuje integrovat Apple Pay do e-shopu obchodníka buď pomocí **Payment Request API** (určeno pro iOS 11.3 a vyšší), nebo pomocí **Apple Pay JS** (pro iOS 10 a vyšší), volba konkrétního frameworku je na obchodníkovi, v případě *Payment Request API* se doporučuje implementovat *Apple Pay JS* jako fallback scénář. Viz [detailní informace](https://developer.apple.com/documentation/apple_pay_on_the_web/choosing_an_api_for_implementing_apple_pay_on_your_website).
 
-Ukázka integrace *Apple Pay JS* je k dispozici na https://applepaydemo.apple.com/ - je zde uveden detailní popis integrace obslužného javascriptu pro Apple Pay platbu. Obchodník musí na straně eshopu v rámci obslužného js nastavit parametry platby (cena, košík, akceptované karty apod) a dále musí naimplementovat dva endpointy pro založení Apple Pay Session a pro autorizaci transakce.
+Ukázka integrace *Apple Pay JS* je k dispozici na https://applepaydemo.apple.com/ - je zde uveden detailní popis integrace obslužného javascriptu pro Apple Pay platbu. Obchodník musí na straně e-shopu v rámci obslužného js nastavit parametry platby (cena, košík, akceptované karty apod.) a dále musí naimplementovat dva endpointy pro založení Apple Pay Session a pro autorizaci transakce.
 
 #### Implementace endpointu pro založení Apple Pay Session
 
-Obchodník implementuje na straně eshopu endpoint pro založení *Apple Pay Session*. Provede *https* požadavek na *validationUrl* získanou z requestu (volá se na server Apple, který provede validaci požadavku a vytvoří *Apple Pay Session*), pro ustanovení spojení je vyžadován klientský certifikát (viz "Apple Pay Merchant Identity Certificate"). Viz také [Apple dokumentace](https://developer.apple.com/documentation/apple_pay_on_the_web/apple_pay_js_api/requesting_an_apple_pay_payment_session).
+Obchodník implementuje na straně e-shopu endpoint pro založení *Apple Pay Session*. Provede *https* požadavek na *validationUrl* získanou z requestu (volá se na server Apple, který provede validaci požadavku a vytvoří *Apple Pay Session*), pro ustanovení spojení je vyžadován klientský certifikát (viz "Apple Pay Merchant Identity Certificate"). Viz také [Apple dokumentace](https://developer.apple.com/documentation/apple_pay_on_the_web/apple_pay_js_api/requesting_an_apple_pay_payment_session).
 
 #### Implementace endpointu pro poslání autorizačního požadavku
 
-Obchodník implementuje na straně eshopu endpoint, přes který provádí zpracování autorizačního požadavku. Přijatá data ve formátu JSON mají následující strukturu (hodnoty jednotlivých atributů jsou pro přehlednost zkráceny):
+Obchodník implementuje na straně e-shopu endpoint, přes který provádí zpracování autorizačního požadavku. Přijatá data ve formátu JSON mají následující strukturu (hodnoty jednotlivých atributů jsou pro přehlednost zkráceny):
 
 ```JSON
 {
@@ -136,4 +136,4 @@ Obchodník vezme obsah parametru `paymentData` ...
 ```JSON
 {"version":"EC_v1","data":"zDwclQ1....","signature":"MIAGCSqGSI...","header": {"ephemeralPublicKey":"MFkwEwY...","publicKeyHash":"bHAaZK2k0SM...","transactionId":"5324b499fab7..."}
 ```
-... zakóduje jej do Base64 a přepošle na platební bránu ČSOB. Volá přitom nejprve metodu [`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation) (založení transakce), poté metodu [`applepay/start`](Metody-pro-Apple-Pay#applepay-start-operation) (kde v parametru `payload` předává `paymentData` zakódované do Base64), viz [specifikace Apple Pay eAPI metod](Metody-pro-Apple-Pay).
+... zakóduje jej do Base64 a přepošle na platební bránu ČSOB. Volá přitom nejprve metodu [`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation) (založení transakce), poté metodu [`applepay/start`](Metody-pro-Apple-Pay#applepay-start-operation) (kde v parametru `payload` předává `paymentData` zakódovaná do Base64), viz [specifikace Apple Pay eAPI metod](Metody-pro-Apple-Pay).
