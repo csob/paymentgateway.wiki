@@ -162,8 +162,8 @@ V následující části je uveden přehled výše zmíněných **složitější
 {
   "firstName":"Adam",
   "lastName":"Beran",
-  "phone": "+420800300300",
-  "email": "adam.beran@example.com"
+  "email": "adam.beran@example.com",
+  "phone": "+420800300300"
 }
 ```
 
@@ -171,8 +171,8 @@ V následující části je uveden přehled výše zmíněných **složitější
 ```JSON
 {
   "fullName":"Adam Beran",
-  "phone": "+420800300300",
-  "email": "adam.beran@example.com"
+  "email": "adam.beran@example.com",
+  "phone": "+420800300300"
 }
 ```
 
@@ -366,8 +366,8 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá 
   "customer": {
     "firstName": "Adam",
     "lastName": "Malý",
-    "phone": "+420800300300",
-    "email": "adam.maly@example.com"
+    "email": "adam.maly@example.com",
+    "phone": "+420800300300"
   },
   "order": {
     "totalPrice": {
