@@ -4,16 +4,16 @@ Platba na míru je na platební bráně ČSOB dostupná od verze eAPI 1.8, kter�
 
 ## Kdy je vhodné platbu na míru použít?
 
-Fantazii a obchodním potřebám se samozřejmě meze nekladou. Toto je jen pár námětů, kdy se vám může platba na míru hodit:
+Fantazii a obchodním potřebám se samozřejmě meze nekladou. Toto je jen pár příkladů situací, kdy se vám může platba na míru hodit:
 - při vystavování faktur nebo zálohových faktur
-- při potřebě zaplatit při obsluze klienta na call centru
-- když potřebujete od klienta přijmout platbu za dodatečnou změnu objednávky, která způsobila vyšší cenu
+- pokud je potřeba zaplatit při obsluze klienta na call centru
+- pokud potřebujete od klienta přijmout platbu za dodatečnou změnu objednávky, která způsobila vyšší cenu
 
 A pak je tu ještě jeden případ: když žádný e-shop nemáte a nechcete ani implementovat eAPI platební brány do vašich interních systémů (např. pro obsluhu klientů na call centru). Platbu na míru si můžete založit i "ručně" v administračním systému ČSOB POS Merchant. Výsledkem bude opět platební link, pomocí kterého váš klient zaplatí – a vůbec nepozná, že platba byla zadána ručně.
 
 ## Jak platba na míru funguje pro můj e-shop / systém?
 
-Když víte, kolik má klient zaplatit, založíte na platební bráně transakci. Kromě údajů, které se na bránu posíláte při "běžných" platbách (částka, vaše číslo objednávky pro párování, údaje pro zobrazení v košíku atd.), můžete nastavit i platnost platby na míru, která je maximálně 60 dnů. Po uplynutí této doby již platba nebude aktivní. Z brány získáte platební odkaz (v eAPI `customerCode`), který identifikuje platbu pro vašeho zákazníka. Kód je šestimístný a obsahuje jak číslice, tak písmena. Tím komunikace s bránou končí a nyní musíte k zákazníkovi dopravit platební link v podobě:
+Když víte, kolik má klient zaplatit, založíte na platební bráně transakci. Kromě údajů, které na bránu posíláte při "běžných" platbách (částka, vaše číslo objednávky pro párování, údaje pro zobrazení v košíku atd.), můžete nastavit i platnost platby na míru, která je maximálně 60 dnů. Po uplynutí této doby již platba nebude aktivní. Z brány získáte platební odkaz (v eAPI `customerCode`), který identifikuje platbu pro vašeho zákazníka. Kód je šestimístný a obsahuje jak číslice, tak písmena. Tím komunikace s bránou končí a nyní musíte k zákazníkovi dopravit platební link v podobě:
 
 ```
 https://platebnibrana.csob.cz/zaplat/{customerCode}
