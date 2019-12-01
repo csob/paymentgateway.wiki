@@ -24,7 +24,7 @@ Dále je nutné naimplementovat volání následujících operací, pomocí kter
 |[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování
 |[payment/refund](Základní-metody#payment-refund-operation)|Operace zažádá o plný nebo částečný návrat prostředků nazpět plátci
 
-### Integrace metod pro platbu na klik (oneclick@shop)
+### Integrace metod pro platbu na Klik (oneclick@shop)
 
 Pokud obchodník bude využívat *Platbu na Klik*, musí naimplementovat následující operace `oneclick/init` a `oneclick/start`. Pomocí operace `oneclick/echo` si obchodník může ověřit stav šablony platby na klik, například v případě, kdy uživateli zobrazuje stav jeho "registrovaných karet".
 
