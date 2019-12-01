@@ -102,15 +102,15 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) anebo ve stavu *Čekání na zúčtování* (7) anebo ve stavu *Zúčtováno* (8)
-|customerCode|*String*|<!-- newV1.8 -->Kód platby na míru pro předání zákazníkovi. Vrací se pouze v opovědi na operaci `payment/init` pro `payOperation` nastavenou na `customPayment` a pouze v případě, že platba je ve stavu *Platba založena* (1)<!-- /newV1.8 -->
-|statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Detailní-mikrostavy-transakcí), vyplněno v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec).
+|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS.
+|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code).
+|**resultMessage**|*String*|Textový popis výsledku operace.
+|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`.
+|authCode|*String*|Autorizační kód platby. Vrací se pouze v případě, že platba je ve stavu *Platba potvrzena* (4) nebo ve stavu *Čekání na zúčtování* (7) nebo ve stavu *Zúčtováno* (8).
+|customerCode|*String*|<!-- newV1.8 -->Kód platby na míru pro předání zákazníkovi. Vrací se pouze v opovědi na operaci `payment/init` pro `payOperation` nastavenou na `customPayment` a pouze v případě, že platba je ve stavu *Platba založena* (1)<!-- /newV1.8 -->.
+|statusDetail|*String*|Detailní stav platby (tzv. mikrostav), obsahuje například důvod zamítnutí platby, možné hodnoty viz [číselník](Detailní-mikrostavy-transakcí), vyplněno v případě, že `resultCode` je `0`.
+|**signature**|*String*|Podpis odpovědi, kódováno v BASE64.
 
 
 ------
@@ -162,7 +162,7 @@ eAPI vrací pro operace `payment/init`,  `payment/status`, `payment/close`, `pay
 
 ### <i class="icon-refresh"></i>Metoda `payment/process` <a name="payment-process-operation">&nbsp;</a>
 
-Požadavek obsahuje položky přímo v URL adrese
+Požadavek obsahuje položky přímo v URL adrese.
 
 ```GET https://api.platebnibrana.csob.cz/api/v1.8/payment/process/{merchantId}/{payId}/{dttm}/{signature}```
 
@@ -171,13 +171,13 @@ Přesměrování na platební bránu po předchozí inicializaci platby. Na rozd
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**payId**		|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init)
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 <!-- newV1.8 -->
 V případě *platby na míru* pro přechod na platební bránu nelze použít operaci `payment/process`, platební brána umožní dokončit transakci pouze přes adresu `https://platebnibrana.csob.cz/zaplat/{customerCode}` obsahující přidělený `customerCode`. Pro integrační prostředí platí adresa `https://iplatebnibrana.csob.cz/zaplat/{customerCode}`
-<!-- /newV1.8 -->
+<!-- /newV1.8 -->.
 
 
 ------
