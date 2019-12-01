@@ -19,10 +19,10 @@ Dále je nutné naimplementovat volání následujících operací, pomocí kter
 
 |Metoda|Popis
 |---|---
-|[payment/status](Základní-metody#payment-status-operation)|Zjištění stavu platby.
-|[payment/reverse](Základní-metody#payment-reverse-operation)|Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci.
-|[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování.
-|[payment/refund](Základní-metody#payment-refund-operation)|Operace zažádá o plný nebo částečný návrat prostředků nazpět plátci.
+|[payment/status](Základní-metody#payment-status-operation)|zjištění stavu platby
+|[payment/reverse](Základní-metody#payment-reverse-operation)|operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci
+|[payment/close](Základní-metody#payment-close-operation)|operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování
+|[payment/refund](Základní-metody#payment-refund-operation)|operace zažádá o plný nebo částečný návrat prostředků nazpět plátci
 
 ### Integrace metod pro platbu Na klik (oneclick@shop)
 
@@ -70,10 +70,10 @@ Platební metoda MALL Pay se od předchozích způsobů platby poněkud liší: 
 
 |Metoda| Popis
 |---|---
-|[mallpay/init](Metody-pro-Mall-Pay#mallpay-init-operation)|Založení Odložené platby na platební bráně pro mallpay@shop.
-|[mallpay/logistics](Metody-pro-Mall-Pay#mallpay-logistics-operation)|Pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky.
-|[mallpay/cancel](Metody-pro-Mall-Pay#mallpay-cancel-operation)|Pomocí této operace může obchodník zrušit Odloženou platbu.
-|[mallpay/refund](Metody-pro-Mall-Pay#mallpay-refund-operation)|Provedení vratky částky MALL Pay transakce.
+|[mallpay/init](Metody-pro-Mall-Pay#mallpay-init-operation)|založení Odložené platby na platební bráně pro mallpay@shop
+|[mallpay/logistics](Metody-pro-Mall-Pay#mallpay-logistics-operation)|pomocí této operace obchodník předá údaje o doručení nebo odeslání zboží zákazníkovi, případně údaje o zrušených položkách objednávky
+|[mallpay/cancel](Metody-pro-Mall-Pay#mallpay-cancel-operation)|pomocí této operace může obchodník zrušit Odloženou platbu
+|[mallpay/refund](Metody-pro-Mall-Pay#mallpay-refund-operation)|provedení vratky částky MALL Pay transakce
 
 ### Pomocné metody
 
