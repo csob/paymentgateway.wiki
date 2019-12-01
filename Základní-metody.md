@@ -2,14 +2,14 @@
 
 |Metoda|Popis
 |---|---
-|[payment/init](Základní-metody#payment-init-operation)|Založení platby na platební bráně
-|[payment/status](Základní-metody#payment-status-operation)|Zjištění stavu platby
-|[payment/process](Základní-metody#payment-process-operation)|Přesměrování na platební bránu po předchozí inicializaci platby
-|[payment/reverse](Základní-metody#payment-reverse-operation)|Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci
-|[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování
-|[payment/refund](Základní-metody#payment-refund-operation)|Operace zažádá o plný nebo částečný návrat prostředků nazpět plátci
-|[echo](Základní-metody#echo-operation)|Operace pro ověření dostupnosti platební brány, případně pro ověření podpisu zprávy pro snazší integraci
-|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi
+|[payment/init](Základní-metody#payment-init-operation)|Založení platby na platební bráně.
+|[payment/status](Základní-metody#payment-status-operation)|Zjištění stavu platby.
+|[payment/process](Základní-metody#payment-process-operation)|Přesměrování na platební bránu po předchozí inicializaci platby.
+|[payment/reverse](Základní-metody#payment-reverse-operation)|Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci.
+|[payment/close](Základní-metody#payment-close-operation)|Operace zařadí autorizovanou nezaúčtovanou transakci do zúčtování.
+|[payment/refund](Základní-metody#payment-refund-operation)|Operace zažádá o plný nebo částečný návrat prostředků nazpět plátci.
+|[echo](Základní-metody#echo-operation)|Operace pro ověření dostupnosti platební brány, případně pro ověření podpisu zprávy pro snazší integraci.
+|[echo/customer](Základní-metody#echo-customer-operation)|Operace pro zjištění informace o uloženém zákazníkovi.
 
 **Tučně** uvedené parametry jsou pro volání povinné.
 
@@ -49,10 +49,10 @@
 
 | Položka | Typ | Popis
 |---|---|---
-|**name**|*String*|Název zboží, maximální délka 20 znaků
-|**quantity**|*Number*|Množství, musí být >=1, celé číslo
-|**amount**|*Number*|Celková cena za uvedené množství položek v setinách měny. Měna bude automaticky převzata z položky *currency* celého požadavku
-|description|*String*|Popis položky košíku, maximální délka 40 znaků
+|**name**|*String*|název zboží, maximální délka 20 znaků
+|**quantity**|*Number*|množství, musí být >=1, celé číslo
+|**amount**|*Number*|celková cena za uvedené množství položek v setinách měny; měna bude automaticky převzata z položky *currency* celého požadavku
+|description|*String*|popis položky košíku, maximální délka 40 znaků
 
 ***Pozn:** pokud je amount=0, zobrazení obsahu košíku na platební bráně uvádí text ZDARMA*
 
