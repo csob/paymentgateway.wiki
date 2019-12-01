@@ -9,13 +9,13 @@ Používáte-li již nyní eAPI platební brány ČSOB (i v jakékoli verzi niž
 1. Nechcete-li přímo implementovat platební tlačítko do svých stránek, nemusíte technicky na e-shopu dělat nic. Stačí si nechat v bance aktivovat platbu platebním tlačítkem a vaši zákazníci budou moci platbu tlačítkem vybrat na platební bráně.
 1. Platbu tlačítkem lze zahájit přímo z e-shopu, aniž by zákazník musel jít přes platební bránu. Máte-li již naimplementované eAPI, stačí doplnit implementaci o jedno nové volání (`button/init`) dle [API specifikace](Metody-pro-platební-tlačítko).
 
-### Jak probíhá transakce platebním tlačítkem - platba na bráně 
+### Jak probíhá transakce platebním tlačítkem - platba na bráně?
 
 Po běžném přesměrování zákazníka z e-shopu na platební bránu si zákazník vybere platební tlačítko jako způsob, kterým chce zaplatit. Po kliku na tlačítko přesměruje platební brána zákazníka do internetového bankovnictví ČSOB nebo Poštovní spořitelny (podle toho, kterou bankovní značku zákazník používá). 
 
 Zákazník se přihlásí do elektronického bankovnictví (pomocí uživatelského jména a hesla dle pravidel konkrétního systému s potvrzením SMS kódem nebo aplikací [ČSOB Smart klíč](https://www.csob.cz/portal/lide/produkty/internetove-a-mobilni-bankovnictvi/csob-smart-klic). Po přihlášení se zákazníkovi přímo otevře předvyplněný příkaz, ve kterém může změnit jen nedůležité údaje (např. si může k platbě napsat poznámku). Platbu zákazník podepíše SMS kódem, čipovou kartou nebo aplikací [ČSOB Smart klíč](https://www.csob.cz/portal/lide/produkty/internetove-a-mobilni-bankovnictvi/csob-smart-klic) a následně je automaticky přesměrován zpět na platební bránu. Po vyhodnocení transakce, které trvá několik vteřin, je zákazník přesměrován zpět do e-shopu. Pokud se platba tlačítkem nepovede, zůstává zákazník na platební bráně, kde může zaplatit i jiným způsobem (platební kartou nebo peněženkou MasterPass). 
 
-### Jak probíhá transakce platebním tlačítkem - platba přímo v e-shopu
+### Jak probíhá transakce platebním tlačítkem - platba přímo v e-shopu?
 
 Přímá integrace platebních tlačítek do e-shopu nabízí rychlejší a pohodlnější platbu pro zákazníka. Samotný proces platby v elektronickém bankovnictví je stejný jako v případě platby tlačítkem umístěným na bráně (přesměrování do elektronického bankovnictví, podpis platby a návrat). Samotná platební brána ale do platebního procesu vstupuje pouze na pozadí a zákazník vstupuje do elektronického bankovnictví přímo z e-shopu. Pro implementaci tlačítek přímo do e-shopu je použita nová API metoda `button/init` dle [popisu ve specifikaci API](Metody-pro-platební-tlačítko#button-init-operation). Samotná platební tlačítka pro umístění do e-shopu naleznete společně s logy ostatních platebních metod [zde](Loga-platebních-metod,-karetních-asociací-a-3D-Secure).
 
@@ -33,7 +33,7 @@ Návraty plateb se provádějí na běžný účet klienta, ze kterého bylo pla
 
 ### Platební tlačítko technicky
 
-Platbu pomocí platebního tlačítka ČSOB / Poštovní spořitelny přímo z eshopu bez přesměrování na bránu označujeme dále jako `pt@shop`. Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořitelny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
+Platbu pomocí platebního tlačítka ČSOB / Poštovní spořitelny přímo z e-shopu bez přesměrování na bránu označujeme dále jako `pt@shop`. Po kliknutí na platební tlačítko v e-shopu je zákazník přesměrován na Internetové bankovnictví ČSOB nebo Poštovní spořitelny. Následně provede přihlášení do IB a potvrdí platbu. Poté je přesměrován na platební bránu ČSOB, kde je provedeno dokončení platby, zobrazení výsledku a následně přesměrování zpět na e-shop obchodníka. 
 
 [[img/cz/paymentbutton/pt-shop-cz.png]]
 
@@ -41,7 +41,7 @@ Pro mobilní zařízení je výše popsané chování poněkud odlišné: zákaz
 
 Pro pt@shop je doplněna do eAPI od verze v1.7 následující operace:
 
-|operace| popis
+|Operace| Popis
 |---|---
 |[`button/init`](Metody-pro-platební-tlačítko#button-init-operation)|získání parametrů pro přesměrování na IB ČSOB / Poštovní spořitelny nebo na rozcestník pro výběr mezi Smartbanking aplikací nebo Internetovým bankovnictvím ČSOB / Poštovní spořitelny
 
