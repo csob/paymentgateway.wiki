@@ -12,21 +12,21 @@ eAPI vychází z principů REST API, je dostupné přes HTTPS protokol, data jso
 
 | Metoda volání | Popis 
 |:-:|---
-| POST   | Vytvoření transakce
-| GET	 | Získání aktuálního stavu transakce
-| PUT	 | Změna stavu transakce
+| POST   | vytvoření transakce
+| GET	 | získání aktuálního stavu transakce
+| PUT	 | změna stavu transakce
 
 V odpovědích na volání operací eAPI jsou použity následující HTTP status kódy:
 
 | Hodnota | Význam | Popis
 |:-:|:--|---
-|`200`|OK|Požadavek byl úspěšný. Standardní odpověď.
-|`400`|Bad Request|Požadavek nemůže být vyřízen. Chyba syntaxe zápisu nebo adresy.
-|`403`|Forbidden|Přístup odepřen.
-|`404`|Not Found|Zdroj nebyl nalezen.
-|`405`|Method Not Allowed|Požadovaná metoda není podporována.
-|`429`|Too Many Requests|Příliš mnoho požadavků.
-|`503`|Service Unavailable|Služba je dočasně mimo provoz.
+|`200`|OK|požadavek byl úspěšný; standardní odpověď
+|`400`|Bad Request|požadavek nemůže být vyřízen; chyba syntaxe zápisu nebo adresy
+|`403`|Forbidden|přístup odepřen
+|`404`|Not Found|zdroj nebyl nalezen
+|`405`|Method Not Allowed|požadovaná metoda není podporována
+|`429`|Too Many Requests|příliš mnoho požadavků
+|`503`|Service Unavailable|služba je dočasně mimo provoz
 
 Při zpracování požadavku jsou nejprve kontrolovány základní parametry a je ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověd z hlediska bezpečnosti pouze obecný HTTP status kód (např. `400 Bad Request` nebo  `403 Forbidden`).  
 
