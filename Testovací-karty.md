@@ -36,8 +36,8 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | Číslo karty | Popis
 |:-:|---
-|30569309025904|DINERS karta (bez 3DS ověření).
-|38520000023237|DINERS karta (bez 3DS ověření).
+|30569309025904|DINERS karta (bez 3DS ověření)
+|38520000023237|DINERS karta (bez 3DS ověření)
 
 ## Testovací karty pro platbu na klik
 
@@ -60,11 +60,11 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 
 | CVC/CVV | Popis
 |:-:|---
-| 200|Obecné zamítnutí
-| 300|Nedostatek prostředků
-| 400|Blokovaná karta
-| 500|Simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sekund)
-| xxx|Jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě použití testovacích karet uvedených výše
+| 200|obecné zamítnutí
+| 300|nedostatek prostředků
+| 400|blokovaná karta
+| 500|simulace technické chyby autorizace (zobrazení výsledku až po uplynutí timeoutu cca 30 sekund)
+| xxx|jakákoli hodnota mimo výše uvedené znamená **úspěšnou autorizaci** v případě použití testovacích karet uvedených výše
 
 ### Hodnota expirace karty
 
