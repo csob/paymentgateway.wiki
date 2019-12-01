@@ -28,7 +28,7 @@ V odpovědích na volání operací eAPI jsou použity následující HTTP statu
 |`429`|Too Many Requests|Příliš mnoho požadavků.
 |`503`|Service Unavailable|Služba je dočasně mimo provoz.
 
-Při zpracování požadavku jsou nejprve kontrolovány základní parametry a ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověd z hlediska bezpečnosti pouze obecný HTTP status kód (např. `400 Bad Request` nebo  `403 Forbidden`).  
+Při zpracování požadavku jsou nejprve kontrolovány základní parametry a je ověřen podpis požadavku. V případě chyby při této základní kontrole obsahuje odpověd z hlediska bezpečnosti pouze obecný HTTP status kód (např. `400 Bad Request` nebo  `403 Forbidden`).  
 
 Číselník návratových kódů <a name="operation-return-code">&nbsp;</a>
 ---
