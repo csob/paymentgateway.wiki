@@ -176,8 +176,8 @@ Přesměrování na platební bránu po předchozí inicializaci platby. Na rozd
 |**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 <!-- newV1.8 -->
-V případě *platby na míru* pro přechod na platební bránu nelze použít operaci `payment/process`, platební brána umožní dokončit transakci pouze přes adresu `https://platebnibrana.csob.cz/zaplat/{customerCode}` obsahující přidělený `customerCode`. Pro integrační prostředí platí adresa `https://iplatebnibrana.csob.cz/zaplat/{customerCode}`
-<!-- /newV1.8 -->.
+V případě *platby na míru* pro přechod na platební bránu nelze použít operaci `payment/process`, platební brána umožní dokončit transakci pouze přes adresu `https://platebnibrana.csob.cz/zaplat/{customerCode}` obsahující přidělený `customerCode`. Pro integrační prostředí platí adresa `https://iplatebnibrana.csob.cz/zaplat/{customerCode}`.
+<!-- /newV1.8 -->
 
 
 ------
@@ -199,7 +199,7 @@ V tomto místě je vhodné upřesnit, jaké parametry bude obsahovat přesměrov
 Návratové hodnoty jsou shodné s definicí popsanou u operace [`payment/init`](Základní-metody#payment-init-return-values) doplněné o parametr merchantData. Jsou předány na návratovou adresu e-shopu (parametr `returnUrl` získaný v `payment/init`) a to přes prohlížeč plátce pomocí metody `POST` nebo `GET` (parametr `returnMethod`) .
 
 <!-- newV1.6 -->
-Poznámka: eShop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provádí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
+Poznámka: e-shop musí od v1.5 podporovat zpracování návratovych hodnot pomocí metody `GET` i `POST` (platební brána provádí redirect podle parametru `returnMethod`, u některých akcí -- např. zrušení platby uživatelem -- nicméně provede vždy redirect pomocí `GET` metody).
 <!-- /newV1.6 -->
 
 ***Příklad návratových hodnot při přesměrování z platební brány na e-shop pomocí metody POST:***
@@ -230,9 +230,9 @@ Požadavek obsahuje položky přímo v URL adrese.
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**payId**		|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init)
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
 ------
@@ -267,14 +267,14 @@ Návratové hodnoty jsou shodné s definicí popsanou u operace [payment/init](Z
 
 ```PUT https://api.platebnibrana.csob.cz/api/v1.8/payment/reverse```
 
-Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci. Při zavolání této funkce na transakci, která již do uzávěrky odešla se vrací chyba. V takovém případě je pro zrušení transakce potřeba zadat žádost o vrácení prostředků. 
+Operace reverzuje (zruší před odesláním do uzávěrky) již autorizovanou transakci. Při zavolání této funkce na transakci, která již do uzávěrky odešla, se vrací chyba. V takovém případě je pro zrušení transakce potřeba zadat žádost o vrácení prostředků. 
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**payId**		|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init)
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
 ------
@@ -319,10 +319,10 @@ Operace zařadí transakci do zúčtování.
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|totalAmount		|*Number*|Celková koncová cena v setinách základní měny. Hodnota musí být kladná a zároveň menší nebo rovna původní částce (viz parametr `totalAmount` v operaci `payment/init`)
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**payId**		|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init)
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|totalAmount		|*Number*|celková koncová cena v setinách základní měny; hodnota musí být kladná a zároveň menší nebo rovna původní částce (viz parametr `totalAmount` v operaci `payment/init`)
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
 ------
@@ -379,10 +379,10 @@ Od eAPI v1.5 lze provést tzv. částečný refund vyplněním nepovinného para
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**payId**		|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init)
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|amount		|*Number*|Požadovaná částka pro částečný refund v setinách základní měny
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**payId**		|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init)
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|amount		|*Number*|požadovaná částka pro částečný refund v setinách základní měny
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 ------
 
@@ -424,8 +424,8 @@ Pomocná operace, která slouží pro ověření správnosti složeného podpisu
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
-|**dttm**	|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**	|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
 ------
@@ -452,10 +452,10 @@ Poznámka: hodnoty parametrů musí být „URL enkódovány“.
 
 | Položka | Typ | Popis
 |---|---|---
-|**dttm**		|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání rozhraní eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**		|*String*|datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
+|**resultCode**|*Number*|výsledek operace, [viz výčet](Volání rozhraní eAPI#operation-return-code)
+|**resultMessage**|*String*|textový popis výsledku operace
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 ***Příklad návratových hodnot pro echo:***
 ```JSON
@@ -478,8 +478,8 @@ Operace pro zjištění informace o uloženém zákazníkovi.
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**customerId**	|*String*|ID zákazníka přidělené v e-shopu, maximální délka 50 znaků
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
 ------
@@ -500,10 +500,10 @@ Operace pro zjištění informace o uloženém zákazníkovi.
 | Položka | Typ | Popis
 |---|---|---
 |**customerId**	|*String*|ID zákazníka přidělené v e-shopu
-|**dttm**	|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání rozhraní eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**	|*String*|datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
+|**resultCode**|*Number*|výsledek operace, [viz výčet](Volání rozhraní eAPI#operation-return-code)
+|**resultMessage**|*String*|textový popis výsledku operace
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 ***Příklad návratových hodnot:***
 ```JSON
