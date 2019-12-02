@@ -40,7 +40,7 @@ Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro pří
 |cerp_zuct|Částka plateb, které jsou následným čerpáním nebo zúčtováním|priceUsedSubsequentSettlement
 |rezim|Režim tržby|evidenceMode
 |uuid_zpravy|UUID zprávy|uuid
-|dat_odesl|Datum odeslání z platební brány na FS|sendTime
+|dat_odesl|Datum odeslání z platební brány na Finanční správu (dále jen FS)|sendTime
 |dat_prij|Datum a čas přijetí zprávy na FS|acceptTime
 |dat_odmit|Datum a čas přijetí zprávy na FS|rejectTime
 
