@@ -2,11 +2,11 @@
 
 |Metoda| Popis
 |---|---
-|[oneclick/echo](Metody-pro-OneClick#oneclick-echo-operation)|Ověření stavu šablony pro platby na klik
-|[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|Založení platby na klik na platební bráně
-|[oneclick/start](Metody-pro-OneClick#oneclick-start-operation)|Operace nastartuje autorizaci platby na klik
+|[oneclick/echo](Metody-pro-OneClick#oneclick-echo-operation)|ověření stavu šablony pro platby na klik
+|[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|založení platby na klik na platební bráně
+|[oneclick/start](Metody-pro-OneClick#oneclick-start-operation)|operace nastartuje autorizaci platby na klik
 
-**Tučně** uvedené parametry jsou pro volání povinné
+**Tučně** uvedené parametry jsou pro volání povinné.
 
 --------
 ### <i class="icon-refresh"></i>Metoda `oneclick/echo` <a name="oneclick-echo-operation">&nbsp;</a>
@@ -19,8 +19,8 @@ Operace ověří stav šablony pro platby Na klik. Zjištění stavu šablony do
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**origPayId**		|*String*|payID *oneclick šablony*
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 ***Příklad požadavku:***
 ```JSON
@@ -36,11 +36,11 @@ Operace ověří stav šablony pro platby Na klik. Zjištění stavu šablony do
 
 | Položka | Typ | Popis
 |---|---|---
-|**origPayId**|*String*|ID oneclick šablony (obsahuje 15ti znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**origPayId**|*String*|ID oneclick šablony (obsahuje 15-znakový řetězec)
+|**dttm**|*String*|datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
+|**resultCode**|*Number*|výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
+|**resultMessage**|*String*|textový popis výsledku operace
+|**signature**|*String*|podpis odpovědi, kódováno v BASE64
 
 
 ***Příklad návratových hodnot pro oneclick/echo - oneclick šablona je aktivní:***
@@ -73,18 +73,18 @@ Návratové hodnoty relevantní pro operaci `oneclick/echo` (kódy 700-740) jsou
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.8/oneclick/init```
 
-Operace založí platbu na klik. Podmínkou je, že existuje autorizovaná platba (tzv. "šablona pro platbu"), která byla provedena na platební bráně standardním způsobem. 
+Operace založí platbu na klik. Podmínkou je existence autorizované platby (tzv. "šablony pro platbu"), která byla provedena na platební bráně standardním způsobem. 
 
 | Položka | Typ | Popis
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou.
-|**origPayId**		|*String*|payID dříve vytvořené *šablony pro platbu*.
-|**orderNo**		|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka 10 číslic. 
+|**origPayId**		|*String*|PayID dříve vytvořené *šablony pro platbu*.
+|**orderNo**		|*String*|Referenční číslo objednávky využívané pro párování plateb, které bude uvedeno také na výpisu z banky. Numerická hodnota, maximální délka je 10 číslic. 
 |**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS.
 |**clientIp**		|*String*|IP adresa zákazníka (jeho prohlížeče) přistupujícího na e-shop obchodníka, formát ipv4 nebo ipv6.
 |totalAmount		|*Number*|Celková cena v setinách základní měny. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*. Pokud je `totalAmount` vyplněn, musí být vyplněn také parametr `currency`.
 |currency		|*String*|Kód měny. Povolené hodnoty: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`. Pokud není vyplněno, přebírá se hodnota ze *šablony pro platbu*.  Pokud je `currency` vyplněn, musí být vyplněn také parametr `totalAmount`.
-|merchantData|*String*|Libovolná pomocná data, která předává obchodník na bránu, musí být kódována v BASE64. Maximální délka po zakódování 255 znaků.
+|merchantData|*String*|Libovolná pomocná data, která předává obchodník na bránu, musí být kódována v BASE64. Maximální délka po zakódování je 255 znaků.
 |**signature**	|*String*|Podpis požadavku, kódováno v BASE64.
 
 Poznámka: z *šablony pro platbu* se přebírá nastavení `closePayment` (příznak, zda se platba zařadí do zúčtování).
@@ -107,12 +107,12 @@ Poznámka: z *šablony pro platbu* se přebírá nastavení `closePayment` (př�
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
+|**dttm**|*String*|datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
+|**resultCode**|*Number*|výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
+|**resultMessage**|*String*|textový popis výsledku operace
+|paymentStatus|*Number*|stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|**signature**|*String*|podpis odpovědi, kódováno v BASE64
 
 
 ***Příklad návratových hodnot pro oneclick/init -- úspěšně založená transakce:***
@@ -150,11 +150,11 @@ Operace nastartuje autorizaci platby Na klik.
 |---|---|---
 |**merchantId**	|*String*|ID obchodníka přiřazené platební bránou
 |**payId**		|*String*|payID *platby Na klik* vytvořené v předchozím kroku pomocí operace `oneclick/init` 
-|**dttm**		|*String*|Datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
-|**signature**	|*String*|Podpis požadavku, kódováno v BASE64
+|**dttm**		|*String*|datum a čas odeslání požadavku ve formátu YYYYMMDDHHMMSS
+|**signature**	|*String*|podpis požadavku, kódováno v BASE64
 
 
-Poznámka: z *šablony platbu* se přebírá nastavení `closePayment` (příznak, zda se platba zařadí do zúčtování).
+Poznámka: z *šablony pro platbu* se přebírá nastavení `closePayment` (příznak, zda se platba zařadí do zúčtování).
 
 ------
 
@@ -172,12 +172,12 @@ Poznámka: z *šablony platbu* se přebírá nastavení `closePayment` (přízna
 
 | Položka | Typ | Popis
 |---|---|---
-|**payId**|*String*|Jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
-|**dttm**|*String*|Datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
-|**resultCode**|*Number*|Výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
-|**resultMessage**|*String*|Textový popis výsledku operace
-|paymentStatus|*Number*|Stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
-|**signature**|*String*|Podpis odpovědi, kódováno v BASE64
+|**payId**|*String*|jednoznačné ID platby (přidělené platební bránou v operaci init, obsahuje 15-znakový řetězec)
+|**dttm**|*String*|datum a čas odpovědi ve formátu YYYYMMDDHHMMSS
+|**resultCode**|*Number*|výsledek operace, [viz výčet](Volání-rozhraní-eAPI#operation-return-code)
+|**resultMessage**|*String*|textový popis výsledku operace
+|paymentStatus|*Number*|stav platby, viz [životní cyklus transakce](Průběh-platby#trx-life-cycle), vyplněno v případě, že `resultCode` je `0`
+|**signature**|*String*|podpis odpovědi, kódováno v BASE64
 
 
 ***Příklad návratových hodnot pro oneclick/start***
@@ -192,4 +192,4 @@ Poznámka: z *šablony platbu* se přebírá nastavení `closePayment` (přízna
  }
 ```
 
-Pozn. Výsledek autorizace je potřeba zjistit následným voláním `payment/status`. Doporučená doba volání je 2-3 vteřiny po volání `oneclick/start`, pokud je stav platby stále `2` (platba probíhá), doporučujeme periodicky volat v intervalu 5 vteřin (celková doba autorizace závisí na zpracování požadavku v systémech VISA/MC a může být v opravdu nejhorším případě až 60 vteřin).
+Pozn. Výsledek autorizace je potřeba zjistit následným voláním `payment/status`. Doporučená doba volání je 2-3 vteřiny po volání `oneclick/start`, pokud je stav platby stále `2` (platba probíhá), doporučujeme periodicky volat v intervalu 5 vteřin (celková doba autorizace závisí na zpracování požadavku v systémech VISA/MC a může být v nejhorším případě až 60 vteřin).
