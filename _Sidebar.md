@@ -37,7 +37,7 @@
 ### :pager: API rozšíření
 1. [Koncept API rozšíření](koncept-API-rozšíření)
 1. [Detailní datum/čas zpracování a vypořádání transakce](API-extension-datum-transakce)
-1. [Data o kartě pro platbu na klik](API-extension-detail-karty-pro-platbu-na-klik)
+1. [Data o kartě pro platbu Na klik](API-extension-detail-karty-pro-platbu-na-klik)
 
 ### :postbox: Podpora EET
 1. [Hlášení tržeb z platební brány](Hlášení-tržeb-z-platební-brány)
