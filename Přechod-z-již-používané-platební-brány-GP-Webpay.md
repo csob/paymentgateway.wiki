@@ -1,4 +1,4 @@
-Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat ze dvou způsobů přechodu na novou bránu. Zde popsaný migrační scénář je jednodušší - pro většinu obchodníků neznamená žádný vývoj, ale jen parametrizaci existující integrace platební brány v e-shopu. Mějte však na paměti, že nové funkce již nebudou na tomto rozhraní platební brány podporovány. Pokud by ve vašem e-shopu i zde popsaný scénář znamenal větší vývoj, doporučujeme přejít rovnou na nové eAPI platební brány, které je nyní [dostupné již ve verzi v1.8](https://github.com/csob/paymentgateway/wiki) a podporuje nejen platby kartou, ale i platby pomocí MasterPass, ApplePay, Mall Pay a platební tlačítka ČSOB a Poštovní spořitelny.
+Využíváte-li již nyní platební bránu ČSOB GP Webpay, můžete si vybrat ze dvou způsobů přechodu na novou bránu. Zde popsaný migrační scénář je jednodušší - pro většinu obchodníků neznamená žádný vývoj, ale jen parametrizaci existující integrace platební brány v e-shopu. Mějte však na paměti, že nové funkce již nebudou na tomto rozhraní platební brány podporovány. Pokud by ve vašem e-shopu i zde popsaný scénář znamenal větší vývoj, doporučujeme přejít rovnou na nové eAPI platební brány, které je nyní [dostupné již ve verzi v1.8](https://github.com/csob/paymentgateway/wiki) a podporuje nejen platby kartou, ale i platby pomocí MasterPass, ApplePay, Mall Pay a platebního tlačítka ČSOB a Poštovní spořitelny.
 
 Oba migrační přístupy můžete samozřejmě kombinovat. Přejít na novou platební bránu změnou parametrů můžete ihned dle tohoto návodu. Následně můžete vyvinout integraci [nového eAPI](https://github.com/csob/paymentgateway/wiki) a po otestování přejít na nové rozhraní, které i pro vás bude základem pro nové, pohodlnější způsoby placení pro vaše klienty.
 
@@ -36,7 +36,7 @@ Pokud vlastní logo nenahrajete, bude brána při transakcích zobrazovat výcho
 
 Požadavky na soubor loga naleznete v kapitole [Logo obchodníka](Logo-obchodn%C3%ADka). Logo podléhá schválení bankou, které zpravidla proběhne do následujícího pracovního dne. Doporučujeme proto logo vložit do systému co nejdříve. 
 
-_A to je vše. Teď si ještě vyzkoušejte platbu a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se prosím do [technických FAQ](Časté-technické-dotazy)._
+_A to je vše. Teď si ještě vyzkoušejte platbu, a pokud vše funguje, nic vám nebrání v používání naší nové platební brány. Pokud se náhodou něco nezdařilo, podívejte se prosím do [technických FAQ](Časté-technické-dotazy)._
 
 ### 4. Testovací prostředí - vyzkoušejte si vše nanečisto
 Generátor klíčů [https://iplatebnibrana.csob.cz/keygen/](https://iplatebnibrana.csob.cz/keygen/).
