@@ -10,7 +10,7 @@ Platební bránu lze personalizovat logem obchodníka, které se na platební br
 
 **Maximální velikost:** 500kB
 
-Pokud je Vaše logo čtvercové nebo kruhové, umistěte jej horizontálně i vertikálně do středu. Dbejte prosím na volbu vhodné velikosti s ohledem na odstup od horní a spodní hrany obdélníkového prostoru pro logo, případně definovaných ochranných zón vašeho loga.
+Pokud je Vaše logo čtvercové nebo kruhové, umístěte jej horizontálně i vertikálně do středu. Dbejte na volbu vhodné velikosti s ohledem na odstup od horní a spodní hrany obdélníkového prostoru pro logo, případně definovaných ochranných zón vašeho loga.
 
 ## Postup nahrání a aktivace loga v testovacím prostředí
 
@@ -26,7 +26,7 @@ Doporučujeme vyzkoušet logo v testovacím prostředí (volaném na https://iap
 
 V produkčním prostředí banka schvaluje loga obchodníků. Nahrávejte prosím pouze loga, která jste vzhledově odladili v testovacím prostředí. 
 
-1. Logo nahrajte do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) - sekce platební brány, z ikon akcí platební brány (vpravo) vyberte "logo".
+1. Logo nahrajte do systému [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) - sekce platební brány. Z ikon akcí platební brány (vpravo) vyberte "logo".
 2. Vyberte soubor loga (splňující požadavky) a pojmenujte jej ("verze"), potvrďte nahrání.
 3. V seznamu log se zobrazí nově nahrané logo se stavem "čeká na schválení".
 4. Po schválení loga bankou je nutné aktivovat zobrazení loga na bráně.
@@ -34,7 +34,7 @@ V produkčním prostředí banka schvaluje loga obchodníků. Nahrávejte prosí
 
 ## Dočasná (např. sezónní nebo výroční) výměna loga
 
-Chcete-li na platební bráně zobrazit jiné logo než vaše standardní (např. na Vánoce nebo u příležitosti výročí založení firmy), nemažte původní logo, které již máte schválené. V systému může být zavedeno a schváleno více než jedno logo a v systému POS Merchant lze pomocí aktivace a deaktivace loga vybírat konkrétní logo k zobrazení na bráně. Následně se můžete kdykoli vráti k původnímu logu - jedním klikem v systému POS Merchant bez schvalování.
+Chcete-li na platební bráně zobrazit jiné logo než vaše standardní (např. na Vánoce nebo u příležitosti výročí založení firmy), nemažte původní logo, které již máte schválené. V systému může být zavedeno a schváleno více než jedno logo a v systému POS Merchant lze pomocí aktivace a deaktivace loga vybírat konkrétní logo k zobrazení na bráně. Následně se můžete kdykoli vrátit k původnímu logu - jedním klikem v systému POS Merchant bez schvalování.
 
 ### Multibranding - podpora více logotypů pro jednoho obchodníka 
 
