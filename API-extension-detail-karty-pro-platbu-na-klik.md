@@ -1,7 +1,7 @@
-Maskované číslo karty + expirace pro prvotní transakce platby na klik
+Maskované číslo karty + expirace pro prvotní transakce platby Na klik
 ===
 
-Toto [rozšíření (extension)](koncept-API-rozšíření) předává v operaci `payment/status` nové údaje o prvotní transakci u platby na klik (u tzv. šablony pro platby na klik). Pokud je prvotní platba autorizována, předává se obchodníkovi maskované číslo použité platební karty a její expirace. 
+Toto [rozšíření (extension)](koncept-API-rozšíření) předává v operaci `payment/status` nové údaje o prvotní transakci u platby Na klik (u tzv. šablony pro platby Na klik). Pokud je prvotní platba autorizována, předává se obchodníkovi maskované číslo použité platební karty a její expirace. 
 
 Obchodník musí mít tuto funkcionalitu na platební bráně povolenou.
 
@@ -15,7 +15,7 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 
 ##### Popis parametrů rozšíření maskClnRP
 
-**Tučně** uvedené parametry budou vždy vráceny (jsou povinné)
+**Tučně** uvedené parametry budou vždy vráceny (jsou povinné).
 
 | Položka | Typ | Popis
 |---|---|---
