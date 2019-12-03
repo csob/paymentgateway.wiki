@@ -3,7 +3,7 @@ eAPI extension - EET v3
 
 Pomocí tohoto [rozšíření (extension)](koncept-API-rozšíření) předává obchodník platební bráně parametry pro nahlášení nebo odhlášení platby v rámci EET a zjišťuje stav EET hlášení.
 
-Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro aktivaci prosím kontaktujte svého bankéře nebo obchodního zástupce.
+Obchodník musí mít tuto funkcionalitu na platební bráně aktivovanou. Pro aktivaci kontaktujte svého bankéře nebo obchodního zástupce.
 
 Změny dokumentu od vydání (bez funkčního dopadu):
 ---
@@ -17,32 +17,32 @@ Toto rozšíření se váže ke specifikaci [Popis datového rozhraní pro pří
 
 | XML jméno (dokumentace EET) | Popis | Parametr v EET rozšíření
 |---|---|---
-|overeni|Příznak ověřovacího módu|verificationMode
+|overeni|příznak ověřovacího módu|verificationMode
 |dic_popl|DIČ poplatníka|vatId
 |dic_poverujiciho|DIČ pověřujícího poplatníka|delegatedVatId
 |id_provoz|ID provozovny|premiseId
 |id_pokl|ID pokladny|cashRegisterId
-|porad_cis|Číslo účtenky|receiptNumber
-|dat_trzby|Datum uskutečnění tržby|receiptTime
-|celk_trzba|Celková částka tržby|totalPrice
-|zakl_nepodl_dph|Celková částka plnění osvobozených od DPH, ostatních plnění|priceZeroVat  
-|zakl_dan1|Základ daně se základní sazbou DPH|priceStandardVat  
+|porad_cis|číslo účtenky|receiptNumber
+|dat_trzby|datum uskutečnění tržby|receiptTime
+|celk_trzba|celková částka tržby|totalPrice
+|zakl_nepodl_dph|celková částka plnění osvobozených od DPH, ostatních plnění|priceZeroVat  
+|zakl_dan1|základ daně se základní sazbou DPH|priceStandardVat  
 |dan1|DPH se základní sazbou|vatStandard
-|zakl_dan2|Základ daně s první sníženou sazbou|priceFirstReducedVat  
+|zakl_dan2|základ daně s první sníženou sazbou|priceFirstReducedVat  
 |dan2|DPH s první sníženou sazbou|vatFirstReduced
-|zakl_dan3|Základ daně s druhou sníženou sazbou|priceSecondReducedVat
+|zakl_dan3|základ daně s druhou sníženou sazbou|priceSecondReducedVat
 |dan3|DPH s druhou sníženou sazbou|vatSecondReduced  
-|cest_sluz|Celková částka v režimu DPH pro cestovní službu|priceTravelService  
-|pouzit_zboz1|Celková částka v režimu DPH pro prodej použitého zboží se základní sazbou|priceUsedGoodsStandardVat
-|pouzit_zboz2|Celková částka v režimu DPH pro prodej použitého zboží s první sníženou sazbou|priceUsedGoodsFirstReduced  
-|pouzit_zboz3|Celková částka v režimu DPH pro prodej použitého zboží s druhou sníženou sazbou|priceUsedGoodsSecondReduced
-|urceno_cerp_zuct|Částka plateb určená k následnému čerpání nebo zúčtování|priceSubsequentSettlement
-|cerp_zuct|Částka plateb, které jsou následným čerpáním nebo zúčtováním|priceUsedSubsequentSettlement
-|rezim|Režim tržby|evidenceMode
+|cest_sluz|celková částka v režimu DPH pro cestovní službu|priceTravelService  
+|pouzit_zboz1|celková částka v režimu DPH pro prodej použitého zboží se základní sazbou|priceUsedGoodsStandardVat
+|pouzit_zboz2|celková částka v režimu DPH pro prodej použitého zboží s první sníženou sazbou|priceUsedGoodsFirstReduced  
+|pouzit_zboz3|celková částka v režimu DPH pro prodej použitého zboží s druhou sníženou sazbou|priceUsedGoodsSecondReduced
+|urceno_cerp_zuct|částka plateb určená k následnému čerpání nebo zúčtování|priceSubsequentSettlement
+|cerp_zuct|částka plateb, které jsou následným čerpáním nebo zúčtováním|priceUsedSubsequentSettlement
+|rezim|režim tržby|evidenceMode
 |uuid_zpravy|UUID zprávy|uuid
-|dat_odesl|Datum odeslání z platební brány na Finanční správu (dále jen FS)|sendTime
-|dat_prij|Datum a čas přijetí zprávy na FS|acceptTime
-|dat_odmit|Datum a čas přijetí zprávy na FS|rejectTime
+|dat_odesl|datum odeslání z platební brány na Finanční správu (dále jen FS)|sendTime
+|dat_prij|datum a čas přijetí zprávy na FS|acceptTime
+|dat_odmit|datum a čas přijetí zprávy na FS|rejectTime
 
 
 EET rozšíření doplňuje API metody:
@@ -53,7 +53,7 @@ EET rozšíření doplňuje API metody:
 
 Pro operace `payment/init`, `payment/oneclick/init`, `payment/close` a `payment/refund` vkládá obchodník EET rozšíření do požadavku posílaného na platební bránu, u operace `payment/status` načítá EET rozšíření z odpovědi poslané z platební brány.
 
-V případě, že je transakce ve stavu 7 (zařazeno do zúčtování), bylo provedeno EET nahlášení na FS a obchodník provede reversal pomocí operace `payment/reverse`, platební brána provede automatické EET odhlášení transakce (použije se stejná částka jako při nahlášení, tato částka bude ale záporná).
+V případě, že je transakce ve stavu 7 (zařazeno do zúčtování), bylo provedeno EET nahlášení na Finanční správu (dále FS) a obchodník provede reversal pomocí operace `payment/reverse`, platební brána provede automatické EET odhlášení transakce (použije se stejná částka jako při nahlášení, tato částka bude ale záporná).
 
 
 API pro EET rozšíření (extension)
@@ -68,7 +68,7 @@ API pro EET rozšíření (extension)
 |**extension**|*String*|ID rozšíření (přidělené na základě konfigurace platební bránou). Pro EET rozšíření vyplní obchodník hodnotu `eetV3`.
 |**dttm**|*String*|Datum a čas požadavku/odpovědi ve formátu YYYYMMDDHHMMSS.
 |**data**|*Object*|Parametry potřebné pro nahlášení nebo odhlášení platby.
-|verificationMode|*Boolean*|Příznak ověřovacího módu odesílání, povolené hodnoty `true` / `false`, pokud není vyplněno, je ve zprávě do FS nastavena hodnota `false`.
+|verificationMode|*Boolean*|Příznak ověřovacího módu odesílání, povolené hodnoty jsou `true` / `false`. Pokud není vyplněno, je ve zprávě do FS nastavena hodnota `false`.
 |**signature**|*String*|Podpis rozšíření, kódováno v BASE64.
 
 ---
@@ -76,23 +76,23 @@ API pro EET rozšíření (extension)
 
 | Položka | Typ | Popis
 |---|---|---
-|**premiseId**|*Number*|Označení provozovny
-|**cashRegisterId**|*String*|Označení pokladního zařízení poplatníka
-|**totalPrice**|*Number*|Celková částka tržby, v případě nahlášení platby (volání v rámci `payment/init`, `payment/oneclick/init` a `payment/close`) musí být **kladné číslo**; v případě odhlášení platby (volání v rámci `payment/refund`) musí být naopak **záporné číslo**
+|**premiseId**|*Number*|označení provozovny
+|**cashRegisterId**|*String*|označení pokladního zařízení poplatníka
+|**totalPrice**|*Number*|celková částka tržby, v případě nahlášení platby (volání v rámci `payment/init`, `payment/oneclick/init` a `payment/close`) musí být **kladné číslo**; v případě odhlášení platby (volání v rámci `payment/refund`) musí být naopak **záporné číslo**
 |delegatedVatId|*String*|DIČ pověřujícího poplatníka
-|priceZeroVat|*Number*|Celková částka plnění osvobozených od DPH, ostatních plnění
-|priceStandardVat|*Number*|Celkový základ daně se základní sazbou DPH
-|vatStandard|*Number*|Celková DPH se základní sazbou
-|priceFirstReducedVat|*Number*|Celkový základ daně s první sníženou sazbou DPH
-|vatFirstReduced|*Number*|Celková DPH s první sníženou sazbou
-|priceSecondReducedVat|*Number*|Celkový základ daně s druhou sníženou sazbou DPH
-|vatSecondReduced|*Number*|Celková DPH s druhou sníženou sazbou
-|priceTravelService|*Number*|Celková částka v režimu DPH pro cestovní službu
-|priceUsedGoodsStandardVat|*Number*|Celková částka v režimu DPH pro prodej použitého zboží se základní sazbou
-|priceUsedGoodsFirstReduced|*Number*|Celková částka v režimu DPH pro prodej použitého zboží s první sníženou sazbou
-|priceUsedGoodsSecondReduced|*Number*|Celková částka v režimu DPH pro prodej použitého zboží s druhou sníženou sazbou
-|priceSubsequentSettlement|*Number*|Celková částka plateb určená k následnému čerpání nebo zúčtování
-|priceUsedSubsequentSettlement|*Number*|Celková částka plateb, které jsou následným čerpáním nebo zúčtováním platby
+|priceZeroVat|*Number*|celková částka plnění osvobozených od DPH, ostatních plnění
+|priceStandardVat|*Number*|celkový základ daně se základní sazbou DPH
+|vatStandard|*Number*|celková DPH se základní sazbou
+|priceFirstReducedVat|*Number*|celkový základ daně s první sníženou sazbou DPH
+|vatFirstReduced|*Number*|celková DPH s první sníženou sazbou
+|priceSecondReducedVat|*Number*|celkový základ daně s druhou sníženou sazbou DPH
+|vatSecondReduced|*Number*|celková DPH s druhou sníženou sazbou
+|priceTravelService|*Number*|celková částka v režimu DPH pro cestovní službu
+|priceUsedGoodsStandardVat|*Number*|celková částka v režimu DPH pro prodej použitého zboží se základní sazbou
+|priceUsedGoodsFirstReduced|*Number*|celková částka v režimu DPH pro prodej použitého zboží s první sníženou sazbou
+|priceUsedGoodsSecondReduced|*Number*|celková částka v režimu DPH pro prodej použitého zboží s druhou sníženou sazbou
+|priceSubsequentSettlement|*Number*|celková částka plateb určená k následnému čerpání nebo zúčtování
+|priceUsedSubsequentSettlement|*Number*|celková částka plateb, které jsou následným čerpáním nebo zúčtováním platby
 
 Poznámka: všechny předávané částky musí být v řetězci pro podpis EET rozšíření formátované vždy na dvě desetinná místa.
 
@@ -215,7 +215,7 @@ eetV3|20170125131559|181|00/2535/CN58|17896.00|CZ00006947|true
 Poznámka: všechny předávané částky musí být v řetězci pro podpis EET rozšíření formátované vždy na dvě desetinná místa.
 
 **Upozornění:**
-- v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/init` platební brána danou transakci zamítne (transakce skončí ve stavu 6, Platba zamítnuta).
+- V případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/init` platební brána danou transakci zamítne (transakce skončí ve stavu 6, Platba zamítnuta).
 
 
 #### Příklad volání `payment/oneclick/init` s EET rozšířením
@@ -246,14 +246,14 @@ curl -v –X POST https://api.platebnibrana.csob.cz/api/v1.8/payment/oneclick/in
 ```
 
 **Upozornění:**
-- v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/oneclick/init` platební brána danou transakci zamítne (transakce skončí ve stavu 6, Platba zamítnuta).
+- V případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/oneclick/init` platební brána danou transakci zamítne (transakce skončí ve stavu 6, Platba zamítnuta).
 
 
 #### Příklad volání `payment/close` s EET rozšířením
 
 V případě zařazení transakce do zúčtování na nižší částku je obchodník povinen poslat v rámci volání operace `payment/close` nové parametry pro nahlášení platby. Původní data z `payment/init` nebo `payment/oneclick/init` se nepoužijí.
 
-Pokud obchodník manuálně uzavírá transakci na stejnou částku (parametr `amount` není vyplněn anebo je stejný jako `totalAmount` v `payment/init` nebo `payment/oneclick/init`), nemusí EET data posílat, použijí se údaje přijaté v rámci operace `payment/init` nebo `payment/oneclick/init`.
+Pokud obchodník manuálně uzavírá transakci na stejnou částku (parametr `amount` není vyplněn anebo je stejný jako `totalAmount` v `payment/init` nebo `payment/oneclick/init`), nemusí EET data posílat. Použijí se údaje přijaté v rámci operace `payment/init` nebo `payment/oneclick/init`.
 Pokud přesto v `payment/close` při zařazení transakce do zúčtování na stejnou částku pošle obchodník vyplněné EET rozšíření, použijí se tyto nově poslané údaje pro nahlášení platby na FS.
 
 
@@ -281,8 +281,8 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.8/payment/close \
 ```
 
 **Upozornění:**
-- v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/close` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
-- v případě, že FS odmítne daný požadavek na nahlášení (viz [stav E5](Životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/close` neprovede. Transakce je automaticky reverzována, operace vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
+- V případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/close` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
+- V případě, že FS odmítne daný požadavek na nahlášení (viz [stav E5](Životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/close` neprovede. Transakce je automaticky reverzována, operace vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
 
 #### Příklad volání `payment/refund` s EET rozšířením
 
@@ -313,8 +313,8 @@ curl -v –X PUT https://api.platebnibrana.csob.cz/api/v1.8/payment/refund \
 ```
 
 **Upozornění:**
-- v případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/refund` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
-- v případě, že FS odmítne daný požadavek na odhlášení (viz [stav E10](Životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/refund` neprovede, vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
+- V případě nevalidních parametrů EET rozšíření předávaných v rámci operace `payment/refund` platební brána danou operaci neprovede (návratový parametr `resultCode` je nastaven na `110, Invalid parametr {name}`).
+- V případě, že FS odmítne daný požadavek na odhlášení (viz [stav E10](Životní-cyklus-tržby) v životním cyklu), platební brána operaci `payment/refund` neprovede, vrátí `resultCode` nastavený na `500, Rejected by EET`. Detailní informace o důvodech odmítnutí lze zjistit provoláním operace `payment/status`.
 
 >Pokud je parametr `verificationMode` explicitně vyplněn v operaci `payment/init` nebo `payment/oneclick/init` na hodnotu 'true', musí jej obchodník vyplnit stejně i u případných volání `payment/close` nebo `payment/refund` s EET rozšířením v rámci dané platební transakce. Jinými slovy nelze nahlásit platbu v ověřovacím módu a následně ji odhlásit v neověřovacím módu.
 
@@ -338,60 +338,60 @@ Nově přidaný parametr je `extensions`, obsahuje seznam všech předávaných 
 
 | Položka | Typ | Popis
 |---|---|---
-|**eetStatus**|*Number*|Stav nahlášení platby, viz [životní cyklus tržby](Životní-cyklus-tržby)
-|**data**|*Object*|Parametry pro nahlášení platby zadané obchodníkem, viz výše popis struktury `data`
-|**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
+|**eetStatus**|*Number*|stav nahlášení platby, viz [životní cyklus tržby](Životní-cyklus-tržby)
+|**data**|*Object*|parametry pro nahlášení platby zadané obchodníkem, viz výše popis struktury `data`
+|**verificationMode**|*Boolean*|příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
-|receiptNumber|*String*|Pořadové číslo účtenky, formát `YYYYMMRXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `R` znak identifikující nahlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701R0000000004`
-|receiptTime|*String*|Datum a čas přijetí tržby
-|evidenceMode|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
+|receiptNumber|*String*|pořadové číslo účtenky, formát `YYYYMMRXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `R` znak identifikující nahlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701R0000000004`
+|receiptTime|*String*|datum a čas přijetí tržby
+|evidenceMode|*Number*|režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
 |uuid|*String*|UUID datové zprávy evidované tržby
-|sendTime|*String*|Datum a čas odeslání zprávy z platební brány
-|acceptTime|*String*|Datum a čas přijetí zprávy na FS
-|bkp|*String*|Bezpečnostní kód poplatníka
-|pkp|*String*|Podpisový kód poplatníka
-|fik|*String*|Fiskální identifikační kód
-|rejectTime|*String*|Datum a čas odmítnutí zprávy na FS
-|error|*Object*|Error zpracování na FS, viz popis objektu `error`
-|warning|*List*|Seznam případných varování z FS, viz popis objektu `warning`
+|sendTime|*String*|datum a čas odeslání zprávy z platební brány
+|acceptTime|*String*|datum a čas přijetí zprávy na FS
+|bkp|*String*|bezpečnostní kód poplatníka
+|pkp|*String*|podpisový kód poplatníka
+|fik|*String*|fiskální identifikační kód
+|rejectTime|*String*|datum a čas odmítnutí zprávy na FS
+|error|*Object*|error zpracování na FS, viz popis objektu `error`
+|warning|*List*|seznam případných varování z FS, viz popis objektu `warning`
 
 ---
 **Struktura položky v seznamu `cancel`**
 
 | Položka | Typ | Popis
 |---|---|---
-|**eetStatus**|*Number*|Stav odhlášení platby, viz [životní cyklus](Životní-cyklus-tržby)
-|**data**|*Object*|Parametry pro odhlášení platby zadané obchodníkem, viz výše popis struktury `data`
-|**verificationMode**|*Boolean*|Příznak ověřovacího módu odesílání
+|**eetStatus**|*Number*|stav odhlášení platby, viz [životní cyklus](Životní-cyklus-tržby)
+|**data**|*Object*|parametry pro odhlášení platby zadané obchodníkem, viz výše popis struktury `data`
+|**verificationMode**|*Boolean*|příznak ověřovacího módu odesílání
 |**vatId**|*String*|DIČ poplatníka
-|receiptNumber|*String*|Pořadové číslo účtenky, formát `YYYYMMCXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `C` znak identifikující odhlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701C0000000005`
-|receiptTime|*String*|Datum a čas přijetí tržby
-|evidenceMode|*Number*|Režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
+|receiptNumber|*String*|pořadové číslo účtenky, formát `YYYYMMCXXXXXXXXXX`, kde `YYYY` je rok, `MM` měsíc, `C` znak identifikující odhlášení platby, `XXXXXXXXXX` pořadové číslo účtenky, např. `201701C0000000005`
+|receiptTime|*String*|datum a čas přijetí tržby
+|evidenceMode|*Number*|režim platby, platební brána podporuje pouze běžný režim, bude vrácena hodnota `0`
 |uuid|*String*|UUID datové zprávy evidované tržby
-|sendTime|*String*|Datum a čas odeslání zprávy z platební brány
-|acceptTime|*String*|Datum a čas přijetí zprávy na FS
-|bkp|*String*|Bezpečnostní kód poplatníka
-|pkp|*String*|Podpisový kód poplatníka
-|fik|*String*|Fiskální identifikační kód
-|rejectTime|*String*|Datum a čas odmítnutí zprávy na FS
-|error|*Object*|Error zpracování na FS, viz popis objektu `error`
-|warning|*List*|Seznam případných varování z FS, viz popis objektu `warning`
+|sendTime|*String*|datum a čas odeslání zprávy z platební brány
+|acceptTime|*String*|datum a čas přijetí zprávy na FS
+|bkp|*String*|bezpečnostní kód poplatníka
+|pkp|*String*|podpisový kód poplatníka
+|fik|*String*|fiskální identifikační kód
+|rejectTime|*String*|datum a čas odmítnutí zprávy na FS
+|error|*Object*|error zpracování na FS, viz popis objektu `error`
+|warning|*List*|seznam případných varování z FS, viz popis objektu `warning`
 
 ---
 **Struktura objektu `error`**
 
 | Položka | Typ | Popis
 |---|---|---
-|**code**|*Number*|Kód chyby
-|**desc**|*String*|Textový popis chyby
+|**code**|*Number*|kód chyby
+|**desc**|*String*|textový popis chyby
 
 ---
 **Struktura položky v seznamu `warning`**
 
 | Položka | Typ | Popis
 |---|---|---
-|**code**|*Number*|Kód varování
-|**desc**|*String*|Textový popis varování
+|**code**|*Number*|kód varování
+|**desc**|*String*|textový popis varování
 
 
 #### Příklad response pro `payment/status` s rozšířením `eetV3` - příklad nahlášení
