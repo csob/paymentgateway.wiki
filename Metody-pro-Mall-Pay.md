@@ -181,7 +181,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 
 | Položka | Typ | Popis
 |---|---|---
-|**totalPrice**|*Object*|Celková cena, popis [viz datová struktura Price](Metody-pro-Mall-Pay#price).
+|**totalPrice**|*Object*|Celková cena včetně DPH, tuto částku obdrží obchodník na účet, popis [viz datová struktura Price](Metody-pro-Mall-Pay#price).
 |**totalVat**|*Array*|Rozpad celkové ceny na jednu nebo více daňových sazeb, popis [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
 |**addresses**|*Array*|Seznam adres. U objednávky je povinná fakturační adresa (typ `BILLING`), nepovinná je doručovací adresa (typ `DELIVERY`). Doporučujeme zasílat navíc doručovací adresu (pokud je odlišná od fakturační).
 |deliveryType|*String*|Typ doručení. V případě hodnoty `DELIVERY_CARRIER` je možné doručení upřesnit v parametru `carrierId` nebo `carrierCustom`.<br/>Povolené hodnoty:<br/>`DELIVERY_CARRIER` (zaslání dopravcem na adresu specifikovanou zákazníkem)<br/>`PERSONAL_BRANCH` (osobní vyzvednutí na provozovně e-shopu)<br/>`PERSONAL_PARTNER` (osobní vyzvednutí na provozovně distribučního partnera e-shopu)<br/>`ONLINE` (elektronické doručení - např. pro elektronické licence, dárkové karty apod.)
