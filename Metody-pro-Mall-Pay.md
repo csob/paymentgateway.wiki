@@ -117,7 +117,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 |producer|*String*|Výrobce, max. délka 20 znaků
 |categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Mall Pay nikde nezobrazuje).
 |unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-Mall-Pay#price), uvedená jako cena bez daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
-|unitVat|*Object*|Jednotová daň za jeden kus položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
+|unitVat|*Object*|Jednotková daň za jeden kus položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
 |**totalPrice**|*Object*|Celková cena položky, [viz datová struktura Částka](Metody-pro-Mall-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky bez daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
 |**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
 |productUrl|*String*|URL odpovídající popisu položky v e-shopu, max. délka 50 znaků 
