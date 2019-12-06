@@ -30,7 +30,7 @@ Pokud obchodník bude využívat *Platbu Na klik*, musí naimplementovat násled
 
 |Metoda| Popis
 |---|---
-|[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|založení platby na klik na platební bráně
+|[oneclick/init](Metody-pro-OneClick#oneclick-init-operation)|založení platby Na klik na platební bráně
 |[oneclick/start](Metody-pro-OneClick#oneclick-start-operation)|operace nastartuje autorizaci platby Na klik
 |[oneclick/echo](Metody-pro-OneClick#oneclick-echo-operation)|ověření stavu šablony pro platby Na klik
 
