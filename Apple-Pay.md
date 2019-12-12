@@ -134,6 +134,6 @@ Obchodník implementuje na straně e-shopu endpoint, přes který provádí zpra
 Obchodník vezme obsah parametru `paymentData` ...
 
 ```JSON
-{"version":"EC_v1","data":"zDwclQ1....","signature":"MIAGCSqGSI...","header": {"ephemeralPublicKey":"MFkwEwY...","publicKeyHash":"bHAaZK2k0SM...","transactionId":"5324b499fab7..."}
+{"version":"EC_v1","data":"zDwclQ1....","signature":"MIAGCSqGSI...","header": {"ephemeralPublicKey":"MFkwEwY...","publicKeyHash":"bHAaZK2k0SM...","transactionId":"5324b499fab7..."}}
 ```
 ... zakóduje jej do Base64 a přepošle na platební bránu ČSOB. Volá přitom nejprve metodu [`applepay/init`](Metody-pro-Apple-Pay#applepay-init-operation) (založení transakce), poté metodu [`applepay/start`](Metody-pro-Apple-Pay#applepay-start-operation) (kde v parametru `payload` předává `paymentData` zakódovaná do Base64), viz [specifikace Apple Pay eAPI metod](Metody-pro-Apple-Pay).
