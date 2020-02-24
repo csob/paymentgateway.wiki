@@ -18,6 +18,9 @@ Zpracování Mall Pay platby probíhá na platební bráně Mall Pay, tj. zákaz
 - Stejně tak při vratce (`mallpay/refund`) je nutné na bránu odeslat seznam položek, ke kterým se finanční vratka váže.
 - Pouze funkce `mallpay/cancel` nevyžaduje identifikaci položek, protože tato funkce ruší celou objednávku.
 
+### Změny dokumentu od vydání
+
+- [24.2.2020] upraveny délky položek u Mall Pay datových struktur
 
 --------
 ### <i class="icon-refresh"></i>Datové struktury <a name="mallpay-data-structures">&nbsp;</a>
@@ -50,8 +53,8 @@ V následující části je uveden přehled výše zmíněných **základních d
 |---|---|---
 |name|*String*|Jméno, max. délka 40 znaků
 |**country**|*String*|Stát, max. délka 20 znaků
-|**city**|*String*|Město, max. délka 40 znaků
-|**streetAddress**|*String*|Ulice (část města), max. délka 50 znaků
+|**city**|*String*|Město, max. délka 50 znaků
+|**streetAddress**|*String*|Ulice (část města), max. délka 100 znaků
 |streetNumber|*String*|Číslo popisné, max. délka 25 znaků
 |**zip**|*String*|Poštovní směrovací číslo, max. délka 10 znaků
 |**addressType**|*String*|Typ adresy; adresy se vyplňují u objednávky, povolené hodnoty:<br/>`DELIVERY` (adresa pro doručení)<br/>`BILLING` (fakturační adresa)
@@ -107,20 +110,20 @@ V následující části je uveden přehled výše zmíněných **základních d
 
 | Položka | Typ | Popis
 |---|---|---
-|**code**|*String*|Kód položky (interní pro e-shop). Slouží pro lepší identifikaci položky v případě provádění následných operací (`mallpay/logistics`, `mallpay/refund`). Platební brána ani Mall Pay tento kód nevaliduje, max. délka 20 znaků
+|**code**|*String*|Kód položky (interní pro e-shop). Slouží pro lepší identifikaci položky v případě provádění následných operací (`mallpay/logistics`, `mallpay/refund`). Platební brána ani Mall Pay tento kód nevaliduje, max. délka 50 znaků
 |ean|*String*|Kód EAN, max. délka 15 znaků
-|**name**|*String*|Název položky, max. délka 20 znaků
+|**name**|*String*|Název položky, max. délka 200 znaků
 |type|*String*|Typ položky. Povolené hodnoty:<br/>`PHYSICAL` pro fyzické zboží, které zákazníkovi obchodník doručuje nebo si jej zákazník vyzvedává; <br/>`DISCOUNT` použijte, pokud uvádíte slevu jako samostatnou položku na faktuře; <br/>`DIGITAL` použijte pro digitální položky, například elektronické licence nebo média; <br/>`GIFT_CARD` použijte při prodeji dárkových karet; <br/>`STORE_CREDIT` použijte, pokud zákazníkovi prodáváte nebo dáváte dárkovou kartu použitelnou pouze ve vašem obchodě; <br/> `SALES_TAX` použijte, pokud uvádíte daně (např. DPH) jako samostatnou položku na faktuře (v českém prostředí se typicky nepoužije); <br/>`SHIPPING_FEE` použijte pro dopravné; <br/>`INSURANCE` použijte, pokud uvádíte pojištění jako samostatnou položku na faktuře; <br/>`FEE` použijte pro ostatní poplatky.
 |quantity|*Number*|Množství. Pokud je prázdné, odpovídá hodnotě 1.
-|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti apod.) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Mall Pay nikde nezobrazuje), max. délka 20 znaků
-|description|*String*|Krátký popisek produktu, max. délka 40 znaků
-|producer|*String*|Výrobce, max. délka 20 znaků
+|variant|*String*|Varianta produktu (například barva, velikost balení, velikost paměti apod.) - pro *iPhone 7* se jedná o "64 GB Space gray" (zákazníkovi se v systému Mall Pay nikde nezobrazuje), max. délka 50 znaků
+|description|*String*|Krátký popisek produktu, max. délka 100 znaků
+|producer|*String*|Výrobce, max. délka 50 znaků
 |categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Mall Pay nikde nezobrazuje).
 |unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-Mall-Pay#price), uvedená jako cena bez daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
 |unitVat|*Object*|Jednotková daň za jeden kus položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
 |**totalPrice**|*Object*|Celková cena položky, [viz datová struktura Částka](Metody-pro-Mall-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky bez daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
 |**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
-|productUrl|*String*|URL odpovídající popisu položky v e-shopu, max. délka 50 znaků 
+|productUrl|*String*|URL odpovídající popisu položky v e-shopu, max. délka 250 znaků 
 
 
 ***Příklad položky objednávky***
@@ -147,12 +150,12 @@ V následující části je uveden přehled výše zmíněných **složitější
 
 | Položka | Typ | Popis
 |---|---|---
-|**firstName**|*String*|Křestní jméno zákazníka. Povinné v případě, že `fullName` je prázdné, max. délka 20 znaků
-|**lastName**|*String*|Příjmení zákazníka. Povinné v případě, že `fullName` je prázdné, max. délka 20 znaků
-|**fullName**|*String*|Celé jméno zákazníka (zadávané na rozdíl od `firstName` a `lastName` jako jedna položka) včetně akademických titulů. Povinné pouze v případě, že `firstName` a `lastName` jsou prázdné, max. délka 40 znaků
-|titleBefore|*String*|Akademický titul před jménem, max. délka 10 znaků
-|titleAfter|*String*|Akademický titul za jménem, max. délka 10 znaků
-|**email**|*String*|E-mailová adresa zákazníka, max. délka 40 znaků
+|**firstName**|*String*|Křestní jméno zákazníka. Povinné v případě, že `fullName` je prázdné, max. délka 40 znaků
+|**lastName**|*String*|Příjmení zákazníka. Povinné v případě, že `fullName` je prázdné, max. délka 40 znaků
+|**fullName**|*String*|Celé jméno zákazníka (zadávané na rozdíl od `firstName` a `lastName` jako jedna položka) včetně akademických titulů. Povinné pouze v případě, že `firstName` a `lastName` jsou prázdné, max. délka 100 znaků
+|titleBefore|*String*|Akademický titul před jménem, max. délka 20 znaků
+|titleAfter|*String*|Akademický titul za jménem, max. délka 20 znaků
+|**email**|*String*|E-mailová adresa zákazníka, max. délka 50 znaků
 |**phone**|*String*|Telefonní číslo včetně mezinárodní předvolby (včetně úvodního znaku +), max. délka 16 znaků
 |tin|*String*|IČO zákazníka, max. délka 10 znaků
 |vatin|*String*|DIČ zákazníka, max. délka 10 znaků
