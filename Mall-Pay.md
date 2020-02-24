@@ -58,9 +58,9 @@ Moment doručení a následně postoupení pohledávky od obchodníka je přív�
 
 ## Vratky a reklamace
 
-Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat přes funkcionalitu [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) platební brány. Vypořádání vratek se zpracovává na úrovni denního vyúčtování platební brány:
+Informace o nevyzvednutém, vráceném nebo reklamovaném zboží lze zpracovat přes funkcionalitu [`mallpay/refund`](Metody-pro-Mall-Pay#mallpay-refund-operation) platební brány. Vypořádání vratek se zpracovává na úrovni denního vyúčtování platební brány:
 * U nevyzvednutých, vrácených nebo reklamovaných objednávek obchodník neodesílá peníze, ale ponižuje se proplacená částka za přijaté platby v rámci denního vyúčtování;
-* Finanční prostředky v rámci [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) transakce mohou být ponížené o poštovné, balné a jiné - tj. vratka může být částečná a vracená částka se nemusí rovnat celkové částce transakce (výši pohledávky);
+* Finanční prostředky v rámci [`mallpay/refund`](Metody-pro-Mall-Pay#mallpay-refund-operation) transakce mohou být ponížené o poštovné, balné a jiné - tj. vratka může být částečná a vracená částka se nemusí rovnat celkové částce transakce (výši pohledávky);
 * Platební brána ČSOB o této skutečnosti informuje Mall Pay;
 * V případě Mall Pay platby nesmí e-shop nikdy vrátit finanční prostředky zákazníkovi;
 * Pokud e-shop nevyužívá funkcionalitu Refund, pak vratky, reklamace a nevyzvednuté zásilky řeší manuálním procesem přes admin POS Merchant. 
@@ -109,7 +109,7 @@ b) Dobropis by měl být doručen zákazníkovi elektronicky (zpravidla přes e-
 
 ## Založení žádosti (objednávky) a přesměrování na Mall Pay 
 
-Obchodník založí žádost (zákazníkova objednávka) pomocí funkce [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation) na eAPI brány. Na rozdíl od ostatních metod musí obchodník předat detailní informace o zákazníkovi (osobní údaje) a jeho nákupu (položky košíku). 
+Obchodník založí žádost (zákazníkova objednávka) pomocí funkce [`mallpay/init`](Metody-pro-Mall-Pay#mallpay-init-operation) na eAPI brány. Na rozdíl od ostatních metod musí obchodník předat detailní informace o zákazníkovi (osobní údaje) a jeho nákupu (položky košíku). 
 Platební brána provede tzv. pre-check v systému Mall Pay, který indikuje, zda zákazník platbu Mall Pay umožní či nikoliv. 
 Pre-check odfiltruje například zákazníky, kteří jsou na blacklistu v Mall Pay nebo mají překročené limity (tj. musí splatit část dřívějších nákupů, aby mohli nakupovat dál). Při úspěšném pre-checku se pokračuje v procesu dál a v Mall Pay je úspěšně založena Žádost. Výsledkem založení transakce na bráně a založení žádosti v Mall Pay jsou pro obchodníka přesměrovávací parametry. Obchodník následně přesměrovává zákazníka do platebního prostředí Mall Pay. _**Od okamžiku založení je transakce ve stavu 2 - "Platba probíhá"**_
 
@@ -126,7 +126,7 @@ Výsledkem může být také **nedokončení žádosti**, pokud zákazník objed
 
 ## Předání logistického stavu 
 
-Následně musí obchodník předat platební bráně pomocí funkce [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) informaci o vyskladnění nebo dodání nákupu zákazníkovi. Volání obsahuje i identifikaci položek z nákupního košíku. Pokud obchodník dodává pouze část nákupu, identifikuje v logistickém volání položky, které byly skutečně zákazníkovi odeslány nebo dodány. Informaci o logistice může obchodník předávat buď v okamžiku odeslání, nebo při doručení. Tato informace je ukotvena ve smluvním nastavení. _**Úspěšným předáním informace o odeslání nebo doručení přechází transakce do stavu 7 - "čeká na zúčtování".**_
+Následně musí obchodník předat platební bráně pomocí funkce [`mallpay/logistics`](Metody-pro-Mall-Pay#mallpay-logistics-operation) informaci o vyskladnění nebo dodání nákupu zákazníkovi. Volání obsahuje i identifikaci položek z nákupního košíku. Pokud obchodník dodává pouze část nákupu, identifikuje v logistickém volání položky, které byly skutečně zákazníkovi odeslány nebo dodány. Informaci o logistice může obchodník předávat buď v okamžiku odeslání, nebo při doručení. Tato informace je ukotvena ve smluvním nastavení. _**Úspěšným předáním informace o odeslání nebo doručení přechází transakce do stavu 7 - "čeká na zúčtování".**_
 Obchodník může logistický stav zadat i manuálně v systému ČSOB POS Merchant. Obchodník zvolí, zda odesílá doručeno nebo odesláno (v závislosti na smluvním nastavení s Mall Pay v závislosti na svých logistických možnostech a sledování zásilek od dopravců). Následně platební brána předává tyto informace na Mall Pay. Obchodník může danou objednávku editovat také přímo v Mall Pay backoffice systému a zaznamenat tak logistický stav doručeno/odesláno. V takovém případě tento záznam spustí v Mall Pay proces odkupu pohledávky stejně jako předání logistické informace prostřednictvím Mall Pay API.
 
 _**Jakmile je transakce uhrazena od Mall Pay a částka transakce je připravena k převodu na účet obchodníka, přechází transakce do stavu 8 - "platba zúčtována".**_
@@ -137,7 +137,7 @@ _**Jakmile je transakce uhrazena od Mall Pay a částka transakce je připravena
 
 ## Zrušení žádosti (objednávky) 
 
-Obchodník může žádost Mall Pay zrušit pouze v okamžiku, kdy zákazník mění něco ve své objednávce (počet kusů zboží, způsob doprav) nebo zpravidla tehdy, pokud zjistí, že položky v objednávce nemá skladem a ani je mít nebude (skladová nedostupnost). Žádost o storno objednávky musí obchodník zaslat před zasláním logistického stavu. Zrušení probíhá pomocí funkce [`mallpay/cancel`](Metody-pro-MallPay#mallpay-cancel-operation) na eAPI a obchodník bude uvádět povinné důvody zrušení. (viz. technická specifikace).
+Obchodník může žádost Mall Pay zrušit pouze v okamžiku, kdy zákazník mění něco ve své objednávce (počet kusů zboží, způsob doprav) nebo zpravidla tehdy, pokud zjistí, že položky v objednávce nemá skladem a ani je mít nebude (skladová nedostupnost). Žádost o storno objednávky musí obchodník zaslat před zasláním logistického stavu. Zrušení probíhá pomocí funkce [`mallpay/cancel`](Metody-pro-Mall-Pay#mallpay-cancel-operation) na eAPI a obchodník bude uvádět povinné důvody zrušení. (viz. technická specifikace).
 
 ## Vratky a reklamace 
 
@@ -146,7 +146,7 @@ Obchodník může žádost Mall Pay zrušit pouze v okamžiku, kdy zákazník m�
 * Zákazník reklamuje zboží jako část svého nákupu
 * Zákazník reklamuje zboží jako celek 
 
-Vratky a reklamace obchodník provádí tak, že tuto informaci předá Mall Pay přes platební bránu a její funkcionalitu tzv. Refund platby. Obchodník volá [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) pro částečnou nebo úplnou vratku. 
+Vratky a reklamace obchodník provádí tak, že tuto informaci předá Mall Pay přes platební bránu a její funkcionalitu tzv. Refund platby. Obchodník volá [`mallpay/refund`](Metody-pro-Mall-Pay#mallpay-refund-operation) pro částečnou nebo úplnou vratku. 
 
 # Ochrana osobních údajů a GDPR 
 
@@ -196,21 +196,21 @@ Nabídka a zobrazení dostupných plateb u obchodníků je různá a variabilní
 Díky integraci Mall Pay do ČSOB platební brány jsou rozdíly mezi platbou kartou a platbou pomocí odložené platby minimální. Z technického pohledu musí obchodník předávat více dat, z procesního pohledu je pak nutné počítat s delšími lhůtami pro zpracování platby.
 
 Odlišnosti Mall Pay oproti karetní transakci:
-* Založení transakce pomocí funkce [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation) vyžaduje předání informací o zákazníkovi a nákupu; 
-* Transakce může mít životnost až 12 hodin (karta 30 minut) a je možné ji v průběhu zrušit pomocí funkce [`mallpay/cancel`](Metody-pro-MallPay#mallpay-cancel-operation) (u karet nelze);
-* Je nutné poslat informaci o doručení či odeslání nákupu pomocí funkce [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) nebo zadáním v ČSOB POS Merchant. Bez informace o doručení / odeslání nebude transakce proplacena!
-* Ve funkcích [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) a [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) je nutné identifikovat položky nákupu, které byly obsaženy v zakládání transakce funkcí [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation);
+* Založení transakce pomocí funkce [`mallpay/init`](Metody-pro-Mall-Pay#mallpay-init-operation) vyžaduje předání informací o zákazníkovi a nákupu; 
+* Transakce může mít životnost až 12 hodin (karta 30 minut) a je možné ji v průběhu zrušit pomocí funkce [`mallpay/cancel`](Metody-pro-Mall-Pay#mallpay-cancel-operation) (u karet nelze);
+* Je nutné poslat informaci o doručení či odeslání nákupu pomocí funkce [`mallpay/logistics`](Metody-pro-Mall-Pay#mallpay-logistics-operation) nebo zadáním v ČSOB POS Merchant. Bez informace o doručení / odeslání nebude transakce proplacena!
+* Ve funkcích [`mallpay/logistics`](Metody-pro-Mall-Pay#mallpay-logistics-operation) a [`mallpay/refund`](Metody-pro-Mall-Pay#mallpay-refund-operation) je nutné identifikovat položky nákupu, které byly obsaženy v zakládání transakce funkcí [`mallpay/init`](Metody-pro-Mall-Pay#mallpay-init-operation);
 * Mall Pay má dopad do procesů fakturace dobropisování (viz náležitosti dokladů);
-* Vratku nákupu, uhrazeného platební metodou Mall Pay není v žádném případě povoleno vrátit jinou cestou než zadáním vratky transakce pomocí funkce [`mallpay/refund`](Metody-pro-MallPay#mallpay-refund-operation) platební brány, nebo do ČSOB POS Merchant;
+* Vratku nákupu, uhrazeného platební metodou Mall Pay není v žádném případě povoleno vrátit jinou cestou než zadáním vratky transakce pomocí funkce [`mallpay/refund`](Metody-pro-Mall-Pay#mallpay-refund-operation) platební brány, nebo do ČSOB POS Merchant;
 * Úhrady transakcí (pohledávek) jsou na účet obchodníka připsány o jeden až dva dny později než úhrady z platebních karet. Úhrady jsou v plné výši, poplatky nejsou automaticky strhávány. Fakturace poplatků Mall Pay probíhá jednou za měsíc a obchodník hradí fakturu běžným bankovním převodem;
 * Pokud ve vaší integraci vážete „zaplacení objednávky“ na stav 7 (protože používáte automatické uzavírání karetních transakcí a transakce přeskočí ze stavu 2 přímo do stavu 7), dejte si pozor na to, že stav relevantní v případě Mall Pay je stav 4 „platba potvrzena“ (tedy stejně jako v případě manuálního uzavírání karetních transakcí). 
 
 # Testování a integrace 
 
 Po dokončení integrace karetních funkcí platební brány do e-shopu a provedení integračních testů pokračujte integrací funkcí specifických pro Mall Pay:
-1. [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation) pro založení žádosti o Mall Pay platbu 
-1. [`mallpay/logistics`](Metody-pro-MallPay#mallpay-logistics-operation) pro předání informace o odeslání nebo doručení nákupu
-1. [`mallpay/cancel`](Metody-pro-MallPay#metoda-mallpaycancel-) pro možnost zrušit Mall Pay platbu v jejím průběhu (před předáním informace o odeslání nebo doručení)
-1. [`mallpay/refund`](Metody-pro-MallPay#metoda-mallpayrefund-) pro vratku včetně plnění parametrů důvodu vratky 
+1. [`mallpay/init`](Metody-pro-Mall-Pay#mallpay-init-operation) pro založení žádosti o Mall Pay platbu 
+1. [`mallpay/logistics`](Metody-pro-Mall-Pay#mallpay-logistics-operation) pro předání informace o odeslání nebo doručení nákupu
+1. [`mallpay/cancel`](Metody-pro-Mall-Pay#metoda-mallpaycancel-) pro možnost zrušit Mall Pay platbu v jejím průběhu (před předáním informace o odeslání nebo doručení)
+1. [`mallpay/refund`](Metody-pro-Mall-Pay#metoda-mallpayrefund-) pro vratku včetně plnění parametrů důvodu vratky 
 
-Integraci můžete testovat v integračním prostředí platební brány (iBrána). Zpracování testovacích transakcí neprobíhá přímo v systému Mall Pay, ale v testovacím simulátoru na platební bráně, kde si pro každou testovací transakci můžete vybrat, jak má transakce dopadnout (schválení žádosti, zamítnutí, návrat zákazníka do e-shopu). Otestujte, prosím, vaši integraci na všechny tyto výsledky a alespoň jednu testovací transakci založte a nechte expirovat (pro urychlení testů můžete v tomto případě nastavit minimální hodnotu ttlsec ve volání [`mallpay/init`](Metody-pro-MallPay#mallpay-init-operation)).
+Integraci můžete testovat v integračním prostředí platební brány (iBrána). Zpracování testovacích transakcí neprobíhá přímo v systému Mall Pay, ale v testovacím simulátoru na platební bráně, kde si pro každou testovací transakci můžete vybrat, jak má transakce dopadnout (schválení žádosti, zamítnutí, návrat zákazníka do e-shopu). Otestujte, prosím, vaši integraci na všechny tyto výsledky a alespoň jednu testovací transakci založte a nechte expirovat (pro urychlení testů můžete v tomto případě nastavit minimální hodnotu ttlsec ve volání [`mallpay/init`](Metody-pro-Mall-Pay#mallpay-init-operation)).
