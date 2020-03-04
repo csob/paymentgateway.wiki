@@ -21,6 +21,7 @@ Zpracování Mall Pay platby probíhá na platební bráně Mall Pay, tj. zákaz
 ### Změny dokumentu od vydání
 
 - [24.2.2020] upraveny délky položek u Mall Pay datových struktur
+- [4.3.2020] upraven popis totalPrice u položky objednávky a příklady - cena včetně DPH
 
 --------
 ### <i class="icon-refresh"></i>Datové struktury <a name="mallpay-data-structures">&nbsp;</a>
@@ -119,9 +120,9 @@ V následující části je uveden přehled výše zmíněných **základních d
 |description|*String*|Krátký popisek produktu, max. délka 100 znaků
 |producer|*String*|Výrobce, max. délka 50 znaků
 |categories|*Array*|Seznam kategorií, do kterých lze položku zařadit (může odpovídat kategoriím v e-shopu, zákazníkovi se v systému Mall Pay nikde nezobrazuje).
-|unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-Mall-Pay#price), uvedená jako cena bez daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
+|unitPrice|*Object*|Jednotková cena jednoho kusu položky, [viz datová struktura price](Metody-pro-Mall-Pay#price), uvedená jako cena včetně daně (DPH). Daň se vyčísluje v samostatném parametru `unitVat`.
 |unitVat|*Object*|Jednotková daň za jeden kus položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
-|**totalPrice**|*Object*|Celková cena položky, [viz datová struktura Částka](Metody-pro-Mall-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky bez daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
+|**totalPrice**|*Object*|Celková cena položky, [viz datová struktura Částka](Metody-pro-Mall-Pay#price), uvedená jako celková cena za nakupovaný počet kusů položky včetně daně (DPH). Daň se vyčísluje v samostatném parametru `totalVat`.
 |**totalVat**|*Object*|Celková daň za nakupovaný počet kusů položky, [viz datová struktura vat](Metody-pro-Mall-Pay#vat).
 |productUrl|*String*|URL odpovídající popisu položky v e-shopu, max. délka 250 znaků 
 
@@ -132,7 +133,7 @@ V následující části je uveden přehled výše zmíněných **základních d
   "code":"X123",
   "name":"iPhone XS",
   "totalPrice": {
-    "amount":1200000,
+    "amount":1452000,
     "currency":"CZK"
   },
   "totalVat": {
@@ -197,7 +198,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 ```JSON
 {
   "totalPrice": {
-    "amount":1200000,
+    "amount":1452000,
     "currency":"CZK"
   },
   "totalVat": [{
@@ -216,7 +217,7 @@ V následující části je uveden přehled výše zmíněných **složitější
     "code":"X123",
     "name":"iPhone XS",
     "totalPrice": {
-      "amount":1200000,
+      "amount":1452000,
       "currency":"CZK"
     },
     "totalVat": {
@@ -232,7 +233,7 @@ V následující části je uveden přehled výše zmíněných **složitější
 ```JSON
 {
   "totalPrice": {
-    "amount":2520000,
+    "amount":3047400,
     "currency":"CZK"
   },
   "totalVat": [{
@@ -256,7 +257,7 @@ V následující části je uveden přehled výše zmíněných **složitější
     "code":"A456",
     "name":"Canon EOS 80D",
     "totalPrice": {
-      "amount":2490000,
+      "amount":3012900,
       "currency":"CZK"
     },
     "totalVat": {
@@ -269,7 +270,7 @@ V následující části je uveden přehled výše zmíněných **složitější
     "code":"Y987",
     "name":"Fotografická příručka",
     "totalPrice": {
-      "amount":30000,
+      "amount":34500,
       "currency":"CZK"
     },
     "totalVat": {
@@ -313,7 +314,7 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 
 | Položka | Typ | Popis
 |---|---|---
-|**totalPrice**|*Object*|Celková cena, popis [viz datová struktura price](Metody-pro-Mall-Pay#price)
+|**totalPrice**|*Object*|Celková cena včetně DPH, popis [viz datová struktura price](Metody-pro-Mall-Pay#price)
 |**totalVat**|*Array*|Daňová sazba, popis [viz datová struktura vat](Metody-pro-Mall-Pay#vat)
 |**items**|*Array*|Pole objektů typu "reference na položku objednávky", kterými obchodník odkazuje na položky objednávky, popis [viz datová struktura item reference](Metody-pro-Mall-Pay#item-reference)
 
@@ -321,7 +322,7 @@ Tato datová struktura se použije v rámci volání `mallpay/logistics` pro př
 ```JSON
 {
   "totalPrice": {
-    "amount":1200000,
+    "amount":1452000,
     "currency":"CZK"
   },
   "totalVat": [{
@@ -374,7 +375,7 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá 
   },
   "order": {
     "totalPrice": {
-    	"amount":1000000,
+    	"amount":1210000,
     	"currency":"CZK"
     },
     "totalVat": [{
@@ -396,7 +397,7 @@ Operace založí Odloženou platbu (mallpay@shop). Do systému Mall Pay předá 
     	"code":"ABC123",
     	"name":"iPhone 8S",
 	    "totalPrice": {
-	    	"amount":1000000,
+	    	"amount":1210000,
 	    	"currency":"CZK"
 	    },
 	    "totalVat": {
@@ -485,7 +486,7 @@ Pomocí této operace obchodník předá údaje o doručení nebo odeslání (dl
   "event":"delivered",
   "date":"20191020",
   "fulfilled": {
-    "totalPrice": { "amount":20000, "currency":"CZK" },
+    "totalPrice": { "amount":24200, "currency":"CZK" },
     "totalVat": [ { "amount":4200, "currency":"CZK", "vatRate":21 } ],
     "items":[
       { 
