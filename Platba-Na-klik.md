@@ -22,7 +22,7 @@ Následné transakce, které jsou již z pohledu klienta "Na klik" (nemusí zad�
 
 3. **Používejte platbu Na klik aktivně na mobilních webech a v mobilních aplikacích.** Hodnota funkce platby Na klik je na mobilním kanálu ještě vyšší než na desktopu. Tato pohodlná a rychlá platba je na mobilu nejpohodlnější platební metodou a odstraňuje jednu z největších bariér m-commerce z pohledu zákazníka - nepohodlnou platbu. 
 
-4. **Pokud zpracování platby Na klik neprojde, vysvětlete klientovi, co se děje, a naveďte ho k alternativě.** Podle návratového kódu řekněte klientovi, zda byla jeho transakce odmítnuta (a důvod), nebo informujte klienta, že dříve uložená karta již není dostupná ([důvody viz níže](Platba-Na-klik#kdy-platba-na-klik-konč%C3%AD-nebo-je-zrušena)). Pokud není dostupná karta pro platbu Na klik, nabídněte klientovi založení nové a snažte se klienta udržet aktivního v rámci schématu opakované platby. 
+4. **Pokud zpracování platby Na klik neprojde, vysvětlete klientovi, co se děje, a naveďte ho k alternativě.** Podle návratového kódu řekněte klientovi, zda byla jeho transakce odmítnuta (a důvod), nebo informujte klienta, že dříve uložená karta již není dostupná ([důvody viz níže](#kdy-platba-na-klik-konč%C3%AD-nebo-je-zrušena)). Pokud není dostupná karta pro platbu Na klik, nabídněte klientovi založení nové a snažte se klienta udržet aktivního v rámci schématu opakované platby. 
 
 ## Kdy platba Na klik končí nebo je zrušena? 
 
