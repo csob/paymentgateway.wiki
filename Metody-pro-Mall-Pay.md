@@ -53,7 +53,7 @@ V následující části je uveden přehled výše zmíněných **základních d
 | Položka | Typ | Popis
 |---|---|---
 |name|*String*|Jméno, max. délka 40 znaků
-|**country**|*String*|Stát, délka 2 znaky (kód ISO aplha-2)
+|**country**|*String*|Stát, délka 2 znaky (kód ISO alpha-2)
 |**city**|*String*|Město, max. délka 50 znaků
 |**streetAddress**|*String*|Ulice (část města), max. délka 100 znaků
 |streetNumber|*String*|Číslo popisné, max. délka 25 znaků
