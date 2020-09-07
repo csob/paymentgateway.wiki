@@ -103,7 +103,7 @@ signature = BASE64_ENCODE(RSA_SIGN(RETEZEC_ZPRAVY))
 
 Postup ověření podpisu odpovědi <a name="response-verification">&nbsp;</a>
 ---
-Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří `RETEZEC_ZPRAVY` a pro ověření podpisu se použije veřejný klíč platební brány. Ten lze získat z informačního portálu platební brány.
+Podobně jako u vytvoření podpisu požadavku se pro ověření podpisu odpovědi z jednotlivých položek odpovědi vytvoří `RETEZEC_ZPRAVY` a pro ověření podpisu se použije veřejný klíč platební brány. Ten lze [stáhnout zde z Gitu](https://github.com/csob/paymentgateway/tree/master/keys).
 
 Pro následující odpověď pro založení platby pomocí `payment/init`
 ```
