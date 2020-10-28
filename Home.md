@@ -52,7 +52,7 @@ V současné době jsou podporovány verze 1.0, 1.5, 1.6, 1.7 a 1.8 (podpora ver
 | [v1.0](eAPI-1.0) | 06/2015 | 10/2018 | 06/2020 |Výchozí verze při spuštění nové platební brány do provozu.
 | [v1.5](eAPI-1.5) | 10/2015 | 08/2019 | n/a |Přidává opakovanou platbu (registraci a její následné provedení), umožňuje provedení částečné vratky transakce.
 | [v1.6](eAPI-1.6) | 04/2016 | 08/2019 | n/a |Přidává datum zaúčtování (extension), umožňuje nastavit životnost transakce na bráně a možnost multibrandingu na jednom Merchant ID (více barevných schémat, logotypů).
-| [v1.7](eAPI-1.7) | 01/2017 | 08/2019 | n/a |Přidává podporu [MasterPass](masterpass) a [platebních tlačítek ČSOB a ERA](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny) (jako náhradu systému PaySec). Paralelně je spouštěna [podpora EET](Hlášení-tržeb-z-platební-brány), která je dostupná v eAPI 1.6 a vyšším.
+| [v1.7](eAPI-1.7) | 01/2017 | 08/2019 | n/a |Přidává podporu [platebních tlačítek ČSOB a ERA](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny) (jako náhradu systému PaySec). Paralelně je spouštěna [podpora EET](Hlášení-tržeb-z-platební-brány), která je dostupná v eAPI 1.6 a vyšším.
 | [v1.8](Přehled-eAPI-metod) | 10/2019 | n/a | n/a |Přidává podporu Apple Pay, Mall Pay, Platby na míru, mění algoritmus podpisu na SHA-256 a přidává povinnost předávat klientskou IP adresu při OneClick platbě. V rámci operace `payment/init` byl zrušen parametr `description` (mění se tím i výpočet podpisu).
 
 Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi API.
