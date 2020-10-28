@@ -12,7 +12,6 @@
 1. [Platba na míru](Platba-na-míru)
 1. [Zaúčtování na menší částku](Zaúčtování-na-menší-částku)
 1. [Apple Pay](Apple-Pay)
-1. [MasterPass](MasterPass)
 1. [Platební tlačítko ČSOB a Poštovní spořitelny](Platební-tlačítko-ČSOB-a-Poštovní-spořitelny)
 1. [Mall Pay](Mall-Pay)
 
