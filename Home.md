@@ -65,7 +65,6 @@ Při nové implementaci doporučujeme vždy zvolit nejnovější dostupnou verzi
 | Apple Pay |`applepay/init`|–|–|–|–|✔️
 | Platba na míru |`payment/init`|–|–|–|–|✔️
 | Mall Pay |`mallpay/init`|–|–|–|–|✔️
-| MasterPass |`masterpass/init`|–|–|–|✔️|✔️
 | Platební tlačítko ČSOB |`button/init`|–|–|–|✔️<sup>3</sup>|✔️
 | Platební tlačítko Poštovní spořitelny |`button/init`|–|–|–|✔️<sup>3</sup>|✔️
 | Zjištění stavu platby |`payment/status`|✔️|✔️|✔️|✔️|✔️
