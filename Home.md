@@ -1,7 +1,7 @@
 ## Vítejte ve wiki platební brány ČSOB!
 
 ***
-⚠️ **Aktualita: Provoz platební metody MasterPass bude ukončen dne 31.10.2020. Více informací o ukončení najdete [zde](Ukončen%C3%AD-MasterPass-31.10.2020).**
+⚠️ **Aktualita: Provoz platební metody MasterPass byl globálně ukončen dne 31.10.2020. Proto i platební brána ČSOB již platební metodu MasterPass nenabízí. Více informací o ukončení najdete [zde](Ukončen%C3%AD-MasterPass-31.10.2020).**
 ***
 
 :arrow_right:  _Obsah a jednotlivé články ve wiki najdete v navigačním sloupci po pravé straně_ 
