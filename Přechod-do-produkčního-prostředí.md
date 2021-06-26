@@ -2,7 +2,7 @@ Pro přechod z integračního do produkčního prostředí musí obchodník prov
 
 ⚠️ Hledáte-li jak testovat během vývoje v rámci integračního prostředí, podívejte se na [speciální testovací karty i způsob řízení výsledku transakce pomocí CVC kódu](Testovací-karty). Tyto karty nejsou na produkčním prostředí použitelné. 
 
-Následující testy se provádějí na integračním prostředí (https://iapi.iplatebnibrana.csob.cz/). Od běžných testů, které jste prováděli během vývoje, se liší pouze použitím specifických čísel karet.
+Následující testy se provádějí na integračním prostředí (`https://iapi.iplatebnibrana.csob.cz/`). Od běžných testů, které jste prováděli během vývoje, se liší pouze použitím specifických čísel karet.
 
 ## Test komunikace - echo (GET)
 
@@ -60,7 +60,7 @@ Po dokončení všech testovacích scénářů je nutné potvrdit dokončení t�
 
 ## Aktivace produkčního přístupu 
 
-Po kontrole úspěšného provedení testů vás budeme informovat o aktivaci produkčního přístupu. Od tohoto momentu můžete provádět "ostré" platby. Nezapomeňte si překonfigurovat volání platební brány z integračního prostředí (https://iapi.iplatebnibrana.csob.cz/) na produkční platební bránu (https://api.platebnibrana.csob.cz/).
+Po kontrole úspěšného provedení testů vás budeme informovat o aktivaci produkčního přístupu. Od tohoto momentu můžete provádět "ostré" platby. Nezapomeňte si překonfigurovat volání platební brány z integračního prostředí (`https://iapi.iplatebnibrana.csob.cz/`) na produkční platební bránu (`https://api.platebnibrana.csob.cz/`).
 
 ## Test v produkci
 
