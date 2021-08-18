@@ -107,7 +107,7 @@ To, zda je nutné provést výše popsané přidání jednoho nebo více certifi
 
 To se týká zákazníků, kteří mají implementováno ověření důvěry certifikátů na https://api.platebnibrana.csob.cz.
 
-Konec platnosti serverového certifikátu je v pátek 31. srpna ‎2021. Měsíc předem zde bude zveřejněn termín výměny serverového certifikátu za nový. Pozor s novým certifikátem se mění i všechny nadřazené CA certifikáty.
+Konec platnosti serverového certifikátu je v pondělí 27. září ‎2021. Měsíc předem zde bude zveřejněn termín výměny serverového certifikátu za nový. Pozor s novým certifikátem se mění i všechny nadřazené CA certifikáty.
 
 Aktuální certifikát je možné nalézt na https://api.platebnibrana.csob.cz.
 
