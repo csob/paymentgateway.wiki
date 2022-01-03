@@ -56,7 +56,7 @@ Pro otestování reversalu je potřeba vytvořit novou transakci dle postupu uve
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
 1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (5)
 
-Upozornění: Pokud obchodník NEintegruje reversal, je potřeba, aby kontaktoval akceptacekaret@csob.cz o zažádal o přechod do produkčního prostředí s tím že reverzované transakce nebude používat.
+Upozornění: Pokud obchodník NEintegruje reversal, je potřeba, aby kontaktoval akceptacekaret@csob.cz a zažádal o přechod do produkčního prostředí s tím, že reverzované transakce nebude používat.
 
 
 ## Ukončení práce v integračním prostředí
