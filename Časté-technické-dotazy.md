@@ -68,8 +68,7 @@ $publicKey = openssl_get_publickey ( $content );
 
 ### .NET
 
-Ukázka načítání klíče pro podepisování a ověřování podpisu je [v samostatném snippetu]
-(https://github.com/csob/paymentgateway/blob/master/examples/eAPI%20v1.8/dotNET/CsobGatewayExampleSnippet.cs).
+Ukázka načítání klíče pro podepisování a ověřování podpisu je [v samostatném snippetu](https://github.com/csob/paymentgateway/blob/master/examples/eAPI%20v1.8/dotNET/CsobGatewayExampleSnippet.cs).
 
 ## Při odeslání payment/process se vrací http status 404, not found
 
