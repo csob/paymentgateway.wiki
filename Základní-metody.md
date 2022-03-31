@@ -43,7 +43,7 @@
 <!-- newV1.6 -->
 > Upozornění: pokud je `payOperation` nastavena na `oneclickPayment` <!-- newV1.8 --> nebo na `customPayment`, <!-- /newV1.8 --> ignoruje se předávaný parametr `customerId`. Při zpracování *šablony pro platbu* tedy lze zadat v rozhraní platební brány pouze novou kartu, nelze platit dříve uloženou kartou. <!-- /newV1.6 --><!-- newV1.8 --> Podobně u platby na míru - nelze platit dříve uloženými kartami.<!-- /newV1.8 -->
 
-> Pozor: pořadí parametrů pro operaci `payment/init` je v eAPI 1.9 oproti verzi 1.8 změněno - parametr `cart` je ve verzi 1.9 umístěn před parametrem `returnUrl`. Při přechodu z v1.8 je proto potřeba upravit výpočet podpisu.
+**POZOR:** pořadí parametrů pro operaci `payment/init` je v eAPI 1.9 oproti verzi 1.8 změněno - parametr `cart` je ve verzi 1.9 umístěn před parametrem `returnUrl`. Při přechodu z v1.8 je proto potřeba upravit výpočet podpisu.
 
 -----
 >#### **item** - Položka košíku (objekt *cart*) <a name="cart-items">&nbsp;</a>
