@@ -16,7 +16,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |4140920001000209|3DS VISA karta. Simulace **neúspěšné** autentizace uživatele. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |4154610001000225|3DS VISA karta. Simulace **neúplné** autentizace uživatele. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
 |4154610001000217|3DS VISA karta. Simulace chyby na straně 3DS serveru vydavatelské banky. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
-|**4154610001000209**|VISA karta **bez 3DS oveření**. Pokračuje se do autorizace (odpověnost za případný fraud je na straně platební brány).
+|**4154610001000209**|VISA karta **bez 3DS oveření**. Nepokračuje se do autorizace. Původně sloužila tato karta pro otestování autorizace bez provedené autentizace, nyní tato možnost není povolena.
 |4154610001000308|VISA karta. Simulace nefunkčnosti VISA Directory serveru. Pokračuje se do autorizace.
 |4154610001000407|VISA karta. Simulace chybné odpovědi VISA Directory serveru. Pokračuje se do autorizace.
 
@@ -28,7 +28,7 @@ Výsledek 3DS autentizace závisí na zvoleném čísle testovací karty, pokud 
 |5402980001000211|3DS MC karta. Simulace **neúspěšné** autentizace uživatele. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
 |5542860001000232|3DS MC karta. Simulace **neúplné** autentizace uživatele. Pokračuje se do autorizace (odpovědnost za případný fraud je na straně platební brány).
 |5542860001000216|3DS MC karta. Simulace chyby na straně 3DS serveru vydavatelské banky. Uživatel má možnost zadat jinou kartu nebo zaplatit jiným způsobem.
-|**5542860001000224**|MC karta **bez 3DS oveření**. Pokračuje se do autorizace.
+|**5542860001000224**|MC karta **bez 3DS oveření**. Nepokračuje se do autorizace. Původně sloužila tato karta pro otestování autorizace bez provedené autentizace, nyní tato možnost není povolena.
 |5542860001000323|MC karta. Simulace nefunkčnosti MC Directory serveru. Pokračuje se do autorizace.
 |5542860001000422|MC karta. Simulace chybné odpovědi MC Directory serveru. Pokračuje se do autorizace.
 
