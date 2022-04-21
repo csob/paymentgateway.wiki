@@ -21,7 +21,7 @@ Následující testy se provádějí na integračním prostředí (`https://iapi
 ## Úspěšně autorizovaná platba
 
 1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
-1. na platební bráně zadat testovací kartu 4154610001000209, libovolnou platnou expiraci a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
+1. na platební bráně zadat testovací kartu 4125010001000208, libovolnou platnou expiraci a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
 1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (4 anebo 7 podle nastavení `closePayment` předaného v rámci inicializace platby)
@@ -47,7 +47,7 @@ Následující testy se provádějí na integračním prostředí (`https://iapi
 Pro otestování reversalu je potřeba vytvořit novou transakci dle postupu uvedeného níže, nelze reverzovat dříve vytvořenou autorizovanou transakci, viz sekce "Úspěšně autorizovaná platba".
 
 1. provést inicializaci platby (`payment/init`) a následné přesměrování na platební bránu (`payment/process`)
-1. na platební bráně zadat testovací kartu 5542860001000224, libovolnou platnou expiraci a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
+1. na platební bráně zadat testovací kartu 4125010001000208, libovolnou platnou expiraci a CVC 100, po odeslání se provede úspěšná autorizace platby, nakonec se provede přesměrování zpět do e-shopu obchodníka
 1. zkontrolovat response code (200 OK)
 1. ověřit podpis odpovědi (pomocí public klíče platební brány pro integrační prostředí)
 1. ve vráceném JSON response zkontrolovat `resultCode` (0), dále `paymentStatus` (4 anebo 7 podle nastavení `closePayment` předaného v rámci inicializace platby)
