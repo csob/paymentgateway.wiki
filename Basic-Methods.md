@@ -250,6 +250,7 @@ At this point, it is appropriate to specify what parameters will be included in 
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
+|authCode|*String*|Payment authorisation code. It is returned only if the payment is in the Payment confirmed (4) status or in the Waiting for settlement (7) state or in the Payment settled (8) state.
 |merchantData|*String*|Data received from the merchant in a `payment/init` operation. They can be used, for example, to maintain the continuity of the process on the e-shop, coded in BASE64. Maximum length after encoding 255 characters.
 |statusDetail|*String*|Detailed status of payment, it includes, for example, the reason for the declined payment, see [description](Payment-lifecycle#status-detail).
 |**signature**|*String*|Response signature, encoded in BASE64.
