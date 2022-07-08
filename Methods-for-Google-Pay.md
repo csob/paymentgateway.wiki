@@ -60,10 +60,10 @@ This operation enables obtaining of the parameters to initialise Google Pay paym
 |**dttm**|*String*|Date and time of the response in the format `YYYYMMDDHHMMSS`.
 |**resultCode**|*Number*|The result of the operation, [see the list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
-|checkoutParams|*Object*|Parameters for initialising javascript for Google Pay payment, filled in if `resultCode` is `0`.
+|initParams|*Object*|Parameters for initialising javascript for Google Pay payment, filled in if `resultCode` is `0`.
 |**signature**|*String*|Response signature, encoded in BASE64.
 
-Description of the parameters of the `checkoutParams` object, the merchant fills in the given value in the unchanged form into js (see below) for initialization of Google Pay.
+Description of the parameters of the `initParams` object, the merchant fills in the given value in the unchanged form into js (see below) for initialization of Google Pay.
 
 | Item | Type | Description
 |---|---|---
