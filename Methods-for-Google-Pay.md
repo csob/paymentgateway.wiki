@@ -93,7 +93,7 @@ Description of the parameters of the `initParams` object, the merchant fills in 
   "dttm":"20220125131601",
   "resultCode": 0,
   "resultMessage":"OK",
-  "checkoutParams": {
+  "initParams": {
     "apiVersion": 2,
     "apiVersionMinor": 0,
     "paymentMethodType": "CARD",
@@ -125,9 +125,9 @@ Description of the parameters of the `initParams` object, the merchant fills in 
  }
 ```
 
-When the merchant obtains the parameters passed in `checkoutParams` in response to the `googlepay/echo` call, merchant will insert/generate a javascript for initialising Google Pay payments on the e-shop side, javascript can be generated according to the following template, all occurrences need to be replaced variables that are listed in the format `${variable}`. 
+When the merchant obtains the parameters passed in `initParams` in response to the `googlepay/echo` call, merchant will insert/generate a javascript for initialising Google Pay payments on the e-shop side, javascript can be generated according to the following template, all occurrences need to be replaced variables that are listed in the format `${variable}`. 
 
-The parameters `${totalPrice}` and `${currencyCode}` are not part of `checkoutParams`, they need to be filled in according to the processed payment . Set the amount as a total amount to two decimal places. The currency format must conform to the `ISO 4217 alphabetic currency code`.
+The parameters `${totalPrice}` and `${currencyCode}` are not part of `initParams`, they need to be filled in according to the processed payment . Set the amount as a total amount to two decimal places. The currency format must conform to the `ISO 4217 alphabetic currency code`.
 
 
 ```
