@@ -1,5 +1,16 @@
 The parameters in **Bold** are mandatory for the calls.
 
+Notice: for all parameters of type *String* the following validation is performed: whitespace character (space, tab, line separator) is not allowed at the beginning or ending of the value. If so, the error response is returned:
+
+```
+HTTP/1.1 400 Bad request
+Content-Type: application/json
+
+{
+  "resultCode": 100,
+  "resultMessage": "Invalid format of email, begins/ends with whitespace"
+}
+```
 
 --------
 ### <i class="icon-refresh"></i>`customer` data <a name="customer">&nbsp;</a>
