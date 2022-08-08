@@ -41,7 +41,7 @@ Google Pay uses a logo, a mark in a payment card format, and a payment button. T
 
 [[img/shared/google-pay/google-pay-logo.png | height=50px]]
 
-The rules for using the logo, the payment method designation and the payment button differ for the web and Android. You can find the current rules on GooglePay ([for web](https://developers.google.com/pay/api/web/guides/brand-guidelines) and [for Android aplikace](https://developers.google.com/pay/api/android/guides/brand-guidelines)).
+The rules for using the logo, the payment method designation and the payment button differ for the web and Android. You can find the current rules on GooglePay ([for web](https://developers.google.com/pay/api/web/guides/brand-guidelines) and [for Android application](https://developers.google.com/pay/api/android/guides/brand-guidelines)).
 
 The logo and mark are [for download](https://developers.google.com/pay/api/download-assets/Google-Pay-Acceptance.zip) on the Google Pay website. The Google Pay JavaScript method will provide the payment button graphics for you, which you will integrate into the e-shop. The language setting of the button then corresponds to the user's browser setting.
 
