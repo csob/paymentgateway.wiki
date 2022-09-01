@@ -89,7 +89,7 @@ The parameters in **bold** are mandatory for calls.
 |---|---|---
 |**amount**|*Number*|The amount of tax in hundredths of the base currency (eg `5000` corresponds to CZK 50.00)
 |**currency**|*String*|Currency according to ISO 4217 format; only the `CZK` is allowed for the mallpay payment method
-|**vatRate**|*Number*|Tax rate as an integer (value `15` corresponds to 15% rate)
+|**vatRate**|*Number*|Tax rate as natural number (value `15` corresponds to 15% rate)
 
 
 ***Example of filling in a 15% tax rate of CZK 50***
