@@ -188,6 +188,7 @@ The following section provides an overview of the above-mentioned **more complex
 |carrierCustom|*String*|Specify the carrier if it cannot be specified with `carrierId`.
 |**items**|*Array*|Order items, description -[see order item data structure](Methods-for-mallpay#order-item).
 
+There is a limit for order items count. Max length of serialized JSON data of *order* structure must not exceed 4000 chars.
 
 ***Example of the order completion (one item, billing address):***
 ```JSON
