@@ -1,17 +1,16 @@
-Please place the acceptance marks of Visa, Mastercard and Diners Club (if you accept Diners Club) on your checkout page. None of the acceptance marks shall be larger than the other. Please do not use PNG files at higher resolutions than provided. Should you need a custom size of the acceptance marks, please make your custom size from the vector files, or use SVG directly on your website.
+Please place the acceptance marks of Visa and Mastercard on your checkout page. None of the acceptance marks shall be larger than the other. Please do not use PNG files at higher resolutions than provided. Should you need a custom size of the acceptance marks, please make your custom size from the vector files, or use SVG directly on your website.
 
 Apple Pay wallets, ČSOB payment button and mallpay have their own logos and rules.
 
-## Payment cards (Visa, Mastercard, Diners Club)
+## Payment cards (Visa, Mastercard)
 
-[[img/shared/mastercard/mastercard-logo.png | height=30px]]  [[img/shared/visa/visa-logo.png | height=30px]]  [[img/shared/dinersclub/DCI-logo.png | height=30px]]
+[[img/shared/mastercard/mastercard-logo.png | height=30px]]  [[img/shared/visa/visa-logo.png | height=30px]]
 
 Icon packs contain the following logos:
 * Mastercard
 * Maestro
 * Visa
 * Visa V Pay
-* Diners Club
 
 Both associations use different business names for 3D Secure payment verification technology which also have a logo:
 * Mastercard Identity Check
