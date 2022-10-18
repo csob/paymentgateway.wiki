@@ -1,7 +1,7 @@
 The gateway allows you further personalization by setting a colour scheme, which changes colours of several elements to better match your branding. You will need to choose six colours and pay attention to dependencies among the colours that slightly limit your options. 
 
-<a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/barevna_schemata_brany-cz.png" height="428"/></a>
-<a href="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/cz/features/mobile-zmena-barvy-cz.png" height="428"></a>
+<a href="https://github.com/csob/paymentgateway/wiki/img/en_CZ/barevna-schemata-brany-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/en_CZ/barevna-schemata-brany-cz.png" height="428"/></a>
+<a href="https://github.com/csob/paymentgateway/wiki/img/en_CZ/mobile-zmena-barvy-cz.png"><img src="https://github.com/csob/paymentgateway/wiki/img/en_CZ/mobile-zmena-barvy-cz.png" height="428"></a>
 
 **Colour #1** = Merchant details text and cancel button background text
 
