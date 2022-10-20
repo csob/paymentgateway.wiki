@@ -163,6 +163,9 @@ TEXT_TO_SIGN = "M1MIPS0000|20220125131615"
 signature = BASE64_ENCODE(RSA_SIGN(TEXT_TO_SIGN))
 ```
 
+***Debugging of TEXT_TO_SIGN value for POST and PUT methods***
+
+The API on the *sandbox environment* returns for every `POST` or `PUT` request a special HTTP response header `REQUEST_TEXT_TO_SIGN`. It contains the value of `TEXT_TO_SIGN` string compiled from request parameters (the payment gateway uses this value to verify request signature). Using this response header the merchant can check whether the `TEXT_TO_SIGN` value compiled on the eshop's side corresponds to the value on the payment gateway side.
 
 
 Response signature verification procedure <a name="response-verification">&nbsp;</a>
