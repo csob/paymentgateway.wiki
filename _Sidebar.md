@@ -25,7 +25,7 @@
 1. [Methods for Apple Pay](Methods-for-Apple-Pay)
 1. [Methods for Google Pay](Methods-for-Google-Pay)
 1. [Methods for ČSOB Payment Button](Methods-for-ČSOB-Payment-Button)
-1. [Methods for mallpay](Methods-for-mallpay)
+1. [Methods for Skip Pay](Methods-for-Skip-Pay)
 1. [Methods for NEJsplátka loan](Methods-for-NEJsplátka-loan)
 1. [Purchase metadata](Purchase-metadata)
 
