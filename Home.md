@@ -1,6 +1,6 @@
 ## Welcome to the ČSOB payment gateway!
 
-:arrow_right:  _Please use the navigation on the right_
+:arrow_right:  _Please use the navigation on the right_ 
 
 ## New features in API version 1.9
 
@@ -17,15 +17,15 @@ Please plan the transition to API 1.9 depending on the payment methods that you 
 1. Use of Apple Pay initiated from the payment gateway UI does not require any additional changes.
 
 **OneClick payment**
-1. The payment context must be recognized by the e-shop and indicated to the payment gateway. [Customer initiated and merchant initiated](OneClick-Payment#auth-additional-data-intro) transactions are handled differently.
+1. The payment context must be recognized by the e-shop and indicated to the payment gateway. [Customer initiated and merchant initiated ](OneClick-Payment#auth-additional-data-intro) transactions are handled differently. 
 1. API methods for OneClick payment are significantly changed to support the full 3D Secure authentication of OneClick payments directly [in the e-shop](OneClick-Payment#oneclick-cit-authentication), without the need to redirect the customer to the payment gateway. Please check out carefully the new set of  [API methods for OneClick payment](Methods-for-OneClick-Payment).
 
 
 **Apple Pay in your e-shop or mobile app**
-1. If you are currently using Apple Pay integration on API version 1.8 directly in your e-shop or mobile application, you will need to switch to the new Apple Pay processing method that works with the purchase metadata (Apple Pay [payment initiation](Methods-for-Apple-Pay#applepay-init-operation)). The subsequent payment processing logic is able to authenticate the payment in the e-shop (just in case the card issuer requests full 3D Secure 2 authentication).
+1. If you are using Apple Pay integration directly in your e-shop or mobile application, you will need to switch to the new Apple Pay processing method that works with the purchase metadata (Apple Pay [payment initiation](Methods-for-Apple-Pay#applepay-init-operation)). The subsequent payment processing logic is able to authenticate the payment in the e-shop (just in case the card issuer requests full 3D Secure 2 authentication).
 1. The new API methods use the same processing logic for OneClick payment, Apple Pay and Google Pay. We recommend the implementation of all these three comfortable payment methods.
 
-Changes in payment authentication have no impact on [mallpay payment](Payment-mallpay), [NEJsplátka loan](NEJsplátka-loan) and the [ČSOB payment button](ČSOB-Payment-Button).
+Changes in payment authentication have no impact on [Skip Pay payment](Payment-Skip-Pay), [NEJsplátka loan](NEJsplátka-loan) and the [ČSOB payment button](ČSOB-Payment-Button).
 
 
 
@@ -51,12 +51,12 @@ Please refer to the [detailed description of Google Pay set-up](Google-Pay) as w
 ### NEJsplátka loan – let your customers choose a loan
 
 
-NEJsplátka loan (“best loan”) is a new way to pay for a purchase in your e-shop. The customer can compare various loan offerings in the checkout process. Payment gateway will guarantee the payment immediately for loan providers with a fully online approval process. Payout to the merchant is delayed until the customer confirms receipt of the goods.
+NEJsplátka loan (“best loan”) is a new way to pay for a purchase in your e-shop. The customer can compare various loan offerings in the checkout process. Payment gateway will guarantee the payment immediately for loan providers with a fully online approval process. Payout to the merchant is delayed until the customer confirms receipt of the goods. 
 Please refer to the [detailed description of NEJsplátka loan](NEJsplátka-loan) as well as the [API documentation for NEJsplátka loan](Methods-for-NEJsplátka-loan).
 
 ### Revenue reporting to the ESR service of the Czech government no longer supported
 
-API version 1.9 does not support the ESR reporting extension anymore. You can still use this extension in versions 1.6, 1.7 and 1.8.
+API version 1.9 does not support the ESR reporting extension anymore. You can still use this extension in versions 1.6, 1.7 and 1.8. 
 
 
 ***
@@ -86,7 +86,7 @@ For a new implementation, we recommend that you always choose the latest availab
 | Apple Pay |`applepay/init`|–|–|–|–|✔️|✔️
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Custom payment |`payment/init`|–|–|–|–|✔️|✔️
-| mallpay |`mallpay/init`|–|–|–|–|✔️|✔️
+| mallpay (Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
 | NEJsplátka loan |`loan/init`|–|–|–|–|–|✔️
 | ČSOB payment button |`button/init`|–|–|–|✔️ <sup>3</sup>|✔️|✔️
 | Check payment status |`payment/status`|✔️|✔️|✔️|✔️|✔️|✔️
@@ -113,6 +113,6 @@ _7) ESR support is no longer available in eAPI 1.9. It is still supported in the
 
 ## Do you just want to try how the payment gateway works?
 
-To integrate and test the connection of the e-shop to the eAPI payment gateway, an integration environment (called iGateway) running at `https://iapi.iplatebnibrana.csob.cz` is available for the merchant. **iGateway is nothing more than an open sandbox to play - no contract and no complications.** You can find the documentation and the encryption key generation tool here on Git and try our payment gateway now.
+To integrate and test the connection of the e-shop to the eAPI payment gateway, an integration environment (called iGateway) running at `https://iapi.iplatebnibrana.csob.cz` is available for the merchant. **iGateway is nothing more than an open sandbox to play - no contract and no complications.** You can find the documentation and the encryption key generation tool here on Git and try our payment gateway now. 
 
 In this environment, 3DS authentication and payment authorization are performed against the simulator (so, please use [these cards](Test-cards-and-credentials)). However, the functionality of the payment gateway, including eAPI and the user interface, is identical to the production environment. You can test not only the transition from the e-shop to the payment gateway and back (passing parameters using the API) but also the final appearance of the payment gateway - display the merchant's logo and contact details, display cart and colour scheme.
