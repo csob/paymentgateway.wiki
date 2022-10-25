@@ -1,17 +1,20 @@
 ### A brief overview
 
-The mallpay payment method uses the `mallpay/init` methods API to initialise a payment at the payment gateway and `mallpay/logistics` to pass the delivery status to the payment gateway. The payment can be cancelled using the `mallpay/cancel` method and a partial or full refund of the payment amount can be made using the `mallpay/refund` method. The general API function `payment/status` is used to determine the status of a payment.
 
-The mallpay payment is processed at the mallpay payment gateway, i.e. the customer is redirected from the e-shop to mallpay. The redirection parameters are the result of calling `mallpay/init`. If the mallpay already knows the customer and knows that mallpay payment is not possible for a particular purchase, the `mallpay/init` call will be rejected and the customer is not unnecessarily redirected to the mallpay gateway. The merchant can offer alternative payment methods.
+ℹ️ By 6 October 2022 mallpay rebranded to Skip Pay. Except the name everything remains the same. Only in the eAPI section here in the wiki and in API code mallpay is still being used (operations and parameters). Methods for mallpay (Skip Pay) remain functional.
+
+The Skip Pay payment method uses the `mallpay/init` methods API to initialise a payment at the payment gateway and `mallpay/logistics` to pass the delivery status to the payment gateway. The payment can be cancelled using the `mallpay/cancel` method and a partial or full refund of the payment amount can be made using the `mallpay/refund` method. The general API function `payment/status` is used to determine the status of a payment.
+
+The Skip Pay payment is processed at the Skip Pay payment gateway, i.e. the customer is redirected from the e-shop to Skip Pay. The redirection parameters are the result of calling `mallpay/init`. If the Skip Pay already knows the customer and knows that Skip Pay payment is not possible for a particular purchase, the `mallpay/init` call will be rejected and the customer is not unnecessarily redirected to the Skip Pay gateway. The merchant can offer alternative payment methods.
 
 |Method| Description
 |---|---
-|[mallpay/init](Methods-for-mallpay#mallpay-init-operation)|Initialisation of Deferred Payment at the payment gateway for mallpay@shop.
-|[mallpay/logistics](Methods-for-mallpay#mallpay-logistics-operation)|Using this operation, the merchant sends data about the delivery of goods to customers or data about cancelled order items.
-|[mallpay/cancel](Methods-for-mallpay#mallpay-cancel-operation)|Using this operation, the merchant can cancel the Deferred Payment.
-|[mallpay/refund](Methods-for-mallpay#mallpay-refund-operation)|Making a refund of the amount of the mallpay payment.
+|[mallpay/init](Methods-for-Skip-Pay#mallpay-init-operation)|Initialisation of Deferred Payment at the payment gateway for mallpay@shop.
+|[mallpay/logistics](Methods-for-Skip-Pay#mallpay-logistics-operation)|Using this operation, the merchant sends data about the delivery of goods to customers or data about cancelled order items.
+|[mallpay/cancel](Methods-for-Skip-Pay#mallpay-cancel-operation)|Using this operation, the merchant can cancel the Deferred Payment.
+|[mallpay/refund](Methods-for-Skip-Pay#mallpay-refund-operation)|Making a refund of the amount of the Skip Pay payment.
 
-⚠️ Please note that the mallpay method (unlike other methods at the payment gateway) uses the identification of purchase items in almost all calls. 
+⚠️ Please note that the Skip Pay method (unlike other methods at the payment gateway) uses the identification of purchase items in almost all calls. 
 
 - When initialising a payment (`mallpay/init`) it is necessary to identify the items and the customer.
 - When sending/delivering goods (`mallpay/logistics`), it is necessary to identify the items being sent/delivered. 
@@ -21,22 +24,22 @@ The mallpay payment is processed at the mallpay payment gateway, i.e. the custom
 --------
 ### <i class="icon-refresh"></i>Data structures<a name="mallpay-data-structures">&nbsp;</a>
 
-The following basic data structures are used to call mallpay methods:
+The following basic data structures are used to call Skip Pay methods:
 
-- [address](Methods-for-mallpay#address) (Address)
-- [price](Methods-for-mallpay#price) (Price)
-- [vat](Methods-for-mallpay#vat) (Tax rate and amount)
-- [order item](Methods-for-mallpay#order-item) (Order item)
+- [address](Methods-for-Skip-Pay#address) (Address)
+- [price](Methods-for-Skip-Pay#price) (Price)
+- [vat](Methods-for-Skip-Pay#vat) (Tax rate and amount)
+- [order item](Methods-for-Skip-Pay#order-item) (Order item)
 
 These sections allow compilation of more complex data structures for the `mallpay/init` operation:
 
-- [customer](Methods-for-mallpay#customer) (Customer data)
-- [order](Methods-for-mallpay#order) (Order details)
+- [customer](Methods-for-Skip-Pay#customer) (Customer data)
+- [order](Methods-for-Skip-Pay#order) (Order details)
 
 In addition, the `mallpay/logistics` and` mallpay/refund` operations refer to order items using data structures:
 
-- [item reference](Methods-for-mallpay#item-reference) (Order item reference)
-- [order reference](Methods-for-mallpay#order-reference) (Order reference)
+- [item reference](Methods-for-Skip-Pay#item-reference) (Order item reference)
+- [order reference](Methods-for-Skip-Pay#order-reference) (Order reference)
 
 The following section provides an overview of the above-mentioned **basic data structures** and their parameters, including an example how these need to be filled out:
 
@@ -47,12 +50,12 @@ The parameters in **bold** are mandatory for calls.
 
 | Item | Type | Description
 |---|---|---
-|name|*String*|Name, max. Length 40 characters
-|**country**|*String*|State, max. Length 20 characters
-|**city**|*String*|City, max. Length 50 characters
-|**streetAddress**|*String*|Street (part of town), max. Length 100 characters
-|streetNumber|*String*|Land registry house number., max. Length 25 characters
-|**zip**|*String*|Postal code, max. Length 10 characters
+|name|*String*|Name, max. length 40 characters
+|**country**|*String*|State, max. length 20 characters
+|**city**|*String*|City, max. length 50 characters
+|**streetAddress**|*String*|Street (part of town), max. length 100 characters
+|streetNumber|*String*|Land registry house number., max. length 25 characters
+|**zip**|*String*|Postal code, max. length 10 characters
 |**addressType**|*String*|Address type; the address details are completed during the order, allowed values:<br/>`DELIVERY` (delivery address)<br/>`BILLING` (billing address)
 
 ***Example of filling in a billing address***
@@ -72,7 +75,7 @@ The parameters in **bold** are mandatory for calls.
 | Item | Type | Description
 |---|---|---
 |**amount**|*Number*|Amount in hundredths of the base currency (eg `12590` corresponds to CZK 125.90)
-|**currency**|*String*|Currency according to ISO 4217 format; only the `CZK` is allowed for the mallpay payment method
+|**currency**|*String*|Currency according to ISO 4217 format; only the `CZK` is allowed for the Skip Pay payment method
 
 ***Example of filling in the amount of CZK 125.90***
 ```JSON
@@ -88,7 +91,7 @@ The parameters in **bold** are mandatory for calls.
 | Item | Type | Description
 |---|---|---
 |**amount**|*Number*|The amount of tax in hundredths of the base currency (eg `5000` corresponds to CZK 50.00)
-|**currency**|*String*|Currency according to ISO 4217 format; only the `CZK` is allowed for the mallpay payment method
+|**currency**|*String*|Currency according to ISO 4217 format; only the `CZK` is allowed for the Skip Pay payment method
 |**vatRate**|*Number*|Tax rate as natural number (value `15` corresponds to 15% rate)
 
 
@@ -106,20 +109,20 @@ The parameters in **bold** are mandatory for calls.
 
 | Item | Type | Description
 |---|---|---
-|**code**|*String*|Item code (internal for e-shop). It is used for better identification of the item in case of performing the follow up operations (`mallpay/logistics`,  `mallpay/refund`). Neither the payment gateway nor the mallpay validates this code, max. Length 50 characters
-|ean|*String*|EAN code, max. Length 15 characters
-|**name**|*String*|Item name, max. Length 200 characters
+|**code**|*String*|Item code (internal for e-shop). It is used for better identification of the item in case of performing the follow up operations (`mallpay/logistics`,  `mallpay/refund`). Neither the payment gateway nor the Skip Pay validates this code, max. length 50 characters
+|ean|*String*|EAN code, max. length 15 characters
+|**name**|*String*|Item name, max. length 200 characters
 |type|*String*|Item type. Allowed values:<br/>`PHYSICAL` for physical goods that the trader delivers to or collects from the customer; <br/>`DISCOUNT` is used if the discount is listed as a separate item on the invoice; <br/>`DIGITAL` use for digital items, such as electronic licenses or media; <br/>`GIFT_CARD` use when selling gift cards; <br/>`STORE_CREDIT` use if you are selling or giving a customer a gift card that can only be used in your store; <br/> `SALES_TAX` use if you provide tax amount (eg. VAT) as a separate item on the invoice (in the Czech environment this is not typically used); <br/>`SHIPPING_FEE` is used for freight; <br/>`INSURANCE` use if you list the insurance as a separate item on the invoice; <br/>`FEE` use for other fees.
 |quantity|*Number*|Amount. If empty, it corresponds to a value of 1.
-|variant|*String*|Product variant (e.g. colour, package size, memory size, etc.) - for *iPhone 7* this is a "64 GB Space grey" (it does not appear anywhere in the mallpay system to the customer), max. délka 50 znaků
-|description|*String*|Short product description, max. Length 100 characters
-|producer|*String*|Manufacturer (producer), max. Length 50 characters
-|categories|*Array*|List of categories into which the item can be included (may correspond to categories in the e-shop, it does not appear anywhere in the mallpay system to the customer).
-|unitPrice|*Object*|Unit price of one piece of item, [see data structure price](Methods-for-mallpay#price), stated as price including tax (VAT). The tax is calculated in a separate parameter `unitVat`.
-|unitVat|*Object*|Unit tax per item, [see data structure VAT](Methods-for-mallpay#vat)
-|**totalPrice**|*Object*|The total price of the item, [see data structure Amount](Methods-for-mallpay#price), stated as the total price for the purchased number of items including tax (VAT). The tax is calculated in a separate parameter `totalVat`.
-|**totalVat**|*Object*|Total tax for the number of items purchased, [see data structure VAT](Methods-for-mallpay#vat).
-|productUrl|*String*|URL corresponding to the description of the item in the e-shop, max. Length 250 characters 
+|variant|*String*|Product variant (e.g. colour, package size, memory size, etc.) - for *iPhone 7* this is a "64 GB Space grey" (it does not appear anywhere in the Skip Pay system to the customer), max. length 50 characters
+|description|*String*|Short product description, max. length 100 characters
+|producer|*String*|Manufacturer (producer), max. length 50 characters
+|categories|*Array*|List of categories into which the item can be included (may correspond to categories in the e-shop, it does not appear anywhere in the Skip Pay system to the customer).
+|unitPrice|*Object*|Unit price of one piece of item, [see data structure price](Methods-for-Skip-Pay#price), stated as price including tax (VAT). The tax is calculated in a separate parameter `unitVat`.
+|unitVat|*Object*|Unit tax per item, [see data structure VAT](Methods-for-Skip-Pay#vat)
+|**totalPrice**|*Object*|The total price of the item, [see data structure Amount](Methods-for-Skip-Pay#price), stated as the total price for the purchased number of items including tax (VAT). The tax is calculated in a separate parameter `totalVat`.
+|**totalVat**|*Object*|Total tax for the number of items purchased, [see data structure VAT](Methods-for-Skip-Pay#vat).
+|productUrl|*String*|URL corresponding to the description of the item in the e-shop, max. length 250 characters 
 
 
 ***Example of an order item***
@@ -146,15 +149,15 @@ The following section provides an overview of the above-mentioned **more complex
 
 | Item | Type | Description
 |---|---|---
-|**firstName**|*String*|Customer's first name. Mandatory if `fullName` is empty, max. Length 40 characters.
-|**lastName**|*String*|Customer's surname. Mandatory if `fullName` is empty, max. Length 40 characters.
-|**fullName**|*String*|The customer's full name (as opposed to `firstName` and `lastName` as a single entry), including academic degrees. Required only if `firstName` and `lastName` are empty, max. Length 100 characters.
-|titleBefore|*String*|Academic title before the name, max. Length 20 characters.
-|titleAfter|*String*|Academic title after the name, max. Length 20 characters.
-|**email**|*String*|Customer e-mail address, max. Length 50 characters.
-|**phone**|*String*|Telephone number including international prefix (including the introductory character +), max. Length 16 characters.
-|tin|*String*|Customer Identification number, max. Length 10 characters.
-|vatin|*String*|Customer tax identification number, max. Length 12 characters.
+|**firstName**|*String*|Customer's first name. Mandatory if `fullName` is empty, max. length 40 characters.
+|**lastName**|*String*|Customer's surname. Mandatory if `fullName` is empty, max. length 40 characters.
+|**fullName**|*String*|The customer's full name (as opposed to `firstName` and `lastName` as a single entry), including academic degrees. Required only if `firstName` and `lastName` are empty, max. length 100 characters.
+|titleBefore|*String*|Academic title before the name, max. length 20 characters.
+|titleAfter|*String*|Academic title after the name, max. length 20 characters.
+|**email**|*String*|Customer e-mail address, max. length 50 characters.
+|**phone**|*String*|Telephone number including international prefix (including the introductory character +), max. length 16 characters.
+|tin|*String*|Customer Identification number, max. length 10 characters.
+|vatin|*String*|Customer tax identification number, max. length 12 characters.
 
 ***Example of filling customer data (filling in separate fields for name and surname):***
 ```JSON
@@ -180,13 +183,14 @@ The following section provides an overview of the above-mentioned **more complex
 
 | Item | Type | Description
 |---|---|---
-|**totalPrice**|*Object*|The total price including VAT, this amount will be sent to the merchant’s account, description [see data structure price](Methods-for-mallpay#price).
-|**totalVat**|*Array*|Breakdown of the total price into one or more tax rates, description [see data structure VAT](Methods-for-mallpay#vat).
+|**totalPrice**|*Object*|The total price including VAT, this amount will be sent to the merchant’s account, description [see data structure price](Methods-for-Skip-Pay#price).
+|**totalVat**|*Array*|Breakdown of the total price into one or more tax rates, description [see data structure VAT](Methods-for-Skip-Pay#vat).
 |addresses|*Array*|Address list. As of version 1.9, both the billing address (type `BILLING`) and the delivery address (type` DELIVERY`) are optional. It is recommended to complete the billing address and only send an additional delivery address (if this is different from the billing address).
 |deliveryType|*String*|Delivery type. In the case of the value `DELIVERY_CARRIER`, it is possible to specify the delivery in the parameter `carrierId` or `carrierCustom`.<br/>Allowed values:<br/>`DELIVERY_CARRIER` (shipping by the carrier to the address specified by the customer)<br/>`PERSONAL_BRANCH` (personal pickup at the e-shop)<br/>`PERSONAL_PARTNER` (personal pickup at the e-shop distribution partner's premises)<br/>`ONLINE` (electronic delivery - e.g. for electronic licences, gift cards, etc.)
 |carrierId|*String*|Carrier identification, Allowed values:<br/>`CZ_POST_HAND`<br/>`CZ_POST_OFFICE`<br/>`CZ_POST_OTHER`<br/>`PPL`<br/>`DPD`<br/>`GEIS`<br/>`IN_TIME`<br/>`TOP_TRANS`<br/>`GEBRUDER_WEISS`<br/>`LOCAL_COURIER`<br/>`TNT`<br/>`GLS`<br/>`HDS_COMFORT`<br/>`HDS_STANDARD`<br/>`MALL_DEPOSIT`. 
 |carrierCustom|*String*|Specify the carrier if it cannot be specified with `carrierId`.
-|**items**|*Array*|Order items, description -[see order item data structure](Methods-for-mallpay#order-item).
+|**items**|*Array*|Order items, description -[see order item data structure](Methods-for-Skip-Pay#order-item).
+
 
 There is a limit for order items count. Max length of serialized JSON data of *order* structure must not exceed 4000 chars.
 
@@ -278,13 +282,13 @@ The following section provides an overview of the above-mentioned **data structu
 >#### **Item reference data structure** <a name="item-reference">&nbsp;</a>
 
 This data structure is used to pass a reference to the delivered, shipped or cancelled order items in a `mallpay/logistics` call or to pass a reference to the returned order items in a `mallpay/refund` call.
-Attention! The same item parameters (`code`, `ean`, `name`, ` type`) must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If these are not the same, the mallpay validation system will fail the call. 
+Attention! The same item parameters (`code`, `ean`, `name`, ` type`) must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If these are not the same, the Skip Pay validation system will fail the call. 
 
 | Item | Type | Description
 |---|---|---
-|**code**|*String*|Item code (internal for e-shop). Used to identify the order item, max. Length 50 characters.
-|ean|*String*|EAN code, max. Length 15 characters. 
-|**name**|*String*|Item name, max. Length 200 characters.
+|**code**|*String*|Item code (internal for e-shop). Used to identify the order item, max. length 50 characters.
+|ean|*String*|EAN code, max. length 15 characters. 
+|**name**|*String*|Item name, max. length 200 characters.
 |type|*String*|Item type, Allowed values:<br/>`PHYSICAL`<br/>`DISCOUNT`<br/>`SHIPPING_FEE`<br/>`SALES_TAX`<br/>`DIGITAL`<br/>`GIFT_CARD`<br/>`STORE_CREDIT`<br/>`FEE`<br/>`INSURANCE`.
 |quantity|*Number*|Amount. If empty, it corresponds to a value of 1.
 
@@ -303,9 +307,9 @@ This data structure is used in the `mallpay/logistics` call to transmit data on 
 
 | Item | Type | Description
 |---|---|---
-|**totalPrice**|*Object*|Total price including VAT, description [see data structure Price](Methods-for-mallpay#price).
-|**totalVat**|*Array*|Tax rate, description [see data structure VAT](Methods-for-mallpay#vat).
-|**items**|*Array*|An array of "order item reference" objects by which the merchant references order items, description [see data structure Item reference](Methods-for-mallpay#item-reference).
+|**totalPrice**|*Object*|Total price including VAT, description [see data structure Price](Methods-for-Skip-Pay#price).
+|**totalVat**|*Array*|Tax rate, description [see data structure VAT](Methods-for-Skip-Pay#vat).
+|**items**|*Array*|An array of "order item reference" objects by which the merchant references order items, description [see data structure Item reference](Methods-for-Skip-Pay#item-reference).
 
 ***Example of filling in an order reference:***
 ```JSON
@@ -331,15 +335,15 @@ This data structure is used in the `mallpay/logistics` call to transmit data on 
 
 ```POST https://api.platebnibrana.csob.cz/api/v1.9/mallpay/init```
 
-This operation creates a Deferred Payment (mallpay@shop). The payment gateway transmits customer and order data to the mallpay system. The mallpay system performs a pre-check of the customer, and if payment is possible for the given customer, the result of this operation is primarily the URL for redirection to the mallpay.
+This operation creates a Deferred Payment (mallpay@shop). The payment gateway transmits customer and order data to the Skip Pay system. The Skip Pay system performs a pre-check of the customer, and if payment is possible for the given customer, the result of this operation is primarily the URL for redirection to the Skip Pay.
 
 | Item | Type | Description
 |---|---|---
 |**merchantId**	|*String*|Merchant ID assigned by the payment gateway.
-|**orderNo**	|*String*|The reference number of the order used for matching payments, which will also be stated on the bank statement. Numeric value, max. Length 10 digits.
-|**customer**|*Object*	|Customer information that will be used to process the Deferred Payment at mallpay. Description of parameters [see data structure Customer](Methods-for-mallpay#customer).
-|**order**|*Object*	|Order details that will be used to process Deferred Payment at mallpay. Description of parameters [see data structure Order](Methods-for-mallpay#order).
-|**agreeTC**|*Boolean*|Customer consents to mallpay terms and conditions. Allowed values: `true`, `false`. It is not necessary to display the conditions on the e-shop - in this case, please send `false` and the mallpay system will ensure that the conditions are agreed. If you display the conditions, consent in the sense of checking the checkbox is not required. This is an informed consent that you just need to display.
+|**orderNo**	|*String*|The reference number of the order used for matching payments, which will also be stated on the bank statement. Numeric value, max. length 10 digits.
+|**customer**|*Object*	|Customer information that will be used to process the Deferred Payment at Skip Pay. Description of parameters [see data structure Customer](Methods-for-Skip-Pay#customer).
+|**order**|*Object*	|Order details that will be used to process Deferred Payment at Skip Pay. Description of parameters [see data structure Order](Methods-for-Skip-Pay#order).
+|**agreeTC**|*Boolean*|Customer consents to Skip Pay terms and conditions. Allowed values: `true`, `false`. It is not necessary to display the conditions on the e-shop - in this case, please send `false` and the Skip Pay system will ensure that the conditions are agreed. If you display the conditions, consent in the sense of checking the checkbox is not required. This is an informed consent that you just need to display.
 |**dttm**|String|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format.
 |**returnUrl**	|*String*|URL address to which the client will be redirected back to the e-shop in case of cancellation by the customer. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
@@ -416,7 +420,7 @@ This operation creates a Deferred Payment (mallpay@shop). The payment gateway tr
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|mallpayUrl|*String*|URL for redirecting the customer to mallpay, filled in if `resultCode `is` 0`.
+|mallpayUrl|*String*|URL for redirecting the customer to Skip Pay, filled in if `resultCode `is` 0`.
 |**signature**|*String*|Response signature, encoded in BASE64.
 
 ***Example of return values for mallpay/init operation -- payment successfully initialised:***
@@ -451,7 +455,7 @@ This operation creates a Deferred Payment (mallpay@shop). The payment gateway tr
 
 ```PUT https://api.platebnibrana.csob.cz/api/v1.9/mallpay/logistics```
 
-Using this operation, the merchant transmits the delivery or dispatch data (according to the contractual settings with mallpay) of the individual items of the order to the customer. If the merchant has not sent / delivered all the original items of the order (passed to the payment gateway in operation [mallpay/init](Methods-for-mallpay#mallpay-init-operation)), these items must be listed in the cancelled items.
+Using this operation, the merchant transmits the delivery or dispatch data (according to the contractual settings with Skip Pay) of the individual items of the order to the customer. If the merchant has not sent / delivered all the original items of the order (passed to the payment gateway in operation [mallpay/init](Methods-for-Skip-Pay#mallpay-init-operation)), these items must be listed in the cancelled items.
 
 | Item | Type | Description
 |---|---|---
@@ -459,8 +463,8 @@ Using this operation, the merchant transmits the delivery or dispatch data (acco
 |**payId**		|*String*|PayID of payment.
 |**event**		|*String*|Method of delivery of goods, Allowed values: `delivered`, `sent`.
 |**date**		|*String*|Date of delivery or dispatch of the goods, format `YYYYMMDD`.
-|**fulfilled** 	|*Object*|Information about the delivered/sent items of the order, including the total amount and breakdown of tax rates, description [see data structure Order reference](Methods-for-mallpay#order-reference).
-|cancelled      |*Object*|Details of cancelled order items, including the total amount and breakdown of tax rates, description [see data structure Order reference](Methods-for-mallpay#order-reference), filled in in case of cancelled orders at mallpay.
+|**fulfilled** 	|*Object*|Information about the delivered/sent items of the order, including the total amount and breakdown of tax rates, description [see data structure Order reference](Methods-for-Skip-Pay#order-reference).
+|cancelled      |*Object*|Details of cancelled order items, including the total amount and breakdown of tax rates, description [see data structure Order reference](Methods-for-Skip-Pay#order-reference), filled in in case of cancelled orders at Skip Pay.
 |deliveryTrackingNumber|*String*|Tracking number at the carrier.
 |**dttm**		|*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |**signature**	|*String*|Request signature, encoded in BASE64.
@@ -500,7 +504,7 @@ Using this operation, the merchant transmits the delivery or dispatch data (acco
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-mallpay#status-detail).
+|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-Skip-Pay#status-detail).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
 
@@ -529,7 +533,7 @@ Using this operation, the merchant will cancel the Deferred Payment, stating the
 |---|---|---
 |**merchantId** |*String*|Merchant ID assigned by the payment gateway.
 |**payId**    |*String*|PayID of payment.
-|**reason**   |*String*|Reason for cancellation of payment by the merchant, Allowed values:<br/> `aborted` for a cancelled order by the customer; <br/>`other_payment` for a situation where the customer has decided to change the method of payment; <br/>`undeliverable` in case the order was cancelled due to non-delivery (for example an uncollected parcel); <br/>`unavailable` in case of order cancellation due to unavailability of goods; <br/> `abandoned` in case the customer does not complete the order (only if the e-shop requires additional steps to complete the order after confirming the mallpay payment); <br/>`changed` in case the customer has changed the order and it has therefore expired; <br/>`unprocessed` for other reasons on the part of the e-shop, which led to the impossibility to complete/fulfil the order.
+|**reason**   |*String*|Reason for cancellation of payment by the merchant, Allowed values:<br/> `aborted` for a cancelled order by the customer; <br/>`other_payment` for a situation where the customer has decided to change the method of payment; <br/>`undeliverable` in case the order was cancelled due to non-delivery (for example an uncollected parcel); <br/>`unavailable` in case of order cancellation due to unavailability of goods; <br/> `abandoned` in case the customer does not complete the order (only if the e-shop requires additional steps to complete the order after confirming the Skip Pay payment); <br/>`changed` in case the customer has changed the order and it has therefore expired; <br/>`unprocessed` for other reasons on the part of the e-shop, which led to the impossibility to complete/fulfil the order.
 |**dttm**   |*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |**signature**  |*String*|Request signature, encoded in BASE64.
 
@@ -555,7 +559,7 @@ Using this operation, the merchant will cancel the Deferred Payment, stating the
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-mallpay#status-detail).
+|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-Skip-Pay#status-detail).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
 
@@ -586,7 +590,7 @@ By calling the operation, it is requested that the funds are returned to the pay
 |**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the `mallpay/init` operation).
 |**dttm**		|*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |amount		|*Number*|Required amount for a partial return in hundredths of the base currency; optional for full return.
-|**refundedItems**|*Array*|Details of returned order items, description [see data structure Item reference](Methods-for-mallpay#item-reference); mandatory for partial and full return. The sum of the returned items must match the `amount` parameter.
+|**refundedItems**|*Array*|Details of returned order items, description [see data structure Item reference](Methods-for-Skip-Pay#item-reference); mandatory for partial and full return. The sum of the returned items must match the `amount` parameter.
 |**signature**	|*String*|Request signature, encoded in BASE64.
 
 ------
@@ -616,7 +620,7 @@ By calling the operation, it is requested that the funds are returned to the pay
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-mallpay#status-detail).
+|statusDetail|*String*|Detailed status of payment ([detailed status](Payment-lifecycle#status-detail)), contains, for example, the reason for rejecting the payment, for possible values see [list](Methods-for-Skip-Pay#status-detail).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
 
@@ -636,13 +640,13 @@ Processing of this operation is asynchronous, the parameter `paymentStatus` in t
 ```
 
 
-## Detailed status of mallpay payment method <a name="status-detail">&nbsp;</a>
+## Detailed status of Skip Pay payment method <a name="status-detail">&nbsp;</a>
 
-The mallpay method payment supports [detailed status](Payment-lifecycle#status-detail) in states 3, 6 and 10 only.
+The Skip Pay payment method supports [detailed status](Payment-lifecycle#status-detail) in states 3, 6 and 10 only.
 
-### Detailed status of mallpay payment method | state 3 "payment cancelled"
+### Detailed status of Skip Pay payment method | state 3 "payment cancelled"
 
-For payments cancelled by the merchant (after the merchant called the operation [`mallpay/cancel`](Methods-for-mallpay#mallpay-cancel-operation)) the payment gateway distinguishes the following detailed statuses:
+For payments cancelled by the merchant (after the merchant called the operation [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation)) the payment gateway distinguishes the following detailed statuses:
 
 | statusDetail | Description
 |---|---
@@ -654,17 +658,17 @@ For payments cancelled by the merchant (after the merchant called the operation 
 |`canceled.changed#mallpay`|the order has changed and expired
 |`canceled.unprocessed#mallpay`|otherwise unprocessed order
 
-### Detailed status of mallpay payment method | state 6 "Payment declined"
+### Detailed status of Skip Pay payment method | state 6 "Payment declined"
 
 For rejected payments, the payment gateway distinguishes the following detailed statuses:
 
 | statusDetail | Description
 |---|---
 |`declined.abandoned#mallpay`|abandoned in request - timeout of the payId
-|`declined.rejected#mallpay`|general rejection - rejection of an application in mallpay
+|`declined.rejected#mallpay`|general rejection - rejection of an application in Skip Pay
 |`declined.shipping_timeout#mallpay`|the merchant did not hand over the logistics status within the limit
 
-### Detailed status of mallpay payment method | state 10 "Payment refunded"
+### Detailed status of Skip Pay payment method | state 10 "Payment refunded"
 
 For payments that have been refunded, the payment gateway distinguishes between the following detailed statuses:
 
@@ -672,10 +676,3 @@ For payments that have been refunded, the payment gateway distinguishes between 
 |---|---
 |`refunded.full#mallpay`|full refund made (one or several partial refunds)
 |`refunded.partial#mallpay`|partial refund made (one or several partial refunds, where the amount of the original payment has  not been reached)
-
-
-
-
-
-
-
