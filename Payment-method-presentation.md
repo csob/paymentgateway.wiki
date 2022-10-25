@@ -1,6 +1,6 @@
 Please place the acceptance marks of Visa and Mastercard on your checkout page. None of the acceptance marks shall be larger than the other. Please do not use PNG files at higher resolutions than provided. Should you need a custom size of the acceptance marks, please make your custom size from the vector files, or use SVG directly on your website.
 
-Apple Pay wallets, ČSOB payment button and mallpay have their own logos and rules.
+Apple Pay wallets, ČSOB payment button and Skip Pay have their own logos and rules.
 
 ## Payment cards (Visa, Mastercard)
 
@@ -27,11 +27,11 @@ Use the acceptance logos and rules for presenting Apple Pay in the e-shop and mo
 * [Marketing rules for Apple Pay](https://developer.apple.com/apple-pay/marketing/)
 * [Human interface guidelines for use of Apple Pay buttons](https://developer.apple.com/design/human-interface-guidelines/apple-pay/overview/buttons-and-marks/)
 
-## Payment mallpay
+## Payment Skip Pay
 
-[[img/shared/mallpay/mallpay-logo.png | height=50px]]
+[[img/shared/skip-pay/skip-pay-logo.png | height=50px]]
 
-You can find the current rules for the presentation of the payment method and the logos [for download](https://mallpay.cz/files/materialy_pro_partnery.zip) on the mallpay website.
+You can find the current rules for the presentation of the payment method and the logos [for download](https://skippay.cz/files/materialy_pro_partnery.zip) on the Skip Pay website.
 
 
 ## Google Pay
