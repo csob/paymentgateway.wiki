@@ -117,6 +117,6 @@ Detailed statuses can be used in the e-shop to get a better overview of the prog
 
 Detailed statuses for individual payment methods differ depending on the course of the payment process, the logic of the payment method and the situations in which the customer may find themselves. Detailed status always carries information about the payment method that is currently in progress or with which the transaction has been completed. If possible, the detailed statuses also provide the e-shop with information on whether the customer has made an attempt to pay.
 
-[Detailed status for mallpay](Methods-for-mallpay#status-detail)
+[Detailed status for Skip Pay](Methods-for-Skip-Pay#status-detail)
 
 [Detailed status for NEJsplátka loan](Methods-for-NEJsplátka-loan#status-detail)
