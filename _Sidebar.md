@@ -13,7 +13,7 @@
 1. [Google Pay](Google-Pay)
 1. [Collecting partial card payment](Collecting-partial-card-payment)
 1. [ČSOB Payment Button](ČSOB-Payment-Button)
-1. [Payment mallpay](Payment-mallpay)
+1. [Payment Skip Pay](Payment-Skip-Pay)
 1. [NEJsplátka loan](NEJsplátka-loan)
 
 ### :microscope: eAPI 1.9
