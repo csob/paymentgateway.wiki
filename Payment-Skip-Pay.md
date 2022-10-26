@@ -166,7 +166,7 @@ For orders with a valid Skip Pay payment, both the merchant and the Skip Pay s.r
 * We recommend merchants to show customers the GTC and the Information Memorandum of the Skip Pay payment in the cart according to their possibilities, either directly when selecting the payment method in the cart, or when confirming and completing the order in the merchant's cart. Ideally, therefore, incorporate the terms of service into your GTC and link to them with a URL.
 * Consent is optional information in a technical call; if the merchant does not give us client’s consent, the Skip Pay payment gateway invokes the request for "direct" customer consent here.
 
-Link to GTC - business conditions -> [[https://skippay.cz/vseobecne-obchodni-podminky](https://skippay.cz/vseobecne-obchodni-podminky)](https://mallpay.cz/vseobecne-obchodni-podminky](https://mallpay.cz/vseobecne-obchodni-podminky))
+Link to GTC - business conditions -> [https://skippay.cz/vseobecne-obchodni-podminky](https://skippay.cz/vseobecne-obchodni-podminky)
 
 Link to Information Memorandum -> [https://skippay.cz/informacni-memorandum](https://skippay.cz/informacni-memorandum)
 
