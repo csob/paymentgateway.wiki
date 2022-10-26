@@ -31,7 +31,7 @@ Use the acceptance logos and rules for presenting Apple Pay in the e-shop and mo
 
 [[img/shared/skip-pay/skip-pay-logo.png | height=50px]]
 
-You can find the current rules for the presentation of the payment method and the logos [for download](https://skippay.cz/files/materialy_pro_partnery.zip) on the Skip Pay website.
+You can find the current rules for the presentation of the payment method and the logos [for download](https://skippay.cz/files/Skippay_Materialy_pro_partnery.zip) on the Skip Pay website.
 
 
 ## Google Pay
