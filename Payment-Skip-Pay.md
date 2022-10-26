@@ -1,4 +1,4 @@
-[[img/shared/skip-pay/skip-pay-logo.png | height=50px]]
+[[img/shared/skip-pay/skip-pay-logo.png | height=70px]]
 
 ℹ️ By 6 October 2022 mallpay rebranded to Skip Pay. Except the name everything remains the same. Only in the eAPI section here in the wiki and in API code mallpay is still being used (operations and parameters). Methods for mallpay (Skip Pay) remain functional.
 
