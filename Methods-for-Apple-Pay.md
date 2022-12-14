@@ -113,7 +113,7 @@ See also description of payment method [Apple Pay](Apple-Pay).
 |**dttm**|String|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format.
 |**totalAmount**|*Number*|Total price in hundredths of the base currency. This value will be displayed on the payment gateway as the total amount to be paid.
-|**currency**	|*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|**currency**	|*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indicates whether the payment should be automatically included in the closing and paid. Allowed values: `true` / `false`. Optional parameter from version 1.9, default value: `true`.
 |**payload**|*String*|JSON data received by Apple Pay merchant (`paymentData` attribute in received [data](Apple-Pay#apple-pay-session) od Apple Pay). The merchant encodes as BASE64 and then passes in the `payload` parameter.
 |**returnUrl** |*String*|URL address to which the client will be redirected back to the e-shop after payment is completed if the payment requires confirmation within the payment Authentication. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
@@ -182,7 +182,7 @@ See also description of payment method [Apple Pay](Apple-Pay).
 |**resultCode**|*Number*|The result of the operation, [`see list`](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [`payment lifecycle`](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment (so called micro status), contains, for example, the reason for the refusal to pay, see [descriptiom](Payment-lifecycle#status-detail).
+|statusDetail|*String*|Detailed status of payment (detailed status), contains, for example, the reason for the refusal to pay, see [descriptiom](Payment-lifecycle#status-detail).
 |actions|*Object*|Structure for transmitting the necessary data for performing _device fingerprint_.  See structure [actions](Methods-for-OneClick-payment#actions).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
@@ -371,7 +371,3 @@ The operation starts processing an Apple Pay payment.
 The result of authentication and subsequent authorization must be found by a subsequent call to `payment/status`. Processing times may vary depending on whether payment confirmation is required as part of its authentication: 
 - if no confirmation is required, the recommended call time is 2-3 seconds after calling `applepay/process`, if the payment status is still `2` (payment in progress), it is recommended to call periodically at intervals of 5 seconds (the total authorisation time depends on the processing of the request in VISA/MC systems and in the worst case it can be up to 60 seconds).
 - if confirmation is required, it may take several minutes for the customer to confirm the payment and the card issuer completes the authentication. In this case, we recommend calling `payment/status` periodically at longer intervals, e.g. 30 seconds.
-
-
-
-
