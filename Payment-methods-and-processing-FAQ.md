@@ -4,7 +4,7 @@ Sure. Incoming payments will be settled to your EUR account, or converted to CZK
 
 ### Which currencies are supported?
 
-The payment gateway currently accepts payments in CZK, EUR, USD, GBP, HUF, PLN, HRK, RON, NOK and SEK.
+The payment gateway currently accepts payments in CZK, EUR, USD, GBP, HUF, PLN, RON, NOK and SEK.
 Currencies and accounts are defined in the contract. If you need to make any changes to your account or service setup, please contact akceptacekaret@csob.cz.
 
 ### How do you ensure security of online payments?
