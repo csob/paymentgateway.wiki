@@ -1,5 +1,6 @@
 The parameters in **Bold** are mandatory for the calls.
 
+
 Notice: for all parameters of type *String* the following validation is performed: whitespace character (space, tab, line separator) is not allowed at the beginning or ending of the value. If so, the error response is returned:
 
 ```
@@ -118,7 +119,7 @@ Details of the gift or prepaid cards that are included in the purchase.
 | Item | Type | Description
 |---|---|---
 |totalAmount |*Number*|The total sum of the values of gift or prepaid cards in minor units that are included in the purchase in the given currency.
-|currency|*String*|Currency related to `order.giftcards.totalAmount`. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|currency|*String*|Currency related to `order.giftcards.totalAmount`. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |quantity|*Number*|The total number of gift cards in the purchase. Set the value from 1 to 99.
 
 ------
@@ -150,7 +151,3 @@ Details of the gift or prepaid cards that are included in the purchase.
   "deliveryEmail": "delivery@example.com"
 }
 ```
-
-
-
-
