@@ -56,8 +56,9 @@ Please refer to the [detailed description of NEJsplátka loan](NEJsplátka-loan)
 
 ### Revenue reporting to the ESR service of the Czech government no longer supported
 
-API version 1.9 does not support the ESR reporting extension anymore. You can still use this extension in versions 1.6, 1.7 and 1.8. 
+In accordance with the decision of the Czech Republic government to cancel the ESR service, the ESR functionality on our payment gateway will be fully restricted in the foreseeable future. On eAPI version 1.9, the ESR extension is no longer supported, within older eAPI versions (versions 1.6, 1.7, 1.8) we will end support after the final government decision is issued.
 
+We are working on specifying the date - according to the government's statement, we expect the service to be shut down by 12/31/2022.
 
 ***
 
