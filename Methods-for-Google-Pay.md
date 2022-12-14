@@ -106,7 +106,7 @@ Description of the parameters of the `initParams` object, the merchant fills in 
     "gateway":"csob",
     "gatewayMerchantId":"M1MIPS0000",
     "googlepayMerchantId":"01234567890123456789",
-    "merchantName":"Váš obchod, a.s.",
+    "merchantName":"Example.com",
     "environment":"TEST",
     "totalPriceStatus":"FINAL",
     "countryCode":"CZ"
@@ -397,7 +397,7 @@ The operation will initialise a Google Pay payment for googlepay@shop, called af
 |**dttm**|String|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |**clientIp**|String|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format.
 |**totalAmount**|*Number*|Total price in hundredths of the base currency. The merchant can set a total price that reflects the shipping method based on the address obtained from Google Pay, etc. This value will be sent to the payment gateway authorization as the final total amount to be paid. The price must be equal to or less than the amount authenticated by the cardholder on Google Pay.
-|**currency**	|*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`.
+|**currency**	|*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indicates whether the payment should be automatically included in the closing and paid out. Allowed values: `true` / `false`. An optional parameter since version 1.9, default value: `true`.
 |**payload**|*String*|Data in JSON format received by the merchant in the e-shop within Google Pay is encoded by the merchant as BASE64 and then passed in the payload parameter. Payment data contains the Google Pay Payment Token required for the authorisation of the payment at the payment gateway.
 |**returnUrl** |*String*|URL address to which the client will be redirected back to the e-shop after payment is completed if the payment requires confirmation within the payment authentication. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
@@ -466,7 +466,7 @@ The operation will initialise a Google Pay payment for googlepay@shop, called af
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment (so called micro status), contains, for example, the reason for the payment refusal, see [description](Payment-lifecycle#status-detail).
+|statusDetail|*String*|Detailed status of payment (detailed status), contains, for example, the reason for the payment refusal, see [description](Payment-lifecycle#status-detail).
 |actions|*Object*|Structure for transmitting the necessary data for performing _device fingerprint_.  See structure [actions](Methods-for-OneClick-payment#actions).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
@@ -545,6 +545,7 @@ The operation will start the processing of the Google Pay payment.
 
 ------
 
+
 ***Example of request: (googlepay@shop, payment performed from the customer's browser)***
 
 The merchant passes the customer's browser parameters in the request.
@@ -599,7 +600,7 @@ The merchant passes parameters in the request after the 3DS SDK has been initial
 |**resultCode**|*Number*|The result of the operation, [see list](API-Integration#operation-return-code).
 |**resultMessage**|*String*|Text description of the operation result.
 |paymentStatus|*Number*|Payment status, see [payment lifecycle](Payment-lifecycle#trx-life-cycle).
-|statusDetail|*String*|Detailed status of payment (so called micro status), contains, for example, the reason for the payment refusal, see [description](Payment-lifecycle#status-detail).
+|statusDetail|*String*|Detailed status of payment (detailed status), contains, for example, the reason for the payment refusal, see [description](Payment-lifecycle#status-detail).
 |actions|*Object*|The structure for transmitting the necessary data for the execution of _confirmation_ within _payment authentication_. See structure [actions](Methods-for-OneClick-payment#actions).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
@@ -660,7 +661,3 @@ The merchant passes parameters in the request after the 3DS SDK has been initial
 The result of authentication and subsequent authorization must be found by a subsequent call to `payment/status`. Processing times may vary depending on whether payment confirmation is required as part of its authentication: 
 - if no confirmation is required, the recommended call time is 2-3 seconds after calling `googlepay/process`, if the payment status is still `2` (payment in progress), it is recommended to call periodically at intervals of 5 seconds (the total authorization time depends on the processing of the request in VISA/MC systems and in the worst case it can be up to 60 seconds).
 - if confirmation is required, it may take several minutes for the customer to confirm the payment and the card issuer completes the authentication. In this case, we recommend calling `payment/status` periodically at longer intervals, e.g. 30 seconds.
-
-
-
-
