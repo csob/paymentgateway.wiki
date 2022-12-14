@@ -107,7 +107,7 @@ The operation initiates a OneClick payment. The precondition is the existence of
 |**dttm** |*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |clientIp |*String*|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format. If the  `clientInitiated` = true, then it is a mandatory parameter.
 |totalAmount |*Number*|Total price in hundredths of the base currency. If not filled in, the value is taken from *Oneclick template*. If `totalAmount` is filled in, the `currency` parameter must also be filled in.
-|currency |*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `HRK`, `RON`, `NOK`, `SEK`. If not filled in, the value is taken from *Oneclick template*.  If the `currency` parameter is completed then the `totalAmount` parameter must also be filled in.
+|currency |*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`. If not filled in, the value is taken from *Oneclick template*.  If the `currency` parameter is completed then the `totalAmount` parameter must also be filled in.
 |closePayment |*Boolean*|Indicates whether the payment should be automatically included in the closing and paid. Allowed values: `true` / `false`. If not filled in, the value is taken from *Oneclick template*.
 |**returnUrl** |*String*|URL address to which the customer will be redirected back to the e-shop after payment is completed if the payment requires confirmation within the payment authentication. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
 |**returnMethod** |*String*|The method of returning to the e-shop URL. Allowed values `POST`, `GET`. Recommended method is `POST`.
@@ -178,8 +178,8 @@ Data transmission structure for _device fingerprint_. If a fingerprint is requir
 
 | Item | Type | Description
 |---|---|---
-|browserInit|*Object*|Data for performing _device fingerprint_ in the customer's browser. See structure [endpoint](Methods-for-OneClick-payment#endpoint).
-|sdkInit|*Object*|Data for _device fingerprint_in the customer's mobile application with integrated 3DS SDK. See structure [sdkInit](Methods-for-OneClick-payment#sdkInit).
+|*browserInit*|*Object*|Data for performing _device fingerprint_ in the customer's browser. See structure [endpoint](Methods-for-OneClick-payment#endpoint).
+|*sdkInit*|*Object*|Data for _device fingerprint_in the customer's mobile application with integrated 3DS SDK. See structure [sdkInit](Methods-for-OneClick-payment#sdkInit).
 
 If the payment is made using the customer's browser (ie. the `sdkUsed` parameter is set to `false` in the init method) and at the same time a device fingerprint is required (the payment gateway returns the filled-in `actions.fingerprint.browserInit` structure in response), the merchant is obliged to create a 1px iframe on the e-shop side and open the relevant url in it.  
 
@@ -192,8 +192,8 @@ If _payment authentication_ is required as part of _confirmation_, the `actions.
 
 | Item | Type | Description
 |---|---|---
-|browserChallenge|*Object*|Parameters to run _confirmation_ as part of _payment authentication_ in the customer's browser. See structure [endpoint](Methods-for-OneClick-payment#endpoint).
-|sdkChallenge|*Object*|Parameters to run _confirmation_ within _payment authentication_ using the 3DS SDK in the customer's mobile application. See structure [sdkChallenge](Methods-for-OneClick-payment#sdkChallenge).
+|*browserChallenge*|*Object*|Parameters to run _confirmation_ as part of _payment authentication_ in the customer's browser. See structure [endpoint](Methods-for-OneClick-payment#endpoint).
+|*sdkChallenge*|*Object*|Parameters to run _confirmation_ within _payment authentication_ using the 3DS SDK in the customer's mobile application. See structure [sdkChallenge](Methods-for-OneClick-payment#sdkChallenge).
 
 If the payment is made using the customer's browser (ie. the `sdkUsed` parameter is set to `false` in the init method) and at the same time a payment confirmation is required (the filled-in `actions.authenticate.browserChallenge` structure is returned), the merchant is obliged to open the relevant url from `browserChallenge` (within iframe or top.location). The payment gateway page is loaded in the customer's browser, which contains the appropriate code for making your own payment confirmation. The customer is shown (within the iframe or top.location) the card issuer's page, where he confirms the payment. After the payment confirmation is completed, the customer is shown the progress of further payment processing (payment authentication and authorization result), after processing is finished, the user is redirected to the `returnUrl` (in case iframe is used, it is closed after redirecting to `returnUrl`), the merchant displays the payment result to the customer.
 
@@ -305,7 +305,7 @@ The operation starts processing the OneClick payment.
 |**merchantId**|*String*|Merchant ID assigned by the payment gateway
 |**payId**|*String*|payID of *OneClick payment* created in the previous step using the `oneclick/init` operation.
 |**dttm**|*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
-|fingerprint|*Object*|Additional data for payment authentication. If the `clientInitiated` = true in `oneclick/init`, then it is a mandatory parameter.  See structure of [fingerprint](Methods-for-OneClick-payment#fingerprint).
+|fingerprint|*Object*|Additional data for payment authentication. If the `clientInitiated` = true in `oneclick/init`, then it is a mandatory parameter. See structure of [fingerprint](Methods-for-OneClick-payment#fingerprint).
 |**signature**|*String*|Request signature, encoded in BASE64.
 
 
@@ -332,9 +332,9 @@ A structure for passing customer browser parameters that will be used for paymen
 |**language**|*String*|Customer browser language according to the `IETF BCP 47` specification. Allowed length is 1-8 characters. The value must be taken from the `navigator.language` browser parameter.
 |**javascriptEnabled**|*Boolean*|Indication of whether the customer's browser is enabled to run javascript. Allowed values: true, false.
 |colorDepth|*Number*|Supported colour depth of the customer's browser for displaying images, in bits per pixel. Mandatory parameter in case `javascriptEnabled=true`. The value must be taken from the `screen.colorDepth` browser parameter.<br/>Allowed values:<br/>`1` -> 1 bit<br/>`4` -> 4 bits<br/>`8` -> 8 bits<br/>`15` -> 15 bits<br/>`16` -> 16 bits<br/>`24` -> 24 bits<br/>`32` -> 32 bits<br/>`48` -> 48 bits.
-|screenHeight|*Number*|The height of the display or screen in pixels. Mandatory parameter in case `javascriptEnabled=true`. The value must be taken from the `screen.height` parameter of the customer's browser.
-|screenWidth|*Number*|The width of the display or screen in pixels. Mandatory parameter in case `javascriptEnabled=true`. The value must be taken from the `screen.width` parameter of the customer's browser.
-|timezone|*Number*|The difference between UTC time and the customer's local time in minutes. Mandatory parameter in case `javascriptEnabled=true`. The value must be read using `new Date (). GetTimezoneOffset ()` from the customer's browser.
+|screenHeight|*Number*|The height of the display or screen in pixels. Mandatory parameter in case `javascriptEnabled=true`.  The value must be taken from the `screen.height` parameter of the customer's browser.
+|screenWidth|*Number*|The width of the display or screen in pixels. Mandatory parameter in case `javascriptEnabled=true`.  The value must be taken from the `screen.width` parameter of the customer's browser.
+|timezone|*Number*|The difference between UTC time and the customer's local time in minutes. The value must be read using `new Date (). GetTimezoneOffset ()` from the customer's browser.
 |javaEnabled|*Boolean*|Indication of whether the customer's browser supports the Java programming language. Mandatory parameter in case `javascriptEnabled=true`. The value must be taken from the `navigator.javaEnabled` browser parameter. Allowed values: `true`, `false`.
 |challengeWindowSize|*String*|Dimensions of the window in which the authentication will be performed.  The card issuer adapts the displayed content to this dimension.<br/>Allowed values:<br/>`01` -> 250 x 400<br/>`02` -> 390 x 400<br/>`03` -> 500 x 600<br/>`04` -> 600 x 400<br/>`05` -> Full screen.<br/>Default value: `05`.
 
@@ -345,9 +345,9 @@ Structure for passing parameters obtained after initialization of the 3DS SDK in
 
 | Item | Type | Description
 |---|---|---
-|**appID**|*String*|The identifier of the integrated 3DS SDK merchant application.
-|**encData**|*String*|Encrypted device data needed for authentication.
-|**ephemPubKey**|*String*|Public key for communication security generated by 3DS SDK in `JWE` format.
+|**appID*|*String*|The identifier of the integrated 3DS SDK merchant application.
+|**encData*|*String*|Encrypted device data needed for authentication.
+|**ephemPubKey*|*String*|Public key for communication security generated by 3DS SDK in `JWE` format.
 |**maxTimeout**|*Number*|Timeout in minutes to complete authentication, value must be greater than or equal to 5.
 |**referenceNumber**|*String*|Identifikátor použitého 3DS SDK. Mandatory value, max. 32 characters.
 |**transID**|*String*|payment request processing identifier within the 3DS SDK. Mandatory value, max. 36 characters.
@@ -469,8 +469,4 @@ The merchant passes parameters in the request after the SDK has been initialised
 The result of authentication and subsequent authorisation must be found by a subsequent call to `payment/status`. Processing time may vary depending on whether a payment confirmation is required as part of the authentication: 
 - if no confirmation is required, the recommended call time is 2-3 seconds after the `oneclick/process` call, if the payment status is still `2` (payment in progress), it is recommended calling periodically at intervals of 5 seconds (the total authorisation time depends on the processing of the request in VISA / MC systems and can be up to 60 seconds in the worst case).
 - if confirmation is required, it may take several minutes for the customer to confirm the payment and the card issuer completes the authentication. In this case, we recommend calling `payment/status` periodically at longer intervals, e.g. 30 seconds.
-
-
-
-
 
