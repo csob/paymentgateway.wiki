@@ -82,7 +82,7 @@ For a new implementation, we recommend that you always choose the latest availab
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Custom payment |`payment/init`|–|–|–|–|✔️|✔️
 | mallpay (Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
-| NEJsplátka loan |`loan/init`|–|–|–|–|–|✔️
+| NEJsplátka loan |`loan/init`|–|–|–|–|–|❌<sup>8</sup>
 | ČSOB payment button |`button/init`|–|–|–|✔️ <sup>3</sup>|✔️|✔️
 | Check payment status |`payment/status`|✔️|✔️|✔️|✔️|✔️|✔️
 | Reverse the transaction |`payment/reverse`|✔️|✔️|✔️|✔️|✔️|✔️
@@ -105,6 +105,8 @@ _5) eAPI 1.0 supports only refunds of full amount; version eAPI 1.5 and higher s
 _6) in [eAPI 1.8](Basic-Methods#echo-operation) the operation `customer/info` was renamed to `echo/customer`_
 
 _7) ESR support is no longer available in eAPI 1.9. It is still supported in the previous eAPI 1.6, 1.7 and 1.8_
+
+_8) The product NEJsplátka consumer loan comparator is not currently active._
 
 ## Do you just want to try how the payment gateway works?
 
