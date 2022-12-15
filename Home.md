@@ -48,12 +48,6 @@ Payment gateway API supports Google Pay integration directly in e-shops and nati
 Please refer to the [detailed description of Google Pay set-up](Google-Pay) as well as the [API documentation for Google Pay](Methods-for-Google-Pay)
 
 
-### NEJsplátka loan – let your customers choose a loan
-
-
-NEJsplátka loan (“best loan”) is a new way to pay for a purchase in your e-shop. The customer can compare various loan offerings in the checkout process. Payment gateway will guarantee the payment immediately for loan providers with a fully online approval process. Payout to the merchant is delayed until the customer confirms receipt of the goods. 
-Please refer to the [detailed description of NEJsplátka loan](NEJsplátka-loan) as well as the [API documentation for NEJsplátka loan](Methods-for-NEJsplátka-loan).
-
 ### Revenue reporting to the ESR service of the Czech government no longer supported
 
 In accordance with the decision of the Czech Republic government to cancel the ESR service, the ESR functionality on our payment gateway will be fully restricted in the foreseeable future. On eAPI version 1.9, the ESR extension is no longer supported, within older eAPI versions (versions 1.6, 1.7, 1.8) we will end support after the final government decision is issued.

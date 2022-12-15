@@ -14,7 +14,6 @@
 1. [Collecting partial card payment](Collecting-partial-card-payment)
 1. [ČSOB Payment Button](ČSOB-Payment-Button)
 1. [Payment Skip Pay](Payment-Skip-Pay)
-1. [NEJsplátka loan](NEJsplátka-loan)
 
 ### :microscope: eAPI 1.9
 1. [API Integration](API-Integration)
@@ -26,7 +25,6 @@
 1. [Methods for Google Pay](Methods-for-Google-Pay)
 1. [Methods for ČSOB Payment Button](Methods-for-ČSOB-Payment-Button)
 1. [Methods for Skip Pay](Methods-for-Skip-Pay)
-1. [Methods for NEJsplátka loan](Methods-for-NEJsplátka-loan)
 1. [Purchase metadata](Purchase-metadata)
 
 ### :triangular_ruler: Tools & how-to

@@ -73,17 +73,6 @@ The mallpay payment method differs slightly from previous payment methods: altho
 |[mallpay/cancel](Methods-for-mallpay#mallpay-cancel-operation)|Applying this operation, the merchant can cancel the Deferred Payment.
 |[mallpay/refund](Methods-for-mallpay#mallpay-refund-operation)|Refund of mallpay payment.
 
-### Integration of methods for the NEJsplátku payment (loan@shop)
-
-NEJsplátka loan is similar to the mallpay method: although the merchant first creates a payment with `loan/init` and detects the status with `payment/status`, the further processing is different - the merchant can cancel the payment (`loan/cancel`). Furthermore, after delivering or sending the goods to the customer, it passes the logistics status (`loan/logistics`) to the payment gateway and the refund (`loan/refund`) is performed differently.
-
-|Method| Description
-|---|---
-|[loan/init](Methods-for-NEJsplátka-loan#loan-init-operation)|Initialisation of NEJsplátka loan.
-|[loan/logistics](Methods-for-NEJsplátka-loan#loan-logistics-operation)|By utilising this operation, the merchant is able to send the information about the dispatch and delivery to the customer.
-|[loan/cancel](Methods-for-NEJsplátka-loan#loan-cancel-operation)|By utilising this operation, the merchant can cancel the NEJsplátku payment.
-|[loan/refund](Methods-for-NEJsplátka-loan#loan-refund-operation)|Refund of NEJsplátky payment processing.
-
 
 ### Auxiliary methods
 
