@@ -50,9 +50,7 @@ Please refer to the [detailed description of Google Pay set-up](Google-Pay) as w
 
 ### Revenue reporting to the ESR service of the Czech government no longer supported
 
-In accordance with the decision of the Czech Republic government to cancel the ESR service, the ESR functionality on our payment gateway will be fully restricted in the foreseeable future. On eAPI version 1.9, the ESR extension is no longer supported, within older eAPI versions (versions 1.6, 1.7, 1.8) we will end support after the final government decision is issued.
-
-We are working on specifying the date - according to the government's statement, we expect the service to be shut down by 12/31/2022.
+In accordance with the decision of the Czech Republic government to cancel the ESR service, the ESR functionality on our payment gateway was fully restricted by 12/31/2022. The ESR extension (in API 1.6, 1.7 and 1.8) is no longer supported.
 
 ***
 
@@ -67,7 +65,7 @@ Supported versions are currently 1.0, 1.5, 1.6, 1.7, 1.8 and 1.9. We recommend a
 | 1.0 | 06/2015 | 10/2018 | n/a |Default version when a new payment gateway starts.
 | 1.5 | 10/2015 | 10/2019 | n/a |A recurring payment (registration and subsequent execution) added, partial transaction refunds allowed.
 | 1.6 | 04/2016 | 10/2019 | n/a |A posting date (extension) added, this allows you to set transaction lifetime at the payment gateway and multibranding option on one merchantID (multiple colour schemes, logotypes).
-| 1.7 | 01/2017 | 10/2019 | n/a |This version adds support for MasterPass (already discontinued in 2020) and [ČSOB and ERA payment buttons](ČSOB-Payment-Button) (to replace PaySec). In parallel, the ESR support is available in eAPI 1.6, 1.7 and 1.8. (in eAPI 1.9 no longer supported).
+| 1.7 | 01/2017 | 10/2019 | n/a |This version adds support for MasterPass (already discontinued in 2020) and [ČSOB and ERA payment buttons](ČSOB-Payment-Button) (to replace PaySec). In parallel, the ESR support was available in eAPI 1.6, 1.7 and 1.8 (in eAPI 1.9 no longer supported, the ESR functionality was terminated by 12/31/2022).
 | 1.8 | 10/2019 | 04/2022 | n/a |This version adds support for Apple Pay, mallpay, Custom payments, changes the signature algorithm to SHA-256, and adds the obligation to forward a client IP address for OneClick payment. In a [`payment/init`](Basic-Methods#payment-init-operation) operation a `description` parameter has been cancelled (it changes the signature calculation too).
 | 1.9 | 04/2022 | n/a | n/a |This version adds support for Google Pay, NEJsplátka loan and extends support for authentication of card transactions using 3D Secure 2. Revenue reporting to ESR is no longer supported.
 
@@ -90,7 +88,7 @@ For a new implementation, we recommend that you always choose the latest availab
 | Request for refund transaction |`payment/refund`|✔️ <sup>5</sup>|✔️|✔️|✔️|✔️|✔️
 | Checking the gate |`echo`|✔️|✔️|✔️|✔️|✔️|✔️
 | Checking the customer |`echo/customer`|✔️ <sup>6</sup>|✔️ <sup>6</sup>|✔️ <sup>6</sup>|✔️ <sup>6</sup>|✔️|✔️
-| Reporting ESR revenue | extension |–|–|✔️|✔️|✔️|–<sup>7</sup>
+| Reporting ESR revenue | extension |–|–|❌|❌|❌|–<sup>7</sup>
 
 _1) does not allow to set transaction lifetime (default 30 min only), does not support multibranding_
 
@@ -104,7 +102,7 @@ _5) eAPI 1.0 supports only refunds of full amount; version eAPI 1.5 and higher s
 
 _6) in [eAPI 1.8](Basic-Methods#echo-operation) the operation `customer/info` was renamed to `echo/customer`_
 
-_7) ESR support is no longer available in eAPI 1.9. It is still supported in the previous eAPI 1.6, 1.7 and 1.8_
+_7) ESR support is no longer available in eAPI 1.9. The ESR functionality was terminated in eAPI 1.6, 1.7 and 1.8 by 12/31/2022._
 
 _8) The product NEJsplátka consumer loan comparator is not currently active._
 
