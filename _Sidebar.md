@@ -3,6 +3,7 @@
 1. [Integration and API security](Integration-and-API-security)
 1. [Activation of the production environment](Activation-of-the-production-environment)
 1. [Test cards and credentials](Test-cards-and-credentials)
+1. [API Sunset](API-Sunset)
 
 ### :moneybag: Payments
 1. [Payment Authentication](Payment-Authentication)
