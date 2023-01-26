@@ -58,14 +58,14 @@ In accordance with the decision of the Czech Republic government to cancel the E
 
 The new eAPI is the present and the future of the communication between the merchant and the payment gateway. Before integrating the payment gateway into your e-shop or eAPI mobile application, please see the complete eAPI documentation between the e-shop and the payment gateway, see how to simulate different transaction states and what test cards to use.
 
-Supported versions are currently 1.0, 1.5, 1.6, 1.7, 1.8 and 1.9. We recommend always using the latest version.
+Supported versions are currently 1.0, 1.5, 1.6, 1.7, 1.8 and 1.9. We recommend always using the latest version. Termination of older versions is described on [API Sunset](API-Sunset) page.
 
-| eAPI version | Introduced | Not recommended | Deprecated | New features and changes
+| eAPI version | Introduced | Not recommended | Termination date | New features and changes
 |:---:|:---:|:---:|:---:|:---:
-| 1.0 | 06/2015 | 10/2018 | n/a |Default version when a new payment gateway starts.
-| 1.5 | 10/2015 | 10/2019 | n/a |A recurring payment (registration and subsequent execution) added, partial transaction refunds allowed.
-| 1.6 | 04/2016 | 10/2019 | n/a |A posting date (extension) added, this allows you to set transaction lifetime at the payment gateway and multibranding option on one merchantID (multiple colour schemes, logotypes).
-| 1.7 | 01/2017 | 10/2019 | n/a |This version adds support for MasterPass (already discontinued in 2020) and [ČSOB and ERA payment buttons](ČSOB-Payment-Button) (to replace PaySec). In parallel, the ESR support was available in eAPI 1.6, 1.7 and 1.8 (in eAPI 1.9 no longer supported, the ESR functionality was terminated by 12/31/2022).
+| 1.0 | 06/2015 | 10/2018 | 1/3/2023 |Default version when a new payment gateway starts.
+| 1.5 | 10/2015 | 10/2019 | 1/4/2023 |A recurring payment (registration and subsequent execution) added, partial transaction refunds allowed.
+| 1.6 | 04/2016 | 10/2019 | 1/4/2023 |A posting date (extension) added, this allows you to set transaction lifetime at the payment gateway and multibranding option on one merchantID (multiple colour schemes, logotypes).
+| 1.7 | 01/2017 | 10/2019 | 1/5/2023 |This version adds support for MasterPass (already discontinued in 2020) and [ČSOB and ERA payment buttons](ČSOB-Payment-Button) (to replace PaySec). In parallel, the ESR support was available in eAPI 1.6, 1.7 and 1.8 (in eAPI 1.9 no longer supported, the ESR functionality was terminated by 12/31/2022).
 | 1.8 | 10/2019 | 04/2022 | n/a |This version adds support for Apple Pay, mallpay, Custom payments, changes the signature algorithm to SHA-256, and adds the obligation to forward a client IP address for OneClick payment. In a [`payment/init`](Basic-Methods#payment-init-operation) operation a `description` parameter has been cancelled (it changes the signature calculation too).
 | 1.9 | 04/2022 | n/a | n/a |This version adds support for Google Pay, NEJsplátka loan and extends support for authentication of card transactions using 3D Secure 2. Revenue reporting to ESR is no longer supported.
 
