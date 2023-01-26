@@ -32,21 +32,21 @@ Termination is planned according to the following schedule:
 
 **1/2/2023**
 
-termination of OneClick payments for eAPI 1.8 and below (all OneClick templates created in older eAPI versions can be used in eAPI 1.9)
-termination of the Apple Pay payment method integrated directly into the merchant's e-shop (applepay@shop) for eAPI 1.8 and below
+- Termination of OneClick payments for eAPI 1.8 and below (all OneClick templates created in older eAPI versions can be used in eAPI 1.9)
+- Termination of the Apple Pay payment method integrated directly into the merchant's e-shop (applepay@shop) for eAPI 1.8 and below
 
 **1/3/2023**
 
-Termination of LegacyAPI that could be have been used as part of the migration from GP Webpay
-Termination of eAPI 1.0
+- Termination of LegacyAPI that could be have been used as part of the migration from GP Webpay
+- Termination of eAPI 1.0
 
 **1/4/2023**
 
-Termination of eAPI 1.5
-Termination of eAPI 1.6
+- Termination of eAPI 1.5
+- Termination of eAPI 1.6
 
 **1/5/2023**
 
-Termination of eAPI 1.7
+- Termination of eAPI 1.7
 
 The eAPI version 1.8 does not have a termination date set yet. However, in the near future you can expect the announcement of the termination date of this version as well. 
