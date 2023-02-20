@@ -74,9 +74,9 @@ For a new implementation, we recommend that you always choose the latest availab
 | Function | Call | 1.0 | 1.5 | 1.6 | 1.7 | 1.8 | 1.9
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:
 | Basic payment |`payment/init`|✔️ <sup>1</sup>|✔️ <sup>1</sup>|✔️|✔️|✔️|✔️
-| Recurring payment |`payment/recurrent`|–|✔️|–|–|–|–
-| OneClick payment |`payment/oneclick`|–|–|✔️ <sup>2</sup>|✔️ <sup>2</sup>|✔️|✔️
-| Apple Pay |`applepay/init`|–|–|–|–|✔️|✔️
+| Recurring payment |`payment/recurrent`|–|❌<sup>9</sup>|–|–|–|–
+| OneClick payment |`payment/oneclick`|–|–|❌ <sup>2,9</sup>|❌ <sup>2,9</sup>|❌<sup>9</sup>|✔️
+| Apple Pay |`applepay/init`|–|–|–|–|❌<sup>10</sup>|✔️
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Custom payment |`payment/init`|–|–|–|–|✔️|✔️
 | mallpay (Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
@@ -105,6 +105,10 @@ _6) in [eAPI 1.8](Basic-Methods#echo-operation) the operation `customer/info` wa
 _7) ESR support is no longer available in eAPI 1.9. The ESR functionality was terminated in eAPI 1.6, 1.7 and 1.8 by 12/31/2022._
 
 _8) The product NEJsplátka consumer loan comparator is not currently active._
+
+_9) Sunset of OneClick payments for eAPI 1.8 and below (all OneClick templates created in older eAPI versions can be used in eAPI 1.9)._
+
+_10) Sunset of the Apple Pay payment method integrated directly into the merchant's e-shop (applepay@shop) for eAPI 1.8 and below._
 
 ## Do you just want to try how the payment gateway works?
 
