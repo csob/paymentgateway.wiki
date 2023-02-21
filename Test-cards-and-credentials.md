@@ -15,9 +15,9 @@ The following test cards are designed to test payment verification **from a cust
 
 | Card number | Description
 |:-:|---
-|**4000007000010006**|Simulation of **successful** verification without the need to confirm payment by the customer. Authorization proceeds.
-|**4000007000020005**|Simulation of **failed** verification (no need to confirm payment by the customer). Authorization does not proceed.
-|**4000007000030004**|Simulation of payment verification **including payment confirmation** by the customer. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds)<br/>any other code = verification denied, authorization does not proceed.
+|**4000007000010006**|Simulation of **successful** verification without the need to confirm payment by the customer. A browser fingerprint is required to be processed for this card. Authorization proceeds.
+|**4000007000020005**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint is required to be processed for this card. Authorization does not proceed.
+|**4000007000030004**|Simulation of payment verification **including payment confirmation** by the customer. A browser fingerprint is required to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds)<br/>any other code = verification denied, authorization does not proceed.
 
 The following test cards are designed to test payment verification **performed from a mobile application with integrated 3DS SDK**.
 
@@ -34,22 +34,32 @@ To make an initial OneClick payment, on which a payment template is created, use
 
 For a subsequent OneClick payment, the simulation of the verification result will depend on the total amount of the payment - set the `totalAmount` parameter within [`oneclick/init`](Methods-for-OneClick-Payment#oneclick-init-operation) to the appropriate value listed in the table below (this is the total payment price in hundredths of the base currency, while the `currency` parameter can be chosen arbitrarily).
 
+The following combinations listed below enables to test payment verification with or without browser fingerprint (if browser fingerprint is required a structure *actions.fingerprint.browserInit* is returned in response of `oneclick/init` call). These tests cover OneClick payments with the presence of the customer, (parameter `clientInitiated` is set to `true`).
+
 | totalAmount | Description
 |:-:|---
-|**100**|Simulation of **successful** verification without the need to confirm payment by the customer. Authorization proceeds, payment is confirmed.
-|**200**|Simulation of **failed** verification (no need to confirm payment by the customer). Authorization does not proceed, payment is declined.
-|**XXX**|Any amount other than the above simulates payment verification, including payment confirmation by the customer. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
+|**100**|Simulation of **successful** verification without the need to confirm payment by the customer. A browser fingerprint **is required** to be processed for this card. Authorization proceeds, payment is confirmed.
+|**200**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint **is required** to be processed for this card.  Authorization does not proceed, payment is declined.
+|**300**|Simulation of **successful** verification without the need to confirm payment by the customer. A browser fingerprint **is not required** to be processed for this card. Authorization proceeds, payment is confirmed. 
+|**400**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint **is not required** to be processed for this card. Authorization does not proceed, payment is declined. 
+|**500**|Simulation of payment verification, including payment confirmation by the customer. A browser fingerprint **is not required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
+|**XXX**|Any amount other than the above simulates payment verification, including payment confirmation by the customer. A browser fingerprint **is required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
 
 
 ## Testing Apple Pay and Google Pay payments in an integration environment
 
 For Apple Pay and Google Pay payments, the real card number is not used in the integration environment, the test card is replaced based on the total payment amount - set the `totalAmount` parameter within [`applepay/init`](Methods-for-Apple-Pay#applepay-init-operation) or [`googlepay/init`](Methods-for-Google-Pay#googlepay-init-operation) to the appropriate value specified in table below (this is the total price of the payment in hundredths of the base currency, while the `currency` parameter can be chosen arbitrarily).
 
+The following combinations listed below enables to test payment verification with or without browser fingerprint (if browser fingerprint is required a structure *actions.fingerprint.browserInit* is returned in response of *init* call).
+
 | totalAmount | Description
 |:-:|---
-|**100**|Simulation of **successful** verification without the need to confirm payment by the customer. Authorization proceeds, payment is confirmed.
-|**200**|Simulation of **failed** verification (no need to confirm payment by the customer). Authorization does not proceed, payment is declined.
-|**XXX**|Any amount other than the above simulates payment verification, including payment confirmation by the customer. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization continues, payment is confirmed)<br/>any other code = verification denied, authorization does not proceed, payment is declined.
+|**100**|Simulation of **successful** verification without the need to confirm payment by the customer. A browser fingerprint **is required** to be processed for this card. Authorization proceeds, payment is confirmed.
+|**200**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint **is required** to be processed for this card.  Authorization does not proceed, payment is declined.
+|**300**|Simulation of **successful** verification without the need to confirm payment by the customer. A browser fingerprint **is not required** to be processed for this card. Authorization proceeds, payment is confirmed. 
+|**400**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint **is not required** to be processed for this card. Authorization does not proceed, payment is declined. 
+|**500**|Simulation of payment verification, including payment confirmation by the customer. A browser fingerprint **is not required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
+|**XXX**|Any amount other than the above simulates payment verification, including payment confirmation by the customer. A browser fingerprint **is required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
 
 ## Testing of Issuer and Regional Limitations
 
@@ -74,3 +84,5 @@ For Apple Pay and Google Pay payments, the real card number is not used in the i
 ### Expiry Date
 
 You can enter any current or future value for MM/YY. The value does not impact the result of the authorization in any way.
+
+
