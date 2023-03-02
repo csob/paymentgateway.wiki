@@ -37,11 +37,11 @@ Termination is planned according to the following schedule:
 
 **1/3/2023**
 
-- Termination of LegacyAPI that could be have been used as part of the migration from GP Webpay
 - Termination of eAPI 1.0
 
 **1/4/2023**
 
+- Termination of LegacyAPI that could be have been used as part of the migration from GP Webpay
 - Termination of eAPI 1.5
 - Termination of eAPI 1.6
 
