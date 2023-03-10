@@ -39,7 +39,7 @@ Step 7: (Only for verification with confirmation) the merchant checks the status
 
 **Verification in iOS / Android mobile applications and the use of SDK**
 
-For Google Pay payments in iOS and Android native mobile applications, it is necessary to use the mobile SDK, which is globally technically standardised on the EMV platform. This SDK collects technical data about the user's device (for card issuer risk analysis) and displays the card issuer's verification page for confirmation verification.
+For Google Pay payments in iOS and Android native mobile applications, it is possible to use the mobile SDK, which is globally technically standardised on the EMV platform. This SDK collects technical data about the user's device (for card issuer risk analysis) and displays the card issuer's verification page for confirmation verification.
 The SDK is not tied to a payment gateway, so you can use any EMC-certified SDK. You can find a list of their providers [in this list](https://www.emvco.com/approved-registered/approved-products/?action=search_products&px_search=&emvco_product_3dsecure%5B%5D=3ds-sdk-products). ČSOB works with NetCetera's mobile SDK - if you are interested in it, please contact akceptacekaret@csob.cz.  For the transmission of SDK outputs and the acquisition of SDK parameters from the payment gateway, see the [technical specification of Google Pay payments](Methods-for-Google-Pay). 
 
 
