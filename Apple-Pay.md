@@ -118,11 +118,11 @@ Apple allows integrating Apple Pay into the merchant's e-shop either by using **
  
 An example of *Apple Pay JS* integration is available at [https://applepaydemo.apple.com/](https://applepaydemo.apple.com/) - a detailed description of the Apple Payments service javascript integration is provided. The merchant must set up payment parameters (price, cart, accepted cards, etc.) on the side of the e-shop and must implement two endpoints to set up Apple Pay Session and to authorize the transaction.
  
-### Endpoint implementation for Apple Pay Session initiation <a name="apple-pay-session">&nbsp;</a>
+### Endpoint implementation for Apple Pay Session initiation
  
 The merchant implements an endpoint on the e-shop side for *Apple Pay Session* initiation. The merchant executes *HTTPS* request for *validationUrl* obtained from a request (a call to Apple server which validates the request and initiates *Apple Pay Session*). Moreover, the client connection is required to establish a connection (see [Apple Pay Merchant Identity Certificate](Apple-Pay#generate-apple-pay-merchant-identity-cert)). See also [Apple Documentation](https://developer.apple.com/documentation/apple_pay_on_the_web/apple_pay_js_api/requesting_an_apple_pay_payment_session).
  
-### An endpoint to send an authorization request implementation
+### An endpoint to send an authorization request implementation <a name="apple-pay-an-endpoint-to-send-an-authorization-request-implementation">&nbsp;</a>
  
 The merchant implements an endpoint on the e-shop side through which he/she processes the authorization request. Received data in JSON format have the following structure (values ​​of individual attributes are shortened for clarity):
  
