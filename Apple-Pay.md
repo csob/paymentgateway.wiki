@@ -47,7 +47,9 @@ The SDK is not tied to a payment gateway, so you can use any EMC-certified SDK. 
 
 ## Implementation - Merchant registration for Apple Pay
  
-In addition to the integration with the payment gateway, it is necessary to register with Apple as a merchant and create two certificates. You create the first certificate yourself, while for the second, you generate a certificate request in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system, hand it over to Apple to create the certificate and upload the result back to the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system. This certificate will secure payment information between Apple Pay and the payment gateway.
+In addition to the integration with the payment gateway, it is necessary to register with Apple as a merchant in [https://developer.apple.com](https://developer.apple.com). The registration is subject to purchase a membership (annual subscription). The enrollment process is described [here](https://developer.apple.com/support/enrollment/).
+
+Then it is necessary to create two certificates. You create the first certificate yourself, while for the second, you generate a certificate request in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system, hand it over to Apple to create the certificate and upload the result back to the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system. This certificate will secure payment information between Apple Pay and the payment gateway.
  
 ### Merchant ID initiation
  
