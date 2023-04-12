@@ -25,7 +25,7 @@ Please plan the transition to API 1.9 depending on the payment methods that you 
 1. If you are using Apple Pay integration directly in your e-shop or mobile application, you will need to switch to the new Apple Pay processing method that works with the purchase metadata (Apple Pay [payment initiation](Methods-for-Apple-Pay#applepay-init-operation)). The subsequent payment processing logic is able to authenticate the payment in the e-shop (just in case the card issuer requests full 3D Secure 2 authentication).
 1. The new API methods use the same processing logic for OneClick payment, Apple Pay and Google Pay. We recommend the implementation of all these three comfortable payment methods.
 
-Changes in payment authentication have no impact on [Skip Pay payment](Payment-Skip-Pay), [NEJsplátka loan](NEJsplátka-loan) and the [ČSOB payment button](ČSOB-Payment-Button).
+Changes in payment authentication have no impact on [Skip Pay payment](Payment-Skip-Pay) and the [ČSOB payment button](ČSOB-Payment-Button).
 
 
 
@@ -67,20 +67,19 @@ Supported versions are currently 1.0, 1.5, 1.6, 1.7, 1.8 and 1.9. We recommend a
 | 1.6 | 04/2016 | 10/2019 | 4/1/2023 |A posting date (extension) added, this allows you to set transaction lifetime at the payment gateway and multibranding option on one merchantID (multiple colour schemes, logotypes).
 | 1.7 | 01/2017 | 10/2019 | 5/1/2023 |This version adds support for MasterPass (already discontinued in 2020) and [ČSOB and ERA payment buttons](ČSOB-Payment-Button) (to replace PaySec). In parallel, the ESR support was available in eAPI 1.6, 1.7 and 1.8 (in eAPI 1.9 no longer supported, the ESR functionality was terminated by 12/31/2022).
 | 1.8 | 10/2019 | 04/2022 | n/a |This version adds support for Apple Pay, mallpay, Custom payments, changes the signature algorithm to SHA-256, and adds the obligation to forward a client IP address for OneClick payment. In a [`payment/init`](Basic-Methods#payment-init-operation) operation a `description` parameter has been cancelled (it changes the signature calculation too). From 2/1/2023 Apple Pay payment [is allowed](API-Sunset) only in eAPI 1.9.
-| 1.9 | 04/2022 | n/a | n/a |This version adds support for Google Pay, NEJsplátka loan and extends support for authentication of card transactions using 3D Secure 2. Revenue reporting to ESR is no longer supported.
+| 1.9 | 04/2022 | n/a | n/a |This version adds support for Google Pay and extends support for authentication of card transactions using 3D Secure 2. Revenue reporting to ESR is no longer supported.
 
 For a new implementation, we recommend that you always choose the latest available API version.
 
 | Function | Call | 1.0 | 1.5 | 1.6 | 1.7 | 1.8 | 1.9
 |:---|:---:|:---:|:---:|:---:|:---:|:---:|:---:
 | Basic payment |`payment/init`|✔️ <sup>1</sup>|✔️ <sup>1</sup>|✔️|✔️|✔️|✔️
-| Recurring payment |`payment/recurrent`|–|❌<sup>9</sup>|–|–|–|–
-| OneClick payment |`payment/oneclick`|–|–|❌ <sup>2,9</sup>|❌ <sup>2,9</sup>|❌<sup>9</sup>|✔️
-| Apple Pay |`applepay/init`|–|–|–|–|❌<sup>10</sup>|✔️
+| Recurring payment |`payment/recurrent`|–|❌<sup>8</sup>|–|–|–|–
+| OneClick payment |`payment/oneclick`|–|–|❌ <sup>2,8</sup>|❌ <sup>2,8</sup>|❌<sup>8</sup>|✔️
+| Apple Pay |`applepay/init`|–|–|–|–|❌<sup>9</sup>|✔️
 | Google Pay |`googlepay/init`|–|–|–|–|–|✔️
 | Custom payment |`payment/init`|–|–|–|–|✔️|✔️
 | mallpay (Skip Pay) |`mallpay/init`|–|–|–|–|✔️|✔️
-| NEJsplátka loan |`loan/init`|–|–|–|–|–|❌<sup>8</sup>
 | ČSOB payment button |`button/init`|–|–|–|✔️ <sup>3</sup>|✔️|✔️
 | Check payment status |`payment/status`|✔️|✔️|✔️|✔️|✔️|✔️
 | Reverse the transaction |`payment/reverse`|✔️|✔️|✔️|✔️|✔️|✔️
@@ -104,11 +103,9 @@ _6) in [eAPI 1.8](Basic-Methods#echo-operation) the operation `customer/info` wa
 
 _7) ESR support is no longer available in eAPI 1.9. The ESR functionality was terminated in eAPI 1.6, 1.7 and 1.8 by 12/31/2022._
 
-_8) The product NEJsplátka consumer loan comparator is not currently active._
+_8) Sunset of OneClick payments for eAPI 1.8 and below (all OneClick templates created in older eAPI versions can be used in eAPI 1.9)._
 
-_9) Sunset of OneClick payments for eAPI 1.8 and below (all OneClick templates created in older eAPI versions can be used in eAPI 1.9)._
-
-_10) Sunset of the Apple Pay payment method integrated directly into the merchant's e-shop (applepay@shop) for eAPI 1.8 and below._
+_9) Sunset of the Apple Pay payment method integrated directly into the merchant's e-shop (applepay@shop) for eAPI 1.8 and below._
 
 ## Do you just want to try how the payment gateway works?
 
