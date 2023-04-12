@@ -1,4 +1,4 @@
-The payment gateway allows merchants to create transactions using an eAPI interface that has historically been available in several versions (Legacy API, eAPI 1.0, 1.5, 1.6, 1.7, 1.8, 1.9)
+The payment gateway allows merchants to create transactions using an eAPI interface that has historically been available in several versions (Legacy API, eAPI 1.0, 1.5, 1.6, 1.7, 1.8, 1.9).
 
 Due to the requirements for transaction verification that result from regulations (e.g. PSD2) and the requirements of card schemes (mainly Mastercard and VISA), older versions of the eAPI that do not allow full transaction verification will be phased out. For this reason, we recommend migrating to the latest available version of [eAPI 1.9](https://github.com/csob/paymentgateway/wiki) as soon as possible.
 
