@@ -20,14 +20,11 @@ Please plan the transition to API 1.9 depending on the payment methods that you 
 1. The payment context must be recognized by the e-shop and indicated to the payment gateway. [Customer initiated and merchant initiated ](OneClick-Payment#auth-additional-data-intro) transactions are handled differently. 
 1. API methods for OneClick payment are significantly changed to support the full 3D Secure authentication of OneClick payments directly [in the e-shop](OneClick-Payment#oneclick-cit-authentication), without the need to redirect the customer to the payment gateway. Please check out carefully the new set of  [API methods for OneClick payment](Methods-for-OneClick-Payment).
 
-
 **Apple Pay in your e-shop or mobile app**
 1. If you are using Apple Pay integration directly in your e-shop or mobile application, you will need to switch to the new Apple Pay processing method that works with the purchase metadata (Apple Pay [payment initiation](Methods-for-Apple-Pay#applepay-init-operation)). The subsequent payment processing logic is able to authenticate the payment in the e-shop (just in case the card issuer requests full 3D Secure 2 authentication).
 1. The new API methods use the same processing logic for OneClick payment, Apple Pay and Google Pay. We recommend the implementation of all these three comfortable payment methods.
 
 Changes in payment authentication have no impact on [Skip Pay payment](Payment-Skip-Pay) and the [ČSOB payment button](ČSOB-Payment-Button).
-
-
 
 ***
 
@@ -36,17 +33,12 @@ Changes in payment authentication have no impact on [Skip Pay payment](Payment-S
 We have stepped up the security also for Apple Pay in a way that prevents the need for 3D Secure authentication for Apple Pay while achieving the level of payment authentication required by the law and Visa / Mastercard. The high payment comfort of Apple Pay is further ensured - there is no change for the customers (Apple Pay authentication is performed on the device using Face ID or Touch ID). E-shop must send the same [purchase metadata](Purchase-metadata) as for basic card transactions. The related changes are described in the [technical documentation](Methods-for-Apple-Pay).
 The payment process for Apple Pay and the newly added Google Pay is unified. We recommend implementing both wallets at the same time.
 
-
-
-
-
 ***
 
 [[img/shared/google-pay/google-pay-logo.png | height=30px]]
 
 Payment gateway API supports Google Pay integration directly in e-shops and native Android mobile apps. Customers can use cards in their Android phones as well as cards stored in their Google Accounts. Payment with Android is very similar to Apple Pay (authentication is performed by the phone). Payment using a card stored in the Google Account requires full [authentication](Payment-Authentication) using 3D Secure 2.
-Please refer to the [detailed description of Google Pay set-up](Google-Pay) as well as the [API documentation for Google Pay](Methods-for-Google-Pay)
-
+Please refer to the [detailed description of Google Pay set-up](Google-Pay) as well as the [API documentation for Google Pay](Methods-for-Google-Pay).
 
 ### Revenue reporting to the ESR service of the Czech government no longer supported
 
