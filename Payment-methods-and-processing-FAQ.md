@@ -14,7 +14,7 @@ The transactions itself support the state of the art 3D Secure technology develo
 
 ### What is 3D-Secure?
 
-3D-Secure is [authentication](Payment-Authentication) technology for card payments that complies with the [PSD2](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32015L2366&from=EN)) directive of the European Union.
+3D-Secure is [authentication](Payment-Authentication) technology for card payments that complies with the [PSD2](https://eur-lex.europa.eu/legal-content/EN/TXT/PDF/?uri=CELEX:32015L2366&from=EN) directive of the European Union.
 
 It is a security technology developed by Visa and Mastercard. All sensitive cardholder data is processed outside the shop and (if supported by the issuer) the customer needs to authenticate the transaction (e.g. using a one-time code sent in a text message to the customer's phone). The technology is also known as Mastercard SecureCode and Verified by Visa.
 
