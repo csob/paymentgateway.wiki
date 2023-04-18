@@ -1,10 +1,10 @@
-This [extension](Extensions-concept) returns to the merchant an information related to the One Click payment Template in addition to the [`payment/status`](Basic-Methods#payment-status-operation) or [`oneclick/echo`](Methods-for-OneClick-Payment#oneclick-echo-operation) response. In case the payment transaction used to set up the One Click payment Template was successfully authorised, this extension returns masked card number and expiration.
+This [extension](Extensions-concept) returns to the merchant an information related to the OneClick payment Template in addition to the [`payment/status`](Basic-Methods#payment-status-operation) or [`oneclick/echo`](Methods-for-OneClick-Payment#oneclick-echo-operation) response. In case the payment transaction used to set up the OneClick payment Template was successfully authorised, this extension returns masked card number and expiration.
 
 This extension is not available in the basic setup. Please contact akceptacekaret@csob.cz for activation of the extension for your merchant account. 
 
 #### Extension parameters in payment/status and oneclick/echo response
 
-Newly added parameter is `extensions`, contains a list of all activated extensions for a given operation. Extension `maskClnRP` will be returned only in [`payment/status`](Basic-Methods#payment-status-operation) or [`oneclick/echo`](Methods-for-OneClick-Payment#oneclick-echo-operation) response in case the payment transaction used to set up the One Click payment Template was successfully authorised.
+Newly added parameter is `extensions`, contains a list of all activated extensions for a given operation. Extension `maskClnRP` will be returned only in [`payment/status`](Basic-Methods#payment-status-operation) or [`oneclick/echo`](Methods-for-OneClick-Payment#oneclick-echo-operation) response in case the payment transaction used to set up the OneClick payment Template was successfully authorised.
 
 ##### Description of maskClnRP extension parameters
 
