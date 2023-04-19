@@ -8,7 +8,6 @@ Within the integration environment, the payment gateway performs verification an
 
 The verification result depends on the selected test card number. If a payment confirmation is required for the appropriate test card, a verification screen is displayed and the customer enters a numeric (OTP) code. According to the entered value, the simulator returns the result of the payment verification. If the verification is successful, the subsequent payment authorization depends only on the entered CVC/CVV code.
 
-
 ## Test cards
 
 The following test cards are designed to test payment verification **from a customer's browser**.
@@ -27,7 +26,6 @@ The following test cards are designed to test payment verification **performed f
 |**4000007000060001**|Simulation of **failed** verification (no need to confirm payment by the customer). Authorization does not proceed.
 |**4000007000070000**|Payment verification simulation **including payment confirmation** by the customer. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (continues with authorization)<br/>any other code = verification denied, authorization does not proceed.
 
-
 ## Testing OneClick payments in an integration environment
 
 To make an initial OneClick payment, on which a payment template is created, use the card `4000007000030004` at the payment gateway, enter any expiration, CVC `100` and enter the OTP code `1234` in the payment confirmation.
@@ -44,7 +42,6 @@ The following combinations listed below enables to test payment verification wit
 |**400 (4 CZK) or 40000 (400 CZK)**|Simulation of **failed** verification (no need to confirm payment by the customer). A browser fingerprint **is not required** to be processed for this card. Authorization does not proceed, payment is declined. 
 |**500 (5 CZK) or 50000 (500 CZK)**|Simulation of payment verification, including payment confirmation by the customer. A browser fingerprint **is not required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
 |**XXX**|Any amount other than the above simulates payment verification, including payment confirmation by the customer. A browser fingerprint **is required** to be processed for this card. The customer will see an authentication screen for entering the OTP code. Depending on the value entered, the verification result is simulated:<br/>`1234` = successful verification (authorization proceeds, payment is confirmed) <br/> any other code = verification denied, authorization does not continue, payment is rejected.
-
 
 ## Testing Apple Pay and Google Pay payments in an integration environment
 
@@ -84,5 +81,3 @@ The following combinations listed below enables to test payment verification wit
 ### Expiry Date
 
 You can enter any current or future value for MM/YY. The value does not impact the result of the authorization in any way.
-
-
