@@ -26,6 +26,7 @@ The eAPI v1, v1.5, v1.6, v1.7, v1.8 and v1.9 requires at least one (e.g.”credi
 Please pay attention to using the correct format of the cart items. The payment gateway expects a list of items for the parameter `cart`, i.e. the items must be enclosed in `[` and `]`, even if the cart contains only a single item.
 
 correct format: 
+
 ```
 "cart":[ { "name":"Reservation", "quantity":1, "amount":10000 } ]
 ```
