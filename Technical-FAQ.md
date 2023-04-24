@@ -2,7 +2,7 @@
 
 In most of the cases, the reason is a wrong signature. The most common mistakes are:
 
-- the string for calculation of the signature is incorrect or the signature calculation algorithm is wrong. For more detailes please visit the section describing [Integration and API security](Integration-and-API-security)
+- the string for calculation of the signature is incorrect or the signature calculation algorithm is wrong. For more detailes please visit the section describing [signing in eAPI specification](Request-Signing-and-Response-Signature-Validation)
 - an incorrect private key is used for the request signature (i.e. integration and production environment key mismatch)
 - In case of the operation ‘payment/init’ specifically the parameter ‘closePayment’ the normally allowed values ‘true’ or ‘false’ are not used but instead (for php) value ‘1’ or ‘0’ is applied
 
