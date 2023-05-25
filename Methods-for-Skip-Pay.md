@@ -590,7 +590,7 @@ By calling the operation, it is requested that the funds are returned to the pay
 |**payId**		|*String*|Unique payment ID (assigned by the payment gateway in the `mallpay/init` operation).
 |**dttm**		|*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
 |amount		|*Number*|Required amount for a partial return in hundredths of the base currency; optional for full return.
-|**refundedItems**|*Array*|Details of returned order items, description [see data structure Item reference](Methods-for-Skip-Pay#item-reference); mandatory for partial and full return. The sum of the returned items must match the `amount` parameter.
+|**refundedItems**|*Array*|Details of returned order items, description [see data structure Item reference](Methods-for-Skip-Pay#item-reference); mandatory for partial and full return.
 |**signature**	|*String*|Request signature, encoded in BASE64.
 
 ------
