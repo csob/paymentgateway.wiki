@@ -56,6 +56,7 @@ In the relevant part of the html page of the e-shop, it is necessary to insert l
 <a href="/my-eshop/payment-button-handler-csob">
   <img src="https://platebnibrana.csob.cz/images/pay-csob-cz-160x36.png" alt="Okamžitá platba ČSOB">
 </a>
+```
 
 #### Endpoint for handling a click on a payment button
 
