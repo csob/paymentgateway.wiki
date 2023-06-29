@@ -142,3 +142,13 @@ xTVhVIjwf7zxFemhW1ADOCg+Rv5SuakQjlR7Q2hKk0d7S/4urcEWRJABf4b4RsWJ/p7KJlBHRYSIX2z
 DOKfsBRly5VIJhSgU9+gqztybhmTaBkapilSLSBNR0tTAeDZWlHz4Lbfx0IqF9FE4AukC4Lyqj6n/xg
 Nvs8PfBjNaTLluIw==
 ```
+
+## Device fingerprint and its usage
+
+There are two occurrences of _fingerprint structure_ in the API, the merchant has to use it in the following way:
+
+- in case of a browser payment and if the issuer requires device fingerprint to be processed the fingerprint structure is returned in a response of a _init_ call (data is returned in `actions.fingerprint.browserInit`). In case of app payment (with integrated SDK) the fingerprint structure is returned in a response of a _init_ call (`actions.fingerprint.sdkInit`) in order to initialize SDK.
+- the fingerprint structure is sent in a request of a _process_ call. It contains additional data for payment authentication (either browser parameters or SDK parameters needed for a payment authentication). If `clientInitiated` parameter is set to true in `oneclick/init` operation, the fingerprint structure in `oneclick/process` is mandatory. It is always mandatory for `applepay/process` and `googlepay/process` calls.
+
+In case of payment via browser it is up to card issuer if browser fingerprint is required (the merchant is obliged to process browser fingerprint if `actions.fingerprint.browserInit` is returned in a response of a init call). Although browser fingerprint is not required by the issuer, the merchant has to send all required parameters for 3DS authentication in a request of process call. The merchant has to collect additional data for payment authentication (see [documentation](https://github.com/csob/paymentgateway/wiki/Methods-for-OneClick-payment#fingerprint-data-)) on the eshop side, all parameters then fill in into `fingerprint.browser` structure and send in a process call).
+
