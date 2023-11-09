@@ -405,7 +405,7 @@ The operation will initialise a Google Pay payment for googlepay@shop, called af
 |customer   |*Object*|Additional purchase data related to the customer. See detailed description of the structure [customer](Purchase-metadata#customer).
 |order   |*Object*|Additional purchase data related to the order. See detailed description of the structure  [order](Purchase-metadata#order).
 |sdkUsed |*Boolean*|Indicates whether payment authentication is performed via 3DS SDK (in case of mobile application) or not (payment via browser). Allowed values: `true` / `false`. Default value: `false`.
-|merchantData|String|Any auxiliary data that the merchant passes to the gateway must be encoded in BASE64. The maximum length after encoding is 255 characters.
+|merchantData|String|Any auxiliary data that the merchant passes to the gateway, must be BASE64 encoded. The maximum length after encoding is 255 characters. In case of the "Marketplace" business model, the merchant must identify his retailer using the ID company number. This identifier must be enclosed in square brackets [] and can be placed arbitrarily within the merchantData item. If several retailers participate in the purchase, the ID number values are separated by a comma - e.g. [12345678,87654321].
 |language|*String*|Preferred language version to be used in case the payment confirmation is required. Allowed values: `cs`,`en`,`de`,`fr`,`hu`,`it`,`ja`,`pl`,`pt`,`ro`,`ru`,`sk`,`es`,`tr`,`vi`,`hr`,`sl`,`sv`.
 |ttlSec |*Number*|Payment life setting, in seconds, min. allowed value 300, max. allowed value 1800 (5-30 min). Default value: 1800. Payment lifetime is calculated from the moment of `googlepay/init` call.
 |**signature**	|*String*|Request signature, encoded in BASE64.
