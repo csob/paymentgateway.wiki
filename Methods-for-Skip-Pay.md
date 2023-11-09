@@ -348,7 +348,7 @@ This operation creates a Deferred Payment (mallpay@shop). The payment gateway tr
 |**clientIp**|String|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format.
 |**returnUrl**	|*String*|URL address to which the client will be redirected back to the e-shop in case of cancellation by the customer. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
 |**returnMethod**	|*String*|The method of returning to the e-shop URL. Allowed values `POST`, `GET`. The recommended method is `POST`.
-|merchantData	|*String*|Any auxiliary data that will be returned in the redirect from the payment gateway to the merchant's site. They can be used, for example, to maintain the continuity of the process on the e-shop, they must be coded in BASE64. Maximum length after encoding 255 characters.
+|merchantData	|*String*|Any auxiliary data that the merchant passes to the gateway, must be BASE64 encoded. The maximum length after encoding is 255 characters. In case of the "Marketplace" business model, the merchant must identify his retailer using the ID company number. This identifier must be enclosed in square brackets [] and can be placed arbitrarily within the merchantData item. If several retailers participate in the purchase, the ID number values are separated by a comma - e.g. [12345678,87654321].
 |ttlSec	|*Number*|Payment life setting, in seconds, min. allowed value 600, max. allowed value 43200 (10 min - 12 hours). Payment lifetime is calculated from the moment of `mallpay/init` call.
 |**signature**	|*String*|Request signature, encoded in BASE64.
 
