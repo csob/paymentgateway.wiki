@@ -375,7 +375,7 @@ function processPayment(paymentData) {
   // show returned data in developer console for debugging
   console.log(paymentData);
   // @todo pass payment data response to the payment gateway to process payment
-  // encode paymentData into base64 and send it as payload parameter within googlepay/init call
+  // encode paymentData.paymentMethodData.tokenizationData.token into base64 and send it as payload parameter within googlepay/init call
 }
 </script>
 <script async
@@ -399,7 +399,7 @@ The operation will initialise a Google Pay payment for googlepay@shop, called af
 |**totalAmount**|*Number*|Total price in hundredths of the base currency. The merchant can set a total price that reflects the shipping method based on the address obtained from Google Pay, etc. This value will be sent to the payment gateway authorization as the final total amount to be paid. The price must be equal to or less than the amount authenticated by the cardholder on Google Pay.
 |**currency**	|*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`.
 |closePayment|*Boolean*|Indicates whether the payment should be automatically included in the closing and paid out. Allowed values: `true` / `false`. An optional parameter since version 1.9, default value: `true`.
-|**payload**|*String*|Data in JSON format received by the merchant in the e-shop within Google Pay is encoded by the merchant as BASE64 and then passed in the payload parameter. Payment data contains the Google Pay Payment Token required for the authorisation of the payment at the payment gateway.
+|**payload**|*String*|Data in JSON format (paymentData.paymentMethodData.tokenizationData.token) received by the merchant in the e-shop within Google Pay is encoded by the merchant as BASE64 and then passed in the payload parameter. Payment data contains the Google Pay Payment Token required for the authorisation of the payment at the payment gateway.
 |**returnUrl** |*String*|URL address to which the client will be redirected back to the e-shop after payment is completed if the payment requires confirmation within the payment authentication. Maximum length 300 characters. When redirecting back to the e-shop, the same [parameter set](Basic-methods#eshop-return-params) is passed as in the case of returning from the payment gateway when paying by card.
 |**returnMethod** |*String*|The method of returning to the e-shop URL. Allowed values `POST`, `GET`. The recommended method is`POST`.
 |customer   |*Object*|Additional purchase data related to the customer. See detailed description of the structure [customer](Purchase-metadata#customer).
