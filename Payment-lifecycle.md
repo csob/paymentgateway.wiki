@@ -97,7 +97,7 @@ This operation is called only if the transaction is not put in the queue for set
 **Refund request** [`payment/refund`](Basic-Methods#payment-refund-operation)
 This operation is called if money is to be refunded to the payer. A typical example is a complaint, order cancellation or a withdrawal from the purchase in the e-shop within statutory time limits. eAPI v1.5 and higher allows you to send a partial refund, which is lower than the original transaction. This feature is best used when returning money to the customer for only one item, while the customer keeps the rest of his/her purchase.
 
-Detailed statuses <a name="status-detail">&nbsp;</a>
+# Detailed statuses <a name="status-detail">&nbsp;</a>
 
 Transaction detailed statuses provide the e-shop with more detailed information on the progress or status of transaction processing. The use of detailed statuses is optional, it is additional functionality. It is not necessary to work with detailed statuses for handling transactions at the payment gateway. (As a basis) it is enough to work with the basic states of the transaction life cycle. The payment gateway provides the detailed status in e-shop responses that contain the status of the transaction processing (i.e., in response to a [`payment/status`](Basic-Methods#payment-status-operation)).
 
