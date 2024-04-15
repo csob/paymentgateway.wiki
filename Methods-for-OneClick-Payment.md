@@ -294,6 +294,8 @@ Parameters to run _confirmation_ within _payment authentication_ using the 3DS S
 
 In the event of an invalid request, the payment gateway returns a response containing a description of the error. A detailed description can be found on the page [API Integration](API-Integration).
 
+If the error `"resultCode":900,"resultMessage":"Unable to load card for oneclick/init"` is returned in the response,
+please try repeating the operation after a few seconds. This is a temporary unavailability of the downstream system.
 
 --------
 ### <i class="icon-refresh"></i>`oneclick/process` method <a name="oneclick-process-operation">&nbsp;</a>
@@ -472,3 +474,5 @@ The result of authentication and subsequent authorisation must be found by a sub
 - if no confirmation is required, the recommended call time is 2-3 seconds after the `oneclick/process` call, if the payment status is still `2` (payment in progress), it is recommended calling periodically at intervals of 5 seconds (the total authorisation time depends on the processing of the request in VISA / MC systems and can be up to 60 seconds in the worst case).
 - if confirmation is required, it may take several minutes for the customer to confirm the payment and the card issuer completes the authentication. In this case, we recommend calling `payment/status` periodically at longer intervals, e.g. 30 seconds.
 
+If the error `"resultCode":900,"resultMessage":"Unable to load card for oneclick/process"` is returned in the response,
+please try repeating the operation after a few seconds. This is a temporary unavailability of the downstream system.
