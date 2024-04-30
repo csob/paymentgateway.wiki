@@ -2,13 +2,17 @@ Payment at the payment gateway is the basic and easiest way to pay at ČSOB paym
 
 ## Payment methods
 
-After redirecting to the payment gateway, the customer can pay either with a payment card (enter its data - number, validity and CVC code), or choose [Apple Pay](Apple-Pay) wallet or [ČSOB payment button](ČSOB-Payment-Button). The choice of payment methods depends on the contract settings. If you feel that something is wrong or you want to offer your customers more payment methods, please contact akceptacekaret@csob.cz. 
+After redirecting to the payment gateway, the customer can pay either with a payment card (enter its data - number, validity and CVC code), or choose [Apple Pay](Apple-Pay) / [Google Pay](Google-Pay) wallets or [ČSOB payment button](ČSOB-Payment-Button). The choice of payment methods depends on the contract settings. If you feel that something is wrong or you want to offer your customers more payment methods, please contact akceptacekaret@csob.cz. 
+
+If you open the payment gateway in a mobile application (Android / iOS), do not use WebView technology. For the full functioning of the payment gateway page in the application, use technologies that enable a fully functional and native display of the browser. We recommend [Chrome Custom Tabs](https://developer.chrome.com/docs/android/custom-tabs/) for Android, [SFSafariViewController](https://developer.apple.com/documentation/safariservices/sfsafariviewcontroller) for iOS.
 
 ## Payment authentication
 
 Card payment must be authenticated at the payment gateway using 3D Secure. After redirecting the customer to the payment gateway, the payment gateway will take care of the entire 3DS2 authentication process itself. We recommend that you provide as much as possible [purchase metadata](Purchase-metadata) to increase the probability that the payment will be authenticated by the card issuer [without confirmation](payment-authentication#auth-frictionless).
 
 [Apple Pay](Apple-Pay) payment is verified using Touch ID, Face ID or Apple Watch.
+
+[Google Pay](Google-Pay) is also verified using Touch ID or Face ID. In the case of using a card stored in a Google account (not in an Android wallet), the payment will be additionally verified using 3D Secure.
 
 The [ČSOB payment button](ČSOB-Payment-Button) is authenticated in online banking using the method used by the customer (typically ČSOB Smart Key).
 
