@@ -105,6 +105,7 @@ The operation initiates a OneClick payment. The precondition is the existence of
 |**origPayId** |*String*|PayID of previously created *Oneclick template*.
 |**orderNo** |*String*|The reference number of the order used for matching payments, which will also be stated on the bank statement. Numeric value, maximum length is 10 digits. 
 |**dttm** |*String*|Date and time the request was sent in the format `YYYYMMDDHHMMSS`.
+|payMethod|*String*|The type of implicit payment method to be offered to the customer. Allowed values:  `card` = card payment, `card#LVP` = card payment with _low value payment_. Optional parameter since 06/2024, default value: `card`.
 |clientIp |*String*|IP address of the customer (his browser) accessing the merchant's e-shop, ipv4 or ipv6 format. If the  `clientInitiated` = true, then it is a mandatory parameter.
 |totalAmount |*Number*|Total price in hundredths of the base currency. If not filled in, the value is taken from *Oneclick template*. If `totalAmount` is filled in, the `currency` parameter must also be filled in.
 |currency |*String*|Currency code. Allowed values: `CZK`, `EUR`, `USD`, `GBP`, `HUF`, `PLN`, `RON`, `NOK`, `SEK`. If not filled in, the value is taken from *Oneclick template*.  If the `currency` parameter is completed then the `totalAmount` parameter must also be filled in.
