@@ -1,227 +1,202 @@
 [[img/shared/skip-pay/skip-pay-logo.png | height=70px]]
 
-ℹ️ By 6 October 2022 mallpay rebranded to Skip Pay. Except the name everything remains the same. Only in the eAPI section here in the wiki and in API code mallpay is still being used (operations and parameters). Methods for mallpay (Skip Pay) remain functional.
+ℹ️ On October 6, 2022, mallpay became Skip Pay. Apart from the name, everything remains unchanged. However, the eAPI section here on the wiki and the API code still uses mallpay (operation names and parameters). The methods for mallpay (or Skip Pay) are still fully functional.
 
 # Why offer Skip Pay to your customers?
+
+Skip Pay is safe, reliable, simple, and completely free for customers. It fully replaces cash on delivery and helps remove the uncertainty associated with online shopping. Customers usually find Skip Pay in the basket among other payment methods; however, it can also be displayed earlier, for example in the product detail.
+
+The customer chooses to pay via Skip Pay with one click. In the vast majority of cases, the request is then approved and the customer is redirected to the Skip Pay environment to complete the order. In this way, he does not come into contact with the payment gateway at all, which in this case only handles the exchange of information between the e-shop and Skip Pay, specifically the payment settlement relevant to the merchant.
+
+The customer takes delivery of the purchase according to the chosen type of transport (at the point of delivery or directly from the carrier) and then pays for the order within 30 days in the Skip Pay Customer Zone. The customer can pay by card, bank transfer or Skip Pay button.
  
-Skip Pay payment is a secure payment for the customer. Moreover, it is absolutely free. Skip Pay payment replaces cash on delivery and helps to remove customer concerns about online purchases.
-The customer chooses the method in the shopping cart in the e-shop among other payment methods. Skip Pay may also be shown sooner, for example, in the product detail.
-Once the customer chooses a Skip Pay payment, the automatic and invisible verification of the customer's creditworthiness starts. If this is declined, the customer is immediately offered another payment method with which he or she can complete the order. In the vast majority of cases, however, the customer’s application is approved and he or she goes to Skip Pay, where he or she completes the order. The customer does not come into contact with the payment gateway which in this case only provides for the exchange of information between the merchant and Skip Pay. The gateway provides only settlements important for the merchant.
-The customer takes over the purchase according to the selected type of transport (at the post office, from the carrier), and then pays the order in the Skip Pay customer zone within 14 days. Payment can be made by bank transfer, card, payment button.
- 
-## Skip Pay General Terms and Conditions
- 
-* Skip Pay is only available to adult individuals who are not limited to legal capacity,
-* By purchasing goods in the e-shop, the customer concludes a purchase agreement with the merchant (“Purchase Agreement”), in accordance with the relevant provisions of Act No. 89/2012 Coll., The Civil Code, as amended,
-* The maximum limit for your first purchase is $200, additional purchases are up to $500,
-* It is necessary to pay the first purchase, so that the customer can make unlimited purchases up to the limit, even repeatedly, including multiple purchases from different e-shops at the same time
- 
+## General Terms and Conditions of Skip Pay
+
+* Skip Pay is only available to an adult natural person who is not restricted in his/her legal capacity.
+* By purchasing goods on the e-shop, the customer concludes a purchase contract with the trader ("Purchase Contract") within the meaning of the relevant provisions of Act No. 89/2012 Coll., the Civil Code, as amended.
+* The maximum limit for the first purchase is CZK 5,000, and further purchases can reach a maximum of CZK 10,000 in total.
+* The customer can make unlimited purchases up to his/her limit, even repeatedly or at the same time on different e-shops.
 
 ## User Experience
 
-**First order with Skip Pay**
-A customer can only have one unpaid order. Order maturity is always 16 or 14 days from dispatch/delivery of goods. We continuously communicate the due date and payment instructions to the customer.
+A customer can have any number of orders up to their allocated purchase limit. The order is always due 32 days from the date of dispatch of the goods (due date 30 days + 2 days for delivery). All orders can be paid under one variable symbol. The return period remains the statutory 14 days from delivery of the goods.
 
-**Second and subsequent orders with Skip Pay**
-A customer can have any number of orders up to their assigned purchase limit. Order maturity is always 16 or 14 days from dispatch / delivery of goods. It is possible to pay for all orders under one variable symbol. The deadline for returning the goods remains legally set 14 days from the delivery of the goods.
+**Skip Pay Customer Zone:** After completing registration with Skip Pay, customers gain access to a secure environment where they can keep track of all their Skip Pay purchases. Customers can register and choose one of the free Skip Pay packages by entering their first name, last name, email and phone number on the registration page. A link will then be sent to the email provided to complete the registration where they will choose their Skip Pay Customer Zone access password. The password must be strong, secret and specific enough to provide maximum security for access.
 
-**Skip Pay Client Shopping Zone**
-When you first use Skip Pay, customers will have access to a secure environment where they can see all their orders where Skip Pay has been selected as their payment method. Customers can open a Skip Pay account for free by entering their first name, last name, e-mail and phone number on the registration page. After the registration, you will receive a link to complete the registration where the customer chooses their access password to the Skip Pay account. The e-mail address is used to communicate with the customer as well as the login name. The phone number is used to authorise purchases and communicate with the customer. To enter the secured Client Zone, the customer chooses his/her secret and specific password, verifies his/her phone number if we do not know it from the previous order.
+The e-mail address used as a login is also used for communication with the customer. The entered phone number is also used (in addition to communicating with the customer) to authorize purchases. If we do not know it from a previous order, the phone number must be verified.
+
+### The customer zone allows the customer to see:
+
+* Skip Pay payment/order overview (product detail, information),
+* the financial value of orders,
+* due dates, payment instructions,
+* personal data (e-mail, telephone, national, billing or delivery addresses),
+* the currently agreed and valid GTC,
+* various marketing promotions including referral program and Rewards (collecting points for purchases).
+
+# Why is Skip Pay an interesting service for your e-shop?
+
+Skip Pay allows merchants to sell goods to undecided customers without the risk of non-payment. Skip Pay takes this risk. 
+
+The merchant will enable Skip Pay on their website. If the customer uses it and is approved on the Skip Pay side, the full amount (the value of the order including shipping and other fees) is then credited to the merchant within two business days of receipt of information about the shipment of goods or the availability of the service. Any claims or returns are then dealt with in the standard way as for purchases with a regular payment method.
+
+The advantage of this service is its integration among other payments in terms of integration and subsequent settlement. A standard eAPI payment gateway is used for communication and status transfer. The money for orders is sent to your bank account (just like card payments, for example), and the statements have the same format and data structure. Thanks to this, you can easily integrate Skip Pay into your e-shop's financial processes.
  
+# Skip Pay Financial Principles
  
-### What does the self-care zone allow the customer to see
+## Provision of a free tied loan
+
+* The operator of the e-shop or shop has a cooperation agreement with Skip Pay. 
+* In the purchase process, the customer chooses to pay the purchase price through a Deferred Payment credit. Skip Pay performs a scoring of the Customer for the purpose of assessing the credit risk associated with the provision of the Deferred Payment consumer credit and, where applicable, AML identification.
+* If the Customer is approved by Skip Pay, a purchase contract is concluded between the Customer and the Merchant.
+* Approval of an Order by Skip Pay is a promise of future payment to the Merchant if the logistical status of the Order is notified.
+* Orders are reimbursed to the Merchant as part of the daily billing from the payment gateway CSOB, Skip Pay includes in the billing of the Order within two working days after notification of the logistical status of the order (shipping of the order).
+* The order is paid for in full, i.e. including transport, additional services, discounts and vouchers if applicable, the Merchant is therefore paid for the order in full.
+* Skip Pay guarantees payment of Orders and assumes the risk of non-payment by the Customer.
  
-* overview of Skip Pay payments/orders (product details, information)
-* the financial value of orders
-* due dates, payment instructions
-* personal information (e-mail, phone, national, billing or delivery addresses)
-* currently valid and valid GTC
-* various marketing events including referral program and rewards (collecting points for purchases)
+### Setting the inclusion in the billing according to logistics conditions
  
+The logistics status for Skip Pay is the point at which Skip Pay includes Orders in the billing. Logistical status means the moment of shipment (the moment the purchase/shipment leaves the merchant's warehouse or the moment the shipment is handed over to the carrier). The transmission of logistics information is anchored in the contractual setup. By entering into a contract, the merchant agrees to transmit this information to Skip Pay via the payment gateway.
  
-# Why is Skip Pay an interesting payment method for your e-shop?
- 
-The Skip Pay payment method allows merchants to sell goods to undecided customers without risk for possible late payments. This risk is assumed by Skip Pay through the assignment of a claim from the merchant. The merchant will enable a Skip Pay payment on their website. If the customer uses it and is approved by Skip Pay, then the merchant is credited with the payment within two business days of receiving shipping or delivery information. Any complaints or returns of goods are then handled in a standard manner as with other purchases and payment methods.
-Another advantage of this payment method is its integration with other payment methods in terms of integration and subsequent statement. A standard eAPI payment gateway is used for communication and status transfer. We will send payments to your bank account just like card payments. The statements have the same format and data structure. Thanks to this you can easily integrate Skip Pay into financial processes in the e-shop.
- 
-# Financial Principles of the Skip Pay payment method
- 
-## Purchase of a receivable
- 
-* The receivable is a concluded Purchase Agreement between the Merchant and the Customer.
-* E-shop can proceed to Skip Pay a Receivable from each concluded Purchase Contract approved by Skip Pay.
-* Skip Pay approval is a promise of future payment to the Merchant in terms of the logistical status of the order.
-* Receivables are paid to the Merchant within the daily statement from the ČSOB payment gateway. Skip Pay includes receivables 2 working days after notification of logistic status of the order (dispatch or delivery of the order) in the statement.
-* The claim is fully paid, i.e. including transport, additional services, eventually discounts and vouchers, so the merchant is paid the full amount for the order.
-* Skip Pay guarantees the payment of claims and it takes up the risk of non-payment by the Customer.
- 
-### Including in statement by logistics statuses
- 
-The assigned receivables are included in the statement within logistic statuses. A logistic status means the moment of dispatch (the moment when the purchase/shipment leaves the merchant's warehouse or the moment when the shipment is handed over to the carrier) or the moment of delivery of the shipment to the customer. The transfer of logistics information is anchored in the contractual settings. The Merchant hereby undertakes to transmit this information to Skip Pay via the payment gateway.
- 
-### Recommendations for the relationship between the statement and the purchase of receivables
- 
-For most merchants, it is difficult to share tracking of shipments from their carriers. So, our current partners choose the logistics status for the moment of shipment (shipped status). However, if the merchant can hand over the Logistics Inbox status (handover of the shipment to the customer either through the delivery point or directly from the carrier), this status is more user-friendly.
- 
-The moment of delivery and the subsequent purchase of receivables from the merchant is user-friendly mainly from the customer's point of view. This can avoid the customer's negative user experience such as not picking up or cancelling an order, even if the shipment has already been shipped. If such a situation occurs and the moment of invoicing is set for shipping from the warehouse, Skip Pay buys the receivable and the merchant must then financially deal with Skip Pay.
- 
-## Refunds and complaints
- 
-The Information on uncollected or returned goods as well as complaints can be processed through the [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) feature of the payment gateway. The refund statement is processed at the payment gateway's daily bill:
-* For uncollected or returned orders as well as complaints, the merchants do not send money but reduce the amount paid for payments received as a part of their daily bill
-* Funds under [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) transactions may be reduced by postage, packaging cost and other – i.e. the refund may be partial and the amount refunded may not equal the total amount of the transaction (the complaint amount)
-* The ČSOB payment gateway informs Skip Pay about this fact
-* In case of the Skip Pay payments, the e-shop must never return funds to the customer
-* If the e-shop does not use the Refund feature, then the refunds, complaints and uncollected shipments are handled manually by [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) admin
- 
-### Cancellation, Refunds & Complaints - Best Practices
- 
-**What if a customer requests an order or an item cancellation.?** Customers, of course, have the opportunity to cancel items from the order, as well as the merchant if some goods are not in stock. The merchant should pass this information through the ČSOB payment gateway to Skip Pay only before the moment of dispatch (in case of an item cancellation). The merchant then technically calls a cancellation order. In case of 'partial removal', the merchant shall transmit the information which items he/she has dispatched or delivered.
- 
-**The customer has returned the goods but he/she has already paid for the order at Skip Pay.** This can happen. However, the order is overcharged from the customer's point of view as soon as the merchant gives us the return information and settles financially with Skip Pay. The Skip Pay Customer Center will contact the customer with this information, request an account number, and the Skip Pay department will send the payment back to the customer.
- 
-**The customer did not pick up the shipment.** In this case the shipment should be returned to the e-shop that considers the item a standard refund. Since Skip Pay is leaving transaction communication to the customer with a reminder of the approaching due date, the customer will usually contact Skip Pay with this information. Skip Pay verifies the fact with the merchant and adjusts the order internally, so that the customer no longer communicates. Then the customer waits for confirmation of the refund and settlement between Skip Pay and the merchant.
- 
-## Commission statement
- 
-* Once a month, Skip Pay bills an e-shop service fee, calculated as % of the payment volume.
-* The fee is agreed individually with the merchant and entered into the ACQ Agreement on Acceptance of Payment Cards and Other Payment Methods.
- 
-* The difference between charging for using Skip Pay and using a payment gateway is that the payment gateway charges fees for card transactions and other operations automatically. Then, the merchant's account is credited with the net amount free of charge. The merchant pays the fee for using the Skip Pay service only on the basis of the issued Skip Pay invoice, i.e. via a normal payment order.
-* We will send the invoice to the contact given (usually your company's financial department).
+### Cancellations, Returns & Claims - Best Practices
+
+**Customer requests cancellation of an order or cancellation of an item:** Customers are of course free to cancel items from an order, as is the merchant if an item happens to be out of stock. The merchant should forward this information via the CSOB payment gateway to Skip Pay, just before the moment of shipping (in case of cancellation of an item). The merchant then technically calls cancellation on the order. On a "partial pick", the merchant passes on the information which items they have shipped or delivered.
+
+**Customer was returning goods but had already paid for the order Skip Pay:** This situation can occur if a customer pays for a purchase but changes their mind within the statutory 14 day period. Once the merchant has passed on the return information to us and financially settled with Skip Pay, an overpayment is incurred on the order from the customer's perspective. The Skip Pay customer service centre contacts the customer with this information, requests an account number and the Skip Pay finance department sends the payment back to the customer.
+
+**The customer did not take delivery:** In the event that the customer does not collect the goods, the parcel should be returned to the e-shop, which considers the item as a standard return. Since the transaction communication for Skip Pay goes out to the customer with a reminder of the approaching due date, the customer usually contacts Skip Pay with this information. Skip Pay verifies the fact with the merchant and adjusts the order internally so that the customer no longer misses the communication. It then awaits confirmation of the Refund and Financial Settlement information between Skip Pay and the merchant.
+
+
+## Commission billing
+
+* Once a month, Skip Pay invoices the e-shop a fee for using the service, which is calculated as a percentage of the payment volume.
+* The fee is agreed individually with the merchant and included in the ACQ Agreement for the acceptance of payment cards and other payment methods.
+* The difference between being charged for using Skip Pay and using a payment gateway is that the payment gateway automatically deducts fees from card transactions and other transactions and credits the merchant's account net of fees. The Skip Pay usage fee is only paid by the merchant upon invoice from Skip Pay, i.e. by a regular money order.
+* We will send the invoice to the contact you provide (usually your company's finance department).
  
 ## Documents and other requirements
 
-* The customer receives an invoice for the goods from the e-shop; a copy of the invoice can be manually handed over to the Skip Pay administrative interface.
-* The customer pays for orders under the variable symbol given by Skip Pay (transaction e-mails); the payment information will be directly in his Skip Pay customer account.
-* If the customer returns the order or its part (withdraws from the Purchase contract within 14 days) or complains, then e-shop issues so-called Merchant credit note (accounting document compared to the original invoice).
+* The customer receives an invoice for the goods from the e-shop.
+* The customer pays orders under the VS communicated by Skip Pay (transaction emails), the payment information can be found directly in his Customer Area in Skip Pay.
+* If the customer returns the order or part of it (withdraws from the Purchase Agreement within 14 days) or makes a claim, then the e-shop issues a so-called credit note (accounting document against the original invoice).
 
-### Invoice requirements
 
-a) The document indicates:
-Payment method: Skip Pay
-Including a note: The claim was assigned to Skip Pay s.r.o.
-Bank connection: Merchant’s account
+### Particulars of the invoice
 
-b) The marked maturity of the invoice should be +14 days from delivery or +16 days from the date of dispatch of the goods (in accordance with the concluded Purchase Agreement between the Merchant and the Customer)
+a) On the receipt is marked: payment method: skip pay, bank connection: merchant's account
 
-### Credit notes requirements
 
-a) The document indicates:
-Payment method: Skip Pay
-Must include a note: The claim was assigned to Skip Pay s.r.o.
-Bank connection: Merchant’s account
-The credit note is issued in the name of the Customer (same as the name of the Customer on the invoice)
+### Particulars of a credit note
 
-b) The credit note should be delivered to the Customer electronically (usually via e-mail if the refund was delivered by the carrier directly to the warehouse) or issued in person (if the Customer returns or complains about the goods directly in shop). The same credit note must also be delivered to Skip Pay (which can be solved via e-mail: finance@skippay.cz or by manual upload to the Skip Pay admin).
+a) The invoice is marked with: payment method: skip pay, bank connection: merchant's account, credit note is issued in the Customer's name (the same as the Customer's name on the invoice
 
-# Detailed description of the order processing and use of transaction state information from the payment gateway
+b) The credit note should be delivered to the Customer electronically (usually via e-mail, if the return is delivered by the carrier directly to the warehouse), or issued in person (if the Customer returns or claims the goods directly at the outlet). 
 
-## Request (order) initiation and redirecting to Skip Pay
 
-The merchant initiates the request (customer’s order) using the [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation) on the eAPI payment gateway. Unlike other methods, the merchant must provide detailed information about the customer (personal data) and their purchase (cart items).
-The payment gateway performs a so-called pre-check with the Skip Pay system, which indicates whether the customer will be allowed to process Skip Pay payment or not.
-For example, pre-check filters out customers who are blacklisted in the Skip Pay or have exceeded their limits (i.e. they have to repay parts of their previous purchases in order to continue shopping). Upon successful pre-check, the process continues and the Request is successfully initiated in Skip Pay. When a transaction at the payment gateway and a Skip Pay request are initiated, the merchant will get redirection parameters. The merchant then redirects the customer to the Skip Pay payment environment. _**From the moment of initiation, the transaction is in state 2 - "Payment in progress"**_
+# Detailed description of the order processing and request state transitions
 
-## Request processing
+## Create a request (order) and redirect to Skip Pay
 
-The customer goes through the Skip Pay approval process in a Skip Pay environment. The merchant is waiting for the result, _** the transaction is still in state 2 - "Payment in progress"**_. The result of the Request processing is its approval or denial by the Skip Pay system.
-The time for the Request evaluation is set by default in the parameterization of the Skip Pay payment method. The timeout for the possibility of completing the Request is set at 12 hours, i.e. during this time the customer is able to return to the order, for example if they lack some data or do not want to complete the request on their mobile phone. The merchant can shorten this period if necessary in the transaction init (typically for fast-moving goods - food).
-Most customers complete the request in tens of seconds, they only authorise the order with an SMS code sent by Skip Pay.
+The merchant creates a request (customer order) using the [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation) on the eAPI gateway. Unlike other methods, the merchant has to submit detailed information about the customer (personal data) and their purchase (cart items). Setting up a transaction on the gateway and creating a Request in Skip Pay results in redirection parameters for the merchant. The merchant then redirects the customer to the Skip Pay payment environment. _**From the moment of creation, the transaction is in status 2 - "Payment in progress".**_
 
-## Approval, denial or expiration of the request
+## Processing of the application
 
-After approval or denial of the Request, the customer is redirected from the Skip Pay environment via the payment gateway back to the e-shop. In case of denial, offer the customer another payment method. _**In case of approval, the transaction will go to state 4 - "Payment confirmed"**_ and the merchant begins to deal with the logistics of the shipment - personal collection, delivery to the carrier, or in case of virtual goods/services direct delivery. The approval of the receivable by Skip Pay is a promise of future payment to the Merchant if the logistical status of the order is announced.
-The result may also be **non-completion of the Request** if the customer does not complete (leave) the order. In this case _**the transaction at the payment gateway will go to status 3**_ (_**"Payment cancelled"**_ if the customer has cancelled the processing of the Request in Skip Pay and returned to the e-shop), _**or 6**_ (_**"Payment declined"**_ if the customer has left Skip Pay entirely and the Request has expired after the time limit). If the customer cancels the Request processing, they are redirected to the e-shop. If the customer does not return to the e-shop before the end of the transaction life, the merchant will find out the current status of the transaction using the `payment/status` function after the transaction life expires.
+The customer goes through the Skip Pay approval process in the Skip Pay environment. The merchant is waiting for the result, _**the transaction is still in status 2 - "Payment in progress".**_ The result of the processing of the Request is its approval or rejection by the Skip Pay system. The time to evaluate the Request is set by default in the parameterization of the Skip Pay payment method. The timeout for the possibility to complete the Request is set to 12 hours, i.e. during this time the customer is able to return to the order, for example if he misses to fill in some data or does not want to complete the Request on his mobile. The merchant can shorten this timeout in the transaction init if needed (typically for fast moving items - groceries). Most customers complete the request within tens of seconds, they just authorize the order with a SMS code sent by Skip Pay or via the Skip Pay mobile app.
 
-## Transfer of logistics status
+## Approval, denial or expiry of the application
 
-Subsequently, the merchant must pass to the payment gateway information about the removal or delivery of the purchase to the customer using the [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) function. The call also includes the identification of items from the shopping cart. If the merchant delivers only a part of the purchase, in the logistics call they identify the items that were actually sent or delivered to the customer. The merchant can pass on logistics information either at the time of dispatch, or upon delivery. This information is anchored in the contractual settings. _**Upon successful transmission of shipping or delivery information, the transaction goes into state 7 - "Waiting for settlement".**_ 
-The merchant can also enter the logistics information status manually in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/). The merchant chooses from two options: “delivered” or “sent” (depending on the contractual settings with Skip Pay depending on its logistics capabilities and tracking of shipments from carriers). The payment gateway then passes this information on to the Skip Pay. The merchant can also edit the order directly in the Skip Pay backoffice system and record the logistics status (“delivered” / “sent”). All options (API, POS Merchant and Skip Pay merchant backoffice) are equal.
+After the approval or rejection of the Request, the customer is redirected from the Skip Pay environment via the payment gateway back to the e-shop. In case of rejection, offer the customer another payment method. _**If approved, the transaction goes to status 4 - "Payment Confirmed"**_ and the merchant begins to handle the logistics of the shipment - personal pickup, handing over the shipment to the carrier, or in the case of virtual goods/services, direct delivery. Skip Pay's approval of the Order is a promise of future payment to the Merchant if the logistical status of the Order is communicated. This may also result in the _**Request not being completed**_ if the Customer does not complete (abandon) the Order. In this case, _**the transaction will go to status 3 ("Payment Cancelled" if**_ the Customer has cancelled the processing of the Request in Skip Pay and returned to the e-shop) or _**6 ("Payment Denied" if**_ the Customer has completely left Skip Pay and the Request has expired after the time limit) _**on the payment gateway.**_ If the customer cancels the processing of the Application, they are redirected to the e-shop. If the customer does not return to the e-shop before the lifetime of the transaction expires, the merchant will check the current status of the transaction using the payment/status function after this time.
 
-_**Once the transaction has been paid by Skip Pay and the amount of the transaction is ready to be transferred to the merchant's account, the transaction goes to status 8 - "Payment settled".**_
+## Handover of logistics status
 
-## Transaction states for Skip Pay payment method
+The merchant must then forward the payment gateway using the [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) information about the pick-up or delivery of the purchase to the customer. The call includes identification of the items in the shopping cart. If the merchant delivers only part of the purchase, the logistics call identifies the items that were actually shipped to the customer. The merchant passes the logistics information at the time of shipment. This information is anchored in the contractual settings. _**Successful transmission of the dispatch information takes the transaction to state 7 - "Awaiting settlement".**_ 
+
+The trader can also enter the logistics status manually in the system. He sends the shipped status, the payment gateway then passes this information to Skip Pay. This record triggers the Order payment process in Skip Pay as well as the transmission of logistics information via the Skip Pay API. 
+
+[ČSOB POS Merchant](https://posman.csob.cz/posmerchant/): The merchant sends the status sent. The payment gateway then forwards this information to Skip Pay. This record then triggers the Order payment process in Skip Pay as well as the transmission of logistics information via the Skip Pay API.
+
+_**Once the transaction is settled by Skip Pay and the transaction amount is ready to be transferred to the merchant's account, the transaction goes to status 8 - "Payment Cleared".**_
+
+## Skip Pay Transaction Status Recap
 
 [[img/en_CZ/states-skip-pay-en.png | height=600px]]
 
 ## Cancellation of the request (order)
 
-The merchant can cancel the Skip Pay request only when the customer changes something in their order (number of goods, mode of transport) or usually if they find that the items in the order are not/will not be held in stock (stock unavailability). The merchant must send the order cancellation request before sending the logistics status. The cancellation is done using the [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) function on eAPI and the merchant will state the mandatory reasons for the cancellation. (see technical specification).
+The merchant can only cancel a Skip Pay request if the customer changes something in his/her order (number of items, shipping method) or if the merchant discovers that the items in the order are not in stock and will not be in stock (out of stock). The request for cancellation of the order must be sent by the trader before sending the logistics status. Cancellation is done using the function [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) in eAPI and the trader will provide the mandatory reasons for cancellation (see technical specification).
 
-## Returns and complaints
+## Returns and Claims
 
-* The customer withdraws from the contract within the statutory period for part of the purchase
-* The customer withdraws from the contract within the statutory period for the entire purchase
-* The customer advertises the goods as part of his purchase
-* The customer claims the goods as a whole
+Information about unclaimed, returned or claimed goods can be processed through the functionality [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) payment gateway (refund is used after the order has been shipped). Settlement of returns is processed at the level of the daily payment gateway settlement:
 
-Returns and complaints are made by the merchant by passing this information to Skip Pay via the payment gateway and its so-called Refund payment functionality. The merchant calls [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) for a partial or full return.
+* Cancel is used before shipping the order. If the order has been dispatched and therefore refunded, use refund. 
+* For unclaimed, returned or claimed orders, the merchant does not send money, but the amount paid is reduced from the payments received at the payment gateway in the daily settlement.
+* Funding under the [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) transactions may be reduced by shipping, handling, etc. - i.e. the refund may be partial and the amount refunded may not equal the total transaction amount (Order amount).
+* The payment gateway ČSOB informs Skip Pay about this fact.
+* In case of payment via Skip Pay, the e-shop may never refund the customer.
+* If the e-shop does not use the Refund functionality, then returns, claims and unclaimed shipments are handled manually through the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) admin.
 
-# Privacy and GDPR
+# Data protection and GDPR
 
-For orders with a valid Skip Pay payment, both the merchant and the Skip Pay s.r.o. are customer data controllers. The customer agrees with the terms and conditions of the merchant's GTC, ideally containing information about the Skip Pay payment. Skip Pay s.r.o. does not in any way interfere with the right to withdraw from the Purchase Agreement or other agreements between the customer and the e-shop.
+For orders with a valid Skip Pay payment, the merchant and Skip Pay Ltd. become the data controller of the customer data. The customer agrees to the terms and conditions of the merchant's GTC, ideally containing information about Skip Pay. Skip Pay Ltd. does not interfere in any way with the right of withdrawal from the Purchase Agreement or any other agreements between the Customer and the e-shop.
 
-* The customer agrees to the terms and conditions of the merchant's GTC, ideally containing information about the Skip Pay payment.
-* We recommend merchants to show customers the GTC and the Information Memorandum of the Skip Pay payment in the cart according to their possibilities, either directly when selecting the payment method in the cart, or when confirming and completing the order in the merchant's cart. Ideally, therefore, incorporate the terms of service into your GTC and link to them with a URL.
-* Consent is optional information in a technical call; if the merchant does not give us client’s consent, the Skip Pay payment gateway invokes the request for "direct" customer consent here.
+* We recommend that merchants display both the T&Cs and the Skip Pay Payment Information Memorandum to customers in the shopping cart to the best of their ability, either directly when selecting a payment method or during the overall confirmation and completion of the order in the merchant's cart. Therefore, it is ideal to incorporate the terms of service into your T&Cs and URL link to them.
+* Consent is optional in the technical call, if the merchant does not provide us with customer consent, the Skip Pay gateway will request "direct" customer consent here.
 
-Link to GTC - business conditions -> [https://skippay.cz/vseobecne-obchodni-podminky](https://skippay.cz/vseobecne-obchodni-podminky)
+Here you will find the current [General Terms and Conditions](https://skippay.cz/vseobecne-obchodni-podminky) (GTC) and [Information Memorandum](https://skippay.cz/informacni-memorandum).
 
-Link to Information Memorandum -> [https://skippay.cz/informacni-memorandum](https://skippay.cz/informacni-memorandum)
+### Client and purchase Data
 
-
-### Client and Purchase Data
-
-Skip Pay payment requires the transfer of the following customer information and purchase from the e-shop.
-The merchant passes:
+Skip Pay requires the merchant to submit the following customer and purchase information:
 
 _**Customer information**_
 * Name and surname
 * E-mail
 * Telephone number
 
-_**Information about order**_
+_**Order information**_
 * Order Number
 * Total price including VAT
-* Total VAT broken down by rates
-* Address (delivery and/or invoicing, at least invoicing adress is mandatory)
-* Earth
-* City/Town
-* Street
-* House number, postcode
-* Address type
+* Total VAT broken down by rate
+* Address (delivery and/or billing address, at least billing address is required)
+* Country
+* City
+* Streets
+* House number and postcode
 
 _**Purchase information - for each item**_
 * Code
 * Item name
 * Total price per item
-* VAT from the total price
+* VAT on the total price of the item
 
-## How to communicate Skip Pay effectively on your e-shop?
+## How does Skip Pay communicate effectively on your e-shop?
 
-The offer and display of available payments at merchants is different and variable. The Skip Pay payment can only be displayed as text by the name of the payment (Skip Pay), the logo or, for example, the sales claim of the payment "Buy now, pay in 14 days", "I will pay within 14 days", "I will check it out and I will pay within 14 days", etc. Always consult us about a specific claim in advance. After the integration of the Skip Pay payment, we recommend merchants to promote the service in product detail, payment methods and also on the merchant's homepage. Ideally, create a microsite about the payment on your website, where the service is described in more detail. We will be happy to help you create the site, contact us at marketing@skippay.cz.
+The offer and display of available payments at merchants is variable. The Skip Pay payment can be displayed only in text with the name of the payment (Skip Pay), a logo or for example the sales claim of the payment "Buy now, pay in 30 days", "Pay in 30 days", "View, try and pay in 30 days", etc. Always consult with us in advance for specific claims. We recommend merchants to promote the service in product details, payment methods and on the homepage of the e-shop after Skip Pay integration. It is ideal to create a microsite directly on the e-shop about Skip Pay, where the service will be described in more detail. We are happy to help with the design and content of the page, contact us at marketing@skippay.cz.
 
-# What to look out for during implementation or differences between Skip Pay and card transactions
+# What to watch out for when implementing or the differences between Skip Pay and card transactions
 
-Thanks to the integration of Skip Pay into the ČSOB payment gateway, the differences between card payment and a payment by deferred payment are minimal. From a technical point of view, the merchant must transfer more data. From a process point of view, it is then necessary to count on longer deadlines for processing the payment.
+Thanks to the integration of Skip Pay into the ČSOB payment gateway, the differences between card payments and Deferred Payment are minimal. From a technical point of view, the merchant has to transmit slightly more data, but from a procedural point of view, longer payment processing times have to be expected.
 
-Differences between Skip Pay and card transaction:
-* Transaction initiation using the [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation) function requires the transfer of customer and purchase information;
-* The transaction can have a lifespan of up to 12 hours (card 30 minutes) and can be cancelled in progress using the [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) function (not possible for cards);
-* It is necessary to send information about delivery or dispatch of the purchase using the [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) function or by entering in [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/). Without delivery / dispatch information, the transaction will not be reimbursed!
-* In the functions: [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) and [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) it is necessary to identify the purchase items that were included in the transaction initiation function: [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation);
-* Skip Pay has an impact on credit note invoicing processes (see document requirements);
-* The refund of a purchase paid by the Skip Pay payment method is in no case allowed to be returned by any method other than by entering the transaction refund using the [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) function of the payment gateway, or to [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/);
-* Payments of the transactions (claims) are credited to the merchant's account one to two days later than payments from payment cards. Payments are in full amount, fees are not automatically deducted. The Skip Pay fees are invoiced once a month and the merchant pays the invoice by regular bank transfer;
-* If you bind "order payment" to state 7 in your integration (because you use automatic card transactions and transactions transitions from state 2 directly to state 7), note that the state relevant for Skip Pay is state 4 "Payment confirmed" (i.e. same as in the case of manual card transactions).
+Differences of Skip Pay versus card transaction:
+
+* Create a transaction using the function [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation) requires the customer and purchase information to be transmitted.
+* The transaction can have a lifetime of up to 12 hours (card 30 minutes) and can be cancelled during the transaction using the [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) (not possible with cards).
+* It is necessary to send information about the dispatch of the purchase using the function  [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) or by entering it in [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/). Without the shipping information, the transaction will not be refunded.
+* In functions [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) a [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) it is necessary to identify the purchase items that were included in the creation of the transaction by the function [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation).
+* Skip Pay has an impact on the invoicing processes for credit notes (see document requirements).
+* Under no circumstances is a refund of a Skip Pay purchase permitted other than by entering a refund transaction using the [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) payment gateway, or to the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/).
+* Transaction payments (Orders) are credited to the merchant's account one to two days later than credit card payments. Payments are made in full, fees are not automatically charged. Skip Pay fees are invoiced once a month and the merchant pays the invoice by regular bank transfer.
+* If in your integration you are binding "order paid" to state 7 (because you are using automatic card closing and the transaction jumps from state 2 directly to state 7), beware that in the case of Skip Pay, state 4 "Payment confirmed" is relevant (i.e. the same as in the case of manual card closing).
+
 
 # Testing and integration
 
-After completing the integration of the payment gateway card functions into the e-shop and performing integration tests, continue by integrating Skip Pay-specific functions:
-1. [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation)  for a Skip Pay payment request initiation
-1. [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) to pass on information about dispatching or delivering a purchase
-1. [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) for the ability to cancel a Skip Pay payment in progress (before passing dispatch or delivery information)
-1. [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) for refund including fulfilment of refund reason parameters
+Once the integration of the card payment gateway features into the e-shop is complete and integration tests have been performed, proceed with the integration of Skip Pay-specific features:
 
-You can test the integration in the payment gateway (iGate) integration environment. The processing of test transactions does not take place directly in the Skip Pay system, but in the test simulator at the payment gateway, where for each test transaction you can choose how the transaction should turn out (approval of the Request, denial, customer return to the e-shop). Please test your integration on all these results and create and expire at least one test transaction (in this case you can set the minimum value of `ttlsec` in the [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation)) call.
+1. [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation) to create a Payment Request via Skip Pay,
+1. [`mallpay/logistics`](Methods-for-Skip-Pay#mallpay-logistics-operation) to forward information about the shipment or delivery of your purchase,
+1. [`mallpay/cancel`](Methods-for-Skip-Pay#mallpay-cancel-operation) for the ability to cancel a Skip Pay payment in progress (before the shipping information is transmitted),
+1. [`mallpay/refund`](Methods-for-Skip-Pay#mallpay-refund-operation) for the refund including the parameters of the reason for the refund.
+
+You can test the integration in the payment gateway integration environment (iGateway). The processing of test transactions does not take place directly in the Skip Pay system, but in a test simulator on the payment gateway, where you can choose for each test transaction how it should be processed (approval of the Request, rejection, return of the customer to the e-shop). Please test your integration on all these results and create at least one test transaction and let it expire (to speed up the tests you can set a minimum value of ttlsec in the call in this case [`mallpay/init`](Methods-for-Skip-Pay#mallpay-init-operation)).
