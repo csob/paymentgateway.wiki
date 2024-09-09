@@ -50,7 +50,7 @@ Although the customer does not have the option to cancel the consent to authoris
 
 1. The registration payment was not completed successfully - if the initial payment is not verified, authorised and does not go through complete clearing, it cannot be considered as a registration payment for OneClick payment. If you use manual closing of a payment (including closing for a lower amount), don't forget to close the payment.
 
-2. More than 12 months have passed since the last OneClick payment.
+2. More than 13 months have passed since the last OneClick payment.
 
 3. The card registered for OneClick payment has expired.
 
