@@ -47,7 +47,7 @@ Sure. The majority of czech accounting systems supports the format in which we p
 
 ### Can we pre-authorize the transaction and debit the funds from the customer's account only when we ship the goods?
 
-Yes. You can flag each individual transaction to automatically transfer the money at the end of the day or later. If you choose to transfer the money later, you need to complete the transaction within 3 days. You can complete the transaction manually in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system, or using the eAPI from your shop backend.
+Yes. You can flag each individual transaction to automatically transfer the money at the end of the day or later. If you choose to transfer the money later, you need to complete the transaction within 7 days. You can complete the transaction manually in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system, or using the eAPI from your shop backend.
 
 ### ČSOB payment button transaction is paid by the customer, the ČSOB POS Merchant shows the transaction as “authorized”, but my e-shop system says the transaction is declined.
 
