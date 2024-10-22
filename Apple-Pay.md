@@ -105,7 +105,7 @@ The procedure below will ensure secure key generation and issuance of the Apple 
 
 1. The merchant generates a certificate request, e.g. using an order
 ```
-openssl req -new -newkey -rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
+openssl req -new -newkey rsa:2048 -nodes -keyout merchant_identity.key -out merchant_identity.csr
 ```
 2. For the Merchant ID created in the previous section, select "Create Certificate" under "Apple Pay Merchant Identity Certificate"
 1. Upload the `merchant_identity.csr` file created in the first step
