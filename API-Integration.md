@@ -270,7 +270,7 @@ Return code list <a name="operation-return-code">&nbsp;</a>
 |500    |**EET Rejected** (EET call was rejected by FS)
 |600    |**mallpay payment declined in precheck** (the `mallpay/init` operation cannot be completed due to a mallpay request rejection)
 |700	|**Oneclick template not found** (OneClick template has not been found)
-|710	|**Oneclick template payment expired** (OneClick the template has not been used for more than 12 months, the payment has expired)
+|710	|**Oneclick template payment expired** (OneClick the template has not been used for more than 13 months, the payment has expired)
 |720	|**Oneclick template card expired** (the card for the OneClick template has expired)
 |730	|**Oneclick template customer rejected** (the OneClick template was cancelled at the customer's request)
 |740	|**Oneclick template payment reversed** (OneClick template has been reversed)
