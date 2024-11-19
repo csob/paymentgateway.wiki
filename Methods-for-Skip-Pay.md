@@ -282,13 +282,13 @@ The following section provides an overview of the above-mentioned **data structu
 >#### **Item reference data structure** <a name="item-reference">&nbsp;</a>
 
 This data structure is used to pass a reference to the delivered, shipped or cancelled order items in a `mallpay/logistics` call or to pass a reference to the returned order items in a `mallpay/refund` call.
-Attention! The same item parameters (`code`, `ean`, `name`, ` type`) must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If these are not the same, the Skip Pay validation system will fail the call. 
+Attention! The same item `code` must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If it is not the same, the Skip Pay validation system will fail the call.
 
 | Item | Type | Description
 |---|---|---
 |**code**|*String*|Item code (internal for e-shop). Used to identify the order item, max. length 50 characters.
 |ean|*String*|EAN code, max. length 15 characters. 
-|**name**|*String*|Item name, max. length 200 characters.
+|name|*String*|Item name, max. length 200 characters.
 |type|*String*|Item type, Allowed values:<br/>`PHYSICAL`<br/>`DISCOUNT`<br/>`SHIPPING_FEE`<br/>`SALES_TAX`<br/>`DIGITAL`<br/>`GIFT_CARD`<br/>`STORE_CREDIT`<br/>`FEE`<br/>`INSURANCE`.
 |quantity|*Number*|Amount. If empty, it corresponds to a value of 1.
 
