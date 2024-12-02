@@ -282,7 +282,7 @@ The following section provides an overview of the above-mentioned **data structu
 >#### **Item reference data structure** <a name="item-reference">&nbsp;</a>
 
 This data structure is used to pass a reference to the delivered, shipped or cancelled order items in a `mallpay/logistics` call or to pass a reference to the returned order items in a `mallpay/refund` call.
-Attention! The same item `code` must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If it is not the same, the Skip Pay validation system will fail the call.
+Attention! The same item `code` must be entered in the order item reference data structure as when creating an order in the `OrderItem` data structure in the `mallpay/init` call. If the `name` field is filled (this field is optional within the `mallpay/logistics` and `mallpay/refund` calls), the value passed must also match the original value passed when creating the order. If it is not the same, the Skip Pay validation system will fail the call.
 
 | Item | Type | Description
 |---|---|---
