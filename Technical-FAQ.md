@@ -109,7 +109,7 @@ The requirement for adding one or more certificates into the truststore is deter
 
 This is relevant for customers who have implemented verification of the trusted certificates on [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api).
 
-The validity date of the server certificate expires on June 28, 2025. A month ahead of this date the deadline for the server certificate exchange will be published. Please note that with the new certificates all superior CA certificates are also changed.
+The validity date of the server certificate expires on June 5, 2026. A month ahead of this date the deadline for the server certificate exchange will be published. Please note that with the new certificates all superior CA certificates are also changed.
 
 The current certificate can be found on [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api).
 
