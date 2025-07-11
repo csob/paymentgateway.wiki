@@ -99,7 +99,7 @@ Production - TLS v1.2 required from 07/2018
 ## The payment configuration is not successful due to an untrusted certificate used in communication with API.
 
 The merchant server, where the merchant shop runs, communicates with eAPI via URL address `https://api.platebnibrana.csob.cz`. This site is secured via the https protocol. For the integration the merchant on the e-shop side only needs to specify the payment gateway address, however, dependent on the technology used (for example Java), an additional configuration has to be applied by adding certificates, which are provided for `https://api.platebnibrana.csob.cz` into so called *truststore* file. This ensures that on the e-shop side, during the establishment of the secure connection with `https://api.platebnibrana.csob.cz` the e-shop should be trusting this server. The implementation of the trusted certificates is decided by the programmer of the third party application. Our recommendation is to use this integration for security reasons.
-Certificate for `https://api.platebnibrana.csob.cz` is generated for a limited time period. The certificate validity and exchange process is described in the next section _Certificate exchange_.
+
 
 In case of any problems with connectivity with `https://api.platebnibrana.csob.cz` is is required to download a new certificate from [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api) including all CA certificates, which are used for signing of the new certificate. This new certificate including the CA certificates then has to be added to the truststore file (for example, Java).
  
@@ -109,9 +109,7 @@ The requirement for adding one or more certificates into the truststore is deter
 
 This is relevant for customers who have implemented verification of the trusted certificates on [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api).
 
-The validity date of the server certificate expires on June 5, 2026. A month ahead of this date the deadline for the server certificate exchange will be published. Please note that with the new certificates all superior CA certificates are also changed.
-
-The current certificate can be found on [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api).
+The current certificate can be found on [https://api.platebnibrana.csob.cz](https://api.platebnibrana.csob.cz/api). The replacement of the certificate before its expiration is the merchant's responsibility; this includes the process of reconfiguring the certificate within the merchant's truststore.
 
 
 ## Transaction made with ČSOB payment button is paid from the client’s account, in POS Merchant this is displayed as authorised, however, in the e-shop the transaction is declined
