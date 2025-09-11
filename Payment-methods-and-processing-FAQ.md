@@ -60,3 +60,7 @@ Based on our experience and data, the customers very often use cards which are b
 ### Can I accept cards also in my store or pickup location?
 
 Yes, of course. We will be happy to offer you a payment terminal as an add-on to the payment gateway. Transactions made on the payment gateway as well as on the terminals can be conveniently managed in the [ČSOB POS Merchant](https://posman.csob.cz/posmerchant/) system (user name is found in the contract with the bank).
+
+### What is the minimum amount for an authorization payment?
+
+We recommend an amount higher than 0.41 CZK (or equivalent in other currency, for example 0,017 EUR).
