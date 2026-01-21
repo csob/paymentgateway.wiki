@@ -504,8 +504,6 @@ As of eAPI v1.5, a so-called partial refund can be made by filling in the option
 |statusDetail|*String*|Detailed status of payment, contains reason for the payment decline, see [description](Payment-lifecycle#status-detail).
 |**signature**|*String*|Response signature, encoded in BASE64.
 
-Processing for this operation is asynchronous, the `paymentStatus` parameter in the return values therefore contains the current status of the payment request (*Payment settled*), the status of the payment request can be monitored via `payment/status`.
-
 ***Example of return values for payment/refund operation:***
 ```JSON
 {
@@ -513,7 +511,7 @@ Processing for this operation is asynchronous, the `paymentStatus` parameter in 
   "dttm":"20220125133016",
   "resultCode": 0,
   "resultMessage":"OK",
-  "paymentStatus": 8,
+  "paymentStatus": 10,
   "authCode": "F7A23E",
   "signature":"base64-encoded-response-signature"
  }
