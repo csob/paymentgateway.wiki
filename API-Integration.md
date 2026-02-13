@@ -260,7 +260,7 @@ Return code list <a name="operation-return-code">&nbsp;</a>
 |150	|**Payment not in valid state** (incorrect payment status, the operation cannot be performed)
 |160	|**Payment method disabled** (the operation is not allowed, the merchant must contractually request the settings)
 |170	|**Payment method unavailable** (unavailability of the method provider, the service is not available at this time)
-|180	|**Operation not allowed** (unauthorised operation), resultMessage value may differ, e.g. it can contain specific error description (e.g. "Full trx amount already refunded")
+|180	|**Operation not allowed** (unauthorised operation), resultMessage value may differ, it contains specific error description (e.g. "Full trx amount already refunded")
 |190	|**Payment method error** (processing error at method provider)
 |200	|**Duplicate purchaseId** (duplicate purchaseId for NEJsplátku)
 |230	|**Merchant not onboarded for MasterPass** (the merchant is not registered in MasterPass), deprecated
