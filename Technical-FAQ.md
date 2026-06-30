@@ -150,3 +150,6 @@ There are two occurrences of _fingerprint structure_ in the API, the merchant ha
 
 In case of payment via browser it is up to card issuer if browser fingerprint is required (the merchant is obliged to process browser fingerprint if `actions.fingerprint.browserInit` is returned in a response of a _init_ call). Although browser fingerprint is not required by the issuer, the merchant has to send all required parameters for 3DS authentication in a request of process call. The merchant has to collect additional data for payment authentication (see [documentation](https://github.com/csob/paymentgateway/wiki/Methods-for-OneClick-payment#fingerprint-data-)) on the eshop side, all parameters then fill in into `fingerprint.browser` structure and send in a _process_ call).
 
+## What integration environment is available for connecting to the eAPI payment gateway, and what are the conditions for its use (e.g., regarding IP addresses)?
+
+For integration and testing of the connection between an e-shop and the eAPI payment gateway, an integration environment (so-called iBrána) is available to the merchant, running at https://iapi.iplatebnibrana.csob.cz. When communicating with this environment, the merchant is not allowed to use fixed (static) IP addresses.
