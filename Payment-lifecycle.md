@@ -13,7 +13,7 @@ Transaction Life Cycle <a name="trx-life-cycle">&nbsp;</a>
 ---
 **Payment transactions** are done in several steps influenced by the merchant, payer and the payment card status. The whole life cycle, starting from the payment initiation to the payment completion, including any further statuses initiated by the merchant, is shown in the next diagram. We will describe them in detail:
 
-[[img/en_CZ/state-transitions-en.png | height=662px]]
+[[img/en_CZ/state-transitions-v2-en.png | height=662px]]
 
 **1) Payment initiated** – this is the initial status after the [`payment/init`](Basic-Methods#payment-init-operation) method is called. If the initiation is successful, the payer is waiting until he/she is redirected from the e-shop to the payment gateway website. If it is not possible to initiate the transaction, e.g. due to an error in entry data or because the merchant is not authorised to do such operation, the request transitions into the [6) Payment denied](Payment-lifecycle#payment-denied-state) status.
 
