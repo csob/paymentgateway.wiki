@@ -15,6 +15,10 @@ Transaction Life Cycle <a name="trx-life-cycle">&nbsp;</a>
 
 [[img/en_CZ/state-transitions-v2-en.png | height=662px]]
 
+In the case of the first refund, the transaction status changes from _8-Payment settled_ to _9-Payment refund processing_ (a); if authorisation is successful, the status changes to _10-Payment returned_ (b). If the refund is declined, the transaction status reverts to _8-Payment settled_ (c). Any rejection of the refund by the card issuer is indicated as per [the description](https://github.com/csob/paymentgateway/wiki/Payment-methods-and-processing-FAQ#notification-of-change-in-refund-processing).
+
+In the case of a second or subsequent refund, the transaction status changes from _10-Payment returned_ to _9-Payment refund processing_ (d); once authorisation is complete, the status changes back to _10-Payment returned_ (b). Any rejection of the refund by the card issuer is indicated in accordance with the [description](https://github.com/csob/paymentgateway/wiki/Payment-methods-and-processing-FAQ#notification-of-change-in-refund-processing).
+
 **1) Payment initiated** – this is the initial status after the [`payment/init`](Basic-Methods#payment-init-operation) method is called. If the initiation is successful, the payer is waiting until he/she is redirected from the e-shop to the payment gateway website. If it is not possible to initiate the transaction, e.g. due to an error in entry data or because the merchant is not authorised to do such operation, the request transitions into the [6) Payment denied](Payment-lifecycle#payment-denied-state) status.
 
 **2) Payment is in progress** after the payer is redirected to the payment gateway page. Many card payment steps take place in the background. These steps are hidden from the merchant behind the payment process, they are only interested in the result itself. The result can be:
